@@ -557,3 +557,5 @@ Live-runner не стартовал: генерации/ответы/пары 0,
 awaiting_physician_review; final/validation и auto-merge не использовались.
 Отчёт только в Git, доставки в обычный ChatGPT-проект не было.
 [Отчёт](reports/2026-11-28.md)
+
+Публикация: [draft PR #28](https://github.com/pypsycoder/conversation-assistant/pull/28), отдельная ветка research/symptom-frequency-2026-11-28.
