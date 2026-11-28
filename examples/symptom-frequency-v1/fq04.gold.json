@@ -1,0 +1,62 @@
+{
+  "id": "fq04",
+  "synthetic": true,
+  "physician_approved": false,
+  "rubric_version": "symptom-frequency-v2",
+  "facts": [
+    {
+      "id": "symptom",
+      "meaning": "Сейчас сильно болит голова.",
+      "required_sections": [
+        "complaints"
+      ],
+      "allowed_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "s2"
+      ]
+    },
+    {
+      "id": "recurrence",
+      "meaning": "Головная боль повторяется каждую ночь.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "allowed_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "s2"
+      ]
+    },
+    {
+      "id": "onset",
+      "meaning": "Головная боль началась в понедельник утром.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "allowed_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "s2"
+      ]
+    },
+    {
+      "id": "father_unknown",
+      "meaning": "Не знает, чем болел отец; R3 в анамнезе жизни.",
+      "required_sections": [
+        "life_history"
+      ],
+      "allowed_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "s4"
+      ]
+    }
+  ]
+}
