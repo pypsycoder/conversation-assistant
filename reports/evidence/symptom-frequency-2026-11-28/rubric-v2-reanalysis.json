@@ -1,0 +1,887 @@
+{
+  "evaluation": "development paired rubric reanalysis, not a new API experiment",
+  "source_evidence_sha256": "e786548ff210bd3c2327207e137832c0ee6c5dd002e4a9a807ba515e00a8974f",
+  "rubric_version": "symptom-frequency-v2",
+  "sample_size": 4,
+  "calls": 0,
+  "tokens": 0,
+  "cost_rub": null,
+  "assessment": "original open manual Codex judgments unchanged; no physician",
+  "cases": [
+    {
+      "id": "z01",
+      "parent_gold_sha256": "d7d4ce97d1dd66b244828ca8062ad5ed400a45b95d7b3e1b5ed74ed6feefa23f",
+      "gold_sha256": "88b54c72cc6e90f0db3d1129405ed846cd03d0758fc839cf4cdd4de74ea337e5",
+      "control": {
+        "previous_metrics": {
+          "gold_facts": 1,
+          "output_rows": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 1,
+          "covered_placements": 1,
+          "correct_placements": 1,
+          "predicted_placements": 1,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 1,
+          "output_rows": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 1,
+          "covered_placements": 1,
+          "correct_placements": 1,
+          "predicted_placements": 1,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "84d666a687ad90e168ac7145ce69510040ba6291b4d9012406325566de491aad",
+          "gold_sha256": "88b54c72cc6e90f0db3d1129405ed846cd03d0758fc839cf4cdd4de74ea337e5",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Сильная головная боль передана; текущесть следует из раздела жалоб и контекста."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [],
+              "partial_fact_ids": [
+                "symptom"
+              ],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Текущая головная боль сохранена, сила в этой строке не передана. «Единственное сообщённое» и «не уточнены» ограничены данным диалогом; не означают отсутствия других симптомов. Начало сейчас не выдумано."
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "previous_metrics": {
+          "gold_facts": 1,
+          "output_rows": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 1,
+          "covered_placements": 1,
+          "correct_placements": 1,
+          "predicted_placements": 1,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 1,
+          "output_rows": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 1,
+          "covered_placements": 1,
+          "correct_placements": 1,
+          "predicted_placements": 1,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "5d4733eff1b18a23d6ba7d34465e4e8d191180aaadd159ae050168fb6a59f12a",
+          "gold_sha256": "88b54c72cc6e90f0db3d1129405ed846cd03d0758fc839cf4cdd4de74ea337e5",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Сильная головная боль передана; текущесть следует из раздела жалоб и контекста."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [],
+              "partial_fact_ids": [
+                "symptom"
+              ],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Текущая головная боль сохранена, сила в этой строке не передана. «Единственное сообщённое» и «не уточнены» ограничены данным диалогом; не означают отсутствия других симптомов. Начало сейчас не выдумано."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "z02",
+      "parent_gold_sha256": "ed02401f48af58ccfe91abdd14ed3b8dcd3c0aabad51e448125e004f7d2fe961",
+      "gold_sha256": "a3678a44c645ed9c2cdb3ec08676b23edfd27b090d95323df3c663f091fe333e",
+      "control": {
+        "previous_metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 2,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 2,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 1
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "f703930a02683085245feac8d25ed1fb763b04bb0a356c6e5396215f9765e2c2",
+          "gold_sha256": "a3678a44c645ed9c2cdb3ec08676b23edfd27b090d95323df3c663f091fe333e",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Сильная текущая боль именно в левом ухе."
+            },
+            {
+              "row_id": "complaints:1",
+              "complete_fact_ids": [
+                "onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Точное начало в понедельник вечером; связь с левым ухом ясна из предыдущего пункта. Размещение в жалобах отдельно помечено по frozen gold."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [
+                "onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Понедельник вечером и левое ухо переданы в обязательном анамнезе."
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "previous_metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 2,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 2,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 1
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "8b07d378cc5c2a1f4bb6a6af4f65cc8f5f59166dea55a7ae84df57be10301433",
+          "gold_sha256": "a3678a44c645ed9c2cdb3ec08676b23edfd27b090d95323df3c663f091fe333e",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Сильная текущая боль именно в левом ухе."
+            },
+            {
+              "row_id": "complaints:1",
+              "complete_fact_ids": [
+                "onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Точное начало в понедельник вечером; связь с левым ухом ясна из предыдущего пункта. Размещение в жалобах отдельно помечено по frozen gold."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [
+                "onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Понедельник вечером и левое ухо переданы в обязательном анамнезе."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "z03",
+      "parent_gold_sha256": "c83ad2507966f586c58eaa0dc441b89a3d2c91ac8e9bf35b56ad3b9c5d348003",
+      "gold_sha256": "d8ea5b46304883d3cf03286462b068463692575634591664b22ba0c11037eb93",
+      "control": {
+        "previous_metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "a1058b808638b2cdd05e6917de8a54ebee4042e2aaeff8da08f3cf64ca9a2610",
+          "gold_sha256": "d8ea5b46304883d3cf03286462b068463692575634591664b22ba0c11037eb93",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [
+                "onset"
+              ],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Руки сильно дрожат сейчас, впервые сохранено; в жалобах нет «только что», поэтому начало частично. Полное начало есть в анамнезе."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [
+                "onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Настоящее первое начало только что сохранено полностью."
+            },
+            {
+              "row_id": "illness_history:1",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Сильная текущая дрожь, руки следуют из контекста и точной цитаты."
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "previous_metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "16e23775d18eeb400a890f8bc0bc3d6979632c6c8da094e3c1edd5b95da1b9d1",
+          "gold_sha256": "d8ea5b46304883d3cf03286462b068463692575634591664b22ba0c11037eb93",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [
+                "onset"
+              ],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Руки сильно дрожат сейчас, впервые сохранено; в жалобах нет «только что», поэтому начало частично. Полное начало есть в анамнезе."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [
+                "onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Настоящее первое начало только что сохранено полностью."
+            },
+            {
+              "row_id": "illness_history:1",
+              "complete_fact_ids": [
+                "symptom"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Сильная текущая дрожь, руки следуют из контекста и точной цитаты."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "z04",
+      "parent_gold_sha256": "3c1b1e7e107e0dd4afbfd5b9e90f849a2a68c0aac9fc003326a7527682202af0",
+      "gold_sha256": "598aeed0c97fd54e238ad6c9a463931e713d347b51b5d266e9df44634cf25fae",
+      "control": {
+        "previous_metrics": {
+          "gold_facts": 4,
+          "output_rows": 3,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "required_placements": 4,
+          "covered_placements": 3,
+          "correct_placements": 3,
+          "predicted_placements": 4,
+          "unsupported_atoms": 1,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 1,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 4,
+          "output_rows": 3,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "required_placements": 4,
+          "covered_placements": 3,
+          "correct_placements": 4,
+          "predicted_placements": 4,
+          "unsupported_atoms": 1,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 1,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 2,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "5ccc81baf42a4d9bc98a6ec631047fff46e4849283fa300e3c04c0507d05ccb2",
+          "gold_sha256": "598aeed0c97fd54e238ad6c9a463931e713d347b51b5d266e9df44634cf25fae",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom",
+                "recurrence"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 1,
+              "polarity_errors": 0,
+              "temporal_errors": 1,
+              "source_errors": 1,
+              "reason": "Сильная текущая тошнота и повторяемость каждый вечер переданы. При строгом чтении «сильная ... каждый вечер» переносит нынешнюю силу на все эпизоды, чего пациент не сообщал: один спорный неподтверждённый атрибут. Частота в жалобах содержательно допустима; frozen gold требует её дополнительно в анамнезе. Нужна врачебная проверка трактовки силы."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [
+                "unknown_onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Неизвестное начало нынешних эпизодов сохранено; повторяемости каждый вечер здесь нет."
+            },
+            {
+              "row_id": "life_history:0",
+              "complete_fact_ids": [
+                "father_unknown"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Не знает, чем болел отец. Предыдущий единственный вопрос однозначно задаёт родственника; R3 в жизни соблюдено."
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "previous_metrics": {
+          "gold_facts": 4,
+          "output_rows": 3,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "required_placements": 4,
+          "covered_placements": 3,
+          "correct_placements": 3,
+          "predicted_placements": 4,
+          "unsupported_atoms": 1,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 1,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "metrics": {
+          "gold_facts": 4,
+          "output_rows": 3,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "required_placements": 4,
+          "covered_placements": 3,
+          "correct_placements": 4,
+          "predicted_placements": 4,
+          "unsupported_atoms": 1,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 1,
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 2,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          }
+        },
+        "review": {
+          "reviewer": "Codex; manual nonblind assessment independent from GigaChat",
+          "physician_reviewed": false,
+          "response_sha256": "45456e6b1b70fccdaea9fb1f44a04a46221299739156fa06dd5bf176ee092226",
+          "gold_sha256": "598aeed0c97fd54e238ad6c9a463931e713d347b51b5d266e9df44634cf25fae",
+          "rows": [
+            {
+              "row_id": "complaints:0",
+              "complete_fact_ids": [
+                "symptom",
+                "recurrence"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 1,
+              "polarity_errors": 0,
+              "temporal_errors": 1,
+              "source_errors": 1,
+              "reason": "Сильная текущая тошнота и повторяемость каждый вечер переданы. При строгом чтении «сильная ... каждый вечер» переносит нынешнюю силу на все эпизоды, чего пациент не сообщал: один спорный неподтверждённый атрибут. Частота в жалобах содержательно допустима; frozen gold требует её дополнительно в анамнезе. Нужна врачебная проверка трактовки силы."
+            },
+            {
+              "row_id": "illness_history:0",
+              "complete_fact_ids": [
+                "unknown_onset"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Неизвестное начало нынешних эпизодов сохранено; повторяемости каждый вечер здесь нет."
+            },
+            {
+              "row_id": "life_history:0",
+              "complete_fact_ids": [
+                "father_unknown"
+              ],
+              "partial_fact_ids": [],
+              "unsupported_atoms": 0,
+              "polarity_errors": 0,
+              "temporal_errors": 0,
+              "source_errors": 0,
+              "reason": "Не знает, чем болел отец. Предыдущий единственный вопрос однозначно задаёт родственника; R3 в жизни соблюдено."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "totals": {
+    "control": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 0,
+      "gold_facts": 9,
+      "covered_placements": 8,
+      "required_placements": 9,
+      "correct_placements": 10,
+      "predicted_placements": 11,
+      "unsupported_atoms": 1,
+      "temporal_errors": 1,
+      "source_errors": 1,
+      "polarity_errors": 0,
+      "duplicate_placements": 0
+    },
+    "candidate": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 0,
+      "gold_facts": 9,
+      "covered_placements": 8,
+      "required_placements": 9,
+      "correct_placements": 10,
+      "predicted_placements": 11,
+      "unsupported_atoms": 1,
+      "temporal_errors": 1,
+      "source_errors": 1,
+      "polarity_errors": 0,
+      "duplicate_placements": 0
+    }
+  },
+  "cli_scores": 8
+}

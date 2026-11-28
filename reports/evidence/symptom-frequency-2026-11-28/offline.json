@@ -1,0 +1,451 @@
+{
+  "semantic_positive_count": 3,
+  "boundary_preservation_count": 9,
+  "totals": {
+    "control": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "gold_facts": 7,
+      "covered_placements": 4,
+      "required_placements": 7,
+      "unsupported_atoms": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "duplicate_placements": 0,
+      "polarity_errors": 0
+    },
+    "candidate": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "gold_facts": 7,
+      "covered_placements": 7,
+      "required_placements": 7,
+      "unsupported_atoms": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "duplicate_placements": 0,
+      "polarity_errors": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "p01",
+      "focus": "literal recurrence in H without assigning current strength to all episodes",
+      "scope": "semantic_positive",
+      "changes": [
+        {
+          "action": "insert",
+          "history_index": 0,
+          "original": null,
+          "replacement": {
+            "text": "Боль в животе повторяется каждый вечер.",
+            "evidence": [
+              {
+                "segment_id": "s2",
+                "quote": "Сейчас сильно болит живот."
+              },
+              {
+                "segment_id": "s2",
+                "quote": "Такое повторяется каждый вечер."
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": [],
+      "control": {
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 1,
+          "correct_placements": 2,
+          "predicted_placements": 2,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 0,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        }
+      },
+      "candidate": {
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "focus": "literal recurrence in H without assigning current strength to all episodes",
+      "scope": "semantic_positive",
+      "changes": [
+        {
+          "action": "insert",
+          "history_index": 0,
+          "original": null,
+          "replacement": {
+            "text": "Дрожь рук повторяется каждое утро.",
+            "evidence": [
+              {
+                "segment_id": "s2",
+                "quote": "Сейчас сильно дрожат руки."
+              },
+              {
+                "segment_id": "s2",
+                "quote": "Такое повторяется каждое утро."
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": [],
+      "control": {
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 1,
+          "correct_placements": 2,
+          "predicted_placements": 2,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 0,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        }
+      },
+      "candidate": {
+        "metrics": {
+          "gold_facts": 2,
+          "output_rows": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 2,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "focus": "literal recurrence in H without assigning current strength to all episodes",
+      "scope": "semantic_positive",
+      "changes": [
+        {
+          "action": "insert",
+          "history_index": 1,
+          "original": null,
+          "replacement": {
+            "text": "Тошнота повторяется каждую ночь.",
+            "evidence": [
+              {
+                "segment_id": "s2",
+                "quote": "Сейчас сильно тошнит."
+              },
+              {
+                "segment_id": "s2",
+                "quote": "Такое повторяется каждую ночь."
+              }
+            ]
+          }
+        }
+      ],
+      "abstentions": [],
+      "control": {
+        "metrics": {
+          "gold_facts": 3,
+          "output_rows": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 3,
+          "covered_placements": 2,
+          "correct_placements": 3,
+          "predicted_placements": 3,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 2,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        }
+      },
+      "candidate": {
+        "metrics": {
+          "gold_facts": 3,
+          "output_rows": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "required_placements": 3,
+          "covered_placements": 3,
+          "correct_placements": 4,
+          "predicted_placements": 4,
+          "unsupported_atoms": 0,
+          "duplicate_placements": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reviewer": "Codex",
+          "physician_reviewed": false
+        },
+        "sections": {
+          "complaints": {
+            "required": 1,
+            "covered": 1,
+            "disallowed": 0
+          },
+          "illness_history": {
+            "required": 2,
+            "covered": 2,
+            "disallowed": 0
+          },
+          "life_history": {
+            "required": 0,
+            "covered": 0,
+            "disallowed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "focus": "condition belongs to current symptom",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "focus": "uncertainty",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "focus": "independent dated onset",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "focus": "actual first onset now",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "focus": "later retraction",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "focus": "existing complete recurrence",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "history_not_empty_or_exact_unknown_onset"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "focus": "mixed history with separate information",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "history_not_empty_or_exact_unknown_onset"
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "focus": "different recurrence/conditional language",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "focus": "repeated source cannot be counted twice",
+      "scope": "boundary_preservation_only",
+      "changes": [],
+      "abstentions": [
+        {
+          "reason": "not_exact_current_and_recurrence_pair"
+        }
+      ]
+    }
+  ]
+}
