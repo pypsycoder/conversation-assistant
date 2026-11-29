@@ -587,3 +587,5 @@ Session/final/validation/auto-merge не использовались; клин�
 fq01–fq04 с frozen-кодом/gold, новым output и ожидаемой ревизией 32.9.16.9.
 Отчёт только в Git, доставки в обычный ChatGPT-проект не было.
 [Отчёт](reports/2026-11-29.md)
+
+Публикация: [draft PR #29](https://github.com/pypsycoder/conversation-assistant/pull/29), отдельная ветка research/gigachat-access-2026-11-29.
