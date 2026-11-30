@@ -617,3 +617,5 @@ Session/final/validation/auto-merge не использовались; отчё�
 не менять. После успеха fq01–fq04 с frozen-кодом/gold, новым output, --direct,
 остатком бюджета и ожидаемой ревизией 32.9.16.9. z04 пока не исправлен.
 [Отчёт](reports/2026-11-30.md)
+
+Публикация: [draft PR #30](https://github.com/pypsycoder/conversation-assistant/pull/30), отдельная ветка research/gigachat-transport-2026-11-30.
