@@ -243,3 +243,20 @@ models-host; учитывать прежнюю проблему v2rayN/TUN, не
 Статусы awaiting_physician_review / offline_only_fresh_not_started, контроль 8fd5bb2.
 Однорепликовый кандидат пока не исправляет многоходовый z04.
 [Отчёт](reports/2026-11-29.md)
+
+
+## Цикл 30.11.2026 — TCP 5/5, preflight models всё ещё не отвечает
+
+DNS/IPv4 TCP для models/OAuth/официального альтернативного/GitHub-контролей успешны.
+Find-NetRoute выбрал TUN-подобный интерфейс для 5/5 адресов. --direct не обходит TUN;
+это не доказанная причина сбоя. Настройки не менялись. IPv6 не проверен.
+Один direct/TLS preflight: 120,30 с, models/connection, HTTP-код null; API остановлен.
+0 генераций, fresh-метрики null, fq01–fq04 (11 критериев) никогда не отправлялись.
+
+Следующая новая техническая гипотеза — TLS с SNI и доверенным CA без credentials
+на models-host и контроле, без генераций. Не менять TUN/сертификаты автоматически.
+После успеха — один безопасный preflight, затем fq01–fq04 с bbac17d frozen-кодом/gold,
+новым output, --direct, оставшимся бюджетом и ревизией GigaChat-3-Ultra:32.9.16.9.
+При сбое/смене модели остановить API, h02/x01 не повторять. Код по сбою не подгонять.
+Контроль 8fd5bb2, awaiting_physician_review / offline_only_fresh_not_started.
+[Отчёт](reports/2026-11-30.md)
