@@ -589,3 +589,33 @@ fq01–fq04 с frozen-кодом/gold, новым output и ожидаемой �
 [Отчёт](reports/2026-11-29.md)
 
 Публикация: [draft PR #29](https://github.com/pypsycoder/conversation-assistant/pull/29), отдельная ветка research/gigachat-access-2026-11-29.
+
+
+## Цикл 30.11.2026 — DNS/TCP 5/5, выбранные маршруты через TUN
+
+Новая гипотеза: сравнить DNS и прямой TCP официальных models/OAuth/альтернативного
+host с GitHub-контролями без HTTP/credentials. 2128afb заморозил ограниченный скрипт.
+5/5 hosts разрешились в публичные IPv4, TCP 5/5 успешен, вся проверка 0,297 с.
+IPv6 lookup не вернул, он не проверялся. 4 синтетических адреса проверили скрытие
+непубличных IP. Новые клинические тесты/польза сегодня не приписываются.
+
+Find-NetRoute для 5/5 адресов выбрал TUN-подобный интерфейс. Happ/sing-box/xray
+наблюдались, WinINet proxy выключен; настройки не менялись. --direct обходит
+HTTP proxy, но не TUN ОС. Это не доказательство неисправности TUN или работы HTTPS.
+Один direct/TLS preflight снова: 120,30 с, models / connection / SafeAPIError,
+HTTP-код null. API остановлен без повтора. Точная причина неизвестна.
+
+0 генераций/ответов/пар, токены генерации 0, fresh TP/FP/FN и три раздела null.
+fq01–fq04 (11 критериев) никогда не отправлялись. Клинический код/prompt/рубрика/gold
+совпадают с bbac17d. Старые h02/x01 и SHA сохранены, новых unknown нет.
+Тариф неизвестен, рубли null, старый неизвестный расход не нулевой.
+Статусы offline_only_fresh_not_started / awaiting_physician_review, контроль 8fd5bb2.
+Session/final/validation/auto-merge не использовались; отчёт только в Git.
+
+Следующий отдельный технический опыт — TLS с SNI и доверенным CA без credentials
+на текущем models-host и контроле, затем один preflight. TUN/сертификаты автоматически
+не менять. После успеха fq01–fq04 с frozen-кодом/gold, новым output, --direct,
+остатком бюджета и ожидаемой ревизией 32.9.16.9. z04 пока не исправлен.
+[Отчёт](reports/2026-11-30.md)
+
+Публикация: [draft PR #30](https://github.com/pypsycoder/conversation-assistant/pull/30), отдельная ветка research/gigachat-transport-2026-11-30.

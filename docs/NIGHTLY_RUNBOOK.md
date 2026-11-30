@@ -74,3 +74,9 @@ Python: `.venv\Scripts\python.exe`, jsonschema 4.26.0 уже установле�
 Сначала проверить отсутствие PR для head, создавать с draft=true через JSON --input.
 Коннектор GitHub может читать ветку, но не иметь права создания PR (403 integration).
 При неоднозначном результате POST сначала проверить PR по head, не создавать дубликат.
+
+
+Перед preflight после connection-сбоя доступен credential-free DNS/TCP скрипт:
+.venv/Scripts/python.exe -B -m scripts.probe_gigachat_transport --output НОВЫЙ_ПУТЬ --max-seconds ОСТАТОК
+Он проверяет только 5 фиксированных публичных hosts, без HTTP/TLS и изменения
+настроек. Успех TCP не означает работу HTTPS, а --direct не обходит TUN ОС.
