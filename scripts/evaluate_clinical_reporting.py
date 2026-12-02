@@ -44,13 +44,14 @@ def evaluate(fixtures,split,max_seconds):
     sums=lambda field:{k:sum(r[field][k] for r in rows) for k in ("TP","FP","FN")}
     sections=collections.Counter()
     for r in rows:
-        for section,items in r["three_sections"].items():sections[section]+=len(items)
+        for section,items in r["three_sections"]["sections"].items():sections[section]+=len(items)
     return dict(synthetic=True,clinical_review="agent_authored_not_physician_approved",
         fixture_canonical_sha256=digest(fixtures),split=split,sample_size=len(rows),
         raw_metrics=sums("raw_metrics"),active_metrics=sums("active_metrics"),
         clarification_required=sum(r["clarification_required"] for r in rows),
         required_clarifications_present=sum(r["clarification_required"] and r["clarification_present"] for r in rows),
-        section_rows=dict(sections),provenance_valid=len(rows),model_calls=0,model_tokens=0,
+        section_rows=dict(sections),gaps_rows=sum(len(r["three_sections"]["gaps"]) for r in rows),\
+        provenance_valid=len(rows),model_calls=0,model_tokens=0,
         fresh_model_metrics=None,rubles=None,elapsed_seconds=time.monotonic()-started,cases=rows)
 
 def main():
