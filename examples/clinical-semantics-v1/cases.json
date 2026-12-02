@@ -1,0 +1,874 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "cases": [
+    {
+      "id": "panic_never",
+      "source": {
+        "id": "panic_never",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Приступов паники никогда не было."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": {
+        "concept": "panic_attacks",
+        "state": "NEGATED",
+        "temporal_scope": "LIFETIME",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "panic_unknown",
+      "source": {
+        "id": "panic_unknown",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню, были ли панические атаки."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": {
+        "concept": "panic_attacks",
+        "state": "UNKNOWN",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "panic_present",
+      "source": {
+        "id": "panic_present",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть приступы паники."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": {
+        "concept": "panic_attacks",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "panic_resolved",
+      "source": {
+        "id": "panic_resolved",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были приступы, последние три месяца их нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": {
+        "concept": "panic_attacks",
+        "state": "RESOLVED",
+        "temporal_scope": "PAST_TO_CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "panic_past",
+      "source": {
+        "id": "panic_past",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2020 году были приступы паники."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": {
+        "concept": "panic_attacks",
+        "state": "PRESENT",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_present",
+      "source": {
+        "id": "med_present",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю сертралин 50 мг вечером."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_decimal",
+      "source": {
+        "id": "med_decimal",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю сертралин 12.5 мг вечером."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_negated",
+      "source": {
+        "id": "med_negated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не принимаю никаких лекарств."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": {
+        "concept": "medication_use",
+        "state": "NEGATED",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_specific_negated",
+      "source": {
+        "id": "med_specific_negated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не принимаю сертралин."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": {
+        "concept": "medication_use",
+        "state": "NEGATED",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_past",
+      "source": {
+        "id": "med_past",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимал сертралин 50 мг."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_unknown",
+      "source": {
+        "id": "med_unknown",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню, принимал ли сертралин."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": {
+        "concept": "medication_use",
+        "state": "UNKNOWN",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "med_name_unknown",
+      "source": {
+        "id": "med_name_unknown",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню название принимаемого препарата."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_name"
+      ],
+      "expected": {
+        "concept": "medication_name",
+        "state": "UNKNOWN",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "allergy_present",
+      "source": {
+        "id": "allergy_present",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня аллергия на амоксициллин."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": {
+        "concept": "drug_allergy",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "allergy_negated",
+      "source": {
+        "id": "allergy_negated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня нет аллергии на амоксициллин."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": {
+        "concept": "drug_allergy",
+        "state": "NEGATED",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "allergy_unknown",
+      "source": {
+        "id": "allergy_unknown",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не знаю, есть ли аллергия на амоксициллин."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": {
+        "concept": "drug_allergy",
+        "state": "UNKNOWN",
+        "temporal_scope": "UNSPECIFIED",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "reaction_not_diagnosis",
+      "source": {
+        "id": "reaction_not_diagnosis",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "После амоксициллина была сыпь."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_reaction"
+      ],
+      "expected": {
+        "concept": "drug_reaction",
+        "state": "PRESENT",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "thoughts_present",
+      "source": {
+        "id": "thoughts_present",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня есть мысли о самоубийстве."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": {
+        "concept": "suicidal_thoughts",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "thoughts_negated",
+      "source": {
+        "id": "thoughts_negated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Мыслей о самоубийстве нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": {
+        "concept": "suicidal_thoughts",
+        "state": "NEGATED",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "thoughts_unknown",
+      "source": {
+        "id": "thoughts_unknown",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню, были ли мысли о самоубийстве."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": {
+        "concept": "suicidal_thoughts",
+        "state": "UNKNOWN",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "plan_negated",
+      "source": {
+        "id": "plan_negated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Плана самоубийства нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_plan"
+      ],
+      "expected": {
+        "concept": "suicidal_plan",
+        "state": "NEGATED",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "attempts_never",
+      "source": {
+        "id": "attempts_never",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Попыток самоубийства никогда не было."
+          }
+        ]
+      },
+      "concepts": [
+        "suicide_attempts"
+      ],
+      "expected": {
+        "concept": "suicide_attempts",
+        "state": "NEGATED",
+        "temporal_scope": "LIFETIME",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "voices_present",
+      "source": {
+        "id": "voices_present",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Слышу голоса, когда никого нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": {
+        "concept": "voices",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "voices_negated",
+      "source": {
+        "id": "voices_negated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Голоса не слышу."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": {
+        "concept": "voices",
+        "state": "NEGATED",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "voices_resolved",
+      "source": {
+        "id": "voices_resolved",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше слышал голоса, теперь не слышу."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": {
+        "concept": "voices",
+        "state": "RESOLVED",
+        "temporal_scope": "PAST_TO_CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "mood_present",
+      "source": {
+        "id": "mood_present",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сниженное настроение."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": {
+        "concept": "low_mood",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "mood_past",
+      "source": {
+        "id": "mood_past",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было подавленное настроение."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": {
+        "concept": "low_mood",
+        "state": "PRESENT",
+        "temporal_scope": "PAST",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "mood_resolved",
+      "source": {
+        "id": "mood_resolved",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, сейчас этого нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": {
+        "concept": "low_mood",
+        "state": "RESOLVED",
+        "temporal_scope": "PAST_TO_CURRENT",
+        "subject": "patient"
+      }
+    },
+    {
+      "id": "mood_elevated",
+      "source": {
+        "id": "mood_elevated",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы хотите сообщить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть повышенное настроение."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": {
+        "concept": "elevated_mood",
+        "state": "PRESENT",
+        "temporal_scope": "CURRENT",
+        "subject": "patient"
+      }
+    }
+  ]
+}

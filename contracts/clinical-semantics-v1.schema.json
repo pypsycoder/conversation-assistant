@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clinical-semantics-v1",
+  "$defs": {
+    "speaker": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "doctor",
+            "relative",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "role"
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ]
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speaker_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "doctor",
+            "relative",
+            "unknown"
+          ]
+        },
+        "role_confirmed": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "utterance",
+            "observation"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "speaker_id",
+        "role",
+        "role_confirmed",
+        "kind",
+        "text"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "synthetic",
+        "segments"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "segment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speaker_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "speaker_role": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "doctor",
+            "relative",
+            "unknown"
+          ]
+        },
+        "role_confirmed": {
+          "type": "boolean"
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "support",
+            "context"
+          ]
+        },
+        "segment_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_id",
+        "source_revision",
+        "segment_id",
+        "segment_revision",
+        "speaker_id",
+        "speaker_role",
+        "role_confirmed",
+        "start_char",
+        "end_char",
+        "quote",
+        "kind",
+        "segment_sha256"
+      ]
+    },
+    "temporal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": [
+            "CURRENT",
+            "PAST",
+            "LIFETIME",
+            "UNSPECIFIED",
+            "PAST_TO_CURRENT"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "scope",
+        "text"
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "panic",
+            "medication",
+            "allergy",
+            "suicidality",
+            "psychotic",
+            "affective"
+          ]
+        },
+        "concept": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "PRESENT",
+            "NEGATED",
+            "UNKNOWN",
+            "NOT_ASSESSED",
+            "RESOLVED",
+            "CORRECTED"
+          ]
+        },
+        "corrected_state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "PRESENT",
+                "NEGATED",
+                "UNKNOWN",
+                "RESOLVED"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temporal": {
+          "$ref": "#/$defs/temporal"
+        },
+        "reliability": {
+          "type": "string",
+          "enum": [
+            "REPORTED",
+            "THIRD_PARTY",
+            "UNCERTAIN",
+            "UNASSESSED"
+          ]
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "CONFIRMED"
+          ]
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/speaker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "supersedes_fact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assessment_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "NO_MENTION",
+                "QUESTION_UNANSWERED",
+                "UNRESOLVED_MENTION"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "domain",
+        "concept",
+        "qualifier",
+        "state",
+        "corrected_state",
+        "text",
+        "temporal",
+        "reliability",
+        "review_status",
+        "speaker",
+        "source",
+        "evidence",
+        "attributes",
+        "supersedes_fact_id",
+        "assessment_reason"
+      ]
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "SET",
+            "KEEP",
+            "APPEND_EVENT",
+            "CORRECT",
+            "REMOVE",
+            "REQUEST_CLARIFICATION"
+          ]
+        },
+        "fact": {
+          "$ref": "#/$defs/fact"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operation"
+          }
+        }
+      },
+      "required": []
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/fact"
+    },
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/source"
+    }
+  ]
+}
