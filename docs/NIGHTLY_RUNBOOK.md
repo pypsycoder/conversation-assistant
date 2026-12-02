@@ -80,3 +80,11 @@ Python: `.venv\Scripts\python.exe`, jsonschema 4.26.0 уже установле�
 .venv/Scripts/python.exe -B -m scripts.probe_gigachat_transport --output НОВЫЙ_ПУТЬ --max-seconds ОСТАТОК
 Он проверяет только 5 фиксированных публичных hosts, без HTTP/TLS и изменения
 настроек. Успех TCP не означает работу HTTPS, а --direct не обходит TUN ОС.
+
+
+Для credential-free TLS/SNI проверки после успешного TCP:
+.venv/Scripts/python.exe -B -m scripts.probe_gigachat_tls --output НОВЫЙ_ПУТЬ --max-seconds ОСТАТОК
+Стандартное доверие + публичный CA проекта; .env/credentials не читаются.
+DNS-worker включает время запуска процесса. Успех контрольного host не доказывает
+работу GigaChat. Если текущий models не достиг проверенного TLS, preflight и
+генерации не запускать; не отключать проверку сертификата ради продолжения.
