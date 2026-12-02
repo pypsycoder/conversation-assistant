@@ -680,3 +680,6 @@ NOT_ASSESSED — coverage с source SHA и без выдуманной паци�
 не отправлялись и не повторялись; клинический контроль S/8fd5bb2 не переключён.
 [Документация](docs/clinical-semantics-v1.md)
 [Отчёт](reports/2026-12-02-clinical-semantics.md)
+
+Публикация: [draft PR #32](https://github.com/pypsycoder/conversation-assistant/pull/32), ветка feature/clinical-semantic-states.
+Основа PR #31; автоматическое слияние не выполнялось.
