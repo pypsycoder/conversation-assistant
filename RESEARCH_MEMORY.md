@@ -619,3 +619,34 @@ Session/final/validation/auto-merge не использовались; отчё�
 [Отчёт](reports/2026-11-30.md)
 
 Публикация: [draft PR #30](https://github.com/pypsycoder/conversation-assistant/pull/30), отдельная ветка research/gigachat-transport-2026-11-30.
+
+
+## Отложенный цикл 02.12.2026 — TLS/SNI, API не запускался
+
+19d94c7 заморозил credential-free TLS/SNI скрипт для 5 фиксированных hosts.
+Стандартное доверие Python + существующий публичный CA проекта, hostname/CERT_REQUIRED
+включены; .env/credentials/CA override не читались, настройки не менялись.
+Models/OAuth/github.com: DNS-worker не вернул результат за 8 с, TLS не запускался.
+Официальный альтернативный host: DNS/TCP прошли, TLS не завершился за 6 с.
+GitHub API-контроль: проверенный TLSv1.3 за 0,25 с. Всего 8,172 с.
+DNS-worker включает старт Python, это не NXDOMAIN. Близкий числовой контроль
+без DNS/соединений 5/5 успешен за 0,156–0,187 с, не доказывает прошлое планирование.
+Сертификатная ошибка не зафиксирована, но handshake-тайм-аут не доказывает доверие.
+
+Текущий models TLS не подтверждён: preflight пропущен, генерации/ответы/пары 0,
+токены генерации 0, свежие TP/FP/FN и три раздела null, ревизия не подтверждена.
+fq01–fq04 (11 критериев) никогда не отправлялись. Клинический код/prompt/рубрика/gold
+совпадают с bbac17d, контроль 8fd5bb2. Старые h02/x01 и SHA сохранены, новых unknown нет.
+Тариф неизвестен, рубли null, старый расход не нулевой; клинической пользы нет.
+
+Начальный timeout auto-review и ошибка обычного sandbox runtime 0x80070005
+преодолены разрешённым read-only повтором; не приписывать их GigaChat.
+Trigger был 12:08 МСК, бюджет от 09:08:25 UTC, а не от момента восстановления доступа.
+Статусы offline_only_fresh_not_started / awaiting_physician_review,
+Session/final/validation/auto-merge не использовались, отчёт только в Git.
+
+Следующая новая гипотеза — getaddrinfo против системного Resolve-DnsName
+с отметкой старта worker и числовым контролем. После DNS/TLS — один preflight,
+затем fq01–fq04 с frozen-кодом/gold, новым output, --direct и ожидаемой ревизией
+32.9.16.9. CA/TUN/VPN автоматически не менять, h02/x01 не повторять.
+[Отчёт](reports/2026-12-02.md)

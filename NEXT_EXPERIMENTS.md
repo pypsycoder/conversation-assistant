@@ -260,3 +260,21 @@ Find-NetRoute выбрал TUN-подобный интерфейс для 5/5 а
 При сбое/смене модели остановить API, h02/x01 не повторять. Код по сбою не подгонять.
 Контроль 8fd5bb2, awaiting_physician_review / offline_only_fresh_not_started.
 [Отчёт](reports/2026-11-30.md)
+
+
+## Отложенный цикл 02.12.2026 — TLS-контроль частично успешен
+
+5-host TLS/SNI опыт 19d94c7: текущий models/OAuth/github.com не вернули DNS-worker
+за 8 с; альтернативный API-host достиг TCP, handshake не завершён за 6 с;
+GitHub API-контроль подтвердил TLSv1.3. Всего 8,172 с, HTTP/credentials не использовались.
+Числовой subprocess-контроль 5/5 успешен за 0,156–0,187 с. DNS-worker включает старт,
+не объявлять NXDOMAIN, причину VPN или необходимость сброса сертификатов.
+
+Следующий опыт — ограниченный getaddrinfo против системного Resolve-DnsName,
+с отметкой старта worker и числовым контролем. Настройки CA/TUN/VPN не менять.
+После устойчивых DNS и TLS один preflight, затем никогда не отправленные fq01–fq04
+(11 критериев), frozen bbac17d код/gold, новый output, --direct, остаток бюджета,
+ожидаемая ревизия GigaChat-3-Ultra:32.9.16.9. На сбое/смене модели API остановить.
+Сегодня preflight и генераций не было, fresh-метрики null. h02/x01 не повторять.
+Контроль 8fd5bb2, awaiting_physician_review / offline_only_fresh_not_started.
+[Отчёт](reports/2026-12-02.md)
