@@ -1,0 +1,121 @@
+{
+  "full_local_discovery": {
+    "tests_run": 1645,
+    "errors": 25,
+    "successful": false,
+    "note": "An initial working-directory discovery included unpublished legacy tests. It is not the tracked clean-archive regression suite."
+  },
+  "focused_reproduction": {
+    "tests_run": 44,
+    "errors": 25,
+    "failures": 0,
+    "categories": {
+      "frozen_runtime_hash": 24,
+      "frozen_manifest_hash": 1
+    }
+  },
+  "unchanged_three_sections_between_baseline_and_candidate": true,
+  "errors": [
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_E_failure_remains_unavailable_and_never_invents_zero_errors",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_R_failure_keeps_E_reviewed_and_preserves_route_denominators",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_accepted_E_needs_review_even_if_R_fails",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_dynamic_request_and_compiler_mutations_are_rejected",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_full_fresh_pipeline_audit_and_unchanged_rubric",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_journal_usage_cannot_be_changed_to_match_only_the_summary",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_missing_finding_axis_is_not_silently_treated_as_no_errors",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_report.HoldoutReportTests.test_review_binding_rejects_wrong_run_gold_inventory_and_duplicates",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_E_transport_failure_never_routes_or_retries",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_E_wrong_model_is_terminal_without_fallback",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_R_incomplete_ids_terminal_no_repair_or_retry",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_changed_gold_request_or_template_rejected_after_preparation",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_exact_accepted_prompts_and_original_canonical_profile",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_extraction_matches_old_schema_binding_and_has_source_only",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_frozen_input_rejection_before_generation_is_not_counted_as_API",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_inventory_not_mutated_and_compiler_guards_unchanged",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_load_design_requires_30_fresh_cases_and_fixed_parameters",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_non_alternating_dialogue_cannot_enter_new_holdout",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_prepare_freezes_only_E_and_dynamic_R_template_not_gold",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_rehashed_prompt_or_changed_accepted_parameters_are_rejected",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_routing_is_exact_previous_v21_full_context_payload",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_run_cannot_resume_or_execute_without_manifest_authorization",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_success_executes_exactly_fresh_E_then_R_and_binds_new_inventory",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_holdout_v21_runner.HoldoutV21Tests.test_summary_counts_failures_and_does_not_claim_unrun_calls",
+      "category": "frozen_runtime_hash"
+    },
+    {
+      "test": "tests.test_prompt_revision_v2_report.HistoricalReferenceChecks.test_all30_saved_v2_scores_reproduce_under_the_exact_current_rubric",
+      "category": "frozen_manifest_hash"
+    }
+  ],
+  "limitation": "Unpublished frozen profiles reject the already-existing whole-file runtime hash; they were not edited or admitted to Git. No claim that all local legacy suites pass."
+}
