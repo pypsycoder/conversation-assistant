@@ -650,3 +650,5 @@ Session/final/validation/auto-merge не использовались, отчё�
 затем fq01–fq04 с frozen-кодом/gold, новым output, --direct и ожидаемой ревизией
 32.9.16.9. CA/TUN/VPN автоматически не менять, h02/x01 не повторять.
 [Отчёт](reports/2026-12-02.md)
+
+Публикация: [draft PR #31](https://github.com/pypsycoder/conversation-assistant/pull/31), отдельная ветка research/gigachat-tls-2026-12-02.
