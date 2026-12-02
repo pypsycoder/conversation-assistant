@@ -90,3 +90,9 @@ def link_sources(result, source):
             s = index[e["segment_id"]]
             e.update(text_revision=source["text_revision"], role=s["role"], start=s["start"], end=s["end"])
     return {"source_id": source["id"], "timing_origin": source["timing_origin"], "result": linked}
+
+
+def with_clinical_semantics(result, source, *, record=None, concepts=None, authority=None):
+    """Keep the original narrative result and attach an explicit semantic record."""
+    from backend.clinical_semantic_pipeline import attach_to_three_sections
+    return attach_to_three_sections(result, source, record=record, concepts=concepts, authority=authority)
