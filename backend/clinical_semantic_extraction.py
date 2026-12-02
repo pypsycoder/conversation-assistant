@@ -26,6 +26,17 @@ RESOLVED_TIME=r"(?:сейчас|теперь|последние (?:\d+|три|д
 FAMILY={"мамы":"mother","матери":"mother","отца":"father","брата":"brother","сестры":"sister"}
 OBJECT=r"[а-яёa-z][а-яёa-z0-9-]*(?: [а-яёa-z][а-яёa-z0-9-]*)?"
 
+# Only explicit framing at the start of this utterance. This is a bounded
+# abstention rule, not reported-speech resolution or an attribution guess.
+REPORTED_FRAME=re.compile(
+    r"^(?:(?:я )?(?:прочту|читаю|зачитаю|цитирую|повторяю|пересказываю)\b"
+    r"[^.!?]{0,100}\b(?:запис\w*|выписк\w*|рецепт\w*|пример\w*|"
+    r"сообщени\w*|рассказ\w*|анкет\w*|текст\w*|пункт\w*)|"
+    r"(?:это )?(?:фраза|цитата) из\b)",re.I)
+
+def reported_frame(text):
+    return REPORTED_FRAME.match(text.strip()) is not None
+
 def mentions(text):
     return {key for key,rule in CATALOG.items() if re.search(rule["mention"],text,re.I)}
 
@@ -163,6 +174,15 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                 clarifications.append(dict(code="unconfirmed_speaker",concepts=sorted(touched),evidence=[context]))
                 for c in touched:contexts[c]=context
             continue
+        if reported_frame(text):
+            relevant=(touched | ({hint} if hint else set())) & set(selected)
+            if relevant:
+                context=cite(source,segment["id"],text,kind="context",start=0)
+                clarifications.append(dict(code="reported_text_requires_clarification",
+                                           concepts=sorted(relevant),evidence=[context]))
+                for concept in relevant:contexts[concept]=context
+            question=None;hint=None
+            continue
         for quote,offset in _sentences(text):
             subject,assertion=_subject(segment,quote)
             correction=CORRECTION.fullmatch(assertion.rstrip(".!"))
@@ -240,6 +260,9 @@ def semantic_check(fact,source=None):
         return "recognized"
     supports=[e for e in fact["evidence"] if e["kind"]=="support"]
     if len(supports)!=1:return "unrecognized"
+    if source and any(segment["id"]==supports[0]["segment_id"] and
+                      reported_frame(segment["text"]) for segment in source["segments"]):
+        return "reported_context_mismatch"
     quote=supports[0]["quote"]
     correction=CORRECTION.fullmatch(quote.rstrip(".!"))
     assertion=correction[1] if correction else quote
