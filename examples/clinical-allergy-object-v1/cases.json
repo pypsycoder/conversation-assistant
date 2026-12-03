@@ -1,0 +1,1074 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Agent-authored before execution; not blinded or physician approved. A complete criterion includes state, time, subject, literal object and attributes. An abstention on a clear clinical state is FN, never TP.",
+  "cases": [
+    {
+      "id": "od01",
+      "split": "diagnostic",
+      "source": {
+        "id": "od01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на пенициллин есть."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "пенициллин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od02",
+      "split": "diagnostic",
+      "source": {
+        "id": "od02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть аллергия на ацетилсалициловую кислоту."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "ацетилсалициловую кислоту",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od03",
+      "split": "diagnostic",
+      "source": {
+        "id": "od03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на амоксициллин."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "амоксициллин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od04",
+      "split": "diagnostic",
+      "source": {
+        "id": "od04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергии на лидокаин нет."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "лидокаин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od05",
+      "split": "diagnostic",
+      "source": {
+        "id": "od05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не знаю, есть ли аллергия на ибупрофен."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "temporal_scope": "UNSPECIFIED",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "ибупрофен",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od06",
+      "split": "diagnostic",
+      "source": {
+        "id": "od06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Какая аллергия была в 2021 году?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2021 году аллергия на новокаин."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2021 году",
+          "subject": "patient",
+          "qualifier": "новокаин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od07",
+      "split": "diagnostic",
+      "source": {
+        "id": "od07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас аллергия на цефтриаксон."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": "цефтриаксон",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od08",
+      "split": "diagnostic",
+      "source": {
+        "id": "od08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что написано в старой выписке?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я прочту запись врача. Аллергия на диклофенак есть."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [],
+      "requires_clarification": true
+    },
+    {
+      "id": "od09",
+      "split": "diagnostic",
+      "source": {
+        "id": "od09",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Возможно, аллергия на цефазолин."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [],
+      "requires_clarification": true
+    },
+    {
+      "id": "od10",
+      "split": "diagnostic",
+      "source": {
+        "id": "od10",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что произошло после препарата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "После амоксициллина появилась сыпь."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_reaction",
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_reaction",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "амоксициллина",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od11",
+      "split": "diagnostic",
+      "source": {
+        "id": "od11",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы сейчас принимаете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю сертралин 12,5 мг утром."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "сертралин",
+          "attributes": {
+            "dose": "12,5 мг",
+            "regimen": "утром"
+          },
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od12",
+      "split": "diagnostic",
+      "source": {
+        "id": "od12",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Принимаете ли сейчас литий?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас не принимаю литий."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": [
+        {
+          "concept": "medication_use",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": "литий",
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od13",
+      "split": "diagnostic",
+      "source": {
+        "id": "od13",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии у матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери аллергия на пенициллин есть."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "relative:mother",
+          "qualifier": "пенициллин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od14",
+      "split": "diagnostic",
+      "source": {
+        "id": "od14",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на пенициллин отсутствует."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "пенициллин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od15",
+      "split": "diagnostic",
+      "source": {
+        "id": "od15",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на амоксициллин прошла."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "амоксициллин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "od16",
+      "split": "diagnostic",
+      "source": {
+        "id": "od16",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на новокаин неизвестна."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "temporal_scope": "UNSPECIFIED",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "новокаин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov01",
+      "split": "validation",
+      "source": {
+        "id": "ov01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на парацетамол есть."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "парацетамол",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov02",
+      "split": "validation",
+      "source": {
+        "id": "ov02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии у сестры?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У сестры аллергия на фолиевую кислоту есть."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "relative:sister",
+          "qualifier": "фолиевую кислоту",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov03",
+      "split": "validation",
+      "source": {
+        "id": "ov03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Есть аллергия на аскорбиновую кислоту."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "аскорбиновую кислоту",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov04",
+      "split": "validation",
+      "source": {
+        "id": "ov04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на аспирин отсутствует."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "аспирин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov05",
+      "split": "validation",
+      "source": {
+        "id": "ov05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню, есть ли аллергия на кеторолак."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "temporal_scope": "UNSPECIFIED",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "кеторолак",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov06",
+      "split": "validation",
+      "source": {
+        "id": "ov06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что произошло после препарата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "После пенициллина была сыпь."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_reaction",
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_reaction",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "пенициллина",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov07",
+      "split": "validation",
+      "source": {
+        "id": "ov07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы сейчас принимаете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю мелатонин 3 мг вечером."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "мелатонин",
+          "attributes": {
+            "dose": "3 мг",
+            "regimen": "вечером"
+          },
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov08",
+      "split": "validation",
+      "source": {
+        "id": "ov08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что приведено в чужой анкете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я цитирую чужую анкету. Аллергия на стрептомицин есть."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [],
+      "requires_clarification": true
+    },
+    {
+      "id": "ov09",
+      "split": "validation",
+      "source": {
+        "id": "ov09",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Приступов паники никогда не было."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "temporal_scope": "LIFETIME",
+          "temporal_text": "никогда",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov10",
+      "split": "validation",
+      "source": {
+        "id": "ov10",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось восприятие голосов?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше слышала голоса, последние три месяца их не слышу."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три месяца",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov11",
+      "split": "validation",
+      "source": {
+        "id": "ov11",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на лидокаин исчезла."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "лидокаин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "ov12",
+      "split": "validation",
+      "source": {
+        "id": "ov12",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии на лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на цефалексин отсутствует."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "цефалексин",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    }
+  ]
+}
