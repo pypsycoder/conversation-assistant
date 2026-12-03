@@ -749,3 +749,6 @@ RESOLVED/UNKNOWN не извлечены — честные FN3. Старый sd
 Сеть GigaChat не проверялась, fq01–fq04 не отправлялись, h02/x01 не повторены,
 SHA прежние; старый неизвестный расход не нулевой. Старый контроль8fd5bb2 не переключён.
 [Отчёт](reports/2026-12-03.md)
+
+Публикация: [draft PR #34](https://github.com/pypsycoder/conversation-assistant/pull/34),
+ветка research/allergy-object-2026-12-03, основа PR #33. Без auto-merge.
