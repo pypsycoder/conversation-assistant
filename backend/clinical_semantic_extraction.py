@@ -95,6 +95,11 @@ def match_assertion(text,concept,hint=None):
     if concept=="medication_name" and re.fullmatch(r"не помню название (?:принимаемого )?(?:препарата|лекарства)",t,re.I):
         return _state("UNKNOWN","CURRENT",time_text)
     if concept=="drug_allergy":
+        # Parse a terminal copula before the generic one/two-word object.
+        # Otherwise "пенициллин отсутствует" becomes a false drug name.
+        m=re.fullmatch(rf"(?:у меня )?аллергия на ({OBJECT}) (есть|отсутствует)",t,re.I)
+        if m:return _state("PRESENT" if m[2].casefold()=="есть" else "NEGATED",
+                           scope if scope!="UNSPECIFIED" else "CURRENT",time_text,m[1])
         m=re.fullmatch(rf"(?:не знаю|не помню),? есть ли аллергия на ({OBJECT})",t,re.I)
         if m:return _state("UNKNOWN",scope,time_text,m[1])
         m=re.fullmatch(rf"(?:у меня )?(?:нет|не было|никогда не было) аллергии на ({OBJECT})|аллергии на ({OBJECT}) (?:нет|не было)",t,re.I)
@@ -109,7 +114,8 @@ def match_assertion(text,concept,hint=None):
 def object_supported(match):
     if not match["qualifier"]:return True
     reserved={"сейчас","раньше","вчера","сегодня","никогда","не","нет","было","были",
-              "кажется","возможно","неизвестно","ничего","какое-то","что-то"}
+              "кажется","возможно","неизвестно","ничего","какое-то","что-то",
+              "есть","отсутствует","отсутствуют","неизвестна","прошла","исчезла"}
     return not any(word in reserved for word in match["qualifier"].casefold().split())
 
 def short_answer_allowed(question,concept):
@@ -282,6 +288,7 @@ def semantic_check(fact,source=None):
             if mentions(question["quote"])=={fact["concept"]}:hint=fact["concept"]
     if fact["concept"] not in CATALOG:return "unrecognized"
     if fact["domain"]!=CATALOG[fact["concept"]]["domain"]:return "domain_mismatch"
+    if not object_supported(dict(qualifier=fact["qualifier"])):return "object_mismatch"
     match=match_assertion(assertion,fact["concept"],hint)
     if match is None:
         short=assertion.rstrip(".!").casefold()

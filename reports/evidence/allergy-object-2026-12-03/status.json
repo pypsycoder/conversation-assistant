@@ -1,0 +1,90 @@
+{
+  "trigger": "2026-12-03T19:56:17.625Z",
+  "baseline_commit": "79d0a9ee04ad881b92fd085b327330002a537b3b",
+  "protocol_commit": "f23675a",
+  "candidate_commit": "87ad147",
+  "synthetic_dialogues": 28,
+  "gold_complete_criteria": 25,
+  "raw_before": {
+    "TP": 15,
+    "FP": 9,
+    "FN": 10
+  },
+  "raw_after": {
+    "TP": 22,
+    "FP": 0,
+    "FN": 3
+  },
+  "required_section_coverage_before": 15,
+  "required_section_coverage_after": 22,
+  "required_sections": 25,
+  "section_rows_before": {
+    "complaints": 0,
+    "illness_history": 5,
+    "life_history": 19
+  },
+  "section_rows_after": {
+    "complaints": 0,
+    "illness_history": 5,
+    "life_history": 17
+  },
+  "property_errors": {
+    "baseline": {
+      "object_errors": 9,
+      "state_errors": 6,
+      "time_scope_errors": 3,
+      "subject_errors": 0,
+      "attribute_errors": 0
+    },
+    "candidate": {
+      "object_errors": 0,
+      "state_errors": 0,
+      "time_scope_errors": 0,
+      "subject_errors": 0,
+      "attribute_errors": 0
+    }
+  },
+  "identical_case_results": 18,
+  "changed_case_ids": [
+    "od01",
+    "od13",
+    "od14",
+    "od15",
+    "od16",
+    "ov01",
+    "ov02",
+    "ov04",
+    "ov11",
+    "ov12"
+  ],
+  "previously_full_criteria_unchanged": 15,
+  "clean_git_tests": 217,
+  "new_tests": 9,
+  "old_state_fixtures_exact": 28,
+  "old_reporting_cases_exact": 24,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "api_seconds": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "model_access_tested": false,
+  "unknown_receipts": [
+    {
+      "path": "data/nightly/2026-11-18T200206-symptom-time-candidate/iteration-01/h02/attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data/nightly/2026-11-19T1117-history-boundaries-live/iteration-01/x01/attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "parallel_runner_observed": false,
+  "os_lock_acquired": true,
+  "clinical_status": "awaiting_physician_review",
+  "status": "offline_fresh_control_passed_bounded_candidate",
+  "snapshot_at": "2026-12-03T20:07:50.316068+00:00",
+  "pr_url": "https://github.com/pypsycoder/conversation-assistant/pull/34",
+  "publication_recorded_at": "2026-12-03T20:09:57.480392+00:00",
+  "night_wall_seconds_at_recording": 819.855392,
+  "max_night_seconds": 1800
+}
