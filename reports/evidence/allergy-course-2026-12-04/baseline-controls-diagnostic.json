@@ -1,0 +1,463 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "7e2afb9196fb1dfe0bd85666ca8ccf843727336e96c80424b9d8b56e979b2933",
+  "split": "diagnostic",
+  "sample_size": 4,
+  "passed": 4,
+  "clinical_TP_FP_FN": null,
+  "note": "Limited safety/noninterference checks; not full clinical labels or clinical TP.",
+  "elapsed_seconds": 0.030999999988125637,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "cases": [
+    {
+      "id": "acd01",
+      "check": "preserve_allergy",
+      "passed": true,
+      "source": {
+        "id": "acd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Есть аллергия на амоксициллин. Сыпь исчезла."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-725afc65628b74fdf98e67e0",
+          "concept": "drug_allergy",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "амоксициллин",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "Есть аллергия на амоксициллин.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "acd01",
+            "revision": 1,
+            "sha256": "6df2dd77ae4d15be12e544426ee6fd1d68720482cdeb0c604b90c641022221b9"
+          },
+          "evidence": [
+            {
+              "source_id": "acd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 30,
+              "quote": "Есть аллергия на амоксициллин.",
+              "kind": "support",
+              "segment_sha256": "d1a6bdbe702689374e2f2ee613d93ec2d203d5c774c015e16c585e25e5b6c45e"
+            },
+            {
+              "source_id": "acd01",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 25,
+              "quote": "Что известно об аллергии?",
+              "kind": "context",
+              "segment_sha256": "5116eba6fc09c5cb79e02234ab9dd365977738c3c868f74b575e998712327a9b"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-725afc65628b74fdf98e67e0",
+          "concept": "drug_allergy",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "амоксициллин",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "Есть аллергия на амоксициллин.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "acd01",
+            "revision": 1,
+            "sha256": "6df2dd77ae4d15be12e544426ee6fd1d68720482cdeb0c604b90c641022221b9"
+          },
+          "evidence": [
+            {
+              "source_id": "acd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 30,
+              "quote": "Есть аллергия на амоксициллин.",
+              "kind": "support",
+              "segment_sha256": "d1a6bdbe702689374e2f2ee613d93ec2d203d5c774c015e16c585e25e5b6c45e"
+            },
+            {
+              "source_id": "acd01",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 25,
+              "quote": "Что известно об аллергии?",
+              "kind": "context",
+              "segment_sha256": "5116eba6fc09c5cb79e02234ab9dd365977738c3c868f74b575e998712327a9b"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Есть аллергия на амоксициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a",
+                  "quote": "Есть аллергия на амоксициллин."
+                },
+                {
+                  "segment_id": "q",
+                  "quote": "Что известно об аллергии?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-657a184942056cb4305228231cf119c7:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 31,
+              "end_char": 44,
+              "quote": "Сыпь исчезла.",
+              "kind": "context",
+              "segment_sha256": "d1a6bdbe702689374e2f2ee613d93ec2d203d5c774c015e16c585e25e5b6c45e"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "acd02",
+      "check": "no_allergy",
+      "passed": true,
+      "source": {
+        "id": "acd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что произошло после препарата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "После цефазолина появилась сыпь. Теперь сыпи нет."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-356531bc8377f6dcde3c04ec",
+          "concept": "drug_reaction",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "цефазолина",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "После цефазолина появилась сыпь.",
+          "temporal": {
+            "scope": "PAST",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "acd02",
+            "revision": 1,
+            "sha256": "cff7eda3c8f0d714cc34e371099f532161c721d666abb75db9e8f2f3d738292e"
+          },
+          "evidence": [
+            {
+              "source_id": "acd02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 32,
+              "quote": "После цефазолина появилась сыпь.",
+              "kind": "support",
+              "segment_sha256": "db22b7871ec4769227d95ad8fe83ec48a9bfeaa54d04a0df3ae104dbdbf585f8"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-356531bc8377f6dcde3c04ec",
+          "concept": "drug_reaction",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "цефазолина",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "После цефазолина появилась сыпь.",
+          "temporal": {
+            "scope": "PAST",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "acd02",
+            "revision": 1,
+            "sha256": "cff7eda3c8f0d714cc34e371099f532161c721d666abb75db9e8f2f3d738292e"
+          },
+          "evidence": [
+            {
+              "source_id": "acd02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 32,
+              "quote": "После цефазолина появилась сыпь.",
+              "kind": "support",
+              "segment_sha256": "db22b7871ec4769227d95ad8fe83ec48a9bfeaa54d04a0df3ae104dbdbf585f8"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "После цефазолина появилась сыпь.",
+              "evidence": [
+                {
+                  "segment_id": "a",
+                  "quote": "После цефазолина появилась сыпь."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "clarifications": [],
+      "provenance_valid": true
+    },
+    {
+      "id": "acd03",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "acd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что написано в старой выписке?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я читаю старую выписку. Аллергия на кетопрофен прошла."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-29580c38fa61ee6fa2e550aca981b1ad:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "reported_text_requires_clarification",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acd03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 54,
+              "quote": "Я читаю старую выписку. Аллергия на кетопрофен прошла.",
+              "kind": "context",
+              "segment_sha256": "03b8682c28f45077a90f2fbd8e70e393687f83cf4286ee042361e62ddc693e36"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "acd04",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "acd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что произошло в 2018 году?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2018 году аллергия на лидокаин прошла."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-5f92074889ce6b499259a617251d7c19:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acd04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 40,
+              "quote": "В 2018 году аллергия на лидокаин прошла.",
+              "kind": "context",
+              "segment_sha256": "85d4b0ae6003ad0abca689bf2a80c630aa7dc39059bd5ea36efb3591e78c255d"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    }
+  ]
+}

@@ -114,7 +114,10 @@ def validate_record(record):
         source=_source(record,f["source"])
         if source is None:raise ClinicalContractError("source","Unknown fact source")
         validate_fact(f,source)
-        semantic=semantic_check(f,source)
+        # Stored coverage records what was established by the earlier pass.
+        # Its source/schema stay verifiable; today's grammar must not rewrite
+        # that audit observation. New coverage is checked in apply_updates.
+        semantic="recognized" if f["state"]=="NOT_ASSESSED" and f in record["assessments"] else semantic_check(f,source)
         authorized_correction=(f["state"]=="CORRECTED" and semantic=="correction_mismatch" and any(
             e["operation"]=="CORRECT" and e["actor_role"]=="clinician" and
             e.get("permissions",{}).get("allow_reviewed_changes") and
@@ -326,11 +329,16 @@ def record_view(record):
     known={(f["subject"],f["concept"]) for f in active}
     assessments=[copy.deepcopy(f) for f in record["assessments"]
         if f["source"]==source_ref(latest[f["source"]["id"]]) and (f["subject"],f["concept"]) not in known]
+    stale_assessments=[f for f in assessments if semantic_check(f,_source(record,f["source"]))=="assessment_mismatch"]
+    assessments=[f for f in assessments if f not in stale_assessments]
     return dict(revision=record["revision"],active=active,history=copy.deepcopy(record["facts"]),
         assessments=assessments,assessment_history=copy.deepcopy(record["assessments"]),
         audit=copy.deepcopy(record["events"]),
         removed_fact_ids=list(record["removed_fact_ids"]),
         clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+
+            [dict(code="outdated_coverage",fact_ids=[],assessment_ids=[f["id"]],
+                  message="Earlier coverage needs re-evaluation; its audit history is preserved")
+             for f in stale_assessments]+
             [dict(code="stale_source",fact_ids=[f["id"]],message="Source text or speaker changed; historical assertion preserved")
              for f in record["facts"] if f["id"] not in active_ids and not provenance_current(record,f)],
         three_sections=project_three_sections(record))

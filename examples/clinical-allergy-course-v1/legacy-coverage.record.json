@@ -1,0 +1,203 @@
+{
+  "version": "clinical-record-v1",
+  "revision": 1,
+  "sources": [
+    {
+      "id": "ad01",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Что известно об аллергии?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Аллергия на ибупрофен неизвестна."
+        }
+      ]
+    }
+  ],
+  "facts": [],
+  "assessments": [
+    {
+      "id": "fact-f93dc92064b571d47d4842db",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NOT_ASSESSED",
+      "corrected_state": null,
+      "text": "Достоверные сведения по теме не установлены.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": null,
+      "source": {
+        "id": "ad01",
+        "revision": 1,
+        "sha256": "681770a19282337d83a594ffa16371789ab840819328623b8750b792f8f9c1ff"
+      },
+      "evidence": [
+        {
+          "source_id": "ad01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Аллергия на ибупрофен неизвестна.",
+          "kind": "context",
+          "segment_sha256": "79c55fd6ff38e69345efdd3f248fe29f8676ba40af50f8de516b4a1a1129f9a2"
+        }
+      ],
+      "reliability": "UNASSESSED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": "UNRESOLVED_MENTION"
+    }
+  ],
+  "pending_fact_ids": [],
+  "removed_fact_ids": [],
+  "events": [
+    {
+      "id": "extract-8e8c6589a285f2a280cd69fcf0074bb0:0",
+      "operation": "SET",
+      "actor_id": "automatic-extractor",
+      "actor_role": "automatic",
+      "record_revision": 1,
+      "outcome": "COVERAGE_ONLY",
+      "permissions": {
+        "allow_reviewed_changes": false,
+        "allow_remove": false
+      },
+      "request": {
+        "operation": "SET",
+        "fact": {
+          "id": "fact-f93dc92064b571d47d4842db",
+          "concept": "drug_allergy",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NOT_ASSESSED",
+          "corrected_state": null,
+          "text": "Достоверные сведения по теме не установлены.",
+          "temporal": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": null,
+          "source": {
+            "id": "ad01",
+            "revision": 1,
+            "sha256": "681770a19282337d83a594ffa16371789ab840819328623b8750b792f8f9c1ff"
+          },
+          "evidence": [
+            {
+              "source_id": "ad01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "Аллергия на ибупрофен неизвестна.",
+              "kind": "context",
+              "segment_sha256": "79c55fd6ff38e69345efdd3f248fe29f8676ba40af50f8de516b4a1a1129f9a2"
+            }
+          ],
+          "reliability": "UNASSESSED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": "UNRESOLVED_MENTION"
+        }
+      }
+    },
+    {
+      "id": "extract-8e8c6589a285f2a280cd69fcf0074bb0:1",
+      "operation": "REQUEST_CLARIFICATION",
+      "actor_id": "automatic-extractor",
+      "actor_role": "automatic",
+      "record_revision": 1,
+      "outcome": "CLARIFICATION",
+      "permissions": {
+        "allow_reviewed_changes": false,
+        "allow_remove": false
+      },
+      "request": {
+        "operation": "REQUEST_CLARIFICATION",
+        "reason": "ambiguous_or_unsupported_statement",
+        "evidence": [
+          {
+            "source_id": "ad01",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 33,
+            "quote": "Аллергия на ибупрофен неизвестна.",
+            "kind": "context",
+            "segment_sha256": "79c55fd6ff38e69345efdd3f248fe29f8676ba40af50f8de516b4a1a1129f9a2"
+          }
+        ]
+      }
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "extract-8e8c6589a285f2a280cd69fcf0074bb0:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_or_unsupported_statement",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "ad01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Аллергия на ибупрофен неизвестна.",
+          "kind": "context",
+          "segment_sha256": "79c55fd6ff38e69345efdd3f248fe29f8676ba40af50f8de516b4a1a1129f9a2"
+        }
+      ]
+    }
+  ],
+  "requests": {
+    "extract-8e8c6589a285f2a280cd69fcf0074bb0": {
+      "digest": "62972775607c2196897444b2f81886647987b536ab4d34a31abba1b0b816620a",
+      "revision": 1,
+      "source": {
+        "id": "ad01",
+        "revision": 1,
+        "sha256": "681770a19282337d83a594ffa16371789ab840819328623b8750b792f8f9c1ff"
+      }
+    }
+  }
+}
