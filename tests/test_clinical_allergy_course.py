@@ -147,4 +147,12 @@ class ClinicalAllergyCourseTests(unittest.TestCase):
         self.assertEqual(updated["record"]["removed_fact_ids"],[])
         self.assertFalse(any(e["operation"]in{"CORRECT","REMOVE"}for e in updated["record"]["events"]))
 
+    def test_false_clinical_fact_in_coverage_table_is_not_exempt_from_semantic_check(self):
+        c=self.cases()["ad07"];src=normalize_source(c["source"]);quote=src["segments"][1]["text"]
+        f=make_fact(src,concept="drug_allergy",domain="allergy",text=quote,state="PRESENT",
+            qualifier="амоксициллин",temporal_scope="CURRENT",evidence=[cite(src,"a",quote)])
+        snapshot=empty_record();snapshot["sources"]=[src];snapshot["assessments"]=[f]
+        with self.assertRaises(ClinicalContractError)as caught:validate_record(snapshot)
+        self.assertEqual(caught.exception.code,"polarity_mismatch")
+
 if __name__=="__main__":unittest.main()

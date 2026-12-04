@@ -117,7 +117,7 @@ def validate_record(record):
         # Stored coverage records what was established by the earlier pass.
         # Its source/schema stay verifiable; today's grammar must not rewrite
         # that audit observation. New coverage is checked in apply_updates.
-        semantic="recognized" if f in record["assessments"] else semantic_check(f,source)
+        semantic="recognized" if f["state"]=="NOT_ASSESSED" and f in record["assessments"] else semantic_check(f,source)
         authorized_correction=(f["state"]=="CORRECTED" and semantic=="correction_mismatch" and any(
             e["operation"]=="CORRECT" and e["actor_role"]=="clinician" and
             e.get("permissions",{}).get("allow_reviewed_changes") and
