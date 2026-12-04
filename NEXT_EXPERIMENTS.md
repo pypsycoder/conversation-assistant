@@ -363,3 +363,6 @@ awaiting_physician_review. GigaChat-сеть не проверялась; DNS/TL
 клинические факты в таблице покрытия не обходят смысловую проверку.
 После этой правки типов все20+8 новых и80 прежних результатов воспроизведены;
 клиническая грамматика20821ee не менялась.
+
+Публикация: [draft PR #35](https://github.com/pypsycoder/conversation-assistant/pull/35),
+ветка research/allergy-course-2026-12-04, основа PR #34. Без auto-merge.
