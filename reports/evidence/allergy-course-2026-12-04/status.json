@@ -1,0 +1,81 @@
+{
+  "trigger": "2026-12-04T19:55:38.772Z",
+  "baseline_commit": "a050b05902251eb20e4c42202a74540cb92d6dfa",
+  "protocol_commit": "9b26c20",
+  "candidate_commit": "20821ee",
+  "synthetic_sources": 28,
+  "fully_labelled_clinical_sources": 20,
+  "limited_safety_controls": 8,
+  "gold_complete_criteria": 20,
+  "raw_before": {
+    "TP": 10,
+    "FP": 0,
+    "FN": 10
+  },
+  "raw_after": {
+    "TP": 20,
+    "FP": 0,
+    "FN": 0
+  },
+  "required_section_coverage_before": 10,
+  "required_section_coverage_after": 20,
+  "required_sections": 20,
+  "section_rows_before": {
+    "complaints": 0,
+    "illness_history": 4,
+    "life_history": 6
+  },
+  "section_rows_after": {
+    "complaints": 0,
+    "illness_history": 4,
+    "life_history": 16
+  },
+  "safety_controls_passed_before": 8,
+  "safety_controls_passed_after": 8,
+  "safety_controls_clinical_metrics": null,
+  "unchanged_clinical_results": 10,
+  "changed_case_ids": [
+    "ad01",
+    "ad02",
+    "ad03",
+    "ad04",
+    "ad05",
+    "ad06",
+    "av01",
+    "av02",
+    "av03",
+    "av04"
+  ],
+  "all_prior_10_TP_exact": true,
+  "clean_git_tests": 229,
+  "new_tests": 12,
+  "existing_abstention_test_updated_against_unchanged_gold": true,
+  "old_state_fixtures_exact": 28,
+  "old_reporting_cases_exact": 24,
+  "old_allergy_object_cases": 28,
+  "old_allergy_object_FN": 0,
+  "historical_coverage_refresh": "old_a050b05_snapshot_readable_and_refreshed_idempotently",
+  "new_false_coverage_rejected": true,
+  "clinician_history_preserved": true,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "api_seconds": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "model_access_tested": false,
+  "unknown_receipts": [
+    {
+      "path": "data/nightly/2026-11-18T200206-symptom-time-candidate/iteration-01/h02/attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data/nightly/2026-11-19T1117-history-boundaries-live/iteration-01/x01/attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "parallel_runner_observed": false,
+  "os_lock_acquired": true,
+  "clinical_status": "awaiting_physician_review",
+  "status": "offline_fresh_control_passed_bounded_candidate",
+  "snapshot_at": "2026-12-04T20:10:19.025494+00:00"
+}

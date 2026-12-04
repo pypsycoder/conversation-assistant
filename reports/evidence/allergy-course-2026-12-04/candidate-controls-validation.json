@@ -1,0 +1,255 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "7e2afb9196fb1dfe0bd85666ca8ccf843727336e96c80424b9d8b56e979b2933",
+  "split": "validation",
+  "sample_size": 4,
+  "passed": 4,
+  "clinical_TP_FP_FN": null,
+  "note": "Limited safety/noninterference checks; not full clinical labels or clinical TP.",
+  "elapsed_seconds": 0.03200000000651926,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "cases": [
+    {
+      "id": "acv01",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "acv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что происходило раньше?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше аллергия на аспирин исчезла."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-e452693266dcc55b0fc5b3dba8649ffd:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acv01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "Раньше аллергия на аспирин исчезла.",
+              "kind": "context",
+              "segment_sha256": "3ad71f426e5c7ae051998f23c43c3a259cbc658d1b68d7ed7fd8df6be898cd61"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "acv02",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "acv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Возможно, аллергия на парацетамол прошла."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-030d9ac68427b7cc913498ae5fec6408:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 41,
+              "quote": "Возможно, аллергия на парацетамол прошла.",
+              "kind": "context",
+              "segment_sha256": "5741a0aa1e266be5b0e85a1f5afabe282247815d1c161fc8835a44e934582f04"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "acv03",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "acv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на что-то неизвестна."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-d41db0643dc57de7bc52943e816f4470:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acv03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 30,
+              "quote": "Аллергия на что-то неизвестна.",
+              "kind": "context",
+              "segment_sha256": "cec70576471b6b30302886c4312c43997a0293400eb29f8352fb92b726dfd4c2"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "acv04",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "acv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что хотите уточнить?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на цефтриаксон прошла?"
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-df7d7f263ca5f259b082b8dcecae671d:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "acv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 31,
+              "quote": "Аллергия на цефтриаксон прошла?",
+              "kind": "context",
+              "segment_sha256": "2310f37ba7f492ce9d72c02f1b40677aee8cfe6aebaf3d2b1655d40595575e7f"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    }
+  ]
+}
