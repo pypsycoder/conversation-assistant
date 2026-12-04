@@ -95,6 +95,14 @@ def match_assertion(text,concept,hint=None):
     if concept=="medication_name" and re.fullmatch(r"не помню название (?:принимаемого )?(?:препарата|лекарства)",t,re.I):
         return _state("UNKNOWN","CURRENT",time_text)
     if concept=="drug_allergy":
+        # Preserve the patient's literal state report; never infer allergy
+        # resolution from a different symptom or from a past-only resolution.
+        m=re.fullmatch(rf"(?:у меня )?аллергия на ({OBJECT}) (неизвестна|прошла|исчезла)",t,re.I)
+        if m:
+            if m[2].casefold()=="неизвестна":
+                return _state("UNKNOWN",scope,time_text,m[1])
+            if scope=="PAST":return None
+            return _state("RESOLVED","PAST_TO_CURRENT",time_text,m[1])
         # Parse a terminal copula before the generic one/two-word object.
         # Otherwise "пенициллин отсутствует" becomes a false drug name.
         m=re.fullmatch(rf"(?:у меня )?аллергия на ({OBJECT}) (есть|отсутствует)",t,re.I)

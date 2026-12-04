@@ -25,14 +25,16 @@ class ClinicalAllergyObjectTests(unittest.TestCase):
         r=process_dialogue(c["source"],concepts=c["concepts"])
         self.assertEqual(r["view"]["active"][0]["qualifier"],"ацетилсалициловую кислоту")
 
-    def test_unimplemented_resolution_and_unknown_are_not_positive(self):
+    def test_resolution_and_unknown_preserve_the_frozen_clinical_state(self):
+        # The frozen clinical gold already required these states; the earlier
+        # abstention was a temporary grammar limit, not a clinical gold change.
         for id in ("od15","od16"):
             c=self.cases()[id]
             with self.subTest(case=id):
                 r=process_dialogue(c["source"],concepts=c["concepts"])
-                self.assertEqual(r["view"]["active"],[])
-                self.assertTrue(r["view"]["clarifications"])
-                self.assertEqual(r["extraction"]["facts"],[])
+                self.assertEqual([signature(f) for f in r["view"]["active"]],
+                    [{k:g[k]for k in FIELDS}for g in c["expected"]])
+                self.assertFalse(any(f["state"]=="PRESENT" for f in r["view"]["active"]))
 
     def forged(self,quote,qualifier,state="PRESENT"):
         src=copy.deepcopy(self.cases()["od01"]["source"])

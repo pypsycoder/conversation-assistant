@@ -1,7 +1,7 @@
 """Explicit integration of semantic states with the existing three-section extractor."""
 import copy
 from backend.clinical_semantics import normalize_source,source_ref,digest,effective_state
-from backend.clinical_semantic_extraction import extract_clinical_facts,DEFAULT_CONCEPTS
+from backend.clinical_semantic_extraction import extract_clinical_facts,DEFAULT_CONCEPTS,semantic_check
 from backend.clinical_record_updates import empty_record,validate_record,active_facts,proposals,apply_updates,record_view
 
 def process_dialogue(source,*,record=None,concepts=None,authority=None):
@@ -12,8 +12,17 @@ def process_dialogue(source,*,record=None,concepts=None,authority=None):
     chosen=tuple(DEFAULT_CONCEPTS if concepts is None else concepts)
     request_id="extract-"+digest(dict(source=source_ref(source),concepts=chosen))[:32]
     if request_id in record["requests"]:
-        return dict(version="clinical-semantics-v1",record=copy.deepcopy(record),
-                    view=record_view(record),extraction=None,request=None,replayed=True)
+        stale=[a for a in record["assessments"] if a["source"]==source_ref(source) and
+               a["concept"] in chosen and semantic_check(a,source)=="assessment_mismatch"]
+        if stale:
+            # Fingerprint an unfiltered recognition pass, independent of stored
+            # fact deduplication. Repeating the same refresh remains idempotent.
+            recognition=extract_clinical_facts(source,concepts=chosen)
+            request_id="extract-refresh-"+digest(dict(source=source_ref(source),concepts=chosen,
+                coverage_ids=sorted(a["id"] for a in stale),recognition=recognition))[:32]
+        if not stale or request_id in record["requests"]:
+            return dict(version="clinical-semantics-v1",record=copy.deepcopy(record),
+                        view=record_view(record),extraction=None,request=None,replayed=True)
     batch=extract_clinical_facts(source,concepts=chosen,known_facts=active_facts(record,include_conflicted=True),known_history=record["facts"])
     request=proposals(batch,record,request_id)
     updated=apply_updates(record,request,source=source,authority=authority)
