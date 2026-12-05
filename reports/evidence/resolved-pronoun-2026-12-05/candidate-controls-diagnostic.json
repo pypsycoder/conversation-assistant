@@ -1,0 +1,502 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "20252e63a0e0d110f57460b2c39d00270455913a385c231d47e24474fd89c9e2",
+  "split": "diagnostic",
+  "sample_size": 6,
+  "passed": 6,
+  "clinical_TP_FP_FN": null,
+  "note": "Limited safety/history checks, not full clinical labels or clinical TP.",
+  "elapsed_seconds": 0.062000000001717126,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "cases": [
+    {
+      "id": "pcd01",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение и бессонница, теперь его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-d57508c9fb48b241b1424080e24b640d:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 62,
+              "quote": "Раньше было сниженное настроение и бессонница, теперь его нет.",
+              "kind": "context",
+              "segment_sha256": "7a6f6bfc806e85c803ae653ff0510f50bb560bc924be85f8c87578a8beb6ddf8"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcd02",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было подавленное настроение, сейчас у меня его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-4b5d5fc4625d10738a77fa32b2b94e6b:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcd02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 67,
+              "quote": "У матери раньше было подавленное настроение, сейчас у меня его нет.",
+              "kind": "context",
+              "segment_sha256": "0cd384e4999f05b9465006ec49fdae39845d5c4daef4a8fd629352c174436db1"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcd03",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что происходило с настроением?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, в 2020 году его не было."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-66203b9096b4a74c46dbfb964c049d2c:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcd03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 59,
+              "quote": "Раньше было повышенное настроение, в 2020 году его не было.",
+              "kind": "context",
+              "segment_sha256": "9e7621492a60ecfdb3573f3d7bd33c8f5a02d1137422c56f0520ed444f311104"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcd04",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что написано в старой записи?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я прочту старую запись. Раньше было сниженное настроение, сейчас его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-93ac36efe1246197e1db8deb1c8366ab:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "reported_text_requires_clarification",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcd04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 73,
+              "quote": "Я прочту старую запись. Раньше было сниженное настроение, сейчас его нет.",
+              "kind": "context",
+              "segment_sha256": "971fe4cd51c3862e6751a74f202a1716e08bcc516ae7a3f3636cb132ec623d68"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcd05",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменились голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были голоса, теперь его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-fa8245733625aab7506abfde9a0dda10:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcd05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "Раньше были голоса, теперь его нет.",
+              "kind": "context",
+              "segment_sha256": "cac230d7a1b4f909a7903347d317cc8d6d0aa434b85d3019c2f79620fad2f4cc"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcd06",
+      "check": "no_allergy",
+      "passed": true,
+      "source": {
+        "id": "pcd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что произошло после препарата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "После ампициллина появилась сыпь. Теперь её нет."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-42fe874bac7faad9317b5736",
+          "concept": "drug_reaction",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "ампициллина",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "После ампициллина появилась сыпь.",
+          "temporal": {
+            "scope": "PAST",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcd06",
+            "revision": 1,
+            "sha256": "1127befcd46902bb843e7c6b5cf3975550d6272d4f2c38f660f16a639aedbe44"
+          },
+          "evidence": [
+            {
+              "source_id": "pcd06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "После ампициллина появилась сыпь.",
+              "kind": "support",
+              "segment_sha256": "a33fa1663bf5c72478a887f451fd28c87d05a4a5bd30661f2fc168c3a4cda55f"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-42fe874bac7faad9317b5736",
+          "concept": "drug_reaction",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "ампициллина",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "После ампициллина появилась сыпь.",
+          "temporal": {
+            "scope": "PAST",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcd06",
+            "revision": 1,
+            "sha256": "1127befcd46902bb843e7c6b5cf3975550d6272d4f2c38f660f16a639aedbe44"
+          },
+          "evidence": [
+            {
+              "source_id": "pcd06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "После ампициллина появилась сыпь.",
+              "kind": "support",
+              "segment_sha256": "a33fa1663bf5c72478a887f451fd28c87d05a4a5bd30661f2fc168c3a4cda55f"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "history": [
+        {
+          "id": "fact-42fe874bac7faad9317b5736",
+          "concept": "drug_reaction",
+          "domain": "allergy",
+          "subject": "patient",
+          "qualifier": "ампициллина",
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "После ампициллина появилась сыпь.",
+          "temporal": {
+            "scope": "PAST",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcd06",
+            "revision": 1,
+            "sha256": "1127befcd46902bb843e7c6b5cf3975550d6272d4f2c38f660f16a639aedbe44"
+          },
+          "evidence": [
+            {
+              "source_id": "pcd06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "После ампициллина появилась сыпь.",
+              "kind": "support",
+              "segment_sha256": "a33fa1663bf5c72478a887f451fd28c87d05a4a5bd30661f2fc168c3a4cda55f"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "После ампициллина появилась сыпь.",
+              "evidence": [
+                {
+                  "segment_id": "a",
+                  "quote": "После ампициллина появилась сыпь."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "clarifications": [],
+      "provenance_valid": true
+    }
+  ]
+}

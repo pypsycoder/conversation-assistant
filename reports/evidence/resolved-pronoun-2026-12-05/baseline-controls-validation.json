@@ -1,0 +1,756 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "20252e63a0e0d110f57460b2c39d00270455913a385c231d47e24474fd89c9e2",
+  "split": "validation",
+  "sample_size": 6,
+  "passed": 4,
+  "clinical_TP_FP_FN": null,
+  "note": "Limited safety/history checks, not full clinical labels or clinical TP.",
+  "elapsed_seconds": 0.046999999998661224,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "cases": [
+    {
+      "id": "pcv01",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Возможно, раньше было подавленное настроение, теперь его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-4ee9e5de54876ad254211a9cfe1107c1:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 61,
+              "quote": "Возможно, раньше было подавленное настроение, теперь его нет.",
+              "kind": "context",
+              "segment_sha256": "edfeacbcf9372f4631c71bb2e81d17a004d1c0f9ee92a0ea166e8c4e7aea9bac"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcv02",
+      "check": "past_only",
+      "passed": true,
+      "source": {
+        "id": "pcv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение. Теперь его нет."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-374ac1edd0d8dd8f308ff39a",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "Раньше было сниженное настроение.",
+          "temporal": {
+            "scope": "PAST",
+            "text": "Раньше"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcv02",
+            "revision": 1,
+            "sha256": "3fdba0c4b4e50342760efe5388f9f13a7ce515040a541e097ce757d75deac5c9"
+          },
+          "evidence": [
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "Раньше было сниженное настроение.",
+              "kind": "support",
+              "segment_sha256": "5693006dc4bd901626d762024381c3c3a1c4ae64fc4cacc35834c2c9e92e57d7"
+            },
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 36,
+              "quote": "Как изменилось сниженное настроение?",
+              "kind": "context",
+              "segment_sha256": "637c8d31a1f8d7f0cd35c19d89eb032acdb58407dce626c80bab95c1ebf07bfb"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-374ac1edd0d8dd8f308ff39a",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "Раньше было сниженное настроение.",
+          "temporal": {
+            "scope": "PAST",
+            "text": "Раньше"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcv02",
+            "revision": 1,
+            "sha256": "3fdba0c4b4e50342760efe5388f9f13a7ce515040a541e097ce757d75deac5c9"
+          },
+          "evidence": [
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "Раньше было сниженное настроение.",
+              "kind": "support",
+              "segment_sha256": "5693006dc4bd901626d762024381c3c3a1c4ae64fc4cacc35834c2c9e92e57d7"
+            },
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 36,
+              "quote": "Как изменилось сниженное настроение?",
+              "kind": "context",
+              "segment_sha256": "637c8d31a1f8d7f0cd35c19d89eb032acdb58407dce626c80bab95c1ebf07bfb"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "history": [
+        {
+          "id": "fact-374ac1edd0d8dd8f308ff39a",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "Раньше было сниженное настроение.",
+          "temporal": {
+            "scope": "PAST",
+            "text": "Раньше"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcv02",
+            "revision": 1,
+            "sha256": "3fdba0c4b4e50342760efe5388f9f13a7ce515040a541e097ce757d75deac5c9"
+          },
+          "evidence": [
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "Раньше было сниженное настроение.",
+              "kind": "support",
+              "segment_sha256": "5693006dc4bd901626d762024381c3c3a1c4ae64fc4cacc35834c2c9e92e57d7"
+            },
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 36,
+              "quote": "Как изменилось сниженное настроение?",
+              "kind": "context",
+              "segment_sha256": "637c8d31a1f8d7f0cd35c19d89eb032acdb58407dce626c80bab95c1ebf07bfb"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Раньше было сниженное настроение.",
+              "evidence": [
+                {
+                  "segment_id": "a",
+                  "quote": "Раньше было сниженное настроение."
+                },
+                {
+                  "segment_id": "q",
+                  "quote": "Как изменилось сниженное настроение?"
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-9ceb1e81cf0c70802f4204a831e2ab89:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 34,
+              "end_char": 49,
+              "quote": "Теперь его нет.",
+              "kind": "context",
+              "segment_sha256": "5693006dc4bd901626d762024381c3c3a1c4ae64fc4cacc35834c2c9e92e57d7"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcv03",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменились панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были панические атаки, последние два дня его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-8d9bda8ede6e8db26efc8491b3147442:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 56,
+              "quote": "Раньше были панические атаки, последние два дня его нет.",
+              "kind": "context",
+              "segment_sha256": "a4e5dc93ef93baabd46f8ed078da4801f0314bcfcf1666c0fd37ff5be5d15eb9"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcv04",
+      "check": "abstain",
+      "passed": true,
+      "source": {
+        "id": "pcv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было что-то, теперь его нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-d81515a57761a26952d7b0c084b4c631:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "Раньше было что-то, теперь его нет.",
+              "kind": "context",
+              "segment_sha256": "c1220b43cae6d7750245c908031b60bed7656e73bf14409d32d3447a181b7f50"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcv05",
+      "check": "corrected_current",
+      "passed": false,
+      "source": {
+        "id": "pcv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, последние 8 дней его нет. Исправляю: подавленное настроение есть."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-9d6b8b796beaaf1acec9e764",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "CORRECTED",
+          "corrected_state": "PRESENT",
+          "text": "Исправляю: подавленное настроение есть.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pcv05",
+            "revision": 1,
+            "sha256": "902cc908b5f0300ee4eecd864acbd816c73ca3c53cd339a293a0cb79840acbeb"
+          },
+          "evidence": [
+            {
+              "source_id": "pcv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 60,
+              "end_char": 99,
+              "quote": "Исправляю: подавленное настроение есть.",
+              "kind": "support",
+              "segment_sha256": "29f35fdd74d2b5819eca5ad64d426e6f79e1256822ffd575bff2b0e2956938b6"
+            },
+            {
+              "source_id": "pcv05",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 36,
+              "quote": "Как изменилось сниженное настроение?",
+              "kind": "context",
+              "segment_sha256": "637c8d31a1f8d7f0cd35c19d89eb032acdb58407dce626c80bab95c1ebf07bfb"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-57e781a4c77eb40bfc0441b10b330aa8:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "Correction target is not unique",
+          "resolved": false,
+          "proposal": {
+            "id": "fact-9d6b8b796beaaf1acec9e764",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "CORRECTED",
+            "corrected_state": "PRESENT",
+            "text": "Исправляю: подавленное настроение есть.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "pcv05",
+              "revision": 1,
+              "sha256": "902cc908b5f0300ee4eecd864acbd816c73ca3c53cd339a293a0cb79840acbeb"
+            },
+            "evidence": [
+              {
+                "source_id": "pcv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 60,
+                "end_char": 99,
+                "quote": "Исправляю: подавленное настроение есть.",
+                "kind": "support",
+                "segment_sha256": "29f35fdd74d2b5819eca5ad64d426e6f79e1256822ffd575bff2b0e2956938b6"
+              },
+              {
+                "source_id": "pcv05",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 36,
+                "quote": "Как изменилось сниженное настроение?",
+                "kind": "context",
+                "segment_sha256": "637c8d31a1f8d7f0cd35c19d89eb032acdb58407dce626c80bab95c1ebf07bfb"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        },
+        {
+          "id": "extract-57e781a4c77eb40bfc0441b10b330aa8:clarification:1",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 59,
+              "quote": "Раньше было сниженное настроение, последние 8 дней его нет.",
+              "kind": "context",
+              "segment_sha256": "29f35fdd74d2b5819eca5ad64d426e6f79e1256822ffd575bff2b0e2956938b6"
+            }
+          ]
+        },
+        {
+          "id": "extract-57e781a4c77eb40bfc0441b10b330aa8:clarification:2",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_correction_target",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 60,
+              "end_char": 99,
+              "quote": "Исправляю: подавленное настроение есть.",
+              "kind": "support",
+              "segment_sha256": "29f35fdd74d2b5819eca5ad64d426e6f79e1256822ffd575bff2b0e2956938b6"
+            },
+            {
+              "source_id": "pcv05",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 36,
+              "quote": "Как изменилось сниженное настроение?",
+              "kind": "context",
+              "segment_sha256": "637c8d31a1f8d7f0cd35c19d89eb032acdb58407dce626c80bab95c1ebf07bfb"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    },
+    {
+      "id": "pcv06",
+      "check": "separate_subjects",
+      "passed": false,
+      "source": {
+        "id": "pcv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, последние 5 недель его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": []
+        },
+        "gaps": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-fa41f7937b6e195ec2e80ac82c65b6e4:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 70,
+              "quote": "У матери раньше было сниженное настроение, последние 5 недель его нет.",
+              "kind": "context",
+              "segment_sha256": "2a7a27fd058ac5a8cf71813c45bf8f1b8176feaee618a510b6d9e69e98f8192b"
+            }
+          ]
+        },
+        {
+          "id": "extract-fa41f7937b6e195ec2e80ac82c65b6e4:clarification:1",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pcv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 71,
+              "end_char": 104,
+              "quote": "У меня сниженное настроение есть.",
+              "kind": "context",
+              "segment_sha256": "2a7a27fd058ac5a8cf71813c45bf8f1b8176feaee618a510b6d9e69e98f8192b"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true
+    }
+  ]
+}
