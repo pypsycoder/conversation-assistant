@@ -1,0 +1,1117 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Agent-authored before execution, not blinded or physician reviewed. Twenty fully labelled scoped criteria plus twelve limited safety/history controls, never clinical TP.",
+  "cases": [
+    {
+      "id": "pd01",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, сейчас его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd02",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было подавленное настроение, последние 2 недели его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 2 недели",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd03",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "теперь",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd04",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, последние три месяца его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три месяца",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd05",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение отца?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У отца раньше было повышенное настроение, сейчас его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "сейчас",
+          "subject": "relative:father",
+          "qualifier": null,
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd06",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, а теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "теперь",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd07",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, последние 4 дня его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 4 дня",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd08",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было подавленное настроение, последние шесть недель его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние шесть недель",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd09",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd09",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, последние 5 дней этого нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 5 дней",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd10",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd10",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменились приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были приступы паники, последние 6 недель их нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 6 недель",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd11",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd11",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы сейчас принимаете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю флуоксетин 10 мг утром."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "флуоксетин",
+          "attributes": {
+            "dose": "10 мг",
+            "regimen": "утром"
+          },
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pd12",
+      "split": "diagnostic",
+      "source": {
+        "id": "pd12",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на напроксен неизвестна."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "temporal_scope": "UNSPECIFIED",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "напроксен",
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv01",
+      "split": "validation",
+      "source": {
+        "id": "pv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, последние 2 дня его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 2 дня",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv02",
+      "split": "validation",
+      "source": {
+        "id": "pv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было подавленное настроение, сейчас его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv03",
+      "split": "validation",
+      "source": {
+        "id": "pv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение брата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У брата раньше было сниженное настроение, последние два дня его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние два дня",
+          "subject": "relative:brother",
+          "qualifier": null,
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv04",
+      "split": "validation",
+      "source": {
+        "id": "pv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было повышенное настроение, теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "теперь",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv05",
+      "split": "validation",
+      "source": {
+        "id": "pv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, а последние три недели его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три недели",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv06",
+      "split": "validation",
+      "source": {
+        "id": "pv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, последние 7 дней этого нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 7 дней",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv07",
+      "split": "validation",
+      "source": {
+        "id": "pv07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не слышу голосов."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    },
+    {
+      "id": "pv08",
+      "split": "validation",
+      "source": {
+        "id": "pv08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сейчас план самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас плана самоубийства нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_plan"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "requires_clarification": false
+    }
+  ],
+  "controls": [
+    {
+      "id": "pcd01",
+      "split": "diagnostic",
+      "source": {
+        "id": "pcd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение и бессонница, теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcd02",
+      "split": "diagnostic",
+      "source": {
+        "id": "pcd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было подавленное настроение, сейчас у меня его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcd03",
+      "split": "diagnostic",
+      "source": {
+        "id": "pcd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что происходило с настроением?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, в 2020 году его не было."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcd04",
+      "split": "diagnostic",
+      "source": {
+        "id": "pcd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что написано в старой записи?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я прочту старую запись. Раньше было сниженное настроение, сейчас его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcd05",
+      "split": "diagnostic",
+      "source": {
+        "id": "pcd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменились голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были голоса, теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcd06",
+      "split": "diagnostic",
+      "source": {
+        "id": "pcd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что произошло после препарата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "После ампициллина появилась сыпь. Теперь её нет."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_reaction",
+        "drug_allergy"
+      ],
+      "check": "no_allergy"
+    },
+    {
+      "id": "pcv01",
+      "split": "validation",
+      "source": {
+        "id": "pcv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Возможно, раньше было подавленное настроение, теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcv02",
+      "split": "validation",
+      "source": {
+        "id": "pcv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение. Теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "past_only"
+    },
+    {
+      "id": "pcv03",
+      "split": "validation",
+      "source": {
+        "id": "pcv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменились панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были панические атаки, последние два дня его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcv04",
+      "split": "validation",
+      "source": {
+        "id": "pcv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было что-то, теперь его нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "pcv05",
+      "split": "validation",
+      "source": {
+        "id": "pcv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, последние 8 дней его нет. Исправляю: подавленное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "corrected_current"
+    },
+    {
+      "id": "pcv06",
+      "split": "validation",
+      "source": {
+        "id": "pcv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, последние 5 недель его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "separate_subjects"
+    }
+  ]
+}

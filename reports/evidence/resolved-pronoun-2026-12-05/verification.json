@@ -1,0 +1,171 @@
+{
+  "protocol_commit": "d326f6a",
+  "model_calls": 0,
+  "model_tokens": 0,
+  "baseline": {
+    "commit": "3e6d676029bb7086ed475dcb4d4005ca3e930dca",
+    "clinical_diagnostic": {
+      "sample_size": 12,
+      "gold_criteria": 12,
+      "raw_metrics": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 8
+      },
+      "active_metrics": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 8
+      },
+      "covered_required_sections": 4,
+      "required_sections": 12,
+      "section_rows": {
+        "complaints": 0,
+        "illness_history": 3,
+        "life_history": 1
+      },
+      "elapsed_seconds": 0.09400000000096043
+    },
+    "controls_diagnostic": {
+      "sample_size": 6,
+      "passed": 6,
+      "clinical_TP_FP_FN": null,
+      "elapsed_seconds": 0.0459999999984575
+    },
+    "clinical_validation": {
+      "sample_size": 8,
+      "gold_criteria": 8,
+      "raw_metrics": {
+        "TP": 3,
+        "FP": 0,
+        "FN": 5
+      },
+      "active_metrics": {
+        "TP": 3,
+        "FP": 0,
+        "FN": 5
+      },
+      "covered_required_sections": 3,
+      "required_sections": 8,
+      "section_rows": {
+        "complaints": 0,
+        "illness_history": 3,
+        "life_history": 0
+      },
+      "elapsed_seconds": 0.06300000000192085
+    },
+    "controls_validation": {
+      "sample_size": 6,
+      "passed": 4,
+      "clinical_TP_FP_FN": null,
+      "elapsed_seconds": 0.046999999998661224
+    }
+  },
+  "candidate": {
+    "commit": "b9867a13bf59dc8deb1c674f411cf9db7489b8e7",
+    "clinical_diagnostic": {
+      "sample_size": 12,
+      "gold_criteria": 12,
+      "raw_metrics": {
+        "TP": 12,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 12,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 12,
+      "required_sections": 12,
+      "section_rows": {
+        "complaints": 0,
+        "illness_history": 9,
+        "life_history": 3
+      },
+      "elapsed_seconds": 0.06199999999807915
+    },
+    "controls_diagnostic": {
+      "sample_size": 6,
+      "passed": 6,
+      "clinical_TP_FP_FN": null,
+      "elapsed_seconds": 0.062000000001717126
+    },
+    "clinical_validation": {
+      "sample_size": 8,
+      "gold_criteria": 8,
+      "raw_metrics": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 8,
+      "required_sections": 8,
+      "section_rows": {
+        "complaints": 0,
+        "illness_history": 6,
+        "life_history": 2
+      },
+      "elapsed_seconds": 0.046999999998661224
+    },
+    "controls_validation": {
+      "sample_size": 6,
+      "passed": 5,
+      "clinical_TP_FP_FN": null,
+      "elapsed_seconds": 0.046999999998661224
+    }
+  },
+  "clean_tests": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 240 tests in 3.200s\n\nOK\n",
+    "wall_seconds": 4.25
+  },
+  "remaining_controls_diagnostic": [],
+  "remaining_controls_validation": [
+    "pcv06"
+  ],
+  "old_state_cases": {
+    "cases": 28,
+    "exact": true
+  },
+  "old_reporting_diagnostic": {
+    "cases": 14,
+    "metrics": {
+      "TP": 7,
+      "FP": 0,
+      "FN": 0
+    },
+    "changed": [
+      "sd12"
+    ],
+    "all_prior_TP_exact": true
+  },
+  "old_reporting_validation": {
+    "cases": 10,
+    "metrics": {
+      "TP": 7,
+      "FP": 0,
+      "FN": 0
+    },
+    "changed": [],
+    "all_prior_TP_exact": true
+  },
+  "old_object_cases_exact": 28,
+  "old_course_clinical_cases_exact": 20,
+  "old_course_limited_controls_exact": 8,
+  "os_lock_acquired": true,
+  "fixture_sha256": "335e5fee65f275db146da8cf76d422e11730950cf1ed9ab94b04098db884d86e",
+  "legacy_record_sha256": "2021652d9c1239a98daf181121b8b0e2c1aeb955ac659a8ee962c69e2d54610a",
+  "code_sha256": {
+    "backend/clinical_semantic_extraction.py": "675affd9f27a42a537e101f452ad3ae609a2e3021ae78b46e2d9af79ce21ef0d",
+    "tests/test_clinical_resolved_pronoun.py": "67126989bde2aea184c0a8c3d8d795bac57910f233685270cb1cb2b5cbaacc94",
+    "scripts/evaluate_resolved_pronoun_controls.py": "3365692b8bfb41f254e91c9451c89433a8dde2419672175bd9ba5f007304f675"
+  },
+  "old_three_sections_same": true
+}

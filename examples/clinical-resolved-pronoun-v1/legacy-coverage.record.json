@@ -1,0 +1,203 @@
+{
+  "version": "clinical-record-v1",
+  "revision": 1,
+  "sources": [
+    {
+      "id": "pd01",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Как изменилось настроение?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Раньше было сниженное настроение, сейчас его нет."
+        }
+      ]
+    }
+  ],
+  "facts": [],
+  "assessments": [
+    {
+      "id": "fact-4df4f018ec0226fbdbd2eabb",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NOT_ASSESSED",
+      "corrected_state": null,
+      "text": "Достоверные сведения по теме не установлены.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": null,
+      "source": {
+        "id": "pd01",
+        "revision": 1,
+        "sha256": "3e06ba59650770f58afb39260682da936fca01c5fbe1d5ee3fd63920c8fa27a2"
+      },
+      "evidence": [
+        {
+          "source_id": "pd01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "Раньше было сниженное настроение, сейчас его нет.",
+          "kind": "context",
+          "segment_sha256": "ab14d10b66c224dbd03987569eba7bf70fae40b8bebbf414317e4183bf98df46"
+        }
+      ],
+      "reliability": "UNASSESSED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": "UNRESOLVED_MENTION"
+    }
+  ],
+  "pending_fact_ids": [],
+  "removed_fact_ids": [],
+  "events": [
+    {
+      "id": "extract-26f159c9ef8bef300d4b17ca630e7c22:0",
+      "operation": "SET",
+      "actor_id": "automatic-extractor",
+      "actor_role": "automatic",
+      "record_revision": 1,
+      "outcome": "COVERAGE_ONLY",
+      "permissions": {
+        "allow_reviewed_changes": false,
+        "allow_remove": false
+      },
+      "request": {
+        "operation": "SET",
+        "fact": {
+          "id": "fact-4df4f018ec0226fbdbd2eabb",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NOT_ASSESSED",
+          "corrected_state": null,
+          "text": "Достоверные сведения по теме не установлены.",
+          "temporal": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": null,
+          "source": {
+            "id": "pd01",
+            "revision": 1,
+            "sha256": "3e06ba59650770f58afb39260682da936fca01c5fbe1d5ee3fd63920c8fa27a2"
+          },
+          "evidence": [
+            {
+              "source_id": "pd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 49,
+              "quote": "Раньше было сниженное настроение, сейчас его нет.",
+              "kind": "context",
+              "segment_sha256": "ab14d10b66c224dbd03987569eba7bf70fae40b8bebbf414317e4183bf98df46"
+            }
+          ],
+          "reliability": "UNASSESSED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": "UNRESOLVED_MENTION"
+        }
+      }
+    },
+    {
+      "id": "extract-26f159c9ef8bef300d4b17ca630e7c22:1",
+      "operation": "REQUEST_CLARIFICATION",
+      "actor_id": "automatic-extractor",
+      "actor_role": "automatic",
+      "record_revision": 1,
+      "outcome": "CLARIFICATION",
+      "permissions": {
+        "allow_reviewed_changes": false,
+        "allow_remove": false
+      },
+      "request": {
+        "operation": "REQUEST_CLARIFICATION",
+        "reason": "ambiguous_or_unsupported_statement",
+        "evidence": [
+          {
+            "source_id": "pd01",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "Раньше было сниженное настроение, сейчас его нет.",
+            "kind": "context",
+            "segment_sha256": "ab14d10b66c224dbd03987569eba7bf70fae40b8bebbf414317e4183bf98df46"
+          }
+        ]
+      }
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "extract-26f159c9ef8bef300d4b17ca630e7c22:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_or_unsupported_statement",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "pd01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "Раньше было сниженное настроение, сейчас его нет.",
+          "kind": "context",
+          "segment_sha256": "ab14d10b66c224dbd03987569eba7bf70fae40b8bebbf414317e4183bf98df46"
+        }
+      ]
+    }
+  ],
+  "requests": {
+    "extract-26f159c9ef8bef300d4b17ca630e7c22": {
+      "digest": "f140e5720282e81ec1e0752385996fd899d7ceabed8f64774d2dbff7811960db",
+      "revision": 1,
+      "source": {
+        "id": "pd01",
+        "revision": 1,
+        "sha256": "3e06ba59650770f58afb39260682da936fca01c5fbe1d5ee3fd63920c8fa27a2"
+      }
+    }
+  }
+}

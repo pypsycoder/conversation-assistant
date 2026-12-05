@@ -1,0 +1,871 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "20252e63a0e0d110f57460b2c39d00270455913a385c231d47e24474fd89c9e2",
+  "split": "validation",
+  "sample_size": 8,
+  "gold_criteria": 8,
+  "raw_metrics": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 5
+  },
+  "active_metrics": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 5
+  },
+  "covered_required_sections": 3,
+  "required_sections": 8,
+  "section_rows": {
+    "complaints": 0,
+    "illness_history": 3,
+    "life_history": 0
+  },
+  "required_clarifications": 0,
+  "required_clarifications_present": 0,
+  "elapsed_seconds": 0.06300000000192085,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "cases": [
+    {
+      "id": "pv01",
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 2 дня",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "actual": [],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active": [],
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "facts": [],
+      "source": {
+        "id": "pv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, последние 2 дня его нет."
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "extract-e33241a0661f0d197b57c0f1b739764a:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pv01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 59,
+              "quote": "Раньше было повышенное настроение, последние 2 дня его нет.",
+              "kind": "context",
+              "segment_sha256": "560df49152e46eb4565f7b2454b8e9ce8cf52f8421dc0347471411d8aba6e65f"
+            }
+          ]
+        }
+      ],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv02",
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "actual": [],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active": [],
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "facts": [],
+      "source": {
+        "id": "pv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было подавленное настроение, сейчас его нет."
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "extract-20dd869e45286aaa8857dc0cb579bd9d:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 51,
+              "quote": "Раньше было подавленное настроение, сейчас его нет.",
+              "kind": "context",
+              "segment_sha256": "a337bc4b6c7279e41549d33afb618be3660c319095eb42cfb6967301e6bc4fae"
+            }
+          ]
+        }
+      ],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv03",
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние два дня",
+          "subject": "relative:brother",
+          "qualifier": null,
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "actual": [],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active": [],
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "facts": [],
+      "source": {
+        "id": "pv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение брата?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У брата раньше было сниженное настроение, последние два дня его нет."
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "extract-a2896ad21fc1dab9d8ca57a84f9c5045:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pv03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 68,
+              "quote": "У брата раньше было сниженное настроение, последние два дня его нет.",
+              "kind": "context",
+              "segment_sha256": "5a704db6bde2c306e34e48e1b7b42c5a4e2d8b1d9a90d015c3fa34144ddf34c8"
+            }
+          ]
+        }
+      ],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv04",
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "теперь",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "section": "life_history"
+        }
+      ],
+      "actual": [],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active": [],
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "facts": [],
+      "source": {
+        "id": "pv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было повышенное настроение, теперь его нет."
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "extract-7479059dfbaf92c587faf533f91ea0ac:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 59,
+              "quote": "У матери раньше было повышенное настроение, теперь его нет.",
+              "kind": "context",
+              "segment_sha256": "ca7446d88d2e5a2c34406d4a86038d0b27244d4583b2be446a53ce2bd7d1bd46"
+            }
+          ]
+        }
+      ],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv05",
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три недели",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "actual": [],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active": [],
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "facts": [],
+      "source": {
+        "id": "pv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, а последние три недели его нет."
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "extract-3b9c311d806e7f2668b57eb4a579991d:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "pv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 65,
+              "quote": "Раньше было сниженное настроение, а последние три недели его нет.",
+              "kind": "context",
+              "segment_sha256": "e412012929682e969408b654bb9f8ecdc2de2f20a91e1b19900fd75206e69eca"
+            }
+          ]
+        }
+      ],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv06",
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 7 дней",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "actual": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 7 дней",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {}
+        }
+      ],
+      "raw_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 7 дней",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {}
+        }
+      ],
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Раньше было повышенное настроение, последние 7 дней этого нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Раньше было повышенное настроение, последние 7 дней этого нет."
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "facts": [
+        {
+          "id": "fact-9cdb3fe1849ab66092017ac9",
+          "concept": "elevated_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "RESOLVED",
+          "corrected_state": null,
+          "text": "Раньше было повышенное настроение, последние 7 дней этого нет.",
+          "temporal": {
+            "scope": "PAST_TO_CURRENT",
+            "text": "последние 7 дней"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pv06",
+            "revision": 1,
+            "sha256": "6ba013c4d00f9e7c098ea3603dd4de249638f812f58df15afc2537447a51ccfd"
+          },
+          "evidence": [
+            {
+              "source_id": "pv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 62,
+              "quote": "Раньше было повышенное настроение, последние 7 дней этого нет.",
+              "kind": "support",
+              "segment_sha256": "ffc8dc773e12cf8f703e7ed151c2f59f23c65c8ee3e4496a5804829c57b77094"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "source": {
+        "id": "pv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как изменилось настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было повышенное настроение, последние 7 дней этого нет."
+          }
+        ]
+      },
+      "clarifications": [],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv07",
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "actual": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {}
+        }
+      ],
+      "raw_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {}
+        }
+      ],
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Не слышу голосов.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Не слышу голосов."
+              },
+              {
+                "segment_id": "q",
+                "quote": "Слышите ли сейчас голоса?"
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "facts": [
+        {
+          "id": "fact-711f213c436de2239edcaab2",
+          "concept": "voices",
+          "domain": "psychotic",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NEGATED",
+          "corrected_state": null,
+          "text": "Не слышу голосов.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pv07",
+            "revision": 1,
+            "sha256": "9521c72e0edbb3a00de9ea68bd6277ee70ba7384343abbe9e3b84d0dd4de70fd"
+          },
+          "evidence": [
+            {
+              "source_id": "pv07",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 17,
+              "quote": "Не слышу голосов.",
+              "kind": "support",
+              "segment_sha256": "77e59a4294153ece83b08c8d42322ee928758dcad774a6cfd722b8ff47d36831"
+            },
+            {
+              "source_id": "pv07",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 25,
+              "quote": "Слышите ли сейчас голоса?",
+              "kind": "context",
+              "segment_sha256": "4d67fe53818b4790380a2ea2b2d472ae3a5d14cc3d19e5e5248799b31aafcf3b"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "source": {
+        "id": "pv07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не слышу голосов."
+          }
+        ]
+      },
+      "clarifications": [],
+      "clarification_required": false,
+      "provenance_valid": true
+    },
+    {
+      "id": "pv08",
+      "expected": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "section": "illness_history"
+        }
+      ],
+      "actual": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {}
+        }
+      ],
+      "raw_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {}
+        }
+      ],
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Сейчас плана самоубийства нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Сейчас плана самоубийства нет."
+              },
+              {
+                "segment_id": "q",
+                "quote": "Есть ли сейчас план самоубийства?"
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "facts": [
+        {
+          "id": "fact-bce71a9415f7686aa9389cf3",
+          "concept": "suicidal_plan",
+          "domain": "suicidality",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NEGATED",
+          "corrected_state": null,
+          "text": "Сейчас плана самоубийства нет.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "pv08",
+            "revision": 1,
+            "sha256": "f023eada76f2091f5409b4f5e71fbf4bce40f9aaa3a0545a9207be2cb90964da"
+          },
+          "evidence": [
+            {
+              "source_id": "pv08",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 30,
+              "quote": "Сейчас плана самоубийства нет.",
+              "kind": "support",
+              "segment_sha256": "0567d821ed84a4b4f7b2831b55e3981f77f9dcbc77bab1cc8f2503617d77cb5c"
+            },
+            {
+              "source_id": "pv08",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "Есть ли сейчас план самоубийства?",
+              "kind": "context",
+              "segment_sha256": "814e594a0d6ebf00e5da0a2e090b75ffc44ee967e3afc13221a3c7f269b9eea1"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "source": {
+        "id": "pv08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сейчас план самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас плана самоубийства нет."
+          }
+        ]
+      },
+      "clarifications": [],
+      "clarification_required": false,
+      "provenance_valid": true
+    }
+  ]
+}

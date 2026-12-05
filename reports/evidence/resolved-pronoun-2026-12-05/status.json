@@ -1,0 +1,88 @@
+{
+  "trigger": "2026-12-05T19:56:21.320Z",
+  "baseline_commit": "3e6d676029bb7086ed475dcb4d4005ca3e930dca",
+  "protocol_commit": "d326f6a",
+  "candidate_commit": "b9867a1",
+  "synthetic_sources": 32,
+  "fully_labelled_clinical_sources": 20,
+  "limited_safety_history_controls": 12,
+  "gold_complete_criteria": 20,
+  "raw_before": {
+    "TP": 7,
+    "FP": 0,
+    "FN": 13
+  },
+  "raw_after": {
+    "TP": 20,
+    "FP": 0,
+    "FN": 0
+  },
+  "required_section_coverage_before": 7,
+  "required_section_coverage_after": 20,
+  "required_sections": 20,
+  "section_rows_before": {
+    "complaints": 0,
+    "illness_history": 6,
+    "life_history": 1
+  },
+  "section_rows_after": {
+    "complaints": 0,
+    "illness_history": 15,
+    "life_history": 5
+  },
+  "limited_controls_passed_before": 10,
+  "limited_controls_passed_after": 11,
+  "limited_controls_total": 12,
+  "limited_control_metrics": null,
+  "unresolved_controls": [
+    "pcv06"
+  ],
+  "unchanged_clinical_results": 7,
+  "changed_case_ids": [
+    "pd01",
+    "pd02",
+    "pd03",
+    "pd04",
+    "pd05",
+    "pd06",
+    "pd07",
+    "pd08",
+    "pv01",
+    "pv02",
+    "pv03",
+    "pv04",
+    "pv05"
+  ],
+  "all_prior_7_TP_exact": true,
+  "clean_git_tests": 240,
+  "new_tests": 10,
+  "older_sources_checked": 108,
+  "older_changed_case_ids": [
+    "sd12"
+  ],
+  "model_calls": 0,
+  "model_tokens": 0,
+  "api_seconds": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "model_access_tested": false,
+  "unknown_receipts": [
+    {
+      "path": "data/nightly/2026-11-18T200206-symptom-time-candidate/iteration-01/h02/attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data/nightly/2026-11-19T1117-history-boundaries-live/iteration-01/x01/attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "parallel_runner_observed": false,
+  "os_lock_acquired": true,
+  "clinical_status": "awaiting_physician_review",
+  "status": "scoped_effect_observed_limited_control_incomplete_not_promoted",
+  "snapshot_at": "2026-12-05T20:17:30.574854+00:00",
+  "pr_url": "https://github.com/pypsycoder/conversation-assistant/pull/36",
+  "publication_recorded_at": "2026-12-05T20:20:29.407126+00:00",
+  "night_wall_seconds_at_recording": 1448.087126,
+  "max_night_seconds": 1800
+}
