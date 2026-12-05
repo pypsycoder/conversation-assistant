@@ -829,3 +829,6 @@ fresh model metrics null, рубли null, GigaChat-сеть не проверя
 fq01–fq04 не отправлялись, h02/x01 не повторены,SHA прежние;
 старый неизвестный расход не нулевой, контроль8fd5bb2 не переключён.
 [Отчёт](reports/2026-12-05.md)
+
+Публикация: [draft PR #36](https://github.com/pypsycoder/conversation-assistant/pull/36),
+ветка research/resolved-pronoun-2026-12-05, основа PR #35. Без auto-merge.

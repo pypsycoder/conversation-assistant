@@ -386,3 +386,6 @@ GigaChat-сеть не проверялась, DNS/TLS-план отдельно
 h02/x01 не повторять, контроль8fd5bb2 не переключён.
 25 старых legacy hash-ошибок не исправлены.
 [Отчёт](reports/2026-12-05.md)
+
+Публикация: [draft PR #36](https://github.com/pypsycoder/conversation-assistant/pull/36),
+ветка research/resolved-pronoun-2026-12-05, основа PR #35. Без auto-merge.
