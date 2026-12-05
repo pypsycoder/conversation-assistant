@@ -60,7 +60,10 @@ def match_assertion(text,concept,hint=None):
         nom,gen=rule["nom"],rule["gen"]
         if concept=="panic_attacks" and hint=="panic_attacks":
             nom=rf"(?:{nom}|приступы)";gen=rf"(?:{gen}|приступов)"
-        resolved=re.fullmatch(rf"раньше (?:были|было) {nom}, (?:а )?({RESOLVED_TIME}) (?:их |этого )?нет",text.strip().rstrip(".!"),re.I)
+        # Extend only a single explicitly named mood clause. Do not resolve
+        # "его" across sentences, competing symptoms, or plural concepts.
+        pronouns=r"(?:их|этого|его)" if concept in {"low_mood","elevated_mood"} else r"(?:их|этого)"
+        resolved=re.fullmatch(rf"раньше (?:были|было) {nom}, (?:а )?({RESOLVED_TIME}) (?:{pronouns} )?нет",text.strip().rstrip(".!"),re.I)
         if resolved:
             return _state("RESOLVED","PAST_TO_CURRENT",resolved[1])
         if re.fullmatch(rf"(?:не знаю|не помню),? (?:были|было|есть|возникали) ли {nom}",t,re.I):
