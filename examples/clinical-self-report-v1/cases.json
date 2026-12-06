@@ -1,0 +1,1097 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Agent-authored before execution, not blinded or physician reviewed. Twenty fully labelled scoped criteria plus ten limited safety/history controls. Every current own positive symptom requires both complaints and illness_history; limited controls are never clinical TP.",
+  "cases": [
+    {
+      "id": "sd01",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня подавленное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd02",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня повышенное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd03",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сейчас панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня панические атаки есть."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd04",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd05",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сейчас мысли о самоубийстве?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня мысли о самоубийстве есть."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd06",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли опасения преследования?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня опасения преследования есть."
+          }
+        ]
+      },
+      "concepts": [
+        "persecutory_concern"
+      ],
+      "expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd07",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что происходило в 2017 году?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2017 году у меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2017 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd08",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы сами себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "relative1",
+            "role": "relative",
+            "text": "У меня подавленное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd09",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd09",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть голоса."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd10",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd10",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Приступов паники никогда не было."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "temporal_scope": "LIFETIME",
+          "temporal_text": "никогда",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd11",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd11",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы сейчас принимаете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю флуоксетин 5 мг утром."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "флуоксетин",
+          "attributes": {
+            "dose": "5 мг",
+            "regimen": "утром"
+          },
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd12",
+      "split": "diagnostic",
+      "source": {
+        "id": "sd12",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергия на метамизол неизвестна."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "temporal_scope": "UNSPECIFIED",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "метамизол",
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv01",
+      "split": "validation",
+      "source": {
+        "id": "sv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv02",
+      "split": "validation",
+      "source": {
+        "id": "sv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сейчас приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступы паники есть."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv03",
+      "split": "validation",
+      "source": {
+        "id": "sv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сейчас план самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня план самоубийства есть."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_plan"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_plan",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv04",
+      "split": "validation",
+      "source": {
+        "id": "sv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня повышенное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv05",
+      "split": "validation",
+      "source": {
+        "id": "sv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что происходит с сестрой?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У сестры голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "relative:sister",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv06",
+      "split": "validation",
+      "source": {
+        "id": "sv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас не слышу голосов."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv07",
+      "split": "validation",
+      "source": {
+        "id": "sv07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что вы сейчас принимаете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Принимаю мелатонин 1 мг вечером."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use"
+      ],
+      "expected": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "мелатонин",
+          "attributes": {
+            "dose": "1 мг",
+            "regimen": "вечером"
+          },
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sv08",
+      "split": "validation",
+      "source": {
+        "id": "sv08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что известно об аллергии?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергии на кетопрофен нет."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "кетопрофен",
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "scd01",
+      "split": "diagnostic",
+      "source": {
+        "id": "scd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня сниженное настроение есть?"
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "scd02",
+      "split": "diagnostic",
+      "source": {
+        "id": "scd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Возможно, у меня голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "scd03",
+      "split": "diagnostic",
+      "source": {
+        "id": "scd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что написано в старой выписке?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я цитирую старую выписку. У меня мысли о самоубийстве есть."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "scd04",
+      "split": "diagnostic",
+      "source": {
+        "id": "scd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У него повышенное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "scd05",
+      "split": "diagnostic",
+      "source": {
+        "id": "scd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "unknown",
+            "text": "У меня панические атаки есть."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "scv01",
+      "split": "validation",
+      "source": {
+        "id": "scv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "no_positive"
+    },
+    {
+      "id": "scv02",
+      "split": "validation",
+      "source": {
+        "id": "scv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли мысли о самоубийстве?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня никогда не было мыслей о самоубийстве."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "check": "negated"
+    },
+    {
+      "id": "scv03",
+      "split": "validation",
+      "source": {
+        "id": "scv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня панические атаки есть, если говорю о фильме."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "scv04",
+      "split": "validation",
+      "source": {
+        "id": "scv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение. У меня повышенное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood",
+        "elevated_mood"
+      ],
+      "check": "history_current"
+    },
+    {
+      "id": "scv05",
+      "split": "validation",
+      "source": {
+        "id": "scv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня голоса есть. Исправляю: голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "corrected_negation"
+    }
+  ]
+}
