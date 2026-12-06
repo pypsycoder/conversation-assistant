@@ -408,3 +408,6 @@ pcv06 уже диагностический. Не подгонять нынеш�
 GigaChat-сеть не проверялась,fq01–fq04 не отправлены,h02/x01 не повторять;
 25 legacy hash-ошибок не исправлены, контроль8fd5bb2 не переключён.
 [Отчёт](reports/2026-12-06.md)
+
+Публикация: [draft PR #37](https://github.com/pypsycoder/conversation-assistant/pull/37),
+ветка research/explicit-self-report-2026-12-06, основа PR #36. Без auto-merge.
