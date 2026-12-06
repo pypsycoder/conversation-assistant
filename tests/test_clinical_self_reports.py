@@ -113,4 +113,21 @@ class ClinicalSelfReportTests(unittest.TestCase):
         self.assertEqual({k for k,v in r["view"]["three_sections"]["sections"].items()if v},{"complaints","illness_history"})
         again=process_dialogue(c["source"],concepts=c["concepts"],record=r["record"])
         self.assertTrue(again["replayed"]);self.assertEqual(again["record"],r["record"])
+    def doctor_self_source(self):
+        src=copy.deepcopy(self.cases()["sd01"]["source"])
+        src["segments"][1].update(speaker_id="doctor2",role="doctor",kind="observation")
+        return src
+
+    def test_doctor_first_person_observation_is_not_patient_self_report(self):
+        r=process_dialogue(self.doctor_self_source(),concepts=["low_mood"])
+        self.assertEqual(r["extraction"]["facts"],[])
+        self.assertTrue(r["view"]["clarifications"])
+
+    def test_update_cannot_relabel_doctor_first_person_as_patient(self):
+        src=normalize_source(self.doctor_self_source());quote=src["segments"][1]["text"]
+        f=make_fact(src,concept="low_mood",domain="affective",text=quote,state="PRESENT",
+            temporal_scope="CURRENT",evidence=[cite(src,"a",quote)])
+        req=dict(request_id="doctor-self-is-not-patient",expected_revision=0,operations=[dict(operation="SET",fact=f)])
+        with self.assertRaises(ClinicalContractError)as caught:apply_updates(empty_record(),req,source=src)
+        self.assertEqual(caught.exception.code,"speaker_mismatch")
 if __name__=="__main__":unittest.main()

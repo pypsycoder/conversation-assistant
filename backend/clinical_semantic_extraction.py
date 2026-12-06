@@ -73,7 +73,7 @@ def match_assertion(text,concept,hint=None):
         # Only the complete named self-report with terminal "есть"; do not
         # broaden short contextual labels or arbitrary word order.
         if re.fullmatch(rf"у меня {rule['nom']} есть",t,re.I):
-            return _state("PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT",time_text)
+            return dict(_state("PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT",time_text),_self_report=True)
         if re.fullmatch(rf"(?:у меня )?(?:есть|бывают|были|было) {nom}|{nom} (?:есть|бывают|были|было)|у меня {nom}",t,re.I):
             return _state("PRESENT",scope if scope!="UNSPECIFIED" else "PAST" if re.search(r"\bбыли\b|\bбыло\b",t,re.I) else "CURRENT",time_text)
         if concept in {"low_mood","elevated_mood"} and re.fullmatch(nom,t,re.I):
@@ -216,6 +216,7 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     # An answer to a negatively worded or compound question is ambiguous.
                     if question and short_answer_allowed(question["text"],concept):
                         match=_state("PRESENT" if short=="да" else "NEGATED" if short=="нет" else "UNKNOWN")
+                if match and match.get("_self_report") and segment["role"] not in {"patient","relative"}:match=None
                 if match and not object_supported(match):match=None
                 if match:
                     match=contextual_time(assertion,concept,match,question["text"] if question else None)
@@ -312,6 +313,7 @@ def semantic_check(fact,source=None):
             topics=mentions(questions[0])
             if topics=={fact["concept"]} and short_answer_allowed(questions[0],fact["concept"]):
                 match=_state("PRESENT" if short=="да" else "NEGATED" if short=="нет" else "UNKNOWN")
+    if match and match.get("_self_report") and fact["speaker"]["role"] not in {"patient","relative"}:return "speaker_mismatch"
     if match is None or not object_supported(match):return "unrecognized"
     match=contextual_time(assertion,fact["concept"],match,frame_question)
     if match["state"]!=effective_state(fact):return "polarity_mismatch"
