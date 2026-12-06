@@ -70,6 +70,10 @@ def match_assertion(text,concept,hint=None):
             return _state("UNKNOWN","PAST" if re.search(r"были|было|возникали",t,re.I) else "CURRENT" if re.search(r"\bесть\b",t,re.I) else scope,time_text)
         if re.fullmatch(rf"(?:у меня )?(?:никогда )?не (?:было|были) {gen}|{gen} (?:никогда )?не (?:было|были)|{gen} нет|{nom} отсутствуют",t,re.I):
             return _state("NEGATED","LIFETIME" if "никогда" in t.casefold() else scope if scope!="UNSPECIFIED" else "CURRENT" if re.search(r"\bнет\b|отсутствуют",t,re.I) else "PAST",time_text or (re.search(r"\bникогда\b",t,re.I)[0] if "никогда" in t.casefold() else None))
+        # Only the complete named self-report with terminal "есть"; do not
+        # broaden short contextual labels or arbitrary word order.
+        if re.fullmatch(rf"у меня {rule['nom']} есть",t,re.I):
+            return _state("PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT",time_text)
         if re.fullmatch(rf"(?:у меня )?(?:есть|бывают|были|было) {nom}|{nom} (?:есть|бывают|были|было)|у меня {nom}",t,re.I):
             return _state("PRESENT",scope if scope!="UNSPECIFIED" else "PAST" if re.search(r"\bбыли\b|\bбыло\b",t,re.I) else "CURRENT",time_text)
         if concept in {"low_mood","elevated_mood"} and re.fullmatch(nom,t,re.I):

@@ -1,0 +1,203 @@
+{
+  "version": "clinical-record-v1",
+  "revision": 1,
+  "sources": [
+    {
+      "id": "sd01",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Как вы себя чувствуете?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "У меня подавленное настроение есть."
+        }
+      ]
+    }
+  ],
+  "facts": [],
+  "assessments": [
+    {
+      "id": "fact-ce08c09ce6989368863ac526",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NOT_ASSESSED",
+      "corrected_state": null,
+      "text": "Достоверные сведения по теме не установлены.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": null,
+      "source": {
+        "id": "sd01",
+        "revision": 1,
+        "sha256": "524c5ea1e150bb05c19343aad585776e147eda90fc90826d7027da726f29a054"
+      },
+      "evidence": [
+        {
+          "source_id": "sd01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "У меня подавленное настроение есть.",
+          "kind": "context",
+          "segment_sha256": "214f741f0cf9f5327321beec953eb96e75a8c1f87cbd0e7301f4bba662a95291"
+        }
+      ],
+      "reliability": "UNASSESSED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": "UNRESOLVED_MENTION"
+    }
+  ],
+  "pending_fact_ids": [],
+  "removed_fact_ids": [],
+  "events": [
+    {
+      "id": "extract-202fe3fa17b36bed9923ff41c3da14c5:0",
+      "operation": "SET",
+      "actor_id": "automatic-extractor",
+      "actor_role": "automatic",
+      "record_revision": 1,
+      "outcome": "COVERAGE_ONLY",
+      "permissions": {
+        "allow_reviewed_changes": false,
+        "allow_remove": false
+      },
+      "request": {
+        "operation": "SET",
+        "fact": {
+          "id": "fact-ce08c09ce6989368863ac526",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NOT_ASSESSED",
+          "corrected_state": null,
+          "text": "Достоверные сведения по теме не установлены.",
+          "temporal": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": null,
+          "source": {
+            "id": "sd01",
+            "revision": 1,
+            "sha256": "524c5ea1e150bb05c19343aad585776e147eda90fc90826d7027da726f29a054"
+          },
+          "evidence": [
+            {
+              "source_id": "sd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "У меня подавленное настроение есть.",
+              "kind": "context",
+              "segment_sha256": "214f741f0cf9f5327321beec953eb96e75a8c1f87cbd0e7301f4bba662a95291"
+            }
+          ],
+          "reliability": "UNASSESSED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": "UNRESOLVED_MENTION"
+        }
+      }
+    },
+    {
+      "id": "extract-202fe3fa17b36bed9923ff41c3da14c5:1",
+      "operation": "REQUEST_CLARIFICATION",
+      "actor_id": "automatic-extractor",
+      "actor_role": "automatic",
+      "record_revision": 1,
+      "outcome": "CLARIFICATION",
+      "permissions": {
+        "allow_reviewed_changes": false,
+        "allow_remove": false
+      },
+      "request": {
+        "operation": "REQUEST_CLARIFICATION",
+        "reason": "ambiguous_or_unsupported_statement",
+        "evidence": [
+          {
+            "source_id": "sd01",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 35,
+            "quote": "У меня подавленное настроение есть.",
+            "kind": "context",
+            "segment_sha256": "214f741f0cf9f5327321beec953eb96e75a8c1f87cbd0e7301f4bba662a95291"
+          }
+        ]
+      }
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "extract-202fe3fa17b36bed9923ff41c3da14c5:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_or_unsupported_statement",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "sd01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "У меня подавленное настроение есть.",
+          "kind": "context",
+          "segment_sha256": "214f741f0cf9f5327321beec953eb96e75a8c1f87cbd0e7301f4bba662a95291"
+        }
+      ]
+    }
+  ],
+  "requests": {
+    "extract-202fe3fa17b36bed9923ff41c3da14c5": {
+      "digest": "36a3f867f834fbb4682f6936b052ab41ccfbf1937387cdced46eece941fcdf75",
+      "revision": 1,
+      "source": {
+        "id": "sd01",
+        "revision": 1,
+        "sha256": "524c5ea1e150bb05c19343aad585776e147eda90fc90826d7027da726f29a054"
+      }
+    }
+  }
+}
