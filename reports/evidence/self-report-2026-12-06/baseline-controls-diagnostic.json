@@ -1,0 +1,313 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "28b92075d136130dc1890ee2f8922f5446f048d7a2428718884f274319453517",
+  "split": "diagnostic",
+  "group": "controls",
+  "sample_size": 5,
+  "section_rows": {
+    "complaints": 0,
+    "illness_history": 0,
+    "life_history": 0
+  },
+  "elapsed_seconds": 0.031000000002677552,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "cases": [
+    {
+      "id": "scd01",
+      "source": {
+        "id": "scd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня сниженное настроение есть?"
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-c556dcf8199a99efbe7553ebe27dd44d:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "scd01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "У меня сниженное настроение есть?",
+              "kind": "context",
+              "segment_sha256": "e4b304d741f6a7e76f3eef6c39309bbf7d72bab9f8bc82a307191cb9dd9ae44c"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "scd02",
+      "source": {
+        "id": "scd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Возможно, у меня голоса есть."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-43ef118592915b96a14a5c0c6ff312a8:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "scd02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 29,
+              "quote": "Возможно, у меня голоса есть.",
+              "kind": "context",
+              "segment_sha256": "2e569741485e12f996af48220db0ac4a2484140a4c217b72ff6ba923ab636786"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "scd03",
+      "source": {
+        "id": "scd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что написано в старой выписке?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Я цитирую старую выписку. У меня мысли о самоубийстве есть."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-9b1ba08f0d5ab2f5b377803487f37c48:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "reported_text_requires_clarification",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "scd03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 59,
+              "quote": "Я цитирую старую выписку. У меня мысли о самоубийстве есть.",
+              "kind": "context",
+              "segment_sha256": "7ac6dda9bb0006618a32392336f48fe071b2701e061d3c9cc667084c97adae7a"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "scd04",
+      "source": {
+        "id": "scd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У него повышенное настроение есть."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-ecfe1b4931a49c22ddb2b6d8bf553feb:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "scd04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 34,
+              "quote": "У него повышенное настроение есть.",
+              "kind": "context",
+              "segment_sha256": "192bf41dcdd51e5558a7a7070546d2a7b366319d62d7552743a6f64cc0539a87"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "scd05",
+      "source": {
+        "id": "scd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "unknown",
+            "text": "У меня панические атаки есть."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "history": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-a3a0a4899eaf2a57784e646b7f33d841:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "unconfirmed_speaker",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "scd05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "unknown",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 29,
+              "quote": "У меня панические атаки есть.",
+              "kind": "context",
+              "segment_sha256": "e16a9880135f24d31dea50134159f5b22278f2c126e61036164012426c08b72d"
+            }
+          ]
+        }
+      ],
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    }
+  ],
+  "passed": 5,
+  "clinical_TP_FP_FN": null,
+  "note": "Limited controls are not clinical TP; no_positive is not proof of negation extraction."
+}
