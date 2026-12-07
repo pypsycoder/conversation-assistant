@@ -865,3 +865,26 @@ REMOVE, не переписывать CONFIRMED/CORRECTED и не дублиро
 
 Публикация: [draft PR #37](https://github.com/pypsycoder/conversation-assistant/pull/37),
 ветка research/explicit-self-report-2026-12-06, основа PR #36. Без auto-merge.
+
+
+## 07.12.2026 — частичная persisted запись
+
+Протокол e1e1073, кандидат21c5643; реальные synthetic legacy snapshots d2e91f4.
+14 источников/28 критериев:14/0/14→28/0/0; обязательные C/H/L14/42→42/42.
+13 ограниченных контролей11→13 прошли,256 опубликованных тестов;170 прежних
+источников дают тот же полный результат. Старые словари фактов/цитаты сохранены,
+refresh14/14 идемпотентен, SQLite/CAS/rollback проверены. CONFIRMED/CORRECTED,
+REMOVE и held/pending предложения не переутверждаются; равные значения
+того же источника/говорящего не воскрешаются. Незавершённая поправка
+не получает автоматически новую цель. Конфликт нового P и confirmed N — pending.
+Статус scoped_partial_refresh_passed_awaiting_physician_review_not_promoted.
+Оценка агентская, клиническая готовность не доказана. Новая версия источника/
+смена смысла/повторное отдельное событие требуют собственного протокола.
+0 генераций/токенов/API-секунд, fresh metrics null, рубли null. GigaChat-сеть
+не проверялась; h02/x01 SHA прежние, fq01–fq04 не отправлялись.
+25 локальных legacy hash-ошибок не исправлялись, контроль8fd5bb2 не переключён.
+[Отчёт](reports/2026-12-07.md). Следующая гипотеза — полная NEGATED-разметка
+«у меня … нет», без замены её no_positive-контролем.
+
+Публикация: [draft PR #38](https://github.com/pypsycoder/conversation-assistant/pull/38),
+ветка research/partial-record-refresh-2026-12-07, основа PR #37. Без auto-merge.

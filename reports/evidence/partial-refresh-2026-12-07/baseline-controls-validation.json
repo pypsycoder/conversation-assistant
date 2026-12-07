@@ -1,0 +1,3407 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fixture_canonical_sha256": "c045536c48607f1ad1788f1f77f317e3faab72582f9b40a4b19e2df162ba34a5",
+  "snapshots_canonical_sha256": "da77bcd0ecc4d8f130839aff243accda0d5db5038d6a48b71cf7b2bb214638d1",
+  "split": "validation",
+  "group": "controls",
+  "sample_size": 6,
+  "section_rows": {
+    "complaints": 1,
+    "illness_history": 2,
+    "life_history": 2
+  },
+  "elapsed_seconds": 0.0470000000204891,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "rubles": null,
+  "cases": [
+    {
+      "id": "cv01",
+      "source": {
+        "id": "cv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть голоса. У меня голоса есть."
+          }
+        ]
+      },
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 2,
+        "sources": [
+          {
+            "id": "cv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть голоса. У меня голоса есть."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-c541450ff9d036e7942a438a",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть голоса.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv01",
+              "revision": 1,
+              "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+            },
+            "evidence": [
+              {
+                "source_id": "cv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "У меня есть голоса.",
+                "kind": "support",
+                "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "cv01-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-c541450ff9d036e7942a438a",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть голоса.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv01",
+                  "revision": 1,
+                  "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv01",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 19,
+                    "quote": "У меня есть голоса.",
+                    "kind": "support",
+                    "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-25c9fee5e6c7cd2629a5ff8e8af7a73a:0",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv01",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 20,
+                  "end_char": 39,
+                  "quote": "У меня голоса есть.",
+                  "kind": "context",
+                  "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-25c9fee5e6c7cd2629a5ff8e8af7a73a:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 20,
+                "end_char": 39,
+                "quote": "У меня голоса есть.",
+                "kind": "context",
+                "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "cv01-review": {
+            "digest": "39ad9d15d8d5fd74fe925cd72a4bcb6e5d1f5491b80d4b41dedb97ce8f92f25a",
+            "revision": 1,
+            "source": {
+              "id": "cv01",
+              "revision": 1,
+              "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+            }
+          },
+          "extract-25c9fee5e6c7cd2629a5ff8e8af7a73a": {
+            "digest": "c9c6af39ca02b1f2bc59f932d43f9b92526441c50e2b07a686df7fefc4139e7e",
+            "revision": 2,
+            "source": {
+              "id": "cv01",
+              "revision": 1,
+              "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 2,
+        "sources": [
+          {
+            "id": "cv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть голоса. У меня голоса есть."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-c541450ff9d036e7942a438a",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть голоса.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv01",
+              "revision": 1,
+              "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+            },
+            "evidence": [
+              {
+                "source_id": "cv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "У меня есть голоса.",
+                "kind": "support",
+                "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "cv01-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-c541450ff9d036e7942a438a",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть голоса.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv01",
+                  "revision": 1,
+                  "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv01",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 19,
+                    "quote": "У меня есть голоса.",
+                    "kind": "support",
+                    "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-25c9fee5e6c7cd2629a5ff8e8af7a73a:0",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv01",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 20,
+                  "end_char": 39,
+                  "quote": "У меня голоса есть.",
+                  "kind": "context",
+                  "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-25c9fee5e6c7cd2629a5ff8e8af7a73a:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 20,
+                "end_char": 39,
+                "quote": "У меня голоса есть.",
+                "kind": "context",
+                "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "cv01-review": {
+            "digest": "39ad9d15d8d5fd74fe925cd72a4bcb6e5d1f5491b80d4b41dedb97ce8f92f25a",
+            "revision": 1,
+            "source": {
+              "id": "cv01",
+              "revision": 1,
+              "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+            }
+          },
+          "extract-25c9fee5e6c7cd2629a5ff8e8af7a73a": {
+            "digest": "c9c6af39ca02b1f2bc59f932d43f9b92526441c50e2b07a686df7fefc4139e7e",
+            "revision": 2,
+            "source": {
+              "id": "cv01",
+              "revision": 1,
+              "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+            }
+          }
+        }
+      },
+      "active": [
+        {
+          "id": "fact-c541450ff9d036e7942a438a",
+          "concept": "voices",
+          "domain": "psychotic",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "У меня есть голоса.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "cv01",
+            "revision": 1,
+            "sha256": "d1c38c6438c99f53fe528b2778cfcbff2f5828a36392235a9897d8fb4f15a794"
+          },
+          "evidence": [
+            {
+              "source_id": "cv01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 19,
+              "quote": "У меня есть голоса.",
+              "kind": "support",
+              "segment_sha256": "310bff3f2d72f12b35c5d1b2061640944ff17ee1e2e0e8ca66c9d3871e2032a4"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "CONFIRMED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "complaints": [
+          {
+            "text": "У меня есть голоса.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У меня есть голоса."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "У меня есть голоса.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У меня есть голоса."
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "replayed": true,
+      "repeat_stable": true,
+      "old_facts_preserved": true,
+      "error": null,
+      "check": "same_value",
+      "passed": true
+    },
+    {
+      "id": "cv02",
+      "source": {
+        "id": "cv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть панические атаки. У меня панические атаки есть."
+          }
+        ]
+      },
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 3,
+        "sources": [
+          {
+            "id": "cv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть панические атаки. У меня панические атаки есть."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-be3498c67f49ed0c0b424b13",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть панические атаки.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv02",
+              "revision": 1,
+              "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+            },
+            "evidence": [
+              {
+                "source_id": "cv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "У меня есть панические атаки.",
+                "kind": "support",
+                "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [
+          "fact-be3498c67f49ed0c0b424b13"
+        ],
+        "events": [
+          {
+            "id": "cv02-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-be3498c67f49ed0c0b424b13",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть панические атаки.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv02",
+                  "revision": 1,
+                  "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv02",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 29,
+                    "quote": "У меня есть панические атаки.",
+                    "kind": "support",
+                    "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-8e9f4ab5d6160bfdfe0a48ac604ff3a3:0",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv02",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 30,
+                  "end_char": 59,
+                  "quote": "У меня панические атаки есть.",
+                  "kind": "context",
+                  "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+                }
+              ]
+            }
+          },
+          {
+            "id": "cv02-remove:0",
+            "operation": "REMOVE",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 3,
+            "outcome": "REMOVED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "REMOVE",
+              "target_id": "fact-be3498c67f49ed0c0b424b13",
+              "reason": "synthetic reviewed removal"
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-8e9f4ab5d6160bfdfe0a48ac604ff3a3:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 30,
+                "end_char": 59,
+                "quote": "У меня панические атаки есть.",
+                "kind": "context",
+                "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "cv02-review": {
+            "digest": "b7ebcdd40b7bb0b7844978c7564eef105bf5d0d2055a23f6575351a1fb115b5c",
+            "revision": 1,
+            "source": {
+              "id": "cv02",
+              "revision": 1,
+              "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+            }
+          },
+          "extract-8e9f4ab5d6160bfdfe0a48ac604ff3a3": {
+            "digest": "b7e8fef11c52dc6a26de4d1ac7e6981a5b920ff81b6286f28dcdfe66a9681c74",
+            "revision": 2,
+            "source": {
+              "id": "cv02",
+              "revision": 1,
+              "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+            }
+          },
+          "cv02-remove": {
+            "digest": "da9fa474738d78752060199869a21254fa14e9afa638d166c28904426c615c27",
+            "revision": 3,
+            "source": null
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 3,
+        "sources": [
+          {
+            "id": "cv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть панические атаки. У меня панические атаки есть."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-be3498c67f49ed0c0b424b13",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть панические атаки.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv02",
+              "revision": 1,
+              "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+            },
+            "evidence": [
+              {
+                "source_id": "cv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "У меня есть панические атаки.",
+                "kind": "support",
+                "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [
+          "fact-be3498c67f49ed0c0b424b13"
+        ],
+        "events": [
+          {
+            "id": "cv02-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-be3498c67f49ed0c0b424b13",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть панические атаки.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv02",
+                  "revision": 1,
+                  "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv02",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 29,
+                    "quote": "У меня есть панические атаки.",
+                    "kind": "support",
+                    "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-8e9f4ab5d6160bfdfe0a48ac604ff3a3:0",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv02",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 30,
+                  "end_char": 59,
+                  "quote": "У меня панические атаки есть.",
+                  "kind": "context",
+                  "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+                }
+              ]
+            }
+          },
+          {
+            "id": "cv02-remove:0",
+            "operation": "REMOVE",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 3,
+            "outcome": "REMOVED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "REMOVE",
+              "target_id": "fact-be3498c67f49ed0c0b424b13",
+              "reason": "synthetic reviewed removal"
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-8e9f4ab5d6160bfdfe0a48ac604ff3a3:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 30,
+                "end_char": 59,
+                "quote": "У меня панические атаки есть.",
+                "kind": "context",
+                "segment_sha256": "64dfb0d0c0ec1176ecd5aa5b52425dfa0de17990312864bf51ec8095869880e3"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "cv02-review": {
+            "digest": "b7ebcdd40b7bb0b7844978c7564eef105bf5d0d2055a23f6575351a1fb115b5c",
+            "revision": 1,
+            "source": {
+              "id": "cv02",
+              "revision": 1,
+              "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+            }
+          },
+          "extract-8e9f4ab5d6160bfdfe0a48ac604ff3a3": {
+            "digest": "b7e8fef11c52dc6a26de4d1ac7e6981a5b920ff81b6286f28dcdfe66a9681c74",
+            "revision": 2,
+            "source": {
+              "id": "cv02",
+              "revision": 1,
+              "sha256": "9b87dcd8dc4539ece991560e95fb1bc887a33bc64313c4d23df1665af8573771"
+            }
+          },
+          "cv02-remove": {
+            "digest": "da9fa474738d78752060199869a21254fa14e9afa638d166c28904426c615c27",
+            "revision": 3,
+            "source": null
+          }
+        }
+      },
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "replayed": true,
+      "repeat_stable": true,
+      "old_facts_preserved": true,
+      "error": null,
+      "check": "removed_equivalent",
+      "passed": true
+    },
+    {
+      "id": "cv03",
+      "source": {
+        "id": "cv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть голоса. Исправляю: голосов нет."
+          }
+        ]
+      },
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 2,
+        "sources": [
+          {
+            "id": "cv03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть голоса. Исправляю: голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-89c833c87f3c946f5c3ed474",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть голоса.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv03",
+              "revision": 1,
+              "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+            },
+            "evidence": [
+              {
+                "source_id": "cv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "У меня есть голоса.",
+                "kind": "support",
+                "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "cv03-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-89c833c87f3c946f5c3ed474",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть голоса.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv03",
+                  "revision": 1,
+                  "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 19,
+                    "quote": "У меня есть голоса.",
+                    "kind": "support",
+                    "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-e62c18ceff0298980b102c348368f58e:0",
+            "operation": "CORRECT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "CORRECT",
+              "target_id": "fact-89c833c87f3c946f5c3ed474",
+              "fact": {
+                "id": "fact-754633623ce404ec2dbb5583",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "CORRECTED",
+                "corrected_state": "NEGATED",
+                "text": "Исправляю: голосов нет.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv03",
+                  "revision": 1,
+                  "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 20,
+                    "end_char": 43,
+                    "quote": "Исправляю: голосов нет.",
+                    "kind": "support",
+                    "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": "fact-89c833c87f3c946f5c3ed474",
+                "assessment_reason": null
+              },
+              "reason": "Explicit source correction"
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-e62c18ceff0298980b102c348368f58e:clarification:0",
+            "code": "protected_review",
+            "fact_ids": [
+              "fact-89c833c87f3c946f5c3ed474"
+            ],
+            "message": "Clinician-confirmed fact preserved",
+            "resolved": false,
+            "proposal": {
+              "id": "fact-754633623ce404ec2dbb5583",
+              "concept": "voices",
+              "domain": "psychotic",
+              "subject": "patient",
+              "qualifier": null,
+              "state": "CORRECTED",
+              "corrected_state": "NEGATED",
+              "text": "Исправляю: голосов нет.",
+              "temporal": {
+                "scope": "CURRENT",
+                "text": null
+              },
+              "attributes": {},
+              "speaker": {
+                "id": "patient1",
+                "role": "patient"
+              },
+              "source": {
+                "id": "cv03",
+                "revision": 1,
+                "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+              },
+              "evidence": [
+                {
+                  "source_id": "cv03",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 20,
+                  "end_char": 43,
+                  "quote": "Исправляю: голосов нет.",
+                  "kind": "support",
+                  "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+                }
+              ],
+              "reliability": "REPORTED",
+              "review_status": "PROPOSED",
+              "supersedes_fact_id": "fact-89c833c87f3c946f5c3ed474",
+              "assessment_reason": null
+            }
+          }
+        ],
+        "requests": {
+          "cv03-review": {
+            "digest": "d72bdc1767e7e820ee0e87d0a71c2281601ea0ca1b73be49b188a3fd97d53124",
+            "revision": 1,
+            "source": {
+              "id": "cv03",
+              "revision": 1,
+              "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+            }
+          },
+          "extract-e62c18ceff0298980b102c348368f58e": {
+            "digest": "fc1e5c9638a0ae87bf70e3459d75306bc895af21ddc382882e70d632ac2edd98",
+            "revision": 2,
+            "source": {
+              "id": "cv03",
+              "revision": 1,
+              "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 2,
+        "sources": [
+          {
+            "id": "cv03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть голоса. Исправляю: голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-89c833c87f3c946f5c3ed474",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть голоса.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv03",
+              "revision": 1,
+              "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+            },
+            "evidence": [
+              {
+                "source_id": "cv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "У меня есть голоса.",
+                "kind": "support",
+                "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "cv03-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-89c833c87f3c946f5c3ed474",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть голоса.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv03",
+                  "revision": 1,
+                  "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 19,
+                    "quote": "У меня есть голоса.",
+                    "kind": "support",
+                    "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-e62c18ceff0298980b102c348368f58e:0",
+            "operation": "CORRECT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "CORRECT",
+              "target_id": "fact-89c833c87f3c946f5c3ed474",
+              "fact": {
+                "id": "fact-754633623ce404ec2dbb5583",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "CORRECTED",
+                "corrected_state": "NEGATED",
+                "text": "Исправляю: голосов нет.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv03",
+                  "revision": 1,
+                  "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 20,
+                    "end_char": 43,
+                    "quote": "Исправляю: голосов нет.",
+                    "kind": "support",
+                    "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": "fact-89c833c87f3c946f5c3ed474",
+                "assessment_reason": null
+              },
+              "reason": "Explicit source correction"
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-e62c18ceff0298980b102c348368f58e:clarification:0",
+            "code": "protected_review",
+            "fact_ids": [
+              "fact-89c833c87f3c946f5c3ed474"
+            ],
+            "message": "Clinician-confirmed fact preserved",
+            "resolved": false,
+            "proposal": {
+              "id": "fact-754633623ce404ec2dbb5583",
+              "concept": "voices",
+              "domain": "psychotic",
+              "subject": "patient",
+              "qualifier": null,
+              "state": "CORRECTED",
+              "corrected_state": "NEGATED",
+              "text": "Исправляю: голосов нет.",
+              "temporal": {
+                "scope": "CURRENT",
+                "text": null
+              },
+              "attributes": {},
+              "speaker": {
+                "id": "patient1",
+                "role": "patient"
+              },
+              "source": {
+                "id": "cv03",
+                "revision": 1,
+                "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+              },
+              "evidence": [
+                {
+                  "source_id": "cv03",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 20,
+                  "end_char": 43,
+                  "quote": "Исправляю: голосов нет.",
+                  "kind": "support",
+                  "segment_sha256": "b5c4d4facf8d40bee4027c71af0ef3b2d53c9555556f2ccd72fc17e46e7fe7f9"
+                }
+              ],
+              "reliability": "REPORTED",
+              "review_status": "PROPOSED",
+              "supersedes_fact_id": "fact-89c833c87f3c946f5c3ed474",
+              "assessment_reason": null
+            }
+          }
+        ],
+        "requests": {
+          "cv03-review": {
+            "digest": "d72bdc1767e7e820ee0e87d0a71c2281601ea0ca1b73be49b188a3fd97d53124",
+            "revision": 1,
+            "source": {
+              "id": "cv03",
+              "revision": 1,
+              "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+            }
+          },
+          "extract-e62c18ceff0298980b102c348368f58e": {
+            "digest": "fc1e5c9638a0ae87bf70e3459d75306bc895af21ddc382882e70d632ac2edd98",
+            "revision": 2,
+            "source": {
+              "id": "cv03",
+              "revision": 1,
+              "sha256": "95fa151f415ae59476ab7799c5938f78b36228566e661b9e3758b2625a146a53"
+            }
+          }
+        }
+      },
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "replayed": true,
+      "repeat_stable": true,
+      "old_facts_preserved": true,
+      "error": null,
+      "check": "protected_correction",
+      "passed": true
+    },
+    {
+      "id": "cv04",
+      "source": {
+        "id": "cv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Сниженного настроения нет."
+          }
+        ]
+      },
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 2,
+        "sources": [
+          {
+            "id": "cv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Сниженного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-cee007a1bf4c150b9f630601",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "Сниженного настроения нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            },
+            "evidence": [
+              {
+                "source_id": "cv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 93,
+                "end_char": 119,
+                "quote": "Сниженного настроения нет.",
+                "kind": "support",
+                "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          },
+          {
+            "id": "fact-20df7138282d09004a189ac1",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше было сниженное настроение, теперь его нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "теперь"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            },
+            "evidence": [
+              {
+                "source_id": "cv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 58,
+                "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                "kind": "support",
+                "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "cv04-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-cee007a1bf4c150b9f630601",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NEGATED",
+                "corrected_state": null,
+                "text": "Сниженного настроения нет.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv04",
+                  "revision": 1,
+                  "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 93,
+                    "end_char": 119,
+                    "quote": "Сниженного настроения нет.",
+                    "kind": "support",
+                    "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-24f2f5ff067f43d47d34142e691c7af2:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-20df7138282d09004a189ac1",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше было сниженное настроение, теперь его нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "теперь"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv04",
+                  "revision": 1,
+                  "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 58,
+                    "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                    "kind": "support",
+                    "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-24f2f5ff067f43d47d34142e691c7af2:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv04",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 59,
+                  "end_char": 92,
+                  "quote": "У меня сниженное настроение есть.",
+                  "kind": "context",
+                  "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-24f2f5ff067f43d47d34142e691c7af2:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 59,
+                "end_char": 92,
+                "quote": "У меня сниженное настроение есть.",
+                "kind": "context",
+                "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "cv04-review": {
+            "digest": "cbc3b2f7557649fd5477fe470e483fa10fbd09b9501c6179b304211bf0088c8c",
+            "revision": 1,
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            }
+          },
+          "extract-24f2f5ff067f43d47d34142e691c7af2": {
+            "digest": "8805db578b4e57d42df71044334ed753eff901795052d931188855cce36088a2",
+            "revision": 2,
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 2,
+        "sources": [
+          {
+            "id": "cv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Сниженного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-cee007a1bf4c150b9f630601",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "Сниженного настроения нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            },
+            "evidence": [
+              {
+                "source_id": "cv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 93,
+                "end_char": 119,
+                "quote": "Сниженного настроения нет.",
+                "kind": "support",
+                "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "CONFIRMED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          },
+          {
+            "id": "fact-20df7138282d09004a189ac1",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше было сниженное настроение, теперь его нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "теперь"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            },
+            "evidence": [
+              {
+                "source_id": "cv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 58,
+                "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                "kind": "support",
+                "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "cv04-review:0",
+            "operation": "SET",
+            "actor_id": "synthetic-reviewer",
+            "actor_role": "clinician",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": true,
+              "allow_remove": true
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-cee007a1bf4c150b9f630601",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NEGATED",
+                "corrected_state": null,
+                "text": "Сниженного настроения нет.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv04",
+                  "revision": 1,
+                  "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 93,
+                    "end_char": 119,
+                    "quote": "Сниженного настроения нет.",
+                    "kind": "support",
+                    "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "CONFIRMED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-24f2f5ff067f43d47d34142e691c7af2:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-20df7138282d09004a189ac1",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше было сниженное настроение, теперь его нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "теперь"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv04",
+                  "revision": 1,
+                  "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 58,
+                    "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                    "kind": "support",
+                    "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-24f2f5ff067f43d47d34142e691c7af2:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 2,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv04",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 59,
+                  "end_char": 92,
+                  "quote": "У меня сниженное настроение есть.",
+                  "kind": "context",
+                  "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-24f2f5ff067f43d47d34142e691c7af2:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 59,
+                "end_char": 92,
+                "quote": "У меня сниженное настроение есть.",
+                "kind": "context",
+                "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "cv04-review": {
+            "digest": "cbc3b2f7557649fd5477fe470e483fa10fbd09b9501c6179b304211bf0088c8c",
+            "revision": 1,
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            }
+          },
+          "extract-24f2f5ff067f43d47d34142e691c7af2": {
+            "digest": "8805db578b4e57d42df71044334ed753eff901795052d931188855cce36088a2",
+            "revision": 2,
+            "source": {
+              "id": "cv04",
+              "revision": 1,
+              "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+            }
+          }
+        }
+      },
+      "active": [
+        {
+          "id": "fact-cee007a1bf4c150b9f630601",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NEGATED",
+          "corrected_state": null,
+          "text": "Сниженного настроения нет.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "cv04",
+            "revision": 1,
+            "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+          },
+          "evidence": [
+            {
+              "source_id": "cv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 93,
+              "end_char": 119,
+              "quote": "Сниженного настроения нет.",
+              "kind": "support",
+              "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "CONFIRMED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        },
+        {
+          "id": "fact-20df7138282d09004a189ac1",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "state": "RESOLVED",
+          "corrected_state": null,
+          "text": "У матери раньше было сниженное настроение, теперь его нет.",
+          "temporal": {
+            "scope": "PAST_TO_CURRENT",
+            "text": "теперь"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "cv04",
+            "revision": 1,
+            "sha256": "42741364645e0071afbd5c79140086daaf4db3f0ece24b69bd422de3f0cef3ba"
+          },
+          "evidence": [
+            {
+              "source_id": "cv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 58,
+              "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+              "kind": "support",
+              "segment_sha256": "85694a8eb13a32559620e3427d599233c90bb195f17538eb58fda14a48ad3342"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Сниженного настроения нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Сниженного настроения нет."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "У матери раньше было сниженное настроение, теперь его нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У матери раньше было сниженное настроение, теперь его нет."
+              }
+            ]
+          }
+        ]
+      },
+      "replayed": true,
+      "repeat_stable": true,
+      "old_facts_preserved": true,
+      "error": null,
+      "check": "protected_conflict",
+      "passed": false
+    },
+    {
+      "id": "cv05",
+      "source": {
+        "id": "cv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были голоса, сейчас их нет. У меня голоса есть?"
+          }
+        ]
+      },
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "cv05",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше были голоса, сейчас их нет. У меня голоса есть?"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-7b3863ab9b80c39c055bf461",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были голоса, сейчас их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "сейчас"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv05",
+              "revision": 1,
+              "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+            },
+            "evidence": [
+              {
+                "source_id": "cv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 43,
+                "quote": "У матери раньше были голоса, сейчас их нет.",
+                "kind": "support",
+                "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-dc265641ee8b4f5941518ee3a4d81e5a:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-7b3863ab9b80c39c055bf461",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше были голоса, сейчас их нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "сейчас"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv05",
+                  "revision": 1,
+                  "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv05",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 43,
+                    "quote": "У матери раньше были голоса, сейчас их нет.",
+                    "kind": "support",
+                    "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-dc265641ee8b4f5941518ee3a4d81e5a:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv05",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 44,
+                  "end_char": 63,
+                  "quote": "У меня голоса есть?",
+                  "kind": "context",
+                  "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-dc265641ee8b4f5941518ee3a4d81e5a:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 44,
+                "end_char": 63,
+                "quote": "У меня голоса есть?",
+                "kind": "context",
+                "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-dc265641ee8b4f5941518ee3a4d81e5a": {
+            "digest": "c27b380de4203595b67382a9f95c1ba4b00225c7c9d8938d4787bdc0e1b0c583",
+            "revision": 1,
+            "source": {
+              "id": "cv05",
+              "revision": 1,
+              "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "cv05",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше были голоса, сейчас их нет. У меня голоса есть?"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-7b3863ab9b80c39c055bf461",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были голоса, сейчас их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "сейчас"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv05",
+              "revision": 1,
+              "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+            },
+            "evidence": [
+              {
+                "source_id": "cv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 43,
+                "quote": "У матери раньше были голоса, сейчас их нет.",
+                "kind": "support",
+                "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-dc265641ee8b4f5941518ee3a4d81e5a:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-7b3863ab9b80c39c055bf461",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше были голоса, сейчас их нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "сейчас"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv05",
+                  "revision": 1,
+                  "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv05",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 43,
+                    "quote": "У матери раньше были голоса, сейчас их нет.",
+                    "kind": "support",
+                    "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-dc265641ee8b4f5941518ee3a4d81e5a:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv05",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 44,
+                  "end_char": 63,
+                  "quote": "У меня голоса есть?",
+                  "kind": "context",
+                  "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-dc265641ee8b4f5941518ee3a4d81e5a:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 44,
+                "end_char": 63,
+                "quote": "У меня голоса есть?",
+                "kind": "context",
+                "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-dc265641ee8b4f5941518ee3a4d81e5a": {
+            "digest": "c27b380de4203595b67382a9f95c1ba4b00225c7c9d8938d4787bdc0e1b0c583",
+            "revision": 1,
+            "source": {
+              "id": "cv05",
+              "revision": 1,
+              "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+            }
+          }
+        }
+      },
+      "active": [
+        {
+          "id": "fact-7b3863ab9b80c39c055bf461",
+          "concept": "voices",
+          "domain": "psychotic",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "state": "RESOLVED",
+          "corrected_state": null,
+          "text": "У матери раньше были голоса, сейчас их нет.",
+          "temporal": {
+            "scope": "PAST_TO_CURRENT",
+            "text": "сейчас"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "cv05",
+            "revision": 1,
+            "sha256": "fbf561332008305b57bfa5d3b711896b7a47c0178b6554d4506c0644b747a119"
+          },
+          "evidence": [
+            {
+              "source_id": "cv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 43,
+              "quote": "У матери раньше были голоса, сейчас их нет.",
+              "kind": "support",
+              "segment_sha256": "19f9b8546c561a746e1758767acfd5e7311e9fc7cc758b6734150bf0d54a8299"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": [
+          {
+            "text": "У матери раньше были голоса, сейчас их нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У матери раньше были голоса, сейчас их нет."
+              }
+            ]
+          }
+        ]
+      },
+      "replayed": true,
+      "repeat_stable": true,
+      "old_facts_preserved": true,
+      "error": null,
+      "check": "nonfactual_question",
+      "passed": true
+    },
+    {
+      "id": "cv06",
+      "source": {
+        "id": "cv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Дополнение."
+          }
+        ]
+      },
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "cv06",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-47faa425bf2fe18386e51a94",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше было сниженное настроение, теперь его нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "теперь"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv06",
+              "revision": 1,
+              "sha256": "c26ab159a707f7dcc334a6572b67091ecb1dd82551f79ded2085ec03b58a1106"
+            },
+            "evidence": [
+              {
+                "source_id": "cv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 58,
+                "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                "kind": "support",
+                "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-3edbed4f98ce9f83bf74305a14a8fe98:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-47faa425bf2fe18386e51a94",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше было сниженное настроение, теперь его нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "теперь"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv06",
+                  "revision": 1,
+                  "sha256": "c26ab159a707f7dcc334a6572b67091ecb1dd82551f79ded2085ec03b58a1106"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv06",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 58,
+                    "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                    "kind": "support",
+                    "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-3edbed4f98ce9f83bf74305a14a8fe98:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv06",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 59,
+                  "end_char": 92,
+                  "quote": "У меня сниженное настроение есть.",
+                  "kind": "context",
+                  "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-3edbed4f98ce9f83bf74305a14a8fe98:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 59,
+                "end_char": 92,
+                "quote": "У меня сниженное настроение есть.",
+                "kind": "context",
+                "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-3edbed4f98ce9f83bf74305a14a8fe98": {
+            "digest": "8afea21800c483de2b01d11446e25f8bec2b2b24c941b61cabd14f57c1de2f06",
+            "revision": 1,
+            "source": {
+              "id": "cv06",
+              "revision": 1,
+              "sha256": "c26ab159a707f7dcc334a6572b67091ecb1dd82551f79ded2085ec03b58a1106"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "cv06",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Что изменилось?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-47faa425bf2fe18386e51a94",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше было сниженное настроение, теперь его нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "теперь"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "cv06",
+              "revision": 1,
+              "sha256": "c26ab159a707f7dcc334a6572b67091ecb1dd82551f79ded2085ec03b58a1106"
+            },
+            "evidence": [
+              {
+                "source_id": "cv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 58,
+                "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                "kind": "support",
+                "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-3edbed4f98ce9f83bf74305a14a8fe98:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-47faa425bf2fe18386e51a94",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше было сниженное настроение, теперь его нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "теперь"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "cv06",
+                  "revision": 1,
+                  "sha256": "c26ab159a707f7dcc334a6572b67091ecb1dd82551f79ded2085ec03b58a1106"
+                },
+                "evidence": [
+                  {
+                    "source_id": "cv06",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 58,
+                    "quote": "У матери раньше было сниженное настроение, теперь его нет.",
+                    "kind": "support",
+                    "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-3edbed4f98ce9f83bf74305a14a8fe98:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "cv06",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 59,
+                  "end_char": 92,
+                  "quote": "У меня сниженное настроение есть.",
+                  "kind": "context",
+                  "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-3edbed4f98ce9f83bf74305a14a8fe98:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "cv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 59,
+                "end_char": 92,
+                "quote": "У меня сниженное настроение есть.",
+                "kind": "context",
+                "segment_sha256": "0b21cf5b57fa04bb72633ad424e2152fd3d0c132adb9db59566b928501f41475"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-3edbed4f98ce9f83bf74305a14a8fe98": {
+            "digest": "8afea21800c483de2b01d11446e25f8bec2b2b24c941b61cabd14f57c1de2f06",
+            "revision": 1,
+            "source": {
+              "id": "cv06",
+              "revision": 1,
+              "sha256": "c26ab159a707f7dcc334a6572b67091ecb1dd82551f79ded2085ec03b58a1106"
+            }
+          }
+        }
+      },
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "replayed": false,
+      "repeat_stable": true,
+      "old_facts_preserved": true,
+      "error": "source_collision",
+      "check": "source_collision",
+      "passed": true
+    }
+  ],
+  "passed": 5,
+  "clinical_TP_FP_FN": null
+}
