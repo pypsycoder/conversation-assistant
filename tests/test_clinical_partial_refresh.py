@@ -1,5 +1,6 @@
 """Persisted refresh preserves provenance, held decisions and durable CAS."""
 import copy,json,sqlite3,tempfile,unittest
+from contextlib import closing
 from backend.nightly_research import read
 from backend.clinical_semantic_pipeline import process_dialogue
 from backend.clinical_record_updates import SQLiteClinicalRecord
@@ -24,9 +25,10 @@ class PartialRefreshTests(unittest.TestCase):
         result=process_dialogue(c["source"],record=before,concepts=c["concepts"])
         with tempfile.TemporaryDirectory() as d:
             store=SQLiteClinicalRecord(d+"/record.sqlite")
-            with sqlite3.connect(store.path) as db:
+            with closing(sqlite3.connect(store.path)) as db:
                 db.execute("UPDATE clinical_record SET revision=?,payload=? WHERE id=1",
                            (before["revision"],canonical(before)))
+                db.commit()
             self.assertEqual(store.apply(result["request"],source=c["source"]),result["record"])
             self.assertEqual(store.apply(result["request"],source=c["source"]),result["record"])
             stale=copy.deepcopy(result["request"]);stale["request_id"]="different-stale-refresh"
