@@ -1,0 +1,1196 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Agent-authored before execution, not blinded or physician reviewed. Fourteen fully labelled persisted-record scenarios plus thirteen separate limited controls. Snapshots must be produced by the actual old d2e91f4 runtime, never by deleting facts manually.",
+  "snapshot_builder_commit": "d2e91f4",
+  "cases": [
+    {
+      "id": "rd01",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "теперь",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rd02",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У отца раньше было повышенное настроение, сейчас его нет. У меня повышенное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "сейчас",
+          "subject": "relative:father",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "elevated_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    },
+    {
+      "id": "rd03",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У сестры голосов нет. У меня голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "relative:sister",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rd04",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У брата в 2018 году были панические атаки. У меня панические атаки есть."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "в 2018 году",
+          "subject": "relative:brother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "panic_attacks",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    },
+    {
+      "id": "rd05",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2018 году было сниженное настроение. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2018 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rd06",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2019 году были голоса. У меня голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2019 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    },
+    {
+      "id": "rd07",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У отца мыслей о самоубийстве нет. У меня мысли о самоубийстве есть."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "relative:father",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "suicidal_thoughts",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rd08",
+      "split": "diagnostic",
+      "source": {
+        "id": "rd08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери есть опасения преследования. У меня опасения преследования есть."
+          }
+        ]
+      },
+      "concepts": [
+        "persecutory_concern"
+      ],
+      "expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "persecutory_concern",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    },
+    {
+      "id": "rv01",
+      "split": "validation",
+      "source": {
+        "id": "rv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У отца раньше было подавленное настроение, последние 3 дня его нет. Сейчас у меня подавленное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 3 дня",
+          "subject": "relative:father",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rv02",
+      "split": "validation",
+      "source": {
+        "id": "rv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери приступов паники никогда не было. У меня приступы паники есть."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "temporal_scope": "LIFETIME",
+          "temporal_text": "никогда",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "panic_attacks",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    },
+    {
+      "id": "rv03",
+      "split": "validation",
+      "source": {
+        "id": "rv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У сестры раньше было повышенное настроение. У меня повышенное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "раньше",
+          "subject": "relative:sister",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "elevated_mood",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rv04",
+      "split": "validation",
+      "source": {
+        "id": "rv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2020 году не было плана самоубийства. У меня план самоубийства есть."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_plan"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2020 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "suicidal_plan",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    },
+    {
+      "id": "rv05",
+      "split": "validation",
+      "source": {
+        "id": "rv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2022 году были опасения преследования. У меня опасения преследования есть."
+          }
+        ]
+      },
+      "concepts": [
+        "persecutory_concern"
+      ],
+      "expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2022 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "persecutory_concern",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": "first"
+    },
+    {
+      "id": "rv06",
+      "split": "validation",
+      "source": {
+        "id": "rv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были голоса, последние три месяца их нет. У меня голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три месяца",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "complaints",
+            "illness_history"
+          ]
+        }
+      ],
+      "confirm": null
+    }
+  ],
+  "controls": [
+    {
+      "id": "cd01",
+      "split": "diagnostic",
+      "check": "unchanged",
+      "source": {
+        "id": "cd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня есть сниженное настроение."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": "first",
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cd02",
+      "split": "diagnostic",
+      "check": "removed_id",
+      "source": {
+        "id": "cd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": null,
+      "manual": {
+        "concept": "low_mood",
+        "quote": "У меня сниженное настроение есть.",
+        "state": "PRESENT",
+        "scope": "CURRENT"
+      },
+      "correction": null
+    },
+    {
+      "id": "cd03",
+      "split": "diagnostic",
+      "check": "corrected",
+      "source": {
+        "id": "cd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Исправляю: сниженного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": null,
+      "manual": {
+        "concept": "low_mood",
+        "quote": "У меня сниженное настроение есть.",
+        "state": "PRESENT",
+        "scope": "CURRENT"
+      },
+      "correction": "Исправляю: сниженного настроения нет."
+    },
+    {
+      "id": "cd04",
+      "split": "diagnostic",
+      "check": "held_proposal",
+      "source": {
+        "id": "cd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": null,
+      "manual": {
+        "concept": "low_mood",
+        "quote": "У меня сниженное настроение есть.",
+        "state": "PRESENT",
+        "scope": "CURRENT"
+      },
+      "correction": null
+    },
+    {
+      "id": "cd05",
+      "split": "diagnostic",
+      "check": "pending_fact",
+      "source": {
+        "id": "cd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": null,
+      "manual": {
+        "concept": "low_mood",
+        "quote": "У меня сниженное настроение есть.",
+        "state": "PRESENT",
+        "scope": "CURRENT"
+      },
+      "correction": null
+    },
+    {
+      "id": "cd06",
+      "split": "diagnostic",
+      "check": "refresh_keeps_proposal",
+      "source": {
+        "id": "cd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Исправляю: голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood",
+        "voices"
+      ],
+      "confirm": null,
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cd07",
+      "split": "diagnostic",
+      "check": "held_correction",
+      "source": {
+        "id": "cd07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Исправляю: сниженного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": null,
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cv01",
+      "split": "validation",
+      "check": "same_value",
+      "source": {
+        "id": "cv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть голоса. У меня голоса есть."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "confirm": "first",
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cv02",
+      "split": "validation",
+      "check": "removed_equivalent",
+      "source": {
+        "id": "cv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть панические атаки. У меня панические атаки есть."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "confirm": "first",
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cv03",
+      "split": "validation",
+      "check": "protected_correction",
+      "source": {
+        "id": "cv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть голоса. Исправляю: голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "confirm": "first",
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cv04",
+      "split": "validation",
+      "check": "protected_conflict",
+      "source": {
+        "id": "cv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Сниженного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": "own_negated",
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cv05",
+      "split": "validation",
+      "check": "nonfactual_question",
+      "source": {
+        "id": "cv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были голоса, сейчас их нет. У меня голоса есть?"
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "confirm": null,
+      "manual": null,
+      "correction": null
+    },
+    {
+      "id": "cv06",
+      "split": "validation",
+      "check": "source_collision",
+      "source": {
+        "id": "cv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "confirm": null,
+      "manual": null,
+      "correction": null,
+      "update_source": {
+        "id": "cv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Что изменилось?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше было сниженное настроение, теперь его нет. У меня сниженное настроение есть. Дополнение."
+          }
+        ]
+      }
+    }
+  ]
+}
