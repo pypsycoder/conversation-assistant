@@ -885,3 +885,6 @@ REMOVE и held/pending предложения не переутверждают�
 25 локальных legacy hash-ошибок не исправлялись, контроль8fd5bb2 не переключён.
 [Отчёт](reports/2026-12-07.md). Следующая гипотеза — полная NEGATED-разметка
 «у меня … нет», без замены её no_positive-контролем.
+
+Публикация: [draft PR #38](https://github.com/pypsycoder/conversation-assistant/pull/38),
+ветка research/partial-record-refresh-2026-12-07, основа PR #37. Без auto-merge.
