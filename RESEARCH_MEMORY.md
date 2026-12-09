@@ -914,3 +914,6 @@ awaiting_physician_review. Следующая гипотеза — нетипи�
 0 генераций/токенов/API-секунд, GigaChat-сеть не проверялась, fresh metrics/
 рубли null. h02/x01 SHA прежние, fq01–fq04 не отправлялись, контроль8fd5bb2
 не переключён. [Отчёт](reports/2026-12-09.md).
+
+Публикация: [draft PR #39](https://github.com/pypsycoder/conversation-assistant/pull/39),
+ветка research/self-negation-2026-12-09, основа PR #38. Без auto-merge.
