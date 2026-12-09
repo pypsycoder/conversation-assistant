@@ -237,7 +237,7 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     match=contextual_time(assertion,concept,match,question["text"] if question else None)
                     matches.append((concept,match))
             if not matches:
-                if hint is None and segment["role"] in {"patient","relative"} and untyped_attacks_statement(assertion):
+                if segment["role"] in {"patient","relative"} and untyped_attacks_statement(assertion):
                     clarifications.append(dict(code=UNTYPED_ATTACKS_CLARIFICATION,concepts=[],
                         evidence=[cite(source,segment["id"],quote,kind="context",start=offset)]))
                     continue
