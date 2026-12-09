@@ -94,4 +94,13 @@ class UntypedAttacksTests(unittest.TestCase):
         r=process_dialogue(src,concepts=[])
         self.assertEqual(r["record"]["facts"],[]);self.assertEqual(r["record"]["assessments"],[])
         self.assertTrue(any(x["message"]==CODE for x in r["record"]["clarifications"]))
+    def test_existing_generic_context_request_is_not_multiplied(self):
+        cases=read("examples/clinical-untyped-attacks-v1/context-audit.json")["cases"]
+        records=read("examples/clinical-untyped-attacks-v1/context-audit-snapshots.json")["records"]
+        for c in cases:
+            with self.subTest(case=c["id"]):
+                before=records[c["id"]]
+                r=process_dialogue(c["source"],record=before,concepts=c["concepts"])
+                self.assertEqual(r["record"],before)
+                self.assertTrue(r["replayed"])
 if __name__=="__main__":unittest.main()
