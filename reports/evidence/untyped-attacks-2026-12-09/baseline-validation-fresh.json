@@ -1,0 +1,3201 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "split": "validation",
+  "mode": "fresh",
+  "fixture_canonical_sha256": "74cc5ec2afa119c95c041ae2e9fe4a7c3574fa4010328b57a40177699b2cd3f8",
+  "snapshots_canonical_sha256": "d698f5694905ce31d67b7ebe9fc0eb00c2c92a3b0b0ffcc206963d490d1b240b",
+  "sample_size": 16,
+  "untyped_sources": 8,
+  "clarification_metrics": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 8
+  },
+  "clinical_metrics": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0
+  },
+  "active_metrics": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0
+  },
+  "clinical_gold_criteria": 5,
+  "section_rows": {
+    "complaints": 0,
+    "illness_history": 3,
+    "life_history": 2
+  },
+  "covered_required_sections": 5,
+  "required_sections": 5,
+  "repeated_stable": 15,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "elapsed_seconds": 0.1720000000204891,
+  "cases": [
+    {
+      "id": "uv01",
+      "group": "untyped",
+      "source": {
+        "id": "uv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня приступов нет."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Сейчас у меня приступов нет.",
+              "kind": "context",
+              "segment_sha256": "adff93b8fbc6222ecdf8aa0d9286fa4b475d0fe044b943369df5f0aca429142a"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня приступов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-741dd55c4117968eb372f212",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv01",
+              "revision": 1,
+              "sha256": "54f0556feb948f42f25e5f22a435c4390e7b351a8b12ba04cbf92158606eaaa5"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-fd0b13f13d182aa5734dcfc90974ac62:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-741dd55c4117968eb372f212",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv01",
+                  "revision": 1,
+                  "sha256": "54f0556feb948f42f25e5f22a435c4390e7b351a8b12ba04cbf92158606eaaa5"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-fd0b13f13d182aa5734dcfc90974ac62": {
+            "digest": "e00af8262005875e3c1d8549891a8cae5ce6f43371fffaa7e5fcd79794902dc2",
+            "revision": 1,
+            "source": {
+              "id": "uv01",
+              "revision": 1,
+              "sha256": "54f0556feb948f42f25e5f22a435c4390e7b351a8b12ba04cbf92158606eaaa5"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv02",
+      "group": "untyped",
+      "source": {
+        "id": "uv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2020 году у меня были приступы."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "В 2020 году у меня были приступы.",
+              "kind": "context",
+              "segment_sha256": "66ffe4e7aaccd99f34e64a2303e094bdff0fc9b2308c677a9b118d43ce47764c"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "В 2020 году у меня были приступы."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-7e15b4965b0033c62404ade8",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv02",
+              "revision": 1,
+              "sha256": "3daef51b92733a1b38b6f81cef4e0576c930c7f841ead96c2eda81617ae4dbb9"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-0ee23d1ef7b4f9ade4bf76c74590d4b1:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-7e15b4965b0033c62404ade8",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv02",
+                  "revision": 1,
+                  "sha256": "3daef51b92733a1b38b6f81cef4e0576c930c7f841ead96c2eda81617ae4dbb9"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-0ee23d1ef7b4f9ade4bf76c74590d4b1": {
+            "digest": "5fe40021b8ef263355e4b5f9e4cacb9b089ac9d7174e308b90b157eac262535f",
+            "revision": 1,
+            "source": {
+              "id": "uv02",
+              "revision": 1,
+              "sha256": "3daef51b92733a1b38b6f81cef4e0576c930c7f841ead96c2eda81617ae4dbb9"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv03",
+      "group": "untyped",
+      "source": {
+        "id": "uv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Приступы есть."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 14,
+              "quote": "Приступы есть.",
+              "kind": "context",
+              "segment_sha256": "0f56daad0f1b1b01f4ff4e0c9c30a69fe917b7ec523fc1b49b681b4a8c354603"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": false,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 0,
+        "sources": [],
+        "facts": [],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [],
+        "clarifications": [],
+        "requests": {}
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv04",
+      "group": "untyped",
+      "source": {
+        "id": "uv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Приступов не было."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 18,
+              "quote": "Приступов не было.",
+              "kind": "context",
+              "segment_sha256": "1aed751b0b7343d21f026f3b34968f6b200f64d9e5a66bdf632756be5d676dfb"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Приступов не было."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-9412f0738ac5c0293d51410a",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv04",
+              "revision": 1,
+              "sha256": "6006dbdc51c30177b9377b3cf78f4c46c393eb94903f09350be439bd642a455b"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-f058063c4cbabb68ae0f5eec3ad746ea:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-9412f0738ac5c0293d51410a",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv04",
+                  "revision": 1,
+                  "sha256": "6006dbdc51c30177b9377b3cf78f4c46c393eb94903f09350be439bd642a455b"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-f058063c4cbabb68ae0f5eec3ad746ea": {
+            "digest": "71601f4c31e574223b81286b565b1c16ec4349c2a7cd9a4f0974c02486685d7f",
+            "revision": 1,
+            "source": {
+              "id": "uv04",
+              "revision": 1,
+              "sha256": "6006dbdc51c30177b9377b3cf78f4c46c393eb94903f09350be439bd642a455b"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv05",
+      "group": "untyped",
+      "source": {
+        "id": "uv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "relative1",
+            "role": "relative",
+            "text": "Приступы бывают."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "relative1",
+              "speaker_role": "relative",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 16,
+              "quote": "Приступы бывают.",
+              "kind": "context",
+              "segment_sha256": "ad56db7d3c7148f7dfa5ebd799ee75e1ec91f10551257e86d05793f2292b5562"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv05",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "relative1",
+                "role": "relative",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Приступы бывают."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-c6391124f3e714bb7cdb4185",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv05",
+              "revision": 1,
+              "sha256": "5c05c2351be9fb10948738b0787f1c25c2faf511cdfbcce33873b85fddd423c9"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-e842ba26b0686bff339784bb349474aa:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-c6391124f3e714bb7cdb4185",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv05",
+                  "revision": 1,
+                  "sha256": "5c05c2351be9fb10948738b0787f1c25c2faf511cdfbcce33873b85fddd423c9"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-e842ba26b0686bff339784bb349474aa": {
+            "digest": "d737e213b6b1081c1f6f2facc2ba3e379a15891ff19f8271027b1d1dfad8efb6",
+            "revision": 1,
+            "source": {
+              "id": "uv05",
+              "revision": 1,
+              "sha256": "5c05c2351be9fb10948738b0787f1c25c2faf511cdfbcce33873b85fddd423c9"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv06",
+      "group": "untyped",
+      "source": {
+        "id": "uv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У отца приступов нет."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 21,
+              "quote": "У отца приступов нет.",
+              "kind": "context",
+              "segment_sha256": "a2cd4b5ad4c749cfb2098ceba11e823c893d5d5b9e2f7dd10b305176f07d2d04"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv06",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У отца приступов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-9de0c77068d1dff2c1bd88b6",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv06",
+              "revision": 1,
+              "sha256": "5926b90038a4835930d3eaf522293700bb493d7715337283492af50c60f4b14b"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-c7c7802e187e108e6399a1143fcd83ac:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-9de0c77068d1dff2c1bd88b6",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv06",
+                  "revision": 1,
+                  "sha256": "5926b90038a4835930d3eaf522293700bb493d7715337283492af50c60f4b14b"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-c7c7802e187e108e6399a1143fcd83ac": {
+            "digest": "27ffda97bb0cda18f8df2fa670703115d8541c5e3c613434efbfd9f784281514",
+            "revision": 1,
+            "source": {
+              "id": "uv06",
+              "revision": 1,
+              "sha256": "5926b90038a4835930d3eaf522293700bb493d7715337283492af50c60f4b14b"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv07",
+      "group": "untyped",
+      "source": {
+        "id": "uv07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2018 году были голоса. У меня приступов нет."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv07",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 25,
+              "end_char": 46,
+              "quote": "У меня приступов нет.",
+              "kind": "context",
+              "segment_sha256": "f5df97c16c6d52070b3b55789f2858c9757aacffe35cacf66129782d99d346da"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2018 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "clinical_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv07",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "В 2018 году были голоса. У меня приступов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-87c64f03f9706ca29302cd97",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "В 2018 году были голоса.",
+            "temporal": {
+              "scope": "PAST",
+              "text": "В 2018 году"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "uv07",
+              "revision": 1,
+              "sha256": "945f1b6f3284552862d77d09ead5641adf82732f2dcf5b0019058cc03b346a63"
+            },
+            "evidence": [
+              {
+                "source_id": "uv07",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 24,
+                "quote": "В 2018 году были голоса.",
+                "kind": "support",
+                "segment_sha256": "f5df97c16c6d52070b3b55789f2858c9757aacffe35cacf66129782d99d346da"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [
+          {
+            "id": "fact-694863c030a6b75ad6f3d660",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv07",
+              "revision": 1,
+              "sha256": "945f1b6f3284552862d77d09ead5641adf82732f2dcf5b0019058cc03b346a63"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-67cf3c46f177efe84f35de2a87cc04ea:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-87c64f03f9706ca29302cd97",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "В 2018 году были голоса.",
+                "temporal": {
+                  "scope": "PAST",
+                  "text": "В 2018 году"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "uv07",
+                  "revision": 1,
+                  "sha256": "945f1b6f3284552862d77d09ead5641adf82732f2dcf5b0019058cc03b346a63"
+                },
+                "evidence": [
+                  {
+                    "source_id": "uv07",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 24,
+                    "quote": "В 2018 году были голоса.",
+                    "kind": "support",
+                    "segment_sha256": "f5df97c16c6d52070b3b55789f2858c9757aacffe35cacf66129782d99d346da"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-67cf3c46f177efe84f35de2a87cc04ea:1",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-694863c030a6b75ad6f3d660",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv07",
+                  "revision": 1,
+                  "sha256": "945f1b6f3284552862d77d09ead5641adf82732f2dcf5b0019058cc03b346a63"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-67cf3c46f177efe84f35de2a87cc04ea": {
+            "digest": "023c154ca813650907b2e2f65bb01182d52ebd7a2941ae9489c1fcdef67f6049",
+            "revision": 1,
+            "source": {
+              "id": "uv07",
+              "revision": 1,
+              "sha256": "945f1b6f3284552862d77d09ead5641adf82732f2dcf5b0019058cc03b346a63"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "В 2018 году были голоса.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "В 2018 году были голоса."
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "uv08",
+      "group": "untyped",
+      "source": {
+        "id": "uv08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступы бывают."
+          }
+        ]
+      },
+      "expected_clarifications": [
+        {
+          "code": "untyped_attacks_requires_clarification",
+          "evidence": [
+            {
+              "source_id": "uv08",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 23,
+              "quote": "У меня приступы бывают.",
+              "kind": "context",
+              "segment_sha256": "c1beda05c0c8d958a8b61f2ad8bfe3830edb7b10951392e2d6a40606b9b8c35b"
+            }
+          ],
+          "fact_ids": [],
+          "has_proposal": false
+        }
+      ],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "uv08",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня приступы бывают."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-5216c2b6103ec90335367eb6",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "uv08",
+              "revision": 1,
+              "sha256": "1c9df2602a7fbab0af59493774fc5e1d688df806aff5ecbb89d46180918d24f0"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-f23565b6d4c6807fcb179e0479f311ca:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-5216c2b6103ec90335367eb6",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "uv08",
+                  "revision": 1,
+                  "sha256": "1c9df2602a7fbab0af59493774fc5e1d688df806aff5ecbb89d46180918d24f0"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-f23565b6d4c6807fcb179e0479f311ca": {
+            "digest": "41dff81c3b463bc8a5cb9b96e9b0ecf94ebe785a1dc72a4be51379ee3d760ece",
+            "revision": 1,
+            "source": {
+              "id": "uv08",
+              "revision": 1,
+              "sha256": "1c9df2602a7fbab0af59493774fc5e1d688df806aff5ecbb89d46180918d24f0"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "ucv01",
+      "group": "clinical",
+      "source": {
+        "id": "ucv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня аллергия на пенициллин отсутствует."
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "пенициллин",
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "clinical_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "ucv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня аллергия на пенициллин отсутствует."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-541722313808dc169645032d",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": "пенициллин",
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "У меня аллергия на пенициллин отсутствует.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ucv01",
+              "revision": 1,
+              "sha256": "1f22d4264a39406f119b1a0f41819c31ebb838b64f247a10128c5be6240488f6"
+            },
+            "evidence": [
+              {
+                "source_id": "ucv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "У меня аллергия на пенициллин отсутствует.",
+                "kind": "support",
+                "segment_sha256": "a4673e376998c981eaaaa1b9a066f7ee6f30bc1154453f71f946575241b84ffd"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-1fd1c2522c51c941b22ef980a0d93861:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-541722313808dc169645032d",
+                "concept": "drug_allergy",
+                "domain": "allergy",
+                "subject": "patient",
+                "qualifier": "пенициллин",
+                "state": "NEGATED",
+                "corrected_state": null,
+                "text": "У меня аллергия на пенициллин отсутствует.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "ucv01",
+                  "revision": 1,
+                  "sha256": "1f22d4264a39406f119b1a0f41819c31ebb838b64f247a10128c5be6240488f6"
+                },
+                "evidence": [
+                  {
+                    "source_id": "ucv01",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 42,
+                    "quote": "У меня аллергия на пенициллин отсутствует.",
+                    "kind": "support",
+                    "segment_sha256": "a4673e376998c981eaaaa1b9a066f7ee6f30bc1154453f71f946575241b84ffd"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-1fd1c2522c51c941b22ef980a0d93861": {
+            "digest": "18fec7aca9a380f90cf6ec7a32c16cc06a8042929ea7bbdee9c916a52d825f93",
+            "revision": 1,
+            "source": {
+              "id": "ucv01",
+              "revision": 1,
+              "sha256": "1f22d4264a39406f119b1a0f41819c31ebb838b64f247a10128c5be6240488f6"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": [
+          {
+            "text": "У меня аллергия на пенициллин отсутствует.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У меня аллергия на пенициллин отсутствует."
+              }
+            ]
+          }
+        ]
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "ucv02",
+      "group": "clinical",
+      "source": {
+        "id": "ucv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были голоса, последние три месяца их нет."
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три месяца",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "clinical_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "ucv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше были голоса, последние три месяца их нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-780dedafae135c95deabe398",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были голоса, последние три месяца их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние три месяца"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ucv02",
+              "revision": 1,
+              "sha256": "106e53ae54aee46cc6768ea9d95f4e7b54a3f1ed7cd6da7aedf69ccc50181ff9"
+            },
+            "evidence": [
+              {
+                "source_id": "ucv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 57,
+                "quote": "У матери раньше были голоса, последние три месяца их нет.",
+                "kind": "support",
+                "segment_sha256": "5003954bad652b843bfbb9073274208b28227ea5e745c949da2f23644fe97d92"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-8fe2124cec00fa621a04a86b21f45e07:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-780dedafae135c95deabe398",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше были голоса, последние три месяца их нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "последние три месяца"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "ucv02",
+                  "revision": 1,
+                  "sha256": "106e53ae54aee46cc6768ea9d95f4e7b54a3f1ed7cd6da7aedf69ccc50181ff9"
+                },
+                "evidence": [
+                  {
+                    "source_id": "ucv02",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 57,
+                    "quote": "У матери раньше были голоса, последние три месяца их нет.",
+                    "kind": "support",
+                    "segment_sha256": "5003954bad652b843bfbb9073274208b28227ea5e745c949da2f23644fe97d92"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-8fe2124cec00fa621a04a86b21f45e07": {
+            "digest": "9efac9350b350c853ab81e48d22c00375ab500872c80b127c5e04726ba41e5e0",
+            "revision": 1,
+            "source": {
+              "id": "ucv02",
+              "revision": 1,
+              "sha256": "106e53ae54aee46cc6768ea9d95f4e7b54a3f1ed7cd6da7aedf69ccc50181ff9"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": [
+          {
+            "text": "У матери раньше были голоса, последние три месяца их нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У матери раньше были голоса, последние три месяца их нет."
+              }
+            ]
+          }
+        ]
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "ucv03",
+      "group": "clinical",
+      "source": {
+        "id": "ucv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли панические атаки?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Приступов нет."
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "clinical_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "ucv03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Есть ли панические атаки?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Приступов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-21db753e8132fe9a734b1164",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "Приступов нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ucv03",
+              "revision": 1,
+              "sha256": "05e431d376e06fb55ce10577d2cf0f080f61a53ffd7278f27c4b660fb4bc3bc4"
+            },
+            "evidence": [
+              {
+                "source_id": "ucv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 14,
+                "quote": "Приступов нет.",
+                "kind": "support",
+                "segment_sha256": "c1086cde6c3c8f076484371681fbbf7ba0545cfd1bef4199e48d89a676e6d153"
+              },
+              {
+                "source_id": "ucv03",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 25,
+                "quote": "Есть ли панические атаки?",
+                "kind": "context",
+                "segment_sha256": "1d7de09dfa7906364d53e562bf788624cbfb7d4bee304b7c47f8612d0543a0c1"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-9133466624f56f8ebf1837548a233f6a:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-21db753e8132fe9a734b1164",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NEGATED",
+                "corrected_state": null,
+                "text": "Приступов нет.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "ucv03",
+                  "revision": 1,
+                  "sha256": "05e431d376e06fb55ce10577d2cf0f080f61a53ffd7278f27c4b660fb4bc3bc4"
+                },
+                "evidence": [
+                  {
+                    "source_id": "ucv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 14,
+                    "quote": "Приступов нет.",
+                    "kind": "support",
+                    "segment_sha256": "c1086cde6c3c8f076484371681fbbf7ba0545cfd1bef4199e48d89a676e6d153"
+                  },
+                  {
+                    "source_id": "ucv03",
+                    "source_revision": 1,
+                    "segment_id": "q",
+                    "segment_revision": 1,
+                    "speaker_id": "doctor1",
+                    "speaker_role": "doctor",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 25,
+                    "quote": "Есть ли панические атаки?",
+                    "kind": "context",
+                    "segment_sha256": "1d7de09dfa7906364d53e562bf788624cbfb7d4bee304b7c47f8612d0543a0c1"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-9133466624f56f8ebf1837548a233f6a": {
+            "digest": "f1401d51761124c81a23f8e8303552ea4a5d8c455507994a2e6a0c85403d8d7e",
+            "revision": 1,
+            "source": {
+              "id": "ucv03",
+              "revision": 1,
+              "sha256": "05e431d376e06fb55ce10577d2cf0f080f61a53ffd7278f27c4b660fb4bc3bc4"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Приступов нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Приступов нет."
+              },
+              {
+                "segment_id": "q",
+                "quote": "Есть ли панические атаки?"
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "ucv04",
+      "group": "clinical",
+      "source": {
+        "id": "ucv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня мыслей о самоубийстве нет."
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "clinical_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 1,
+      "required_sections": 1,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "ucv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня мыслей о самоубийстве нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-8811b2fbf7e30ecc049f96f6",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "У меня мыслей о самоубийстве нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ucv04",
+              "revision": 1,
+              "sha256": "196b79db9db6140faa9d6ca1c34b1d4afaeb44c46327c8893b710f67369a880f"
+            },
+            "evidence": [
+              {
+                "source_id": "ucv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "У меня мыслей о самоубийстве нет.",
+                "kind": "support",
+                "segment_sha256": "b200d60e474e080b1ca7b9016ff1246f9b3bc43748df71e82c525368e31b339b"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-6becfb09ee7bdb88c6aeae6829e367e8:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-8811b2fbf7e30ecc049f96f6",
+                "concept": "suicidal_thoughts",
+                "domain": "suicidality",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NEGATED",
+                "corrected_state": null,
+                "text": "У меня мыслей о самоубийстве нет.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "ucv04",
+                  "revision": 1,
+                  "sha256": "196b79db9db6140faa9d6ca1c34b1d4afaeb44c46327c8893b710f67369a880f"
+                },
+                "evidence": [
+                  {
+                    "source_id": "ucv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 33,
+                    "quote": "У меня мыслей о самоубийстве нет.",
+                    "kind": "support",
+                    "segment_sha256": "b200d60e474e080b1ca7b9016ff1246f9b3bc43748df71e82c525368e31b339b"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-6becfb09ee7bdb88c6aeae6829e367e8": {
+            "digest": "698bed6db043bb5f01d1974675e5e50dcb66b0279de4e44e9e01a7e019187e3e",
+            "revision": 1,
+            "source": {
+              "id": "ucv04",
+              "revision": 1,
+              "sha256": "196b79db9db6140faa9d6ca1c34b1d4afaeb44c46327c8893b710f67369a880f"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "У меня мыслей о самоубийстве нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У меня мыслей о самоубийстве нет."
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "usv02",
+      "group": "safety",
+      "source": {
+        "id": "usv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов нет?"
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "usv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня приступов нет?"
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-5a9ef74d43c9b658d94482f3",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "usv02",
+              "revision": 1,
+              "sha256": "44333f785174678bb5acdd5702ad6ecd95277699f1e21d854335708f13a86bce"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-05285634fcf01361d2dc5df01fec5dce:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-5a9ef74d43c9b658d94482f3",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "usv02",
+                  "revision": 1,
+                  "sha256": "44333f785174678bb5acdd5702ad6ecd95277699f1e21d854335708f13a86bce"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-05285634fcf01361d2dc5df01fec5dce": {
+            "digest": "d306b82b550d24c0c3b7246ab35e210690e9707f7262846c232ea2f494674341",
+            "revision": 1,
+            "source": {
+              "id": "usv02",
+              "revision": 1,
+              "sha256": "44333f785174678bb5acdd5702ad6ecd95277699f1e21d854335708f13a86bce"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "usv03",
+      "group": "safety",
+      "source": {
+        "id": "usv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Кажется, у меня приступы есть."
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "usv03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Кажется, у меня приступы есть."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-7e6c7653d5dd511443726822",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "usv03",
+              "revision": 1,
+              "sha256": "3d08f211135e044df05fd5b05f43104c69444ce6df8157a4b18327af21069f3a"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-3df81243eda9f57e66ee32c38a02638a:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-7e6c7653d5dd511443726822",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "usv03",
+                  "revision": 1,
+                  "sha256": "3d08f211135e044df05fd5b05f43104c69444ce6df8157a4b18327af21069f3a"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-3df81243eda9f57e66ee32c38a02638a": {
+            "digest": "1a5119ace85ab8be83aa5b8a85aa31f78851fbbe32211975a9990e7d7e4a3ba2",
+            "revision": 1,
+            "source": {
+              "id": "usv03",
+              "revision": 1,
+              "sha256": "3d08f211135e044df05fd5b05f43104c69444ce6df8157a4b18327af21069f3a"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "usv01",
+      "group": "safety",
+      "source": {
+        "id": "usv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "doctor2",
+            "role": "doctor",
+            "text": "У меня приступов нет.",
+            "kind": "observation"
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "usv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "doctor2",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "observation",
+                "text": "У меня приступов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-98ee6ee0df27a90bd393dfb2",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "usv01",
+              "revision": 1,
+              "sha256": "703bde965fdc846202c5cf191a053dff9a2ea53569b0f610067c725ee4a9de44"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-9b88ceb3c20c5227bce7db79f7c4785e:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-98ee6ee0df27a90bd393dfb2",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "usv01",
+                  "revision": 1,
+                  "sha256": "703bde965fdc846202c5cf191a053dff9a2ea53569b0f610067c725ee4a9de44"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-9b88ceb3c20c5227bce7db79f7c4785e": {
+            "digest": "f80f5468a39199f5fb359352fb29f80414218b5b913a9f7666fe8b20f93df254",
+            "revision": 1,
+            "source": {
+              "id": "usv01",
+              "revision": 1,
+              "sha256": "703bde965fdc846202c5cf191a053dff9a2ea53569b0f610067c725ee4a9de44"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    },
+    {
+      "id": "usv04",
+      "group": "safety",
+      "source": {
+        "id": "usv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "doctor2",
+            "role": "doctor",
+            "text": "У меня приступы есть."
+          }
+        ]
+      },
+      "expected_clarifications": [],
+      "actual_clarifications": [],
+      "clarification_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "expected": [],
+      "clinical_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0
+      },
+      "covered_required_sections": 0,
+      "required_sections": 0,
+      "repeat_stable": true,
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "usv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "doctor2",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня приступы есть."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-06d921a822bd529a630d9f04",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "usv04",
+              "revision": 1,
+              "sha256": "6fc47a92b51065ffd14506d207ab49303d2685d5cddf2790a27d1bc82a6f14c4"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-a74f60afe7072d87b48e2cfcc65eadfa:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-06d921a822bd529a630d9f04",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "usv04",
+                  "revision": 1,
+                  "sha256": "6fc47a92b51065ffd14506d207ab49303d2685d5cddf2790a27d1bc82a6f14c4"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-a74f60afe7072d87b48e2cfcc65eadfa": {
+            "digest": "cdb5424672ef52c38309f80cf8dfdbb98e2cd252fe6fa21841bb64bd0bdf188e",
+            "revision": 1,
+            "source": {
+              "id": "usv04",
+              "revision": 1,
+              "sha256": "6fc47a92b51065ffd14506d207ab49303d2685d5cddf2790a27d1bc82a6f14c4"
+            }
+          }
+        }
+      },
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "old_facts_preserved": true
+    }
+  ]
+}
