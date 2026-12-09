@@ -43,6 +43,17 @@ def mentions(text):
 def _state(state,scope="UNSPECIFIED",time_text=None,qualifier=None,attributes=None):
     return dict(state=state,scope=scope,time_text=time_text,qualifier=qualifier,attributes=attributes or {})
 
+
+UNTYPED_ATTACKS_CLARIFICATION="untyped_attacks_requires_clarification"
+
+def untyped_attacks_statement(text):
+    """Recognize a bounded wording needing clarification, never a clinical type."""
+    if text.rstrip().endswith("?") or UNCERTAIN.search(text):return False
+    t=text.strip().rstrip(".!").strip()
+    prefix=TIME_PREFIX.match(t)
+    if prefix:t=t[prefix.end():]
+    return bool(re.fullmatch(r"(?:у меня )?(?:(?:есть|бывают|были) приступы|приступы (?:есть|бывают|были)|приступов (?:нет|не было)|не было приступов)",t,re.I))
+
 def match_assertion(text,concept,hint=None):
     """Only whole supported clauses; a mention is never enough to affirm."""
     if text.rstrip().endswith("?"):
@@ -226,6 +237,10 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     match=contextual_time(assertion,concept,match,question["text"] if question else None)
                     matches.append((concept,match))
             if not matches:
+                if hint is None and segment["role"] in {"patient","relative"} and untyped_attacks_statement(assertion):
+                    clarifications.append(dict(code=UNTYPED_ATTACKS_CLARIFICATION,concepts=[],
+                        evidence=[cite(source,segment["id"],quote,kind="context",start=offset)]))
+                    continue
                 relevant=(mentions(quote) or ({hint} if hint else set())) & set(selected)
                 if relevant:
                     evidence=[cite(source,segment["id"],quote,kind="context",start=offset)]
