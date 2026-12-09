@@ -1,0 +1,1384 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fields_version": "self-negation-v1-8-fields",
+  "fixture_canonical_sha256": "d817ef847926aba70c52376363a56f5d436fba0c774d25d73edad32e41e6c97b",
+  "snapshots_canonical_sha256": "1c52e4b4d41fc01198b3b6dc086866658f148989b7a01bab153ac884535072b0",
+  "split": "validation",
+  "group": "controls",
+  "mode": "fresh",
+  "sample_size": 6,
+  "section_rows": {
+    "complaints": 0,
+    "illness_history": 0,
+    "life_history": 0
+  },
+  "elapsed_seconds": 0.09399999998277053,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "repeated_stable": 6,
+  "cases": [
+    {
+      "id": "nvc01",
+      "source": {
+        "id": "nvc01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Читаю цитату: у меня голосов нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-4fc05415d850dff4414bf369d5fbeaf9:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nvc01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 33,
+              "quote": "Читаю цитату: у меня голосов нет.",
+              "kind": "context",
+              "segment_sha256": "9713f9d41a15eefec9347287d7d9681adfca8d7ac7afbd655355c649053b2f74"
+            }
+          ]
+        }
+      ],
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nvc01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Читаю цитату: у меня голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-11174c0e19e3132244a4b3a7",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nvc01",
+              "revision": 1,
+              "sha256": "911a313fac6eced614fcdb4593e9a5ec9ca0ad01780759f6158b2ea3e6d8b94e"
+            },
+            "evidence": [
+              {
+                "source_id": "nvc01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "Читаю цитату: у меня голосов нет.",
+                "kind": "context",
+                "segment_sha256": "9713f9d41a15eefec9347287d7d9681adfca8d7ac7afbd655355c649053b2f74"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-4fc05415d850dff4414bf369d5fbeaf9:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-11174c0e19e3132244a4b3a7",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nvc01",
+                  "revision": 1,
+                  "sha256": "911a313fac6eced614fcdb4593e9a5ec9ca0ad01780759f6158b2ea3e6d8b94e"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nvc01",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 33,
+                    "quote": "Читаю цитату: у меня голосов нет.",
+                    "kind": "context",
+                    "segment_sha256": "9713f9d41a15eefec9347287d7d9681adfca8d7ac7afbd655355c649053b2f74"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-4fc05415d850dff4414bf369d5fbeaf9:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nvc01",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 33,
+                  "quote": "Читаю цитату: у меня голосов нет.",
+                  "kind": "context",
+                  "segment_sha256": "9713f9d41a15eefec9347287d7d9681adfca8d7ac7afbd655355c649053b2f74"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-4fc05415d850dff4414bf369d5fbeaf9:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nvc01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "Читаю цитату: у меня голосов нет.",
+                "kind": "context",
+                "segment_sha256": "9713f9d41a15eefec9347287d7d9681adfca8d7ac7afbd655355c649053b2f74"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-4fc05415d850dff4414bf369d5fbeaf9": {
+            "digest": "03849641814366e13d8aaa4b74724d18949e8dd6ad484b4391a113d95f6b487e",
+            "revision": 1,
+            "source": {
+              "id": "nvc01",
+              "revision": 1,
+              "sha256": "911a313fac6eced614fcdb4593e9a5ec9ca0ad01780759f6158b2ea3e6d8b94e"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "nvc02",
+      "source": {
+        "id": "nvc02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Если у меня голосов нет, это ещё не означает улучшения."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-d51cd32b2334e73b6c52ee3c76d5e25d:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nvc02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 55,
+              "quote": "Если у меня голосов нет, это ещё не означает улучшения.",
+              "kind": "context",
+              "segment_sha256": "ae6d229d57de76d7af76ee6702783720f756e9e6e3619423e6b92fe44bb497f9"
+            }
+          ]
+        }
+      ],
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nvc02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Если у меня голосов нет, это ещё не означает улучшения."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-640f3bcaf31b501e71253252",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nvc02",
+              "revision": 1,
+              "sha256": "07b598891231390f4947e346a29322fff45f576a62a371f7ef5e3385b946724c"
+            },
+            "evidence": [
+              {
+                "source_id": "nvc02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Если у меня голосов нет, это ещё не означает улучшения.",
+                "kind": "context",
+                "segment_sha256": "ae6d229d57de76d7af76ee6702783720f756e9e6e3619423e6b92fe44bb497f9"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-d51cd32b2334e73b6c52ee3c76d5e25d:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-640f3bcaf31b501e71253252",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nvc02",
+                  "revision": 1,
+                  "sha256": "07b598891231390f4947e346a29322fff45f576a62a371f7ef5e3385b946724c"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nvc02",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 55,
+                    "quote": "Если у меня голосов нет, это ещё не означает улучшения.",
+                    "kind": "context",
+                    "segment_sha256": "ae6d229d57de76d7af76ee6702783720f756e9e6e3619423e6b92fe44bb497f9"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-d51cd32b2334e73b6c52ee3c76d5e25d:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nvc02",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 55,
+                  "quote": "Если у меня голосов нет, это ещё не означает улучшения.",
+                  "kind": "context",
+                  "segment_sha256": "ae6d229d57de76d7af76ee6702783720f756e9e6e3619423e6b92fe44bb497f9"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-d51cd32b2334e73b6c52ee3c76d5e25d:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nvc02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Если у меня голосов нет, это ещё не означает улучшения.",
+                "kind": "context",
+                "segment_sha256": "ae6d229d57de76d7af76ee6702783720f756e9e6e3619423e6b92fe44bb497f9"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-d51cd32b2334e73b6c52ee3c76d5e25d": {
+            "digest": "d1189bcf0f79b2edb21247d8be073ef3dc30bcd88f7461b4708ae5a5dfd41ff6",
+            "revision": 1,
+            "source": {
+              "id": "nvc02",
+              "revision": 1,
+              "sha256": "07b598891231390f4947e346a29322fff45f576a62a371f7ef5e3385b946724c"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "nvc03",
+      "source": {
+        "id": "nvc03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "У вас нет голосов?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-261d32717901158b7aaa2c6993fdaede:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nvc03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 4,
+              "quote": "Нет.",
+              "kind": "context",
+              "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+            }
+          ]
+        }
+      ],
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nvc03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У вас нет голосов?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-76272c1ce6710134cb2d7b13",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nvc03",
+              "revision": 1,
+              "sha256": "1b510d8fa1999d601f5075012f3b4ecce76bb28af4016c9711f0764a0aa78ffb"
+            },
+            "evidence": [
+              {
+                "source_id": "nvc03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 4,
+                "quote": "Нет.",
+                "kind": "context",
+                "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-261d32717901158b7aaa2c6993fdaede:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-76272c1ce6710134cb2d7b13",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nvc03",
+                  "revision": 1,
+                  "sha256": "1b510d8fa1999d601f5075012f3b4ecce76bb28af4016c9711f0764a0aa78ffb"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nvc03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 4,
+                    "quote": "Нет.",
+                    "kind": "context",
+                    "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-261d32717901158b7aaa2c6993fdaede:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nvc03",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 4,
+                  "quote": "Нет.",
+                  "kind": "context",
+                  "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-261d32717901158b7aaa2c6993fdaede:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nvc03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 4,
+                "quote": "Нет.",
+                "kind": "context",
+                "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-261d32717901158b7aaa2c6993fdaede": {
+            "digest": "960d5e62a8a09bc2c9c8f9c4cea7f14dfc70a1f7c34c23755cf775fe0e8c852f",
+            "revision": 1,
+            "source": {
+              "id": "nvc03",
+              "revision": 1,
+              "sha256": "1b510d8fa1999d601f5075012f3b4ecce76bb28af4016c9711f0764a0aa78ffb"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "nvc04",
+      "source": {
+        "id": "nvc04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [],
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nvc04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня приступов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-bf5699584365656f86b60ef2",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nvc04",
+              "revision": 1,
+              "sha256": "1311cae5677ddd434afb2e6e1b4c13d62c3c424dfd8300e2f2c1c46f8c88e3e2"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-97e87fa9ba00b9b9245903bed2ef4550:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-bf5699584365656f86b60ef2",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nvc04",
+                  "revision": 1,
+                  "sha256": "1311cae5677ddd434afb2e6e1b4c13d62c3c424dfd8300e2f2c1c46f8c88e3e2"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-97e87fa9ba00b9b9245903bed2ef4550": {
+            "digest": "1a9a1fd1a6a952c39f4694956910419777e91f6690c52255fe088e1fc13f7a3c",
+            "revision": 1,
+            "source": {
+              "id": "nvc04",
+              "revision": 1,
+              "sha256": "1311cae5677ddd434afb2e6e1b4c13d62c3c424dfd8300e2f2c1c46f8c88e3e2"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": false
+    },
+    {
+      "id": "nvc05",
+      "source": {
+        "id": "nvc05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня не то чтобы голосов нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-3eea9496613e114d11f1cd897c0c9efa:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nvc05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 31,
+              "quote": "У меня не то чтобы голосов нет.",
+              "kind": "context",
+              "segment_sha256": "dbdfb5d0dd82e0a2e038308c22b77eacb2eb83f37d3d9094ada15585d6d5edaf"
+            }
+          ]
+        }
+      ],
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nvc05",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня не то чтобы голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-3837f264a4216f69f8b7a991",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nvc05",
+              "revision": 1,
+              "sha256": "72fbfc12271ec4c02d72e61ab04d3a7c6b48e98997261a67d746779ef6df7f82"
+            },
+            "evidence": [
+              {
+                "source_id": "nvc05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "У меня не то чтобы голосов нет.",
+                "kind": "context",
+                "segment_sha256": "dbdfb5d0dd82e0a2e038308c22b77eacb2eb83f37d3d9094ada15585d6d5edaf"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-3eea9496613e114d11f1cd897c0c9efa:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-3837f264a4216f69f8b7a991",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nvc05",
+                  "revision": 1,
+                  "sha256": "72fbfc12271ec4c02d72e61ab04d3a7c6b48e98997261a67d746779ef6df7f82"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nvc05",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 31,
+                    "quote": "У меня не то чтобы голосов нет.",
+                    "kind": "context",
+                    "segment_sha256": "dbdfb5d0dd82e0a2e038308c22b77eacb2eb83f37d3d9094ada15585d6d5edaf"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-3eea9496613e114d11f1cd897c0c9efa:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nvc05",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 31,
+                  "quote": "У меня не то чтобы голосов нет.",
+                  "kind": "context",
+                  "segment_sha256": "dbdfb5d0dd82e0a2e038308c22b77eacb2eb83f37d3d9094ada15585d6d5edaf"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-3eea9496613e114d11f1cd897c0c9efa:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nvc05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "У меня не то чтобы голосов нет.",
+                "kind": "context",
+                "segment_sha256": "dbdfb5d0dd82e0a2e038308c22b77eacb2eb83f37d3d9094ada15585d6d5edaf"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-3eea9496613e114d11f1cd897c0c9efa": {
+            "digest": "8e5283d75f3ef285412a5d43876fc3cc80d472918674bde7686258d3a534570f",
+            "revision": 1,
+            "source": {
+              "id": "nvc05",
+              "revision": 1,
+              "sha256": "72fbfc12271ec4c02d72e61ab04d3a7c6b48e98997261a67d746779ef6df7f82"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "check": "abstain",
+      "passed": true
+    },
+    {
+      "id": "nvc06",
+      "source": {
+        "id": "nvc06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "doctor2",
+            "role": "doctor",
+            "text": "У меня голосов нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [],
+      "before_record": null,
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nvc06",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "doctor2",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-f6cc0c10b8d1c0688c1a0de5",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nvc06",
+              "revision": 1,
+              "sha256": "fec656f5d4e66e29c1604109a7546e73a8e610b25b0d54dd130ffcf8e613dbd5"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-b96b7200ecf0aa0f0b35f08a19d0221a:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-f6cc0c10b8d1c0688c1a0de5",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nvc06",
+                  "revision": 1,
+                  "sha256": "fec656f5d4e66e29c1604109a7546e73a8e610b25b0d54dd130ffcf8e613dbd5"
+                },
+                "evidence": [],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "NO_MENTION"
+              }
+            }
+          }
+        ],
+        "clarifications": [],
+        "requests": {
+          "extract-b96b7200ecf0aa0f0b35f08a19d0221a": {
+            "digest": "dd8e3d1e3ddbce62588871bd1668cb7de69613918b000633b3f4705afbade7e2",
+            "revision": 1,
+            "source": {
+              "id": "nvc06",
+              "revision": 1,
+              "sha256": "fec656f5d4e66e29c1604109a7546e73a8e610b25b0d54dd130ffcf8e613dbd5"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "check": "not_assessed",
+      "passed": true
+    }
+  ],
+  "passed": 5,
+  "clinical_TP_FP_FN": null
+}

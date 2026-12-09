@@ -1,0 +1,1582 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Agent-authored before execution; not blinded or physician reviewed. No real patient data. Whole-clause genitive self-negation; history and active criteria differ explicitly for corrections.",
+  "fields_version": "self-negation-v1-8-fields",
+  "cases": [
+    {
+      "id": "nd01",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd02",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня панических атак нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd03",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня мыслей о самоубийстве нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd04",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня плана самоубийства нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_plan"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicidal_plan",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd05",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня попыток самоубийства нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicide_attempts"
+      ],
+      "expected": [
+        {
+          "concept": "suicide_attempts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicide_attempts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd06",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня опасений преследования нет."
+          }
+        ]
+      },
+      "concepts": [
+        "persecutory_concern"
+      ],
+      "expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd07",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня сниженного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd08",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня повышенного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd09",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd09",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "relative1",
+            "role": "relative",
+            "text": "У меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd10",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd10",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2018 году было сниженное настроение. Сейчас у меня сниженного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2018 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2018 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd11",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd11",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были панические атаки, последние три месяца их нет. У меня панических атак нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три месяца",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние три месяца",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd12",
+      "split": "diagnostic",
+      "source": {
+        "id": "nd12",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть голоса. Исправляю: у меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": []
+        },
+        {
+          "concept": "voices",
+          "state": "CORRECTED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "voices",
+          "state": "CORRECTED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv01",
+      "split": "validation",
+      "source": {
+        "id": "nv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня приступов паники нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv02",
+      "split": "validation",
+      "source": {
+        "id": "nv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня подавленного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv03",
+      "split": "validation",
+      "source": {
+        "id": "nv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня повышенного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "elevated_mood"
+      ],
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv04",
+      "split": "validation",
+      "source": {
+        "id": "nv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня мыслей о самоубийстве нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicidal_thoughts"
+      ],
+      "expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv05",
+      "split": "validation",
+      "source": {
+        "id": "nv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "relative1",
+            "role": "relative",
+            "text": "У меня опасений преследования нет."
+          }
+        ]
+      },
+      "concepts": [
+        "persecutory_concern"
+      ],
+      "expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv06",
+      "split": "validation",
+      "source": {
+        "id": "nv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2020 году были попытки самоубийства. У меня попыток самоубийства нет."
+          }
+        ]
+      },
+      "concepts": [
+        "suicide_attempts"
+      ],
+      "expected": [
+        {
+          "concept": "suicide_attempts",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2020 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "suicide_attempts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicide_attempts",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2020 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "suicide_attempts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv07",
+      "split": "validation",
+      "source": {
+        "id": "nv07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были голоса, последние 5 недель их нет. Сейчас у меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 5 недель",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 5 недель",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nv08",
+      "split": "validation",
+      "source": {
+        "id": "nv08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть подавленное настроение. Уточню: у меня подавленного настроения нет."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": []
+        },
+        {
+          "concept": "low_mood",
+          "state": "CORRECTED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "low_mood",
+          "state": "CORRECTED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "ndc01",
+      "split": "diagnostic",
+      "source": {
+        "id": "ndc01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня голосов нет?"
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "ndc02",
+      "split": "diagnostic",
+      "source": {
+        "id": "ndc02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Кажется, у меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "ndc03",
+      "split": "diagnostic",
+      "source": {
+        "id": "ndc03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню, есть ли голоса."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "unknown"
+    },
+    {
+      "id": "ndc04",
+      "split": "diagnostic",
+      "source": {
+        "id": "ndc04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Расскажу позже."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "not_assessed"
+    },
+    {
+      "id": "ndc05",
+      "split": "diagnostic",
+      "source": {
+        "id": "ndc05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня голосов нет.",
+            "role_confirmed": false
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "ndc06",
+      "split": "diagnostic",
+      "source": {
+        "id": "ndc06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "doctor2",
+            "role": "doctor",
+            "text": "У меня голосов нет.",
+            "kind": "observation"
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "nvc01",
+      "split": "validation",
+      "source": {
+        "id": "nvc01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Читаю цитату: у меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "nvc02",
+      "split": "validation",
+      "source": {
+        "id": "nvc02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Если у меня голосов нет, это ещё не означает улучшения."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "nvc03",
+      "split": "validation",
+      "source": {
+        "id": "nvc03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "У вас нет голосов?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "nvc04",
+      "split": "validation",
+      "source": {
+        "id": "nvc04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "panic_attacks"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "nvc05",
+      "split": "validation",
+      "source": {
+        "id": "nvc05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня не то чтобы голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "abstain"
+    },
+    {
+      "id": "nvc06",
+      "split": "validation",
+      "source": {
+        "id": "nvc06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "doctor2",
+            "role": "doctor",
+            "text": "У меня голосов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices"
+      ],
+      "check": "not_assessed"
+    }
+  ]
+}

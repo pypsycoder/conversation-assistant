@@ -70,6 +70,10 @@ def match_assertion(text,concept,hint=None):
             return _state("UNKNOWN","PAST" if re.search(r"были|было|возникали",t,re.I) else "CURRENT" if re.search(r"\bесть\b",t,re.I) else scope,time_text)
         if re.fullmatch(rf"(?:у меня )?(?:никогда )?не (?:было|были) {gen}|{gen} (?:никогда )?не (?:было|были)|{gen} нет|{nom} отсутствуют",t,re.I):
             return _state("NEGATED","LIFETIME" if "никогда" in t.casefold() else scope if scope!="UNSPECIFIED" else "CURRENT" if re.search(r"\bнет\b|отсутствуют",t,re.I) else "PAST",time_text or (re.search(r"\bникогда\b",t,re.I)[0] if "никогда" in t.casefold() else None))
+        # Complete genitive self-negation only. Keep the existing time parser,
+        # exact named concept and patient/relative source guard.
+        if re.fullmatch(rf"у меня {rule['gen']} нет",t,re.I):
+            return dict(_state("NEGATED",scope if scope!="UNSPECIFIED" else "CURRENT",time_text),_self_report=True)
         # Only the complete named self-report with terminal "есть"; do not
         # broaden short contextual labels or arbitrary word order.
         if re.fullmatch(rf"у меня {rule['nom']} есть",t,re.I):

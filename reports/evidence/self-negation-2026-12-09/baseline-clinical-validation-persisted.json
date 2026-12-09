@@ -1,0 +1,4495 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "fields_version": "self-negation-v1-8-fields",
+  "fixture_canonical_sha256": "d817ef847926aba70c52376363a56f5d436fba0c774d25d73edad32e41e6c97b",
+  "snapshots_canonical_sha256": "1c52e4b4d41fc01198b3b6dc086866658f148989b7a01bab153ac884535072b0",
+  "split": "validation",
+  "group": "clinical",
+  "mode": "persisted",
+  "sample_size": 8,
+  "section_rows": {
+    "complaints": 1,
+    "illness_history": 2,
+    "life_history": 1
+  },
+  "elapsed_seconds": 0.0940000000409782,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "repeated_stable": 8,
+  "cases": [
+    {
+      "id": "nv01",
+      "source": {
+        "id": "nv01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня приступов паники нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-636d2a763e39112e8651301bd0de2f57:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv01",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "Сейчас у меня приступов паники нет.",
+              "kind": "context",
+              "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня приступов паники нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-6db1bbd2f8caecbe471337bf",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv01",
+              "revision": 1,
+              "sha256": "dabef2df7f788a28b38a05c5b42d639be5083ffe9b377a60a23651359110d6a6"
+            },
+            "evidence": [
+              {
+                "source_id": "nv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 35,
+                "quote": "Сейчас у меня приступов паники нет.",
+                "kind": "context",
+                "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-636d2a763e39112e8651301bd0de2f57:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-6db1bbd2f8caecbe471337bf",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv01",
+                  "revision": 1,
+                  "sha256": "dabef2df7f788a28b38a05c5b42d639be5083ffe9b377a60a23651359110d6a6"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv01",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 35,
+                    "quote": "Сейчас у меня приступов паники нет.",
+                    "kind": "context",
+                    "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-636d2a763e39112e8651301bd0de2f57:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv01",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 35,
+                  "quote": "Сейчас у меня приступов паники нет.",
+                  "kind": "context",
+                  "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-636d2a763e39112e8651301bd0de2f57:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 35,
+                "quote": "Сейчас у меня приступов паники нет.",
+                "kind": "context",
+                "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-636d2a763e39112e8651301bd0de2f57": {
+            "digest": "73cb9ab1c827c2699314f26308c59203a30683e4e56d28454fee2199b951444e",
+            "revision": 1,
+            "source": {
+              "id": "nv01",
+              "revision": 1,
+              "sha256": "dabef2df7f788a28b38a05c5b42d639be5083ffe9b377a60a23651359110d6a6"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv01",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня приступов паники нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-6db1bbd2f8caecbe471337bf",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv01",
+              "revision": 1,
+              "sha256": "dabef2df7f788a28b38a05c5b42d639be5083ffe9b377a60a23651359110d6a6"
+            },
+            "evidence": [
+              {
+                "source_id": "nv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 35,
+                "quote": "Сейчас у меня приступов паники нет.",
+                "kind": "context",
+                "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-636d2a763e39112e8651301bd0de2f57:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-6db1bbd2f8caecbe471337bf",
+                "concept": "panic_attacks",
+                "domain": "panic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv01",
+                  "revision": 1,
+                  "sha256": "dabef2df7f788a28b38a05c5b42d639be5083ffe9b377a60a23651359110d6a6"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv01",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 35,
+                    "quote": "Сейчас у меня приступов паники нет.",
+                    "kind": "context",
+                    "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-636d2a763e39112e8651301bd0de2f57:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv01",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 35,
+                  "quote": "Сейчас у меня приступов паники нет.",
+                  "kind": "context",
+                  "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-636d2a763e39112e8651301bd0de2f57:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 35,
+                "quote": "Сейчас у меня приступов паники нет.",
+                "kind": "context",
+                "segment_sha256": "26c3bd396adc4bf870618001f3d2b82ee9d211c24e36709950e93f30b5952482"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-636d2a763e39112e8651301bd0de2f57": {
+            "digest": "73cb9ab1c827c2699314f26308c59203a30683e4e56d28454fee2199b951444e",
+            "revision": 1,
+            "source": {
+              "id": "nv01",
+              "revision": 1,
+              "sha256": "dabef2df7f788a28b38a05c5b42d639be5083ffe9b377a60a23651359110d6a6"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv02",
+      "source": {
+        "id": "nv02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня подавленного настроения нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 42,
+              "quote": "Сейчас у меня подавленного настроения нет.",
+              "kind": "context",
+              "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня подавленного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-41c33889b69e956b313d2af9",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv02",
+              "revision": 1,
+              "sha256": "7c8767dc61ad6f95fa28168c153b47a1707410c810aee156c01ccb5462b473a6"
+            },
+            "evidence": [
+              {
+                "source_id": "nv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Сейчас у меня подавленного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-41c33889b69e956b313d2af9",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv02",
+                  "revision": 1,
+                  "sha256": "7c8767dc61ad6f95fa28168c153b47a1707410c810aee156c01ccb5462b473a6"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv02",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 42,
+                    "quote": "Сейчас у меня подавленного настроения нет.",
+                    "kind": "context",
+                    "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv02",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 42,
+                  "quote": "Сейчас у меня подавленного настроения нет.",
+                  "kind": "context",
+                  "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Сейчас у меня подавленного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-11a84e44436b2ca8aa9e95d8f80cd499": {
+            "digest": "7df8fd00cebe43c04e5979e06958af0c1fd5c9e1d3268ce128268e40b77f09e8",
+            "revision": 1,
+            "source": {
+              "id": "nv02",
+              "revision": 1,
+              "sha256": "7c8767dc61ad6f95fa28168c153b47a1707410c810aee156c01ccb5462b473a6"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv02",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня подавленного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-41c33889b69e956b313d2af9",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv02",
+              "revision": 1,
+              "sha256": "7c8767dc61ad6f95fa28168c153b47a1707410c810aee156c01ccb5462b473a6"
+            },
+            "evidence": [
+              {
+                "source_id": "nv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Сейчас у меня подавленного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-41c33889b69e956b313d2af9",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv02",
+                  "revision": 1,
+                  "sha256": "7c8767dc61ad6f95fa28168c153b47a1707410c810aee156c01ccb5462b473a6"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv02",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 42,
+                    "quote": "Сейчас у меня подавленного настроения нет.",
+                    "kind": "context",
+                    "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv02",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 42,
+                  "quote": "Сейчас у меня подавленного настроения нет.",
+                  "kind": "context",
+                  "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-11a84e44436b2ca8aa9e95d8f80cd499:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Сейчас у меня подавленного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "088162764fcbb8947e6d71b4e634964b87595beeb57ea3289c8a31f8739f3ff6"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-11a84e44436b2ca8aa9e95d8f80cd499": {
+            "digest": "7df8fd00cebe43c04e5979e06958af0c1fd5c9e1d3268ce128268e40b77f09e8",
+            "revision": 1,
+            "source": {
+              "id": "nv02",
+              "revision": 1,
+              "sha256": "7c8767dc61ad6f95fa28168c153b47a1707410c810aee156c01ccb5462b473a6"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv03",
+      "source": {
+        "id": "nv03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня повышенного настроения нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 41,
+              "quote": "Сейчас у меня повышенного настроения нет.",
+              "kind": "context",
+              "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня повышенного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-7f60c8d1c9f4be624d42d97d",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv03",
+              "revision": 1,
+              "sha256": "5c0a973a61f0d9a1c93034efe7e830d2065f6ca9a7554f091649fe733211b65a"
+            },
+            "evidence": [
+              {
+                "source_id": "nv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Сейчас у меня повышенного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-7f60c8d1c9f4be624d42d97d",
+                "concept": "elevated_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv03",
+                  "revision": 1,
+                  "sha256": "5c0a973a61f0d9a1c93034efe7e830d2065f6ca9a7554f091649fe733211b65a"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 41,
+                    "quote": "Сейчас у меня повышенного настроения нет.",
+                    "kind": "context",
+                    "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv03",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Сейчас у меня повышенного настроения нет.",
+                  "kind": "context",
+                  "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Сейчас у меня повышенного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-7b3aa71ecf2e2b166a45461d28fd5804": {
+            "digest": "f7e57ab3daa2b915baeeb1b1f8dcf56237c068bdb47d97767dbbb935ba38700b",
+            "revision": 1,
+            "source": {
+              "id": "nv03",
+              "revision": 1,
+              "sha256": "5c0a973a61f0d9a1c93034efe7e830d2065f6ca9a7554f091649fe733211b65a"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv03",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня повышенного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-7f60c8d1c9f4be624d42d97d",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv03",
+              "revision": 1,
+              "sha256": "5c0a973a61f0d9a1c93034efe7e830d2065f6ca9a7554f091649fe733211b65a"
+            },
+            "evidence": [
+              {
+                "source_id": "nv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Сейчас у меня повышенного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-7f60c8d1c9f4be624d42d97d",
+                "concept": "elevated_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv03",
+                  "revision": 1,
+                  "sha256": "5c0a973a61f0d9a1c93034efe7e830d2065f6ca9a7554f091649fe733211b65a"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv03",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 41,
+                    "quote": "Сейчас у меня повышенного настроения нет.",
+                    "kind": "context",
+                    "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv03",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Сейчас у меня повышенного настроения нет.",
+                  "kind": "context",
+                  "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-7b3aa71ecf2e2b166a45461d28fd5804:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Сейчас у меня повышенного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "180a9d442d0dc8529cc1dd56b991d6c5022c16d1c18b16dc9bfe92f665ca22e3"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-7b3aa71ecf2e2b166a45461d28fd5804": {
+            "digest": "f7e57ab3daa2b915baeeb1b1f8dcf56237c068bdb47d97767dbbb935ba38700b",
+            "revision": 1,
+            "source": {
+              "id": "nv03",
+              "revision": 1,
+              "sha256": "5c0a973a61f0d9a1c93034efe7e830d2065f6ca9a7554f091649fe733211b65a"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "elevated_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv04",
+      "source": {
+        "id": "nv04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня мыслей о самоубийстве нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-5370a1ce6c81b646529d480605b07784:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 40,
+              "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+              "kind": "context",
+              "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня мыслей о самоубийстве нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-042180226fd7da1a0a1c2642",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv04",
+              "revision": 1,
+              "sha256": "7cd53f988694c8d6cc68f7ec3ed2b089938a13917cf28e613a41f6a7bd960081"
+            },
+            "evidence": [
+              {
+                "source_id": "nv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                "kind": "context",
+                "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-5370a1ce6c81b646529d480605b07784:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-042180226fd7da1a0a1c2642",
+                "concept": "suicidal_thoughts",
+                "domain": "suicidality",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv04",
+                  "revision": 1,
+                  "sha256": "7cd53f988694c8d6cc68f7ec3ed2b089938a13917cf28e613a41f6a7bd960081"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 40,
+                    "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                    "kind": "context",
+                    "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-5370a1ce6c81b646529d480605b07784:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv04",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 40,
+                  "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                  "kind": "context",
+                  "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-5370a1ce6c81b646529d480605b07784:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                "kind": "context",
+                "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-5370a1ce6c81b646529d480605b07784": {
+            "digest": "3a5e9d91e555640f97510b763dc46933c6e570dc4eb9a1fd8cdaf83a69cec063",
+            "revision": 1,
+            "source": {
+              "id": "nv04",
+              "revision": 1,
+              "sha256": "7cd53f988694c8d6cc68f7ec3ed2b089938a13917cf28e613a41f6a7bd960081"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv04",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Сейчас у меня мыслей о самоубийстве нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-042180226fd7da1a0a1c2642",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv04",
+              "revision": 1,
+              "sha256": "7cd53f988694c8d6cc68f7ec3ed2b089938a13917cf28e613a41f6a7bd960081"
+            },
+            "evidence": [
+              {
+                "source_id": "nv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                "kind": "context",
+                "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-5370a1ce6c81b646529d480605b07784:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-042180226fd7da1a0a1c2642",
+                "concept": "suicidal_thoughts",
+                "domain": "suicidality",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv04",
+                  "revision": 1,
+                  "sha256": "7cd53f988694c8d6cc68f7ec3ed2b089938a13917cf28e613a41f6a7bd960081"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv04",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 40,
+                    "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                    "kind": "context",
+                    "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-5370a1ce6c81b646529d480605b07784:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv04",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 40,
+                  "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                  "kind": "context",
+                  "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-5370a1ce6c81b646529d480605b07784:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Сейчас у меня мыслей о самоубийстве нет.",
+                "kind": "context",
+                "segment_sha256": "544f50ae327f06bd81f55b346d5e2771666c128df96de2532cc358fce009becc"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-5370a1ce6c81b646529d480605b07784": {
+            "digest": "3a5e9d91e555640f97510b763dc46933c6e570dc4eb9a1fd8cdaf83a69cec063",
+            "revision": 1,
+            "source": {
+              "id": "nv04",
+              "revision": 1,
+              "sha256": "7cd53f988694c8d6cc68f7ec3ed2b089938a13917cf28e613a41f6a7bd960081"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicidal_thoughts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv05",
+      "source": {
+        "id": "nv05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "relative1",
+            "role": "relative",
+            "text": "У меня опасений преследования нет."
+          }
+        ]
+      },
+      "facts": [],
+      "active": [],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-faf988692b710fe0c245c11dc8cb0954:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv05",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "relative1",
+              "speaker_role": "relative",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 34,
+              "quote": "У меня опасений преследования нет.",
+              "kind": "context",
+              "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv05",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "relative1",
+                "role": "relative",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня опасений преследования нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-449fc12c4d619933a6c0e8aa",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv05",
+              "revision": 1,
+              "sha256": "9bf1bbd4c635113e75643fe5508a6c3fdc94c73c8e77ecb4731b338a145355e5"
+            },
+            "evidence": [
+              {
+                "source_id": "nv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "relative1",
+                "speaker_role": "relative",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 34,
+                "quote": "У меня опасений преследования нет.",
+                "kind": "context",
+                "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-faf988692b710fe0c245c11dc8cb0954:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-449fc12c4d619933a6c0e8aa",
+                "concept": "persecutory_concern",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv05",
+                  "revision": 1,
+                  "sha256": "9bf1bbd4c635113e75643fe5508a6c3fdc94c73c8e77ecb4731b338a145355e5"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv05",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "relative1",
+                    "speaker_role": "relative",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 34,
+                    "quote": "У меня опасений преследования нет.",
+                    "kind": "context",
+                    "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-faf988692b710fe0c245c11dc8cb0954:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv05",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "relative1",
+                  "speaker_role": "relative",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 34,
+                  "quote": "У меня опасений преследования нет.",
+                  "kind": "context",
+                  "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-faf988692b710fe0c245c11dc8cb0954:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "relative1",
+                "speaker_role": "relative",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 34,
+                "quote": "У меня опасений преследования нет.",
+                "kind": "context",
+                "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-faf988692b710fe0c245c11dc8cb0954": {
+            "digest": "6177bbea9e584a110adf69ec82d81a67211e0099fce0e4a142cc754955776261",
+            "revision": 1,
+            "source": {
+              "id": "nv05",
+              "revision": 1,
+              "sha256": "9bf1bbd4c635113e75643fe5508a6c3fdc94c73c8e77ecb4731b338a145355e5"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv05",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "relative1",
+                "role": "relative",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня опасений преследования нет."
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "assessments": [
+          {
+            "id": "fact-449fc12c4d619933a6c0e8aa",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "nv05",
+              "revision": 1,
+              "sha256": "9bf1bbd4c635113e75643fe5508a6c3fdc94c73c8e77ecb4731b338a145355e5"
+            },
+            "evidence": [
+              {
+                "source_id": "nv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "relative1",
+                "speaker_role": "relative",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 34,
+                "quote": "У меня опасений преследования нет.",
+                "kind": "context",
+                "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        ],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-faf988692b710fe0c245c11dc8cb0954:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "COVERAGE_ONLY",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-449fc12c4d619933a6c0e8aa",
+                "concept": "persecutory_concern",
+                "domain": "psychotic",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "NOT_ASSESSED",
+                "corrected_state": null,
+                "text": "Достоверные сведения по теме не установлены.",
+                "temporal": {
+                  "scope": "UNSPECIFIED",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": null,
+                "source": {
+                  "id": "nv05",
+                  "revision": 1,
+                  "sha256": "9bf1bbd4c635113e75643fe5508a6c3fdc94c73c8e77ecb4731b338a145355e5"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv05",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "relative1",
+                    "speaker_role": "relative",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 34,
+                    "quote": "У меня опасений преследования нет.",
+                    "kind": "context",
+                    "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+                  }
+                ],
+                "reliability": "UNASSESSED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": "UNRESOLVED_MENTION"
+              }
+            }
+          },
+          {
+            "id": "extract-faf988692b710fe0c245c11dc8cb0954:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv05",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "relative1",
+                  "speaker_role": "relative",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 34,
+                  "quote": "У меня опасений преследования нет.",
+                  "kind": "context",
+                  "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-faf988692b710fe0c245c11dc8cb0954:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "relative1",
+                "speaker_role": "relative",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 34,
+                "quote": "У меня опасений преследования нет.",
+                "kind": "context",
+                "segment_sha256": "175d546949dfa06d1e32008a78d6ced2ed9b05dd228a975c9b828a14a994f6a2"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-faf988692b710fe0c245c11dc8cb0954": {
+            "digest": "6177bbea9e584a110adf69ec82d81a67211e0099fce0e4a142cc754955776261",
+            "revision": 1,
+            "source": {
+              "id": "nv05",
+              "revision": 1,
+              "sha256": "9bf1bbd4c635113e75643fe5508a6c3fdc94c73c8e77ecb4731b338a145355e5"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "persecutory_concern",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "speaker:relative1",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv06",
+      "source": {
+        "id": "nv06",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "В 2020 году были попытки самоубийства. У меня попыток самоубийства нет."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-e8a7acfbe239cce3b266ab60",
+          "concept": "suicide_attempts",
+          "domain": "suicidality",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "В 2020 году были попытки самоубийства.",
+          "temporal": {
+            "scope": "PAST",
+            "text": "В 2020 году"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "nv06",
+            "revision": 1,
+            "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+          },
+          "evidence": [
+            {
+              "source_id": "nv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 38,
+              "quote": "В 2020 году были попытки самоубийства.",
+              "kind": "support",
+              "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-e8a7acfbe239cce3b266ab60",
+          "concept": "suicide_attempts",
+          "domain": "suicidality",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "В 2020 году были попытки самоубийства.",
+          "temporal": {
+            "scope": "PAST",
+            "text": "В 2020 году"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "nv06",
+            "revision": 1,
+            "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+          },
+          "evidence": [
+            {
+              "source_id": "nv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 38,
+              "quote": "В 2020 году были попытки самоубийства.",
+              "kind": "support",
+              "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "В 2020 году были попытки самоубийства.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "В 2020 году были попытки самоубийства."
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-2800d4b917606efd43ced624968419c2:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv06",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 39,
+              "end_char": 71,
+              "quote": "У меня попыток самоубийства нет.",
+              "kind": "context",
+              "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv06",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "В 2020 году были попытки самоубийства. У меня попыток самоубийства нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-e8a7acfbe239cce3b266ab60",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "В 2020 году были попытки самоубийства.",
+            "temporal": {
+              "scope": "PAST",
+              "text": "В 2020 году"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "nv06",
+              "revision": 1,
+              "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+            },
+            "evidence": [
+              {
+                "source_id": "nv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "В 2020 году были попытки самоубийства.",
+                "kind": "support",
+                "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-2800d4b917606efd43ced624968419c2:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-e8a7acfbe239cce3b266ab60",
+                "concept": "suicide_attempts",
+                "domain": "suicidality",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "В 2020 году были попытки самоубийства.",
+                "temporal": {
+                  "scope": "PAST",
+                  "text": "В 2020 году"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "nv06",
+                  "revision": 1,
+                  "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv06",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 38,
+                    "quote": "В 2020 году были попытки самоубийства.",
+                    "kind": "support",
+                    "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-2800d4b917606efd43ced624968419c2:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv06",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 39,
+                  "end_char": 71,
+                  "quote": "У меня попыток самоубийства нет.",
+                  "kind": "context",
+                  "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-2800d4b917606efd43ced624968419c2:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 39,
+                "end_char": 71,
+                "quote": "У меня попыток самоубийства нет.",
+                "kind": "context",
+                "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-2800d4b917606efd43ced624968419c2": {
+            "digest": "15be735f06857345c3d45a198c57965491b3b104a3c469cd896b679896ddd40c",
+            "revision": 1,
+            "source": {
+              "id": "nv06",
+              "revision": 1,
+              "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv06",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "В 2020 году были попытки самоубийства. У меня попыток самоубийства нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-e8a7acfbe239cce3b266ab60",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "В 2020 году были попытки самоубийства.",
+            "temporal": {
+              "scope": "PAST",
+              "text": "В 2020 году"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "nv06",
+              "revision": 1,
+              "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+            },
+            "evidence": [
+              {
+                "source_id": "nv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "В 2020 году были попытки самоубийства.",
+                "kind": "support",
+                "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-2800d4b917606efd43ced624968419c2:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-e8a7acfbe239cce3b266ab60",
+                "concept": "suicide_attempts",
+                "domain": "suicidality",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "В 2020 году были попытки самоубийства.",
+                "temporal": {
+                  "scope": "PAST",
+                  "text": "В 2020 году"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "nv06",
+                  "revision": 1,
+                  "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv06",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 38,
+                    "quote": "В 2020 году были попытки самоубийства.",
+                    "kind": "support",
+                    "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-2800d4b917606efd43ced624968419c2:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv06",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 39,
+                  "end_char": 71,
+                  "quote": "У меня попыток самоубийства нет.",
+                  "kind": "context",
+                  "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-2800d4b917606efd43ced624968419c2:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv06",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 39,
+                "end_char": 71,
+                "quote": "У меня попыток самоубийства нет.",
+                "kind": "context",
+                "segment_sha256": "907a192c0f868c541540138a61b809d759eac577f6d3ca7473cbf0c543065705"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-2800d4b917606efd43ced624968419c2": {
+            "digest": "15be735f06857345c3d45a198c57965491b3b104a3c469cd896b679896ddd40c",
+            "revision": 1,
+            "source": {
+              "id": "nv06",
+              "revision": 1,
+              "sha256": "bc8986a5096028401484c8b97830504b906555f580f04216c01a701910d16176"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "suicide_attempts",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2020 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "suicide_attempts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "suicide_attempts",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "PAST",
+          "temporal_text": "В 2020 году",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        },
+        {
+          "concept": "suicide_attempts",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 1,
+      "required_sections": 2,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv07",
+      "source": {
+        "id": "nv07",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У матери раньше были голоса, последние 5 недель их нет. Сейчас у меня голосов нет."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-47181407ff5075e1f0e66e49",
+          "concept": "voices",
+          "domain": "psychotic",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "state": "RESOLVED",
+          "corrected_state": null,
+          "text": "У матери раньше были голоса, последние 5 недель их нет.",
+          "temporal": {
+            "scope": "PAST_TO_CURRENT",
+            "text": "последние 5 недель"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "nv07",
+            "revision": 1,
+            "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+          },
+          "evidence": [
+            {
+              "source_id": "nv07",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 55,
+              "quote": "У матери раньше были голоса, последние 5 недель их нет.",
+              "kind": "support",
+              "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-47181407ff5075e1f0e66e49",
+          "concept": "voices",
+          "domain": "psychotic",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "state": "RESOLVED",
+          "corrected_state": null,
+          "text": "У матери раньше были голоса, последние 5 недель их нет.",
+          "temporal": {
+            "scope": "PAST_TO_CURRENT",
+            "text": "последние 5 недель"
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "nv07",
+            "revision": 1,
+            "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+          },
+          "evidence": [
+            {
+              "source_id": "nv07",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 55,
+              "quote": "У матери раньше были голоса, последние 5 недель их нет.",
+              "kind": "support",
+              "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": [
+          {
+            "text": "У матери раньше были голоса, последние 5 недель их нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У матери раньше были голоса, последние 5 недель их нет."
+              }
+            ]
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv07",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 56,
+              "end_char": 82,
+              "quote": "Сейчас у меня голосов нет.",
+              "kind": "context",
+              "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv07",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше были голоса, последние 5 недель их нет. Сейчас у меня голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-47181407ff5075e1f0e66e49",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были голоса, последние 5 недель их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние 5 недель"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "nv07",
+              "revision": 1,
+              "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+            },
+            "evidence": [
+              {
+                "source_id": "nv07",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "У матери раньше были голоса, последние 5 недель их нет.",
+                "kind": "support",
+                "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-47181407ff5075e1f0e66e49",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше были голоса, последние 5 недель их нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "последние 5 недель"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "nv07",
+                  "revision": 1,
+                  "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv07",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 55,
+                    "quote": "У матери раньше были голоса, последние 5 недель их нет.",
+                    "kind": "support",
+                    "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv07",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 56,
+                  "end_char": 82,
+                  "quote": "Сейчас у меня голосов нет.",
+                  "kind": "context",
+                  "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv07",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 56,
+                "end_char": 82,
+                "quote": "Сейчас у меня голосов нет.",
+                "kind": "context",
+                "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae": {
+            "digest": "2fee7ba344cd26bdadd035022e77b597eb1104382ffd56949005da1c4a0cfb7c",
+            "revision": 1,
+            "source": {
+              "id": "nv07",
+              "revision": 1,
+              "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv07",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У матери раньше были голоса, последние 5 недель их нет. Сейчас у меня голосов нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-47181407ff5075e1f0e66e49",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были голоса, последние 5 недель их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние 5 недель"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "nv07",
+              "revision": 1,
+              "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+            },
+            "evidence": [
+              {
+                "source_id": "nv07",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "У матери раньше были голоса, последние 5 недель их нет.",
+                "kind": "support",
+                "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:0",
+            "operation": "APPEND_EVENT",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "APPEND_EVENT",
+              "fact": {
+                "id": "fact-47181407ff5075e1f0e66e49",
+                "concept": "voices",
+                "domain": "psychotic",
+                "subject": "relative:mother",
+                "qualifier": null,
+                "state": "RESOLVED",
+                "corrected_state": null,
+                "text": "У матери раньше были голоса, последние 5 недель их нет.",
+                "temporal": {
+                  "scope": "PAST_TO_CURRENT",
+                  "text": "последние 5 недель"
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "nv07",
+                  "revision": 1,
+                  "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv07",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 55,
+                    "quote": "У матери раньше были голоса, последние 5 недель их нет.",
+                    "kind": "support",
+                    "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv07",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 56,
+                  "end_char": 82,
+                  "quote": "Сейчас у меня голосов нет.",
+                  "kind": "context",
+                  "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv07",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 56,
+                "end_char": 82,
+                "quote": "Сейчас у меня голосов нет.",
+                "kind": "context",
+                "segment_sha256": "4b91e2d0599f4d6040ad37f14db74ac13a02d3cca9ab17f18a536ca76473c339"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-4ac6cf0c9acd6b72bc5f1ee855f6f0ae": {
+            "digest": "2fee7ba344cd26bdadd035022e77b597eb1104382ffd56949005da1c4a0cfb7c",
+            "revision": 1,
+            "source": {
+              "id": "nv07",
+              "revision": 1,
+              "sha256": "3eacf1c12bb321b9939809829ec7479182e700f219f2371ff6ee9300123829aa"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 5 недель",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "voices",
+          "state": "RESOLVED",
+          "effective_state": "RESOLVED",
+          "temporal_scope": "PAST_TO_CURRENT",
+          "temporal_text": "последние 5 недель",
+          "subject": "relative:mother",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        },
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": "Сейчас",
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 1
+      },
+      "covered_required_sections": 1,
+      "required_sections": 2,
+      "complaint_rows": 0
+    },
+    {
+      "id": "nv08",
+      "source": {
+        "id": "nv08",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня есть подавленное настроение. Уточню: у меня подавленного настроения нет."
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "fact-3d712872d2641ffb11469ac5",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "У меня есть подавленное настроение.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "nv08",
+            "revision": 1,
+            "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+          },
+          "evidence": [
+            {
+              "source_id": "nv08",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "У меня есть подавленное настроение.",
+              "kind": "support",
+              "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "active": [
+        {
+          "id": "fact-3d712872d2641ffb11469ac5",
+          "concept": "low_mood",
+          "domain": "affective",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "У меня есть подавленное настроение.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "nv08",
+            "revision": 1,
+            "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+          },
+          "evidence": [
+            {
+              "source_id": "nv08",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 35,
+              "quote": "У меня есть подавленное настроение.",
+              "kind": "support",
+              "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      ],
+      "sections": {
+        "complaints": [
+          {
+            "text": "У меня есть подавленное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У меня есть подавленное настроение."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "У меня есть подавленное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У меня есть подавленное настроение."
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "clarifications": [
+        {
+          "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:clarification:0",
+          "code": "requested",
+          "fact_ids": [],
+          "message": "ambiguous_or_unsupported_statement",
+          "resolved": false,
+          "evidence": [
+            {
+              "source_id": "nv08",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 36,
+              "end_char": 79,
+              "quote": "Уточню: у меня подавленного настроения нет.",
+              "kind": "context",
+              "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+            }
+          ]
+        }
+      ],
+      "before_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv08",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть подавленное настроение. Уточню: у меня подавленного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-3d712872d2641ffb11469ac5",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть подавленное настроение.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "nv08",
+              "revision": 1,
+              "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+            },
+            "evidence": [
+              {
+                "source_id": "nv08",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 35,
+                "quote": "У меня есть подавленное настроение.",
+                "kind": "support",
+                "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-3d712872d2641ffb11469ac5",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть подавленное настроение.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "nv08",
+                  "revision": 1,
+                  "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv08",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 35,
+                    "quote": "У меня есть подавленное настроение.",
+                    "kind": "support",
+                    "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv08",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 36,
+                  "end_char": 79,
+                  "quote": "Уточню: у меня подавленного настроения нет.",
+                  "kind": "context",
+                  "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv08",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 36,
+                "end_char": 79,
+                "quote": "Уточню: у меня подавленного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-da00ca90bfe9c16911a24a27e9021d8b": {
+            "digest": "e3233416544a47b4aec4b3215bb85dff956a5833932b34d9b24d7005cf6c17b5",
+            "revision": 1,
+            "source": {
+              "id": "nv08",
+              "revision": 1,
+              "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+            }
+          }
+        }
+      },
+      "after_record": {
+        "version": "clinical-record-v1",
+        "revision": 1,
+        "sources": [
+          {
+            "id": "nv08",
+            "revision": 1,
+            "synthetic": true,
+            "segments": [
+              {
+                "id": "q",
+                "revision": 1,
+                "speaker_id": "doctor1",
+                "role": "doctor",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "Как вы себя чувствуете?"
+              },
+              {
+                "id": "a",
+                "revision": 1,
+                "speaker_id": "patient1",
+                "role": "patient",
+                "role_confirmed": true,
+                "kind": "utterance",
+                "text": "У меня есть подавленное настроение. Уточню: у меня подавленного настроения нет."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "fact-3d712872d2641ffb11469ac5",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть подавленное настроение.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "nv08",
+              "revision": 1,
+              "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+            },
+            "evidence": [
+              {
+                "source_id": "nv08",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 35,
+                "quote": "У меня есть подавленное настроение.",
+                "kind": "support",
+                "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        ],
+        "assessments": [],
+        "pending_fact_ids": [],
+        "removed_fact_ids": [],
+        "events": [
+          {
+            "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:0",
+            "operation": "SET",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "APPLIED",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "SET",
+              "fact": {
+                "id": "fact-3d712872d2641ffb11469ac5",
+                "concept": "low_mood",
+                "domain": "affective",
+                "subject": "patient",
+                "qualifier": null,
+                "state": "PRESENT",
+                "corrected_state": null,
+                "text": "У меня есть подавленное настроение.",
+                "temporal": {
+                  "scope": "CURRENT",
+                  "text": null
+                },
+                "attributes": {},
+                "speaker": {
+                  "id": "patient1",
+                  "role": "patient"
+                },
+                "source": {
+                  "id": "nv08",
+                  "revision": 1,
+                  "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+                },
+                "evidence": [
+                  {
+                    "source_id": "nv08",
+                    "source_revision": 1,
+                    "segment_id": "a",
+                    "segment_revision": 1,
+                    "speaker_id": "patient1",
+                    "speaker_role": "patient",
+                    "role_confirmed": true,
+                    "start_char": 0,
+                    "end_char": 35,
+                    "quote": "У меня есть подавленное настроение.",
+                    "kind": "support",
+                    "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+                  }
+                ],
+                "reliability": "REPORTED",
+                "review_status": "PROPOSED",
+                "supersedes_fact_id": null,
+                "assessment_reason": null
+              }
+            }
+          },
+          {
+            "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:1",
+            "operation": "REQUEST_CLARIFICATION",
+            "actor_id": "automatic-extractor",
+            "actor_role": "automatic",
+            "record_revision": 1,
+            "outcome": "CLARIFICATION",
+            "permissions": {
+              "allow_reviewed_changes": false,
+              "allow_remove": false
+            },
+            "request": {
+              "operation": "REQUEST_CLARIFICATION",
+              "reason": "ambiguous_or_unsupported_statement",
+              "evidence": [
+                {
+                  "source_id": "nv08",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 36,
+                  "end_char": 79,
+                  "quote": "Уточню: у меня подавленного настроения нет.",
+                  "kind": "context",
+                  "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+                }
+              ]
+            }
+          }
+        ],
+        "clarifications": [
+          {
+            "id": "extract-da00ca90bfe9c16911a24a27e9021d8b:clarification:0",
+            "code": "requested",
+            "fact_ids": [],
+            "message": "ambiguous_or_unsupported_statement",
+            "resolved": false,
+            "evidence": [
+              {
+                "source_id": "nv08",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 36,
+                "end_char": 79,
+                "quote": "Уточню: у меня подавленного настроения нет.",
+                "kind": "context",
+                "segment_sha256": "b51c30f3e7c08030c8c7c843cd44397a4c440b37fbb725262c3e6baf676205d3"
+              }
+            ]
+          }
+        ],
+        "requests": {
+          "extract-da00ca90bfe9c16911a24a27e9021d8b": {
+            "digest": "e3233416544a47b4aec4b3215bb85dff956a5833932b34d9b24d7005cf6c17b5",
+            "revision": 1,
+            "source": {
+              "id": "nv08",
+              "revision": 1,
+              "sha256": "045c1ffe7c5f2bc170b5ff718eec82bb9d3c44586876e9d7c1eb384ade60d198"
+            }
+          }
+        }
+      },
+      "old_facts_preserved": true,
+      "repeat_stable": true,
+      "provenance_valid": true,
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "PRESENT",
+          "effective_state": "PRESENT",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": []
+        },
+        {
+          "concept": "low_mood",
+          "state": "CORRECTED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "active_expected": [
+        {
+          "concept": "low_mood",
+          "state": "CORRECTED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "raw_metrics": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 1
+      },
+      "active_metrics": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 1
+      },
+      "covered_required_sections": 0,
+      "required_sections": 1,
+      "complaint_rows": 1
+    }
+  ],
+  "gold_criteria": 11,
+  "active_gold_criteria": 10,
+  "raw_metrics": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 8
+  },
+  "active_metrics": {
+    "TP": 2,
+    "FP": 1,
+    "FN": 8
+  },
+  "covered_required_sections": 2,
+  "required_sections": 10
+}

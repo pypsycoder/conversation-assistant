@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "errors": [
+    {
+      "variant": "baseline",
+      "id": "nvc04",
+      "source": {
+        "id": "nvc04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов нет."
+          }
+        ]
+      },
+      "check": "abstain",
+      "facts": [],
+      "clarifications": [],
+      "explanation": "Generic attacks are not mapped to panic, correctly; explicit untyped clarification is missing. Both baseline and candidate fail this frozen control. No tuning on this validation case."
+    },
+    {
+      "variant": "candidate",
+      "id": "nvc04",
+      "source": {
+        "id": "nvc04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как вы себя чувствуете?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов нет."
+          }
+        ]
+      },
+      "check": "abstain",
+      "facts": [],
+      "clarifications": [],
+      "explanation": "Generic attacks are not mapped to panic, correctly; explicit untyped clarification is missing. Both baseline and candidate fail this frozen control. No tuning on this validation case."
+    }
+  ]
+}
