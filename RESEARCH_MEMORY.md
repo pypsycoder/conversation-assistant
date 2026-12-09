@@ -948,3 +948,6 @@ code по одной цитате и нормализация представл
 рубли null; h02/x01 SHA прежние, fq01–fq04 не отправлялись, контроль8fd5bb2
 не переключён.25 старых локальных hash-ошибок не исправлялись.
 [Отчёт](reports/2026-12-09.md), доказательстваevidence/untyped-attacks-2026-12-09.
+
+Публикация вечернего цикла: [draft PR #40](https://github.com/pypsycoder/conversation-assistant/pull/40),
+ветка research/untyped-attacks-2026-12-09, основа PR #39. Без auto-merge.
