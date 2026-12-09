@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Second hypothesis fresh validation, frozen after diagnostic ua01/ua02 and before removing the hint guard. Not blinded or physician reviewed; no changes to original 32-source gold.",
+  "clarification_code": "untyped_attacks_requires_clarification",
+  "cases": [
+    {
+      "id": "ucx01",
+      "split": "validation",
+      "group": "untyped",
+      "source": {
+        "id": "ucx01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли сниженное настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сниженного настроения нет. У меня приступы бывают."
+          }
+        ]
+      },
+      "concepts": [
+        "low_mood",
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "low_mood",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": null,
+          "attributes": {},
+          "sections": [
+            "illness_history"
+          ]
+        }
+      ],
+      "clarification_quotes": [
+        "У меня приступы бывают."
+      ],
+      "confirm_first": false
+    },
+    {
+      "id": "ucx02",
+      "split": "validation",
+      "group": "untyped",
+      "source": {
+        "id": "ucx02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Была ли аллергия на пенициллин?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Аллергии на пенициллин нет. У меня приступов не было."
+          }
+        ]
+      },
+      "concepts": [
+        "drug_allergy",
+        "panic_attacks"
+      ],
+      "expected": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "effective_state": "NEGATED",
+          "temporal_scope": "CURRENT",
+          "temporal_text": null,
+          "subject": "patient",
+          "qualifier": "пенициллин",
+          "attributes": {},
+          "sections": [
+            "life_history"
+          ]
+        }
+      ],
+      "clarification_quotes": [
+        "У меня приступов не было."
+      ],
+      "confirm_first": false
+    },
+    {
+      "id": "ucx03",
+      "split": "validation",
+      "group": "untyped",
+      "source": {
+        "id": "ucx03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Принимаете ли препараты?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступы есть."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use",
+        "panic_attacks"
+      ],
+      "expected": [],
+      "clarification_quotes": [
+        "У меня приступы есть."
+      ],
+      "confirm_first": false
+    },
+    {
+      "id": "ucx04",
+      "split": "validation",
+      "group": "untyped",
+      "source": {
+        "id": "ucx04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше у меня были приступы."
+          }
+        ]
+      },
+      "concepts": [
+        "voices",
+        "panic_attacks"
+      ],
+      "expected": [],
+      "clarification_quotes": [
+        "Раньше у меня были приступы."
+      ],
+      "confirm_first": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "review": "Separate post-validation diagnostic audit, frozen before execution. No candidate tuning. Not part of the original 32-source validation.",
+  "clarification_code": "untyped_attacks_requires_clarification",
+  "cases": [
+    {
+      "id": "ua01",
+      "split": "diagnostic",
+      "group": "untyped",
+      "source": {
+        "id": "ua01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли сейчас голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов нет."
+          }
+        ]
+      },
+      "concepts": [
+        "voices",
+        "panic_attacks"
+      ],
+      "expected": [],
+      "clarification_quotes": [
+        "У меня приступов нет."
+      ],
+      "confirm_first": false
+    },
+    {
+      "id": "ua02",
+      "split": "diagnostic",
+      "group": "untyped",
+      "source": {
+        "id": "ua02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Принимаете ли лекарства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступы есть."
+          }
+        ]
+      },
+      "concepts": [
+        "medication_use",
+        "panic_attacks"
+      ],
+      "expected": [],
+      "clarification_quotes": [
+        "У меня приступы есть."
+      ],
+      "confirm_first": false
+    }
+  ]
+}
