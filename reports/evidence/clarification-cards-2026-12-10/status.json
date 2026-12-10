@@ -1,0 +1,96 @@
+{
+  "synthetic": true,
+  "status": "scoped_lossless_cards_passed_awaiting_physician_review_not_promoted",
+  "base_commit": "9c8cc14",
+  "protocol_commit": "d6caef2",
+  "candidate_commit": "445efde",
+  "tested_commit": "389be71",
+  "sample_size": 20,
+  "diagnostic_size": 12,
+  "validation_size": 8,
+  "stored_active_requests": 45,
+  "card_baseline": 45,
+  "card_candidate": 31,
+  "merged_pairs": 14,
+  "all_raw_requests_retained": 45,
+  "group_baseline": {
+    "TP": 17,
+    "FP": 28,
+    "FN": 14
+  },
+  "group_candidate": {
+    "TP": 31,
+    "FP": 0,
+    "FN": 0
+  },
+  "group_metrics_are_not_clinical_TP": true,
+  "clinical_baseline": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0
+  },
+  "clinical_candidate": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0
+  },
+  "active_baseline": {
+    "TP": 4,
+    "FP": 0,
+    "FN": 0
+  },
+  "active_candidate": {
+    "TP": 4,
+    "FP": 0,
+    "FN": 0
+  },
+  "required_sections": 4,
+  "covered_sections": 4,
+  "section_rows": {
+    "complaints": 0,
+    "illness_history": 4,
+    "life_history": 0
+  },
+  "record_bytes_logically_unchanged": 20,
+  "pure_repeat": 20,
+  "tests": 286,
+  "new_tests": 10,
+  "sqlite_database_bytes_unchanged": true,
+  "legacy_regression_sources": 267,
+  "old_fields_unchanged": 267,
+  "new_view_field": "clarification_cards",
+  "historical_rejected_replay": {
+    "sources": 6,
+    "raw_requests": 16,
+    "cards": 10,
+    "independent_validation": false
+  },
+  "model_calls": 0,
+  "model_tokens": 0,
+  "api_seconds": 0,
+  "rubles": null,
+  "fresh_model_metrics": null,
+  "gigachat_access_tested": false,
+  "pending_attempts": [
+    {
+      "path": "data\\nightly\\2026-11-18T200206-symptom-time-candidate\\iteration-01\\h02\\attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data\\nightly\\2026-11-19T1117-history-boundaries-live\\iteration-01\\x01\\attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "parallel_runner_observed": false,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "ui_implemented": false,
+  "record_operations_created": 0,
+  "code_sha256": {
+    "backend\\clinical_clarification_view.py": "a4abd9f2336bf7dfcfd2334a00e02d45bdd8a10d2988e2f8b9c11d8aa15f869d",
+    "backend\\clinical_record_updates.py": "3354ca49fbc2e96591fd2f979d4bb1cc1d94287a694da963d5016a741de1d2db"
+  },
+  "fixtures_sha256": "371f4e0452878b184b4406dccba5944369fd4508cf9c398acb8434729b1016a6",
+  "started_utc": "2026-12-10T19:57:43.934Z",
+  "measured_utc": "2026-12-10T20:20:36.583389+00:00",
+  "elapsed_seconds": 1372.65039
+}
