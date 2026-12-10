@@ -321,6 +321,7 @@ def project_three_sections(record):
     return dict(sections=sections,gaps=gaps)
 
 def record_view(record):
+    from backend.clinical_clarification_view import clarification_cards
     active=active_facts(record)
     active_ids={f["id"] for f in active}
     latest={}
@@ -333,7 +334,7 @@ def record_view(record):
     assessments=[f for f in assessments if f not in stale_assessments]
     return dict(revision=record["revision"],active=active,history=copy.deepcopy(record["facts"]),
         assessments=assessments,assessment_history=copy.deepcopy(record["assessments"]),
-        audit=copy.deepcopy(record["events"]),
+        audit=copy.deepcopy(record["events"]),clarification_cards=clarification_cards(record),
         removed_fact_ids=list(record["removed_fact_ids"]),
         clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+
             [dict(code="outdated_coverage",fact_ids=[],assessment_ids=[f["id"]],
