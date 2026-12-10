@@ -983,3 +983,6 @@ aliases/не закрывать историю автоматически; пр�
 рубли null; h02/x01 SHA прежние, fq01–fq04 не отправлялись, контроль8fd5bb2
 не переключён.25 локальных hash-ошибок не исправлялись.
 [Отчёт](reports/2026-12-10.md).
+
+Публикация: [draft PR #41](https://github.com/pypsycoder/conversation-assistant/pull/41),
+ветка research/clarification-cards-2026-12-10, основа PR #40. Без auto-merge.
