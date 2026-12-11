@@ -1,6 +1,6 @@
 """Lossless read-only cards for compatible, literally identical clarification evidence."""
 import copy
-from backend.clinical_semantics import ClinicalContractError,cite,digest
+from backend.clinical_semantics import ClinicalContractError,cite,digest,source_ref
 from backend.clinical_semantic_extraction import (
     UNTYPED_ATTACKS_CLARIFICATION,CORRECTION,_subject,reported_frame,untyped_attacks_statement,
 )
@@ -27,6 +27,34 @@ def _untyped_evidence(record,request):
         return None
     return evidence
 
+
+def _request_context(record,requests):
+    """Describe request citations only, never clinical truth or proposal evidence."""
+    latest={}
+    for source in record["sources"]:
+        if source["revision"]>latest.get(source["id"],{}).get("revision",0):latest[source["id"]]=source
+    evidence=[];invalid=False;older=False;referenced=set()
+    for request in requests:
+        values=request.get("evidence",[])
+        if not isinstance(values,list):
+            invalid=True;continue
+        evidence.extend(values)
+    for e in evidence:
+        if not isinstance(e,dict):
+            invalid=True;continue
+        if isinstance(e.get("source_id"),str):referenced.add(e["source_id"])
+        try:
+            if e.get("kind")not in {"support","context"}:raise ClinicalContractError("evidence","Unsupported citation kind")
+            source=next(s for s in record["sources"]if s["id"]==e["source_id"]and s["revision"]==e["source_revision"])
+            if cite(source,e["segment_id"],e["quote"],kind=e["kind"],start=e["start_char"])!=e:
+                invalid=True;continue
+            older=older or source["revision"]<latest[source["id"]]["revision"]
+        except (ClinicalContractError,KeyError,StopIteration,TypeError):
+            invalid=True
+    heads=[source_ref(latest[id])for id in sorted(referenced)if id in latest]
+    status="unverifiable"if invalid else"no_evidence"if not evidence else"older_source"if older else"current_source"
+    return status,heads
+
 def clarification_cards(record):
     """Preserve every raw request; no record mutation, resolution or new operation."""
     from backend.clinical_record_updates import validate_record
@@ -44,5 +72,13 @@ def clarification_cards(record):
         card=index[key];card["request_ids"].append(request["id"])
         if request["message"]not in card["reasons"]:card["reasons"].append(request["message"])
         card["requests"].append(copy.deepcopy(request))
+    for card in cards:
+        status,heads=_request_context(record,card["requests"])
+        card["request_evidence_status"]=status
+        # A stable group id is not a cache version. Keep updates local to this
+        # card and its referenced sources; never infer a clinical reopening.
+        card["state_token"]=digest(dict(version="clarification-card-state-v1",
+            requests=sorted(card["requests"],key=lambda x:x["id"]),source_heads=heads,
+            request_evidence_status=status,kind=card["kind"],question=card.get("question")))
     return dict(version="clarification-cards-v1",cards=cards,raw_active_requests=len(active),card_count=len(cards),
                 clinical_facts_created=0,record_mutated=False)
