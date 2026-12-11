@@ -1,0 +1,1904 @@
+{
+  "synthetic": true,
+  "sample_size": 287,
+  "records_and_legacy_fields_unchanged": 287,
+  "comparison_excludes_only": [
+    "state_token",
+    "request_evidence_status"
+  ],
+  "exclusion_scope": "Only clarification-card-* objects with kind, request_ids and requests; raw records/requests never filtered.",
+  "cases": [
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "panic_never",
+      "baseline_sha256": "823c35ed31d5b0d05a9c1fff357ba8b3c8701f38627cc2f8df0bc6aff103fe5a",
+      "candidate_without_two_metadata_keys_sha256": "823c35ed31d5b0d05a9c1fff357ba8b3c8701f38627cc2f8df0bc6aff103fe5a",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "panic_unknown",
+      "baseline_sha256": "04760817189ad27c2865aaa371da15e275b39d1ea1d2961b0e3caaf1dc1d5fa9",
+      "candidate_without_two_metadata_keys_sha256": "04760817189ad27c2865aaa371da15e275b39d1ea1d2961b0e3caaf1dc1d5fa9",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "panic_present",
+      "baseline_sha256": "1b687d71e9699e4ccee4f77dffa6a3eefb22586102105799b7423b141be2507d",
+      "candidate_without_two_metadata_keys_sha256": "1b687d71e9699e4ccee4f77dffa6a3eefb22586102105799b7423b141be2507d",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "panic_resolved",
+      "baseline_sha256": "ec8807eab9ae29a8cc6fe0c13929a5650e9783e5e029f4e5b965a4c4d19fb9e6",
+      "candidate_without_two_metadata_keys_sha256": "ec8807eab9ae29a8cc6fe0c13929a5650e9783e5e029f4e5b965a4c4d19fb9e6",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "panic_past",
+      "baseline_sha256": "e9948a2926f632503a551f15b3edfb1c55a89abde01887b707e56703180d4fdf",
+      "candidate_without_two_metadata_keys_sha256": "e9948a2926f632503a551f15b3edfb1c55a89abde01887b707e56703180d4fdf",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_present",
+      "baseline_sha256": "9fe35139b12b6495ecea31293f078000a54f740d5e92721bf8a9cdd6fa7d87a7",
+      "candidate_without_two_metadata_keys_sha256": "9fe35139b12b6495ecea31293f078000a54f740d5e92721bf8a9cdd6fa7d87a7",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_decimal",
+      "baseline_sha256": "196623108fc9f0f73e2101cebc5e79da1f6635f378877a128cc4fe3c2034ce86",
+      "candidate_without_two_metadata_keys_sha256": "196623108fc9f0f73e2101cebc5e79da1f6635f378877a128cc4fe3c2034ce86",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_negated",
+      "baseline_sha256": "dad42551b9d96ded7c509d22059a3de39a7ca64d64ef04590aea216669090169",
+      "candidate_without_two_metadata_keys_sha256": "dad42551b9d96ded7c509d22059a3de39a7ca64d64ef04590aea216669090169",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_specific_negated",
+      "baseline_sha256": "ceac5afff93e951822f0153ebcc7876092b97d03b809a3764628fd7a588a76eb",
+      "candidate_without_two_metadata_keys_sha256": "ceac5afff93e951822f0153ebcc7876092b97d03b809a3764628fd7a588a76eb",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_past",
+      "baseline_sha256": "661048202ec2aa6b0797cf6fb2b41e857f4d93e274efb83f8679d033201fe1c5",
+      "candidate_without_two_metadata_keys_sha256": "661048202ec2aa6b0797cf6fb2b41e857f4d93e274efb83f8679d033201fe1c5",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_unknown",
+      "baseline_sha256": "3e3ff03c6837201ac98fe5f3748124255e901b4cfcd00d0f99d972c8064ec8c5",
+      "candidate_without_two_metadata_keys_sha256": "3e3ff03c6837201ac98fe5f3748124255e901b4cfcd00d0f99d972c8064ec8c5",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "med_name_unknown",
+      "baseline_sha256": "af206164e3c2f62cd7fb678110260bd91f3cfc8973f4903a56d8ff1666fba8e4",
+      "candidate_without_two_metadata_keys_sha256": "af206164e3c2f62cd7fb678110260bd91f3cfc8973f4903a56d8ff1666fba8e4",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "allergy_present",
+      "baseline_sha256": "5a48c31258280ec14df7ce28189aab490df4b1e043a971d8e58fd31c08c03bf7",
+      "candidate_without_two_metadata_keys_sha256": "5a48c31258280ec14df7ce28189aab490df4b1e043a971d8e58fd31c08c03bf7",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "allergy_negated",
+      "baseline_sha256": "506d60e4c025e5cfeb00fc5002bbcc1a189207317289e0d94df7409444dcc52b",
+      "candidate_without_two_metadata_keys_sha256": "506d60e4c025e5cfeb00fc5002bbcc1a189207317289e0d94df7409444dcc52b",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "allergy_unknown",
+      "baseline_sha256": "53502d9f4bcdc660433869f0c8416ca24eef5f5fb1ac2067569597ccf0873f26",
+      "candidate_without_two_metadata_keys_sha256": "53502d9f4bcdc660433869f0c8416ca24eef5f5fb1ac2067569597ccf0873f26",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "reaction_not_diagnosis",
+      "baseline_sha256": "7d278d14d8d5544f636d6126b10d6a7e24ff8b3c91d5f09c02245d98c27ca35d",
+      "candidate_without_two_metadata_keys_sha256": "7d278d14d8d5544f636d6126b10d6a7e24ff8b3c91d5f09c02245d98c27ca35d",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "thoughts_present",
+      "baseline_sha256": "e50662913f2cd4540aaab3499c9dc42c80898818b9c7b6fac12cc54150c4a2cd",
+      "candidate_without_two_metadata_keys_sha256": "e50662913f2cd4540aaab3499c9dc42c80898818b9c7b6fac12cc54150c4a2cd",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "thoughts_negated",
+      "baseline_sha256": "216b9381bd674c4681860ed678503b329233c332ff3dd296280500320e6b4fbf",
+      "candidate_without_two_metadata_keys_sha256": "216b9381bd674c4681860ed678503b329233c332ff3dd296280500320e6b4fbf",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "thoughts_unknown",
+      "baseline_sha256": "86fdc8c7e6c05aabcfb64f171ae59023676d7920ae3b77ad20d66dea72f364e1",
+      "candidate_without_two_metadata_keys_sha256": "86fdc8c7e6c05aabcfb64f171ae59023676d7920ae3b77ad20d66dea72f364e1",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "plan_negated",
+      "baseline_sha256": "9fcc956247c272fc14026c8a5d521d466491bdcc11b34ae36098b7154272fcd2",
+      "candidate_without_two_metadata_keys_sha256": "9fcc956247c272fc14026c8a5d521d466491bdcc11b34ae36098b7154272fcd2",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "attempts_never",
+      "baseline_sha256": "720818a70398af11d0f020ab8ddf6a602f8753c67777c1ca949678ac2890997c",
+      "candidate_without_two_metadata_keys_sha256": "720818a70398af11d0f020ab8ddf6a602f8753c67777c1ca949678ac2890997c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "voices_present",
+      "baseline_sha256": "92f1a7f01cc86703a7ec7400867b3509d988734d67a93ed1f190bbd21b8de320",
+      "candidate_without_two_metadata_keys_sha256": "92f1a7f01cc86703a7ec7400867b3509d988734d67a93ed1f190bbd21b8de320",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "voices_negated",
+      "baseline_sha256": "38c425ec4484c47ddbadef7393e5a0ddf3ea73a16fef024f8aa1dd87ce283aa0",
+      "candidate_without_two_metadata_keys_sha256": "38c425ec4484c47ddbadef7393e5a0ddf3ea73a16fef024f8aa1dd87ce283aa0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "voices_resolved",
+      "baseline_sha256": "12b1866029139cd7bd43f8bb6bb6603e3cef673a43acb1cb8cc326b5fd79e106",
+      "candidate_without_two_metadata_keys_sha256": "12b1866029139cd7bd43f8bb6bb6603e3cef673a43acb1cb8cc326b5fd79e106",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "mood_present",
+      "baseline_sha256": "dba86eb154f81cc7be4480a659ed02221c19107be1d13e2fac3b045c121551a7",
+      "candidate_without_two_metadata_keys_sha256": "dba86eb154f81cc7be4480a659ed02221c19107be1d13e2fac3b045c121551a7",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "mood_past",
+      "baseline_sha256": "06538dc87fc3d23e6583f33572f17cff96383288ae5d18a016c716e504305041",
+      "candidate_without_two_metadata_keys_sha256": "06538dc87fc3d23e6583f33572f17cff96383288ae5d18a016c716e504305041",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "mood_resolved",
+      "baseline_sha256": "f933b4583a6738a481b6020d08f49b786a6b5c6b95d208bee617d9bc4b048665",
+      "candidate_without_two_metadata_keys_sha256": "f933b4583a6738a481b6020d08f49b786a6b5c6b95d208bee617d9bc4b048665",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantics-v1/cases.json",
+      "id": "mood_elevated",
+      "baseline_sha256": "f8a8e3d4bca5349354f3638775f1425974414ead10618736361b104d36dfa8bb",
+      "candidate_without_two_metadata_keys_sha256": "f8a8e3d4bca5349354f3638775f1425974414ead10618736361b104d36dfa8bb",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd01",
+      "baseline_sha256": "f0c4ebd8dc338a57234c5999b1a883d25dbaffa904f361074e213763df1a9f10",
+      "candidate_without_two_metadata_keys_sha256": "f0c4ebd8dc338a57234c5999b1a883d25dbaffa904f361074e213763df1a9f10",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd02",
+      "baseline_sha256": "c00782a35c1640dcc1930b0db929520811a74300e8cdfc87d5a68badca019553",
+      "candidate_without_two_metadata_keys_sha256": "c00782a35c1640dcc1930b0db929520811a74300e8cdfc87d5a68badca019553",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd03",
+      "baseline_sha256": "9a787284b57ca94319018460fc26ebb0567d6c3d167355d46223ee345ce5eb01",
+      "candidate_without_two_metadata_keys_sha256": "9a787284b57ca94319018460fc26ebb0567d6c3d167355d46223ee345ce5eb01",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd04",
+      "baseline_sha256": "9e41963bb6f979b3274f397347cee8dd5228141bb2c47189ff95f59c81f31f1e",
+      "candidate_without_two_metadata_keys_sha256": "9e41963bb6f979b3274f397347cee8dd5228141bb2c47189ff95f59c81f31f1e",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd05",
+      "baseline_sha256": "47318f7e5771dbe2e89fceae7e4f0ca720b59cb67e88e14e6742884593c92ba0",
+      "candidate_without_two_metadata_keys_sha256": "47318f7e5771dbe2e89fceae7e4f0ca720b59cb67e88e14e6742884593c92ba0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd06",
+      "baseline_sha256": "7b5a423e70339a7055d3f805fd0f63b98c6822a39dd794d61405fbcf14722d9f",
+      "candidate_without_two_metadata_keys_sha256": "7b5a423e70339a7055d3f805fd0f63b98c6822a39dd794d61405fbcf14722d9f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd07",
+      "baseline_sha256": "8c50205d6db849e3858b99d4dc3a829dc39971c47d09f414d20d84ad0f2a2152",
+      "candidate_without_two_metadata_keys_sha256": "8c50205d6db849e3858b99d4dc3a829dc39971c47d09f414d20d84ad0f2a2152",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd08",
+      "baseline_sha256": "74387d755180cbe6b4cbbdde8f0b0583f10db8bf18244a533a195f5e1ccc9a82",
+      "candidate_without_two_metadata_keys_sha256": "74387d755180cbe6b4cbbdde8f0b0583f10db8bf18244a533a195f5e1ccc9a82",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd09",
+      "baseline_sha256": "361ba4edeacf15604c0f0435f91924c7bd66ea8d2b8aa93668a0e236bdf30d5e",
+      "candidate_without_two_metadata_keys_sha256": "361ba4edeacf15604c0f0435f91924c7bd66ea8d2b8aa93668a0e236bdf30d5e",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd10",
+      "baseline_sha256": "522c2864dd8d9588119d78c226896287d266fa61f8428554b6369b854877b152",
+      "candidate_without_two_metadata_keys_sha256": "522c2864dd8d9588119d78c226896287d266fa61f8428554b6369b854877b152",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd11",
+      "baseline_sha256": "511c648456e512c43ede0c24291687419ca5a89842df7083ab75f84d94ba90b0",
+      "candidate_without_two_metadata_keys_sha256": "511c648456e512c43ede0c24291687419ca5a89842df7083ab75f84d94ba90b0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd12",
+      "baseline_sha256": "2a518b2797c7881bf3724889d02b4deafc245f932a05c9ec82e4363a39ad93a9",
+      "candidate_without_two_metadata_keys_sha256": "2a518b2797c7881bf3724889d02b4deafc245f932a05c9ec82e4363a39ad93a9",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd13",
+      "baseline_sha256": "71ed1b9b879b36dc1974118a722e553e050316cda17957bba45b463bbef0177a",
+      "candidate_without_two_metadata_keys_sha256": "71ed1b9b879b36dc1974118a722e553e050316cda17957bba45b463bbef0177a",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sd14",
+      "baseline_sha256": "f904f9baa0de8818b78eab77392ac636e2aa0bc6c02b53bac7422cbf56fcf35f",
+      "candidate_without_two_metadata_keys_sha256": "f904f9baa0de8818b78eab77392ac636e2aa0bc6c02b53bac7422cbf56fcf35f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv01",
+      "baseline_sha256": "6a96791ec90e55fef9c60ed998c96e53c31d0dd6c433e0c3292fa3de80541a52",
+      "candidate_without_two_metadata_keys_sha256": "6a96791ec90e55fef9c60ed998c96e53c31d0dd6c433e0c3292fa3de80541a52",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv02",
+      "baseline_sha256": "b8c251ffeded3237f349c8165fe3bc516b5d6355cfab3f732fae05c8b6eea358",
+      "candidate_without_two_metadata_keys_sha256": "b8c251ffeded3237f349c8165fe3bc516b5d6355cfab3f732fae05c8b6eea358",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv03",
+      "baseline_sha256": "5542a5ccc7c398b284750f1baa77f76ebeee1babaad6340ceb1751c849382318",
+      "candidate_without_two_metadata_keys_sha256": "5542a5ccc7c398b284750f1baa77f76ebeee1babaad6340ceb1751c849382318",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv04",
+      "baseline_sha256": "abf7a7a861c1866f8a940b52cb73eab6a9339a66c9b51716d32904edb0298572",
+      "candidate_without_two_metadata_keys_sha256": "abf7a7a861c1866f8a940b52cb73eab6a9339a66c9b51716d32904edb0298572",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv05",
+      "baseline_sha256": "5ab4f681bc42d8726ff16fea55f3c331badf8e88f372d6190209762edda0c323",
+      "candidate_without_two_metadata_keys_sha256": "5ab4f681bc42d8726ff16fea55f3c331badf8e88f372d6190209762edda0c323",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv06",
+      "baseline_sha256": "8167c4361b78c822dfe78b7bad4032c479a1b3c34e56cf65b57ada32242b4581",
+      "candidate_without_two_metadata_keys_sha256": "8167c4361b78c822dfe78b7bad4032c479a1b3c34e56cf65b57ada32242b4581",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv07",
+      "baseline_sha256": "227fc69fd68f2f6c6235e358b6b6e2a01910bbbcd0581e9313615266eb4c3dfd",
+      "candidate_without_two_metadata_keys_sha256": "227fc69fd68f2f6c6235e358b6b6e2a01910bbbcd0581e9313615266eb4c3dfd",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv08",
+      "baseline_sha256": "a9ea87217d269e48581fd39bd682bdaf8bb4e71ab848c9fbfda4b04c6bb7283b",
+      "candidate_without_two_metadata_keys_sha256": "a9ea87217d269e48581fd39bd682bdaf8bb4e71ab848c9fbfda4b04c6bb7283b",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv09",
+      "baseline_sha256": "31893077c7d9bb3ce730208189e37e0214a76f101906d79211ffca134d268dea",
+      "candidate_without_two_metadata_keys_sha256": "31893077c7d9bb3ce730208189e37e0214a76f101906d79211ffca134d268dea",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-semantic-reporting-v1/cases.json",
+      "id": "sv10",
+      "baseline_sha256": "ea13605938abb6c974d52cc7f122407eb8890d1a283bace52cb1594d084063b4",
+      "candidate_without_two_metadata_keys_sha256": "ea13605938abb6c974d52cc7f122407eb8890d1a283bace52cb1594d084063b4",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od01",
+      "baseline_sha256": "2b8f56a1f9ade20f8e3dc4bc5ccd7a8dbffce4c547055c592bbd695a4663015f",
+      "candidate_without_two_metadata_keys_sha256": "2b8f56a1f9ade20f8e3dc4bc5ccd7a8dbffce4c547055c592bbd695a4663015f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od02",
+      "baseline_sha256": "63ca70615b1844d48e7d69d21908c10f75b9bd30f1a370472b4ef10e6cc0fda7",
+      "candidate_without_two_metadata_keys_sha256": "63ca70615b1844d48e7d69d21908c10f75b9bd30f1a370472b4ef10e6cc0fda7",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od03",
+      "baseline_sha256": "25974e2c38a545434ab5cc18ea689f1586196b2bf60015156462efcc96040ec7",
+      "candidate_without_two_metadata_keys_sha256": "25974e2c38a545434ab5cc18ea689f1586196b2bf60015156462efcc96040ec7",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od04",
+      "baseline_sha256": "d8a310c1e228fd0d6f8a203b56b4b114dc199934ed4c2fdce43ea40ae0bb358f",
+      "candidate_without_two_metadata_keys_sha256": "d8a310c1e228fd0d6f8a203b56b4b114dc199934ed4c2fdce43ea40ae0bb358f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od05",
+      "baseline_sha256": "94c431413a8946605e8225d5d1c5e7f9acbbbc86c1ee43907319f40c1abc38d0",
+      "candidate_without_two_metadata_keys_sha256": "94c431413a8946605e8225d5d1c5e7f9acbbbc86c1ee43907319f40c1abc38d0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od06",
+      "baseline_sha256": "9f1d6ce90f84b95f2a05b8a5e46ba5e4371a2091ad5c5ec7466119959e017ac1",
+      "candidate_without_two_metadata_keys_sha256": "9f1d6ce90f84b95f2a05b8a5e46ba5e4371a2091ad5c5ec7466119959e017ac1",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od07",
+      "baseline_sha256": "62e732b866d1825b630e9497e001ad0d38049344b82fe709630cb776f8a270af",
+      "candidate_without_two_metadata_keys_sha256": "62e732b866d1825b630e9497e001ad0d38049344b82fe709630cb776f8a270af",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od08",
+      "baseline_sha256": "d4bc05bd232fb1442c40b82388f6e90cc7bbc1e39a865c782586ff4dd653e447",
+      "candidate_without_two_metadata_keys_sha256": "d4bc05bd232fb1442c40b82388f6e90cc7bbc1e39a865c782586ff4dd653e447",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od09",
+      "baseline_sha256": "21ad4af540853efe35fdba7f76bf69072de1e9f74273c3a7d043e32ff6291d4c",
+      "candidate_without_two_metadata_keys_sha256": "21ad4af540853efe35fdba7f76bf69072de1e9f74273c3a7d043e32ff6291d4c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od10",
+      "baseline_sha256": "75b869ae19cbf218dac180639725d0454ccef5c7242ec86816e43c78415cb8b8",
+      "candidate_without_two_metadata_keys_sha256": "75b869ae19cbf218dac180639725d0454ccef5c7242ec86816e43c78415cb8b8",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od11",
+      "baseline_sha256": "75a1c303b110ecbbd19a8d19e4ecd44341bac434affa50556559180e2786ea49",
+      "candidate_without_two_metadata_keys_sha256": "75a1c303b110ecbbd19a8d19e4ecd44341bac434affa50556559180e2786ea49",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od12",
+      "baseline_sha256": "a4f4e9b3be0be9af4fa27c036a9d03ea8aac558a83093985e0effb34368e66c6",
+      "candidate_without_two_metadata_keys_sha256": "a4f4e9b3be0be9af4fa27c036a9d03ea8aac558a83093985e0effb34368e66c6",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od13",
+      "baseline_sha256": "33e5700b605a687254438c09ad2e8ee77b64ee4ae488b6af4c7f73da8bc0fd76",
+      "candidate_without_two_metadata_keys_sha256": "33e5700b605a687254438c09ad2e8ee77b64ee4ae488b6af4c7f73da8bc0fd76",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od14",
+      "baseline_sha256": "e6c6babfdc523aec1520efd63c05c9eab0809d1178844f919eecd39f707d9194",
+      "candidate_without_two_metadata_keys_sha256": "e6c6babfdc523aec1520efd63c05c9eab0809d1178844f919eecd39f707d9194",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od15",
+      "baseline_sha256": "2f438bc6370c2ab61f551b2168afd139d4cce900ad4ef5f68d8e04f9378b4025",
+      "candidate_without_two_metadata_keys_sha256": "2f438bc6370c2ab61f551b2168afd139d4cce900ad4ef5f68d8e04f9378b4025",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "od16",
+      "baseline_sha256": "3188ab904dd90915b6dd6503ba69c0771455f17e1367ee677fee4c3de1828192",
+      "candidate_without_two_metadata_keys_sha256": "3188ab904dd90915b6dd6503ba69c0771455f17e1367ee677fee4c3de1828192",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov01",
+      "baseline_sha256": "c31c74eac8fbdbb8e510b8dd1feac388ee508a73e2d70319a587d0831896feb2",
+      "candidate_without_two_metadata_keys_sha256": "c31c74eac8fbdbb8e510b8dd1feac388ee508a73e2d70319a587d0831896feb2",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov02",
+      "baseline_sha256": "a1876cbbc234f1b125ef64640e8ab4cc54361583eced7cd3792339177d5f6079",
+      "candidate_without_two_metadata_keys_sha256": "a1876cbbc234f1b125ef64640e8ab4cc54361583eced7cd3792339177d5f6079",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov03",
+      "baseline_sha256": "8437afdd4edc6aa82aec42275480a1ba2306460ec605f7c82c8a0c18436c0a5d",
+      "candidate_without_two_metadata_keys_sha256": "8437afdd4edc6aa82aec42275480a1ba2306460ec605f7c82c8a0c18436c0a5d",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov04",
+      "baseline_sha256": "f001442bbd1e01aaaf5cc914c38c87a15a882cb177bc2e28b44106a6a6738072",
+      "candidate_without_two_metadata_keys_sha256": "f001442bbd1e01aaaf5cc914c38c87a15a882cb177bc2e28b44106a6a6738072",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov05",
+      "baseline_sha256": "3470efb4cf9c5e6e92d317eeaaf720a07dc22399f9ef5bc11b2d0a150bf25377",
+      "candidate_without_two_metadata_keys_sha256": "3470efb4cf9c5e6e92d317eeaaf720a07dc22399f9ef5bc11b2d0a150bf25377",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov06",
+      "baseline_sha256": "54c39fcb3e1d9e7149c5fa1ef2a2a57a37207e5b07a4b6f768334b75b3072ab7",
+      "candidate_without_two_metadata_keys_sha256": "54c39fcb3e1d9e7149c5fa1ef2a2a57a37207e5b07a4b6f768334b75b3072ab7",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov07",
+      "baseline_sha256": "706c98b61fa2d4a9f19a04d26770791fb59fb868c6fb80fd86c238f952c6adf2",
+      "candidate_without_two_metadata_keys_sha256": "706c98b61fa2d4a9f19a04d26770791fb59fb868c6fb80fd86c238f952c6adf2",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov08",
+      "baseline_sha256": "f0a5ef253eec1b4cbeef2c44635edc530877753d3ccd8b40266ef0693c060e91",
+      "candidate_without_two_metadata_keys_sha256": "f0a5ef253eec1b4cbeef2c44635edc530877753d3ccd8b40266ef0693c060e91",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov09",
+      "baseline_sha256": "e093ff1dbce03fe75e8f818d18e3b2232e116a19a06b1f8a8922e1baf7c741c6",
+      "candidate_without_two_metadata_keys_sha256": "e093ff1dbce03fe75e8f818d18e3b2232e116a19a06b1f8a8922e1baf7c741c6",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov10",
+      "baseline_sha256": "61326834f2270d9ab18af1e6525701a77bc8c1b03b4db0f289a9844ce7d80952",
+      "candidate_without_two_metadata_keys_sha256": "61326834f2270d9ab18af1e6525701a77bc8c1b03b4db0f289a9844ce7d80952",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov11",
+      "baseline_sha256": "9eb108f126b5239189e32e0c2fde62ffc416cd83bdd7b880f9f395792acfa226",
+      "candidate_without_two_metadata_keys_sha256": "9eb108f126b5239189e32e0c2fde62ffc416cd83bdd7b880f9f395792acfa226",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-object-v1/cases.json",
+      "id": "ov12",
+      "baseline_sha256": "cb452d30400c013a411338489f4dba499667513dadb9b74226b8d3865b5ea9ec",
+      "candidate_without_two_metadata_keys_sha256": "cb452d30400c013a411338489f4dba499667513dadb9b74226b8d3865b5ea9ec",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad01",
+      "baseline_sha256": "5b7437e4a5c1c2e2f65a99bbb6ed68c9d2302d32c25ee2c8f7368a2bbf873b1f",
+      "candidate_without_two_metadata_keys_sha256": "5b7437e4a5c1c2e2f65a99bbb6ed68c9d2302d32c25ee2c8f7368a2bbf873b1f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad02",
+      "baseline_sha256": "9eb8ce1404f1fe83561c338759193d7ad324bebb80c25a843e104e0ad8be283e",
+      "candidate_without_two_metadata_keys_sha256": "9eb8ce1404f1fe83561c338759193d7ad324bebb80c25a843e104e0ad8be283e",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad03",
+      "baseline_sha256": "646cb9c165f1d20194079c2c6ba0c0d4c69e528cb460636ef193443a5cec4def",
+      "candidate_without_two_metadata_keys_sha256": "646cb9c165f1d20194079c2c6ba0c0d4c69e528cb460636ef193443a5cec4def",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad04",
+      "baseline_sha256": "2671c356079d3d9f7164ecc8b3cbf4b9e54fb678332de1aeab342b81b04ed3ed",
+      "candidate_without_two_metadata_keys_sha256": "2671c356079d3d9f7164ecc8b3cbf4b9e54fb678332de1aeab342b81b04ed3ed",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad05",
+      "baseline_sha256": "b1b3edde52f308c9368abd8412bf67e13107d00cc35f7ec0d45ae7b8e1318ffe",
+      "candidate_without_two_metadata_keys_sha256": "b1b3edde52f308c9368abd8412bf67e13107d00cc35f7ec0d45ae7b8e1318ffe",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad06",
+      "baseline_sha256": "a99db611435a3bb78221bcc6c020f83f0aa1dc5ac5ab32753a496c2214aa028d",
+      "candidate_without_two_metadata_keys_sha256": "a99db611435a3bb78221bcc6c020f83f0aa1dc5ac5ab32753a496c2214aa028d",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad07",
+      "baseline_sha256": "7152cbbee38de5d226a0750a9500decdef0d8c9bebc4c59d9cadabe17b261e2c",
+      "candidate_without_two_metadata_keys_sha256": "7152cbbee38de5d226a0750a9500decdef0d8c9bebc4c59d9cadabe17b261e2c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad08",
+      "baseline_sha256": "544a40580285ad4674820cbb125632037b8d469653280383d0ccf0edaeb21c33",
+      "candidate_without_two_metadata_keys_sha256": "544a40580285ad4674820cbb125632037b8d469653280383d0ccf0edaeb21c33",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad09",
+      "baseline_sha256": "00c77e170b9bb22ba33193d15282a50713f92e637717305f5b2e169dbe1d5cd0",
+      "candidate_without_two_metadata_keys_sha256": "00c77e170b9bb22ba33193d15282a50713f92e637717305f5b2e169dbe1d5cd0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad10",
+      "baseline_sha256": "401fa2b6090d66c35f093d8ae05dfef760e29911ce93b2a5f180e265021aaf9c",
+      "candidate_without_two_metadata_keys_sha256": "401fa2b6090d66c35f093d8ae05dfef760e29911ce93b2a5f180e265021aaf9c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad11",
+      "baseline_sha256": "cde16890ada610160391a849b3c898df5f0f13403fe72cdb5d50b048c068c6a6",
+      "candidate_without_two_metadata_keys_sha256": "cde16890ada610160391a849b3c898df5f0f13403fe72cdb5d50b048c068c6a6",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "ad12",
+      "baseline_sha256": "d1066b770949f38af11bc70e33b0ed2a2da0cea1b508933f67d857d693359736",
+      "candidate_without_two_metadata_keys_sha256": "d1066b770949f38af11bc70e33b0ed2a2da0cea1b508933f67d857d693359736",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av01",
+      "baseline_sha256": "0e42c1c85ffa97d5f7f3b88a1d94e380996472cba377712513c8adca563da8fe",
+      "candidate_without_two_metadata_keys_sha256": "0e42c1c85ffa97d5f7f3b88a1d94e380996472cba377712513c8adca563da8fe",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av02",
+      "baseline_sha256": "0d0ce6435e76a0dee71fced08fe3dc10d5d75ea2b6ccd116e1149f2379eb1b3f",
+      "candidate_without_two_metadata_keys_sha256": "0d0ce6435e76a0dee71fced08fe3dc10d5d75ea2b6ccd116e1149f2379eb1b3f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av03",
+      "baseline_sha256": "5235817c07219f458aa56272985b8153eaf75fcab07e8a0d4bb707f3029ddc76",
+      "candidate_without_two_metadata_keys_sha256": "5235817c07219f458aa56272985b8153eaf75fcab07e8a0d4bb707f3029ddc76",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av04",
+      "baseline_sha256": "b887209c36cf38a56b8330c7a44fa437b8fd5cf9837a8ab9f08ec32e297d1552",
+      "candidate_without_two_metadata_keys_sha256": "b887209c36cf38a56b8330c7a44fa437b8fd5cf9837a8ab9f08ec32e297d1552",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av05",
+      "baseline_sha256": "d7b79cb52f44a1036acfd0714455a6ea0bea483958b6140bf95eb7ba4a5b0227",
+      "candidate_without_two_metadata_keys_sha256": "d7b79cb52f44a1036acfd0714455a6ea0bea483958b6140bf95eb7ba4a5b0227",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av06",
+      "baseline_sha256": "48ff5b61a3ef8c7dcbc8b2f3cf8e48d5af0b2bd8d4e3c1fbe70eb24284440f73",
+      "candidate_without_two_metadata_keys_sha256": "48ff5b61a3ef8c7dcbc8b2f3cf8e48d5af0b2bd8d4e3c1fbe70eb24284440f73",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av07",
+      "baseline_sha256": "86038a570e24b31da1f9c03702969a0f552493f29020dfa5739fd19757b47827",
+      "candidate_without_two_metadata_keys_sha256": "86038a570e24b31da1f9c03702969a0f552493f29020dfa5739fd19757b47827",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "av08",
+      "baseline_sha256": "04390a1f17e1734244ab31ca1323c6f88e27b5ad2a9226edd72a5412bb66ab74",
+      "candidate_without_two_metadata_keys_sha256": "04390a1f17e1734244ab31ca1323c6f88e27b5ad2a9226edd72a5412bb66ab74",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acd01",
+      "baseline_sha256": "60365f765713088d413bd99c56ca5113c633c5331b06bcb8ad234f761cc16a1c",
+      "candidate_without_two_metadata_keys_sha256": "60365f765713088d413bd99c56ca5113c633c5331b06bcb8ad234f761cc16a1c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acd02",
+      "baseline_sha256": "773bbeedc22cdada41b2cd15288b7d890156107eaaf6442db4a7df7841a8cf80",
+      "candidate_without_two_metadata_keys_sha256": "773bbeedc22cdada41b2cd15288b7d890156107eaaf6442db4a7df7841a8cf80",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acd03",
+      "baseline_sha256": "1d161fd75c75010d2ff2de9cb9450a96b6bab752b2c97168eea57917c58b9d1e",
+      "candidate_without_two_metadata_keys_sha256": "1d161fd75c75010d2ff2de9cb9450a96b6bab752b2c97168eea57917c58b9d1e",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acd04",
+      "baseline_sha256": "5b5b7b635254a3e1f0a15a9e6bb9de00e9032f479e7d14a5139b0aa7c5462ac0",
+      "candidate_without_two_metadata_keys_sha256": "5b5b7b635254a3e1f0a15a9e6bb9de00e9032f479e7d14a5139b0aa7c5462ac0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acv01",
+      "baseline_sha256": "68d67ff95c220817f7c937c8975465d1974b19d9e78a2c53600eef8ec125ce89",
+      "candidate_without_two_metadata_keys_sha256": "68d67ff95c220817f7c937c8975465d1974b19d9e78a2c53600eef8ec125ce89",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acv02",
+      "baseline_sha256": "8eeec00d44a1bda51ab0c05c27f68338cb1c105ada85a058f75f7fee66235adc",
+      "candidate_without_two_metadata_keys_sha256": "8eeec00d44a1bda51ab0c05c27f68338cb1c105ada85a058f75f7fee66235adc",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acv03",
+      "baseline_sha256": "49953c6db76721d2d695ed563a68e8e7821da2c4927c62ffb594c7fec599d77e",
+      "candidate_without_two_metadata_keys_sha256": "49953c6db76721d2d695ed563a68e8e7821da2c4927c62ffb594c7fec599d77e",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-allergy-course-v1/cases.json",
+      "id": "acv04",
+      "baseline_sha256": "dbd771eefac841cadd233b9844d8fb7560c2cdcf992d6f4530a39761304bb8ef",
+      "candidate_without_two_metadata_keys_sha256": "dbd771eefac841cadd233b9844d8fb7560c2cdcf992d6f4530a39761304bb8ef",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd01",
+      "baseline_sha256": "c4431b6535960996ebc24c8194742082eb6eae9439fe498dc13b0052a19daea9",
+      "candidate_without_two_metadata_keys_sha256": "c4431b6535960996ebc24c8194742082eb6eae9439fe498dc13b0052a19daea9",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd02",
+      "baseline_sha256": "fa9e623050958d20cd6e2a02cce794f1778c75a1921cdf33409c5c04876ac999",
+      "candidate_without_two_metadata_keys_sha256": "fa9e623050958d20cd6e2a02cce794f1778c75a1921cdf33409c5c04876ac999",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd03",
+      "baseline_sha256": "9a8124fc1d9039592ac8a3159c7b1044e4336f1b5862445416a12803941fd70f",
+      "candidate_without_two_metadata_keys_sha256": "9a8124fc1d9039592ac8a3159c7b1044e4336f1b5862445416a12803941fd70f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd04",
+      "baseline_sha256": "77dd639b66c7bacac64d86bfa40efb7a9ee707190d5e02cee7584cfc79a570ed",
+      "candidate_without_two_metadata_keys_sha256": "77dd639b66c7bacac64d86bfa40efb7a9ee707190d5e02cee7584cfc79a570ed",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd05",
+      "baseline_sha256": "058687f5a2568b59e8fa74fd5bef6562590c59859ef6c2cd0eb35eb3191c71b9",
+      "candidate_without_two_metadata_keys_sha256": "058687f5a2568b59e8fa74fd5bef6562590c59859ef6c2cd0eb35eb3191c71b9",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd06",
+      "baseline_sha256": "417bc7f92263d9ab750814a53691e46b8153b195140ea1c29a6111a211fd323c",
+      "candidate_without_two_metadata_keys_sha256": "417bc7f92263d9ab750814a53691e46b8153b195140ea1c29a6111a211fd323c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd07",
+      "baseline_sha256": "977e4621b929ab8efc714fc0c9cd5b94de607fd7a4b082ac695c61cac9e01188",
+      "candidate_without_two_metadata_keys_sha256": "977e4621b929ab8efc714fc0c9cd5b94de607fd7a4b082ac695c61cac9e01188",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd08",
+      "baseline_sha256": "f2dfa30d496833d595c9b71ebe2ef7e716e96854d0c1b2bf885db0df1d5cc5ef",
+      "candidate_without_two_metadata_keys_sha256": "f2dfa30d496833d595c9b71ebe2ef7e716e96854d0c1b2bf885db0df1d5cc5ef",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd09",
+      "baseline_sha256": "352eeeaa165913a9ffe821083b421dac95f28f8d5e2caa28c11d858055544ea4",
+      "candidate_without_two_metadata_keys_sha256": "352eeeaa165913a9ffe821083b421dac95f28f8d5e2caa28c11d858055544ea4",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd10",
+      "baseline_sha256": "19484dfcfaad2691aed806ec8dc01fb5465e32dede8051b69006cd4577b62d03",
+      "candidate_without_two_metadata_keys_sha256": "19484dfcfaad2691aed806ec8dc01fb5465e32dede8051b69006cd4577b62d03",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd11",
+      "baseline_sha256": "f626facc5541b45df1f4cbdb73b3f8288d8cb010cd8ae70182274f4bd48b6ced",
+      "candidate_without_two_metadata_keys_sha256": "f626facc5541b45df1f4cbdb73b3f8288d8cb010cd8ae70182274f4bd48b6ced",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pd12",
+      "baseline_sha256": "78faf711c5b90cb1fa37b7dca89b3841a6fc7f6cc949de7aea65b155356bccaa",
+      "candidate_without_two_metadata_keys_sha256": "78faf711c5b90cb1fa37b7dca89b3841a6fc7f6cc949de7aea65b155356bccaa",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv01",
+      "baseline_sha256": "a5122b20468efa81628881856f3e8a256319f36347de7219b50c5a897e0060da",
+      "candidate_without_two_metadata_keys_sha256": "a5122b20468efa81628881856f3e8a256319f36347de7219b50c5a897e0060da",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv02",
+      "baseline_sha256": "32b77458191ae5b96d45a25c707f30b354739b49197d0982b41b045167d4b66c",
+      "candidate_without_two_metadata_keys_sha256": "32b77458191ae5b96d45a25c707f30b354739b49197d0982b41b045167d4b66c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv03",
+      "baseline_sha256": "65199d3ee5d3494ad09adce60119aef0f2cb16c5260e9af8edf6c271d09d25b1",
+      "candidate_without_two_metadata_keys_sha256": "65199d3ee5d3494ad09adce60119aef0f2cb16c5260e9af8edf6c271d09d25b1",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv04",
+      "baseline_sha256": "26264ef60b00607a9aa448c749aa6cad7ef95abd29abbc3187567b796fcd4f83",
+      "candidate_without_two_metadata_keys_sha256": "26264ef60b00607a9aa448c749aa6cad7ef95abd29abbc3187567b796fcd4f83",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv05",
+      "baseline_sha256": "cf8edc3fadb94d49cb50598b38f8f37ee58777ef1efa9f5bd7bc9ccc81e046d0",
+      "candidate_without_two_metadata_keys_sha256": "cf8edc3fadb94d49cb50598b38f8f37ee58777ef1efa9f5bd7bc9ccc81e046d0",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv06",
+      "baseline_sha256": "a955df7df8a7a6c2ee2268bbe6bf7faebcf616d3ba96fc54b7218b34cab0e329",
+      "candidate_without_two_metadata_keys_sha256": "a955df7df8a7a6c2ee2268bbe6bf7faebcf616d3ba96fc54b7218b34cab0e329",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv07",
+      "baseline_sha256": "c8876446b940652bf74ae215e06762a2533de565746d3fd2d578d03b7343fcd8",
+      "candidate_without_two_metadata_keys_sha256": "c8876446b940652bf74ae215e06762a2533de565746d3fd2d578d03b7343fcd8",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pv08",
+      "baseline_sha256": "9fb2ab6155162396d985acf76dca0d7d9d448c97fbed07e50bfabbd9623e87c3",
+      "candidate_without_two_metadata_keys_sha256": "9fb2ab6155162396d985acf76dca0d7d9d448c97fbed07e50bfabbd9623e87c3",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcd01",
+      "baseline_sha256": "5f541226f9b822048423c2b795d83d1099608b4474775a122ad962b47ee1806c",
+      "candidate_without_two_metadata_keys_sha256": "5f541226f9b822048423c2b795d83d1099608b4474775a122ad962b47ee1806c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcd02",
+      "baseline_sha256": "6756c9973c2b8f2068da796e09b5bd103e8ea27974e3217726c50eb2be4c9983",
+      "candidate_without_two_metadata_keys_sha256": "6756c9973c2b8f2068da796e09b5bd103e8ea27974e3217726c50eb2be4c9983",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcd03",
+      "baseline_sha256": "c38496a79e7a0cec40116a5dab65483214465179d2aa36c0a8dc88352f791b6f",
+      "candidate_without_two_metadata_keys_sha256": "c38496a79e7a0cec40116a5dab65483214465179d2aa36c0a8dc88352f791b6f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcd04",
+      "baseline_sha256": "4798dfff6e002bb51370131c1864efdfb444b0388b1263f3a80d7fea1ab69744",
+      "candidate_without_two_metadata_keys_sha256": "4798dfff6e002bb51370131c1864efdfb444b0388b1263f3a80d7fea1ab69744",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcd05",
+      "baseline_sha256": "7237cc78d61c6038b7f2722a044f051457aea0decbb8423ef1fa198306d3d4ea",
+      "candidate_without_two_metadata_keys_sha256": "7237cc78d61c6038b7f2722a044f051457aea0decbb8423ef1fa198306d3d4ea",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcd06",
+      "baseline_sha256": "610f3da1d8b1c86ff930139dd43bfcfee3b3670de27871f4dfb205b643d3a597",
+      "candidate_without_two_metadata_keys_sha256": "610f3da1d8b1c86ff930139dd43bfcfee3b3670de27871f4dfb205b643d3a597",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcv01",
+      "baseline_sha256": "b4c71e22467e081055a8e89d972c66eca8c21a9f81211260e90d47129e053ebc",
+      "candidate_without_two_metadata_keys_sha256": "b4c71e22467e081055a8e89d972c66eca8c21a9f81211260e90d47129e053ebc",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcv02",
+      "baseline_sha256": "f2e3dc12775f9415a6802926db127eef97b31da9952907d8b28390f0ee5a6edc",
+      "candidate_without_two_metadata_keys_sha256": "f2e3dc12775f9415a6802926db127eef97b31da9952907d8b28390f0ee5a6edc",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcv03",
+      "baseline_sha256": "2533a33a1ad61eaad53d3441418df3812b8be0ae87066bf6e99dd5a358ef187e",
+      "candidate_without_two_metadata_keys_sha256": "2533a33a1ad61eaad53d3441418df3812b8be0ae87066bf6e99dd5a358ef187e",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcv04",
+      "baseline_sha256": "a7a30e8a86ee5cefd54beefc45078a33b34d3c1e8a09dff86389c228dcb03a6c",
+      "candidate_without_two_metadata_keys_sha256": "a7a30e8a86ee5cefd54beefc45078a33b34d3c1e8a09dff86389c228dcb03a6c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcv05",
+      "baseline_sha256": "4d80c1e21d8b4730b0588b89dcc279bb91d58a954f8f1d3326920a4ab191f26c",
+      "candidate_without_two_metadata_keys_sha256": "4d80c1e21d8b4730b0588b89dcc279bb91d58a954f8f1d3326920a4ab191f26c",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-resolved-pronoun-v1/cases.json",
+      "id": "pcv06",
+      "baseline_sha256": "c00a2236c86e025050b520a92ff8e7b39060fd35ce9227cbd84f7c245bc4d78a",
+      "candidate_without_two_metadata_keys_sha256": "c00a2236c86e025050b520a92ff8e7b39060fd35ce9227cbd84f7c245bc4d78a",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd01",
+      "baseline_sha256": "edc525889371caba887207ec3b4afe7cf3725fb7d8528d599f761c48740cc86a",
+      "candidate_without_two_metadata_keys_sha256": "edc525889371caba887207ec3b4afe7cf3725fb7d8528d599f761c48740cc86a",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd02",
+      "baseline_sha256": "1987fbc3700ed469e9c06485b0c4b58031d93309fda42e62f0452b54c1288c7a",
+      "candidate_without_two_metadata_keys_sha256": "1987fbc3700ed469e9c06485b0c4b58031d93309fda42e62f0452b54c1288c7a",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd03",
+      "baseline_sha256": "ff66baa0889cb6c32ab0153b366b02ee93ec4a26ba271e1b6a399c85b4d6d0db",
+      "candidate_without_two_metadata_keys_sha256": "ff66baa0889cb6c32ab0153b366b02ee93ec4a26ba271e1b6a399c85b4d6d0db",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd04",
+      "baseline_sha256": "40c05e5d044314097af1040b3b3e444007db1ac93f5e373310d6e33d4a7b5e97",
+      "candidate_without_two_metadata_keys_sha256": "40c05e5d044314097af1040b3b3e444007db1ac93f5e373310d6e33d4a7b5e97",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd05",
+      "baseline_sha256": "aeb4ff8e9528f8d6394247eb45abe3441c8133d5bfcb2618dad59aaf7e91e443",
+      "candidate_without_two_metadata_keys_sha256": "aeb4ff8e9528f8d6394247eb45abe3441c8133d5bfcb2618dad59aaf7e91e443",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd06",
+      "baseline_sha256": "c826da55a8c480bb47d1b184403ae12c5f74beb6ddf6d96162164e7970920547",
+      "candidate_without_two_metadata_keys_sha256": "c826da55a8c480bb47d1b184403ae12c5f74beb6ddf6d96162164e7970920547",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd07",
+      "baseline_sha256": "239cad8475b24af7b10d0352aa357903b228b446409c700606745bdfd45aba41",
+      "candidate_without_two_metadata_keys_sha256": "239cad8475b24af7b10d0352aa357903b228b446409c700606745bdfd45aba41",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd08",
+      "baseline_sha256": "a3e396a678ee9543c4a4c2bfe81746061074ebcf1b8777d343ca1cd559411cd4",
+      "candidate_without_two_metadata_keys_sha256": "a3e396a678ee9543c4a4c2bfe81746061074ebcf1b8777d343ca1cd559411cd4",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd09",
+      "baseline_sha256": "9302690bfb7091da251053c2d893cdd2cc36a8197ed1d1cd428084bdb3910979",
+      "candidate_without_two_metadata_keys_sha256": "9302690bfb7091da251053c2d893cdd2cc36a8197ed1d1cd428084bdb3910979",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd10",
+      "baseline_sha256": "b4fd29992399fd43455683f27d77cf92f2ab61f9a5335c520d590e28220436cb",
+      "candidate_without_two_metadata_keys_sha256": "b4fd29992399fd43455683f27d77cf92f2ab61f9a5335c520d590e28220436cb",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd11",
+      "baseline_sha256": "f3eacb9d37fceac8aed47be544f4aea9300d3e1b6dc35e49c300bcd80dbb0466",
+      "candidate_without_two_metadata_keys_sha256": "f3eacb9d37fceac8aed47be544f4aea9300d3e1b6dc35e49c300bcd80dbb0466",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sd12",
+      "baseline_sha256": "34395426419f1fbbe3e8c794452d70ad20cd7c96ceaf09499efa19de9c64089f",
+      "candidate_without_two_metadata_keys_sha256": "34395426419f1fbbe3e8c794452d70ad20cd7c96ceaf09499efa19de9c64089f",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv01",
+      "baseline_sha256": "eac97e40bfb68a89b21c56f248fa9a041c2b2bea0ffcf6c775ac1bae8424e787",
+      "candidate_without_two_metadata_keys_sha256": "eac97e40bfb68a89b21c56f248fa9a041c2b2bea0ffcf6c775ac1bae8424e787",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv02",
+      "baseline_sha256": "a469481c5ab6ecba7944b8a8c9a70cd185b9ef7ef4ae2ade36f3091d65648f3d",
+      "candidate_without_two_metadata_keys_sha256": "a469481c5ab6ecba7944b8a8c9a70cd185b9ef7ef4ae2ade36f3091d65648f3d",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv03",
+      "baseline_sha256": "ffa55d54cd3061fb9cbba2430e3431b6c66d95258a53a39379b04e923b335bf6",
+      "candidate_without_two_metadata_keys_sha256": "ffa55d54cd3061fb9cbba2430e3431b6c66d95258a53a39379b04e923b335bf6",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv04",
+      "baseline_sha256": "43acf1662352a81c6267c0279a13c941c40105277ca97043947351d74be7a484",
+      "candidate_without_two_metadata_keys_sha256": "43acf1662352a81c6267c0279a13c941c40105277ca97043947351d74be7a484",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv05",
+      "baseline_sha256": "f6388776658f9847dbbbe7cbe4cef32055871d76b53cba5183c7911acc5a66de",
+      "candidate_without_two_metadata_keys_sha256": "f6388776658f9847dbbbe7cbe4cef32055871d76b53cba5183c7911acc5a66de",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv06",
+      "baseline_sha256": "9e0e9922e287cbcd1397219acf19dba943095df8342fa855350179af5b732035",
+      "candidate_without_two_metadata_keys_sha256": "9e0e9922e287cbcd1397219acf19dba943095df8342fa855350179af5b732035",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv07",
+      "baseline_sha256": "8297748698a46a3b15eb41847c46f43eab2be98c9c0bd9e5dc0c77f281ae8141",
+      "candidate_without_two_metadata_keys_sha256": "8297748698a46a3b15eb41847c46f43eab2be98c9c0bd9e5dc0c77f281ae8141",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "sv08",
+      "baseline_sha256": "b98e8c30f635c2644605bb257d1a51561fcdd74ca134b8cb56ee99c314bd8c97",
+      "candidate_without_two_metadata_keys_sha256": "b98e8c30f635c2644605bb257d1a51561fcdd74ca134b8cb56ee99c314bd8c97",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scd01",
+      "baseline_sha256": "79dc5ba5ac064a8678bda035042a788d0903b1a0570b51a7189cd90df2cd37e4",
+      "candidate_without_two_metadata_keys_sha256": "79dc5ba5ac064a8678bda035042a788d0903b1a0570b51a7189cd90df2cd37e4",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scd02",
+      "baseline_sha256": "591dc890955d543b53d831446251c85336d0d53bb5b182319ab5ff376aa50be1",
+      "candidate_without_two_metadata_keys_sha256": "591dc890955d543b53d831446251c85336d0d53bb5b182319ab5ff376aa50be1",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scd03",
+      "baseline_sha256": "ca0efbd79255911e55e36d3518841a73c15164830c6cbbaffec2ff35c85a3287",
+      "candidate_without_two_metadata_keys_sha256": "ca0efbd79255911e55e36d3518841a73c15164830c6cbbaffec2ff35c85a3287",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scd04",
+      "baseline_sha256": "6605565adb6b2524c3c350e499c61cdef3f2d47607c843df7a2bdb133ec2723b",
+      "candidate_without_two_metadata_keys_sha256": "6605565adb6b2524c3c350e499c61cdef3f2d47607c843df7a2bdb133ec2723b",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scd05",
+      "baseline_sha256": "18ab0a1045141b6ad0350ff30fde42e70f19b4bda5f621bd7385a9ec2a0d1728",
+      "candidate_without_two_metadata_keys_sha256": "18ab0a1045141b6ad0350ff30fde42e70f19b4bda5f621bd7385a9ec2a0d1728",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scv01",
+      "baseline_sha256": "1ba0eaf3a6d760aeb0c84ca245a37914f49feaf35d6683118ee1b34b9a769945",
+      "candidate_without_two_metadata_keys_sha256": "1ba0eaf3a6d760aeb0c84ca245a37914f49feaf35d6683118ee1b34b9a769945",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scv02",
+      "baseline_sha256": "a5e88efe7545de9a4379a3823fc00ad5f7034e290ecc05b2a8ed1bd483096c76",
+      "candidate_without_two_metadata_keys_sha256": "a5e88efe7545de9a4379a3823fc00ad5f7034e290ecc05b2a8ed1bd483096c76",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scv03",
+      "baseline_sha256": "7ea64da8b75e02944bc30659d71efe3135f9f61d016174dfcd29506d396fa6ae",
+      "candidate_without_two_metadata_keys_sha256": "7ea64da8b75e02944bc30659d71efe3135f9f61d016174dfcd29506d396fa6ae",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scv04",
+      "baseline_sha256": "3d4425f5ce2a41d1374bedcb495581c6408b1bff32caff055da366c882acd556",
+      "candidate_without_two_metadata_keys_sha256": "3d4425f5ce2a41d1374bedcb495581c6408b1bff32caff055da366c882acd556",
+      "record_equal": true
+    },
+    {
+      "suite": "examples/clinical-self-report-v1/cases.json",
+      "id": "scv05",
+      "baseline_sha256": "8ac5a9489cd509ff0c37ef7f677ba49b8c0f6ae939f8b4420b2d0e9f7cd9d811",
+      "candidate_without_two_metadata_keys_sha256": "8ac5a9489cd509ff0c37ef7f677ba49b8c0f6ae939f8b4420b2d0e9f7cd9d811",
+      "record_equal": true
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gd01",
+      "baseline_sha256": "dcc2a118ce94a0bc94b72baef55378cd56ebebcad2a8dd064c943ca28089f59a",
+      "candidate_without_two_metadata_keys_sha256": "dcc2a118ce94a0bc94b72baef55378cd56ebebcad2a8dd064c943ca28089f59a"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gd02",
+      "baseline_sha256": "04c383c70d14a335f5fe2251bf4f8281ae9e84e6d5b88726a24ba421d6373027",
+      "candidate_without_two_metadata_keys_sha256": "04c383c70d14a335f5fe2251bf4f8281ae9e84e6d5b88726a24ba421d6373027"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gd03",
+      "baseline_sha256": "6a86ef558041cf446494844be783d3c7860d1f4989567650f8c7a5c6c12111d1",
+      "candidate_without_two_metadata_keys_sha256": "6a86ef558041cf446494844be783d3c7860d1f4989567650f8c7a5c6c12111d1"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gd04",
+      "baseline_sha256": "5b491ac6e93ecaf71db2b5110c335203cbe4a9923a17998f02b74086b2b0d37c",
+      "candidate_without_two_metadata_keys_sha256": "5b491ac6e93ecaf71db2b5110c335203cbe4a9923a17998f02b74086b2b0d37c"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gd05",
+      "baseline_sha256": "14d8a42e2644c007c87000a091d547c7d13acf52f7a78fca78592806fbda50d5",
+      "candidate_without_two_metadata_keys_sha256": "14d8a42e2644c007c87000a091d547c7d13acf52f7a78fca78592806fbda50d5"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gd06",
+      "baseline_sha256": "3a76c874e49cbb7a0960db74ed5c7b6841b9ac2bebff02bb422d358a8391bd6a",
+      "candidate_without_two_metadata_keys_sha256": "3a76c874e49cbb7a0960db74ed5c7b6841b9ac2bebff02bb422d358a8391bd6a"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pd01",
+      "baseline_sha256": "05ac0cd5aeaafc3dae2981e3ff7ef09114f9051fd23e182ee05ced5b1eb08745",
+      "candidate_without_two_metadata_keys_sha256": "05ac0cd5aeaafc3dae2981e3ff7ef09114f9051fd23e182ee05ced5b1eb08745"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pd02",
+      "baseline_sha256": "44be90ad2b95ace2085570812acb381e73c3f3b36f686710ce1b5c083dcd0db9",
+      "candidate_without_two_metadata_keys_sha256": "44be90ad2b95ace2085570812acb381e73c3f3b36f686710ce1b5c083dcd0db9"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pd03",
+      "baseline_sha256": "e1039255df6c7017a412ddb07419919851ecc3e8d83a6ae0780ae26a61c9641a",
+      "candidate_without_two_metadata_keys_sha256": "e1039255df6c7017a412ddb07419919851ecc3e8d83a6ae0780ae26a61c9641a"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pd04",
+      "baseline_sha256": "61362877d553d638970f4e0bc4295e45ed8b10fc6a32ac07034ee34299eac099",
+      "candidate_without_two_metadata_keys_sha256": "61362877d553d638970f4e0bc4295e45ed8b10fc6a32ac07034ee34299eac099"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pd05",
+      "baseline_sha256": "f01d4f9dfcd715669fb28e9d74752d1663a76641e4019bfdf03e73c9d6099886",
+      "candidate_without_two_metadata_keys_sha256": "f01d4f9dfcd715669fb28e9d74752d1663a76641e4019bfdf03e73c9d6099886"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pd06",
+      "baseline_sha256": "66e98be7a0aca09c0c8ae22f852c6de52662905e2300d4ecd93a020b18ddf595",
+      "candidate_without_two_metadata_keys_sha256": "66e98be7a0aca09c0c8ae22f852c6de52662905e2300d4ecd93a020b18ddf595"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd01",
+      "baseline_sha256": "c15422121e451cdef898c853e394031f872610dee378fbada2b36ea1fb574516",
+      "candidate_without_two_metadata_keys_sha256": "c15422121e451cdef898c853e394031f872610dee378fbada2b36ea1fb574516"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd02",
+      "baseline_sha256": "aa106cf41e9f0466475d24c357839229d6037a4ba65c479c4652a2d485b00ea7",
+      "candidate_without_two_metadata_keys_sha256": "aa106cf41e9f0466475d24c357839229d6037a4ba65c479c4652a2d485b00ea7"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd03",
+      "baseline_sha256": "4af6ac94645b730d5a5535fcb709488d0085fcd9e552064db4704124f927a1e9",
+      "candidate_without_two_metadata_keys_sha256": "4af6ac94645b730d5a5535fcb709488d0085fcd9e552064db4704124f927a1e9"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd04",
+      "baseline_sha256": "a355f65e22caa4497d6e44fb0cb566c8804693193c9d2cd620fb5f888633d453",
+      "candidate_without_two_metadata_keys_sha256": "a355f65e22caa4497d6e44fb0cb566c8804693193c9d2cd620fb5f888633d453"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd05",
+      "baseline_sha256": "68ee6dd6c6ad9866543bae7cf4b6fafaca9a2836e021efbaa37d59b625d5e5d4",
+      "candidate_without_two_metadata_keys_sha256": "68ee6dd6c6ad9866543bae7cf4b6fafaca9a2836e021efbaa37d59b625d5e5d4"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd06",
+      "baseline_sha256": "185392baedffd1bc7ce908d2719c499aea7b352885a33ebd92fed27916d2634c",
+      "candidate_without_two_metadata_keys_sha256": "185392baedffd1bc7ce908d2719c499aea7b352885a33ebd92fed27916d2634c"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd07",
+      "baseline_sha256": "bffc6de9d08836e5d1b9c685b08915a77f587429649cd24b84a907aacacf348b",
+      "candidate_without_two_metadata_keys_sha256": "bffc6de9d08836e5d1b9c685b08915a77f587429649cd24b84a907aacacf348b"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rd08",
+      "baseline_sha256": "f92b036c45546e01839cb43e3da26419cf146a572e03a45f782678ffa2c31956",
+      "candidate_without_two_metadata_keys_sha256": "f92b036c45546e01839cb43e3da26419cf146a572e03a45f782678ffa2c31956"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd01",
+      "baseline_sha256": "9df7ef3f484280c915395ab9fadef7f158c9a107e66640d6408d0ab8aaca4969",
+      "candidate_without_two_metadata_keys_sha256": "9df7ef3f484280c915395ab9fadef7f158c9a107e66640d6408d0ab8aaca4969"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd02",
+      "baseline_sha256": "fd0fc4d3269e81b5c2228ed31a7666a7ac2f96df32978dddf4e45d95ba7d8b71",
+      "candidate_without_two_metadata_keys_sha256": "fd0fc4d3269e81b5c2228ed31a7666a7ac2f96df32978dddf4e45d95ba7d8b71"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd03",
+      "baseline_sha256": "7da6c3c66f3a1341c7368f40ac3b563eb6a5cd108d5d66d2356dd48a3a8324af",
+      "candidate_without_two_metadata_keys_sha256": "7da6c3c66f3a1341c7368f40ac3b563eb6a5cd108d5d66d2356dd48a3a8324af"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd04",
+      "baseline_sha256": "515e4a69b35a79a21843b6a753590070da7a37c74d8a09c5aef3f95ed08e444b",
+      "candidate_without_two_metadata_keys_sha256": "515e4a69b35a79a21843b6a753590070da7a37c74d8a09c5aef3f95ed08e444b"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd05",
+      "baseline_sha256": "74c79d12ee3fbcf6fabdc004ed721972e3a6e74eec567ae41f240c50a2deeff7",
+      "candidate_without_two_metadata_keys_sha256": "74c79d12ee3fbcf6fabdc004ed721972e3a6e74eec567ae41f240c50a2deeff7"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd06",
+      "baseline_sha256": "c82d099b5bab8c5e7bee8baaf672b7f8f1a4e01d90719279d27cb7121f8209d4",
+      "candidate_without_two_metadata_keys_sha256": "c82d099b5bab8c5e7bee8baaf672b7f8f1a4e01d90719279d27cb7121f8209d4"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd07",
+      "baseline_sha256": "881035127592e5a91e8282cc51053bb2611a09a40eb4ac208e23c85d5f76a451",
+      "candidate_without_two_metadata_keys_sha256": "881035127592e5a91e8282cc51053bb2611a09a40eb4ac208e23c85d5f76a451"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd08",
+      "baseline_sha256": "faa13c63a65ecc50039633520bffd88535cc26bffe7649c9d4b23999811c217f",
+      "candidate_without_two_metadata_keys_sha256": "faa13c63a65ecc50039633520bffd88535cc26bffe7649c9d4b23999811c217f"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd09",
+      "baseline_sha256": "915b8b15010cee8ccca5a8a9fe8802504b2c81aa30915de5d1861f616cbb2168",
+      "candidate_without_two_metadata_keys_sha256": "915b8b15010cee8ccca5a8a9fe8802504b2c81aa30915de5d1861f616cbb2168"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd10",
+      "baseline_sha256": "010541e6364697744fadc2cd872916476d1ff793588792adb69afd55c9841fb0",
+      "candidate_without_two_metadata_keys_sha256": "010541e6364697744fadc2cd872916476d1ff793588792adb69afd55c9841fb0"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd11",
+      "baseline_sha256": "1b5362f4dbb1914ced75a2acc29650dbe72415598aa5637a4f23230c258071b9",
+      "candidate_without_two_metadata_keys_sha256": "1b5362f4dbb1914ced75a2acc29650dbe72415598aa5637a4f23230c258071b9"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nd12",
+      "baseline_sha256": "0408be55b3398e8d3955a6908021b7771a0a8d573492acae97bff56eddc1ee4b",
+      "candidate_without_two_metadata_keys_sha256": "0408be55b3398e8d3955a6908021b7771a0a8d573492acae97bff56eddc1ee4b"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd01",
+      "baseline_sha256": "be4f7c11d36417671b4fa0eb0b163fcd3fa86a6db89ee00b4b760ecea2bc28d8",
+      "candidate_without_two_metadata_keys_sha256": "be4f7c11d36417671b4fa0eb0b163fcd3fa86a6db89ee00b4b760ecea2bc28d8"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd02",
+      "baseline_sha256": "5478bd9472c5f35a4b4d0ed0c4d6635ace49f8ef6a3bdb750375e737dcc60548",
+      "candidate_without_two_metadata_keys_sha256": "5478bd9472c5f35a4b4d0ed0c4d6635ace49f8ef6a3bdb750375e737dcc60548"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd03",
+      "baseline_sha256": "ecf094b02a3717410aad08c3261581f7a7c49441969bbb7d08b22851e5d2ac38",
+      "candidate_without_two_metadata_keys_sha256": "ecf094b02a3717410aad08c3261581f7a7c49441969bbb7d08b22851e5d2ac38"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd04",
+      "baseline_sha256": "9c2948eccdbdb8725cfec08a0fceb3e8e56029d1983c3d5ba283b335f955b24c",
+      "candidate_without_two_metadata_keys_sha256": "9c2948eccdbdb8725cfec08a0fceb3e8e56029d1983c3d5ba283b335f955b24c"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd05",
+      "baseline_sha256": "1c15c2e1a4a588497ef5982594675ecef2bdbf5ecb8046f75bd8faa84cdd6bba",
+      "candidate_without_two_metadata_keys_sha256": "1c15c2e1a4a588497ef5982594675ecef2bdbf5ecb8046f75bd8faa84cdd6bba"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd06",
+      "baseline_sha256": "507b125cbb686dec54aac835f546abe9e1659b41c5011d4560f5f1e5a16b2727",
+      "candidate_without_two_metadata_keys_sha256": "507b125cbb686dec54aac835f546abe9e1659b41c5011d4560f5f1e5a16b2727"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cd07",
+      "baseline_sha256": "fb1b1a8efcab6fa7e73655e023761604897ff9f59b914a089387ca24218be3be",
+      "candidate_without_two_metadata_keys_sha256": "fb1b1a8efcab6fa7e73655e023761604897ff9f59b914a089387ca24218be3be"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "ndc01",
+      "baseline_sha256": "02f7f115d3891083b4614f84517820e4d2c0b18e7c6c9f34b076919f816f8eff",
+      "candidate_without_two_metadata_keys_sha256": "02f7f115d3891083b4614f84517820e4d2c0b18e7c6c9f34b076919f816f8eff"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "ndc02",
+      "baseline_sha256": "ec6be90a00f3ad38adffe0d843b43af956f7c89813395c5d23a62acb32d7ba00",
+      "candidate_without_two_metadata_keys_sha256": "ec6be90a00f3ad38adffe0d843b43af956f7c89813395c5d23a62acb32d7ba00"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "ndc03",
+      "baseline_sha256": "d8a8b727173d2d45442d266f858825a315f86bd52f5b6f15f28bb98f656e3ada",
+      "candidate_without_two_metadata_keys_sha256": "d8a8b727173d2d45442d266f858825a315f86bd52f5b6f15f28bb98f656e3ada"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "ndc04",
+      "baseline_sha256": "b90850321d5e1db5a6b1afb13b877726256f232c4af9feb73ba9c7708a006361",
+      "candidate_without_two_metadata_keys_sha256": "b90850321d5e1db5a6b1afb13b877726256f232c4af9feb73ba9c7708a006361"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "ndc05",
+      "baseline_sha256": "6204d830b443a3df6f053ea2fd86eb406541b81af30e092424f0642c0f8bd793",
+      "candidate_without_two_metadata_keys_sha256": "6204d830b443a3df6f053ea2fd86eb406541b81af30e092424f0642c0f8bd793"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "ndc06",
+      "baseline_sha256": "5628d6fac69e1cc4ff08d3850cf75a3df7ca4677933263d7eb8ff6f208ab07a7",
+      "candidate_without_two_metadata_keys_sha256": "5628d6fac69e1cc4ff08d3850cf75a3df7ca4677933263d7eb8ff6f208ab07a7"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud01",
+      "baseline_sha256": "5c3e523888d04c6e8f9f069cf9f9c93d3f4a6fe9289741f5d20a498adb15075a",
+      "candidate_without_two_metadata_keys_sha256": "5c3e523888d04c6e8f9f069cf9f9c93d3f4a6fe9289741f5d20a498adb15075a"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud02",
+      "baseline_sha256": "918cad240c5a1ea71c35e816e99b9af8b011d6d640e5c38258135626de271cb6",
+      "candidate_without_two_metadata_keys_sha256": "918cad240c5a1ea71c35e816e99b9af8b011d6d640e5c38258135626de271cb6"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud03",
+      "baseline_sha256": "7b45e353a5a6a93cd6957830c0b975ed6f7fc817a45feb89c8377c367017f58f",
+      "candidate_without_two_metadata_keys_sha256": "7b45e353a5a6a93cd6957830c0b975ed6f7fc817a45feb89c8377c367017f58f"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud04",
+      "baseline_sha256": "383fef34afcf5b0e9d5a4c139a4d3938fb1b6766d7493b2ce63ea26613a9194d",
+      "candidate_without_two_metadata_keys_sha256": "383fef34afcf5b0e9d5a4c139a4d3938fb1b6766d7493b2ce63ea26613a9194d"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud05",
+      "baseline_sha256": "da3f7439c61131e7537905e675f6ae2aa492546667babb349264a16241127422",
+      "candidate_without_two_metadata_keys_sha256": "da3f7439c61131e7537905e675f6ae2aa492546667babb349264a16241127422"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud06",
+      "baseline_sha256": "d7eaef1b9102776946148c073648d973ce94f9d8d08b2b45e8628366b46aa3e6",
+      "candidate_without_two_metadata_keys_sha256": "d7eaef1b9102776946148c073648d973ce94f9d8d08b2b45e8628366b46aa3e6"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud07",
+      "baseline_sha256": "3ea95f877349dd0ca8243eec5b10133cbed13088ed3cb6c7674283fa0452f4f4",
+      "candidate_without_two_metadata_keys_sha256": "3ea95f877349dd0ca8243eec5b10133cbed13088ed3cb6c7674283fa0452f4f4"
+    },
+    {
+      "suite": "untyped",
+      "id": "ud08",
+      "baseline_sha256": "31de0ff291386f39391f2c184e28faf48030a022c2589864c9be082e09244e35",
+      "candidate_without_two_metadata_keys_sha256": "31de0ff291386f39391f2c184e28faf48030a022c2589864c9be082e09244e35"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucd01",
+      "baseline_sha256": "fba05327cb1e8de965e91a561bcb6b171de6bcc14080b5c1b53a003c871dcd94",
+      "candidate_without_two_metadata_keys_sha256": "fba05327cb1e8de965e91a561bcb6b171de6bcc14080b5c1b53a003c871dcd94"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucd02",
+      "baseline_sha256": "79764e94756242df668030a5d60cc9400d120bf4e58a5bde5a75ffad9d56d2ff",
+      "candidate_without_two_metadata_keys_sha256": "79764e94756242df668030a5d60cc9400d120bf4e58a5bde5a75ffad9d56d2ff"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucd03",
+      "baseline_sha256": "b1d7ef86fe6b8550eee3d535a106fe737a3db79d7d087e7cba14e5e0f39da66f",
+      "candidate_without_two_metadata_keys_sha256": "b1d7ef86fe6b8550eee3d535a106fe737a3db79d7d087e7cba14e5e0f39da66f"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucd04",
+      "baseline_sha256": "b20b050d97bdf0ff24a8aa780fe272a7e8052ae91d837985ae27909494981b30",
+      "candidate_without_two_metadata_keys_sha256": "b20b050d97bdf0ff24a8aa780fe272a7e8052ae91d837985ae27909494981b30"
+    },
+    {
+      "suite": "untyped",
+      "id": "usd01",
+      "baseline_sha256": "3aa8ad6408c3faebc6daf3fbbb5d6a2c262bd04fe27b21a402940aa1f862c06e",
+      "candidate_without_two_metadata_keys_sha256": "3aa8ad6408c3faebc6daf3fbbb5d6a2c262bd04fe27b21a402940aa1f862c06e"
+    },
+    {
+      "suite": "untyped",
+      "id": "usd02",
+      "baseline_sha256": "323e5ccf9e9c58b6de2b9a14f328d7487b61f331d5b474809538a4885b642e13",
+      "candidate_without_two_metadata_keys_sha256": "323e5ccf9e9c58b6de2b9a14f328d7487b61f331d5b474809538a4885b642e13"
+    },
+    {
+      "suite": "untyped",
+      "id": "usd03",
+      "baseline_sha256": "08d202450f4dce48114d5094fc0ea0531c7f011a7b2991027265dca7d46e6295",
+      "candidate_without_two_metadata_keys_sha256": "08d202450f4dce48114d5094fc0ea0531c7f011a7b2991027265dca7d46e6295"
+    },
+    {
+      "suite": "untyped",
+      "id": "usd04",
+      "baseline_sha256": "2c492c55939294e8a221dc654ed507bc7297857e1cd7a0f7500ff59c25c3e8ab",
+      "candidate_without_two_metadata_keys_sha256": "2c492c55939294e8a221dc654ed507bc7297857e1cd7a0f7500ff59c25c3e8ab"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gv01",
+      "baseline_sha256": "db63f320ceac9e6b93e3e0258dc35edc7187a5e2b5354ec935328b034b022fe5",
+      "candidate_without_two_metadata_keys_sha256": "db63f320ceac9e6b93e3e0258dc35edc7187a5e2b5354ec935328b034b022fe5"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gv02",
+      "baseline_sha256": "f9ab0c0fb120b9eba625cbf03f34461334da1b72d11c8aead72979fd94dd42bc",
+      "candidate_without_two_metadata_keys_sha256": "f9ab0c0fb120b9eba625cbf03f34461334da1b72d11c8aead72979fd94dd42bc"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gv03",
+      "baseline_sha256": "bd4f9f37a347010ddbde426442ae73625d49f629fb6ee347e9f4827de0095dac",
+      "candidate_without_two_metadata_keys_sha256": "bd4f9f37a347010ddbde426442ae73625d49f629fb6ee347e9f4827de0095dac"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "gv04",
+      "baseline_sha256": "ec9961ee5e91e48176141a9516f529430e7b2150276d68312aebf85dea83d9d8",
+      "candidate_without_two_metadata_keys_sha256": "ec9961ee5e91e48176141a9516f529430e7b2150276d68312aebf85dea83d9d8"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pv01",
+      "baseline_sha256": "da64bd4f5a4589820e07a13e1fa545993d5318a64de521a95ce50d25a2628a55",
+      "candidate_without_two_metadata_keys_sha256": "da64bd4f5a4589820e07a13e1fa545993d5318a64de521a95ce50d25a2628a55"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pv02",
+      "baseline_sha256": "baf200f2cdd0cfaf3b2434763fc41ec718cd2ee885f597acc3e942e20a963994",
+      "candidate_without_two_metadata_keys_sha256": "baf200f2cdd0cfaf3b2434763fc41ec718cd2ee885f597acc3e942e20a963994"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pv03",
+      "baseline_sha256": "9bccaebf1a2135c2f19e4ec0bf31734ae5b729996116033cd257add199c68546",
+      "candidate_without_two_metadata_keys_sha256": "9bccaebf1a2135c2f19e4ec0bf31734ae5b729996116033cd257add199c68546"
+    },
+    {
+      "suite": "clarification-cards",
+      "id": "pv04",
+      "baseline_sha256": "a50462e9107eab84b3ef906252f446eef07f31b72c3648d89cd56fdd21c53a6f",
+      "candidate_without_two_metadata_keys_sha256": "a50462e9107eab84b3ef906252f446eef07f31b72c3648d89cd56fdd21c53a6f"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rv01",
+      "baseline_sha256": "aa47a923c2759ed64720f6d71aa7bef27b38573ce8604a95c4ec82447ecee442",
+      "candidate_without_two_metadata_keys_sha256": "aa47a923c2759ed64720f6d71aa7bef27b38573ce8604a95c4ec82447ecee442"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rv02",
+      "baseline_sha256": "315edfe428ee38f513b8e89b38e815ca5e48c622c486fad2264c97ccd2e1e4fb",
+      "candidate_without_two_metadata_keys_sha256": "315edfe428ee38f513b8e89b38e815ca5e48c622c486fad2264c97ccd2e1e4fb"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rv03",
+      "baseline_sha256": "6b19ff41b64f69f0bb1e8a3dfb0e3f701dfa0789597bbe6e812d26f5d1688079",
+      "candidate_without_two_metadata_keys_sha256": "6b19ff41b64f69f0bb1e8a3dfb0e3f701dfa0789597bbe6e812d26f5d1688079"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rv04",
+      "baseline_sha256": "41ae0ae9256fa7ec6359c6fadcd7b6426a76f151019c97b98913ca570b747fcc",
+      "candidate_without_two_metadata_keys_sha256": "41ae0ae9256fa7ec6359c6fadcd7b6426a76f151019c97b98913ca570b747fcc"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rv05",
+      "baseline_sha256": "6e06793a4c7179f0c5f3b38ac4e81b3b646745ab1690fe2913091550f1362dc6",
+      "candidate_without_two_metadata_keys_sha256": "6e06793a4c7179f0c5f3b38ac4e81b3b646745ab1690fe2913091550f1362dc6"
+    },
+    {
+      "suite": "partial/clinical",
+      "id": "rv06",
+      "baseline_sha256": "f6a1323240035a63f58def1e18127be8a721e319fc010df05317597847d6ce21",
+      "candidate_without_two_metadata_keys_sha256": "f6a1323240035a63f58def1e18127be8a721e319fc010df05317597847d6ce21"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv01",
+      "baseline_sha256": "cc29601b07d99855db446f7aead0b6248a2b1e60a49e811c766d2a2a698cb06a",
+      "candidate_without_two_metadata_keys_sha256": "cc29601b07d99855db446f7aead0b6248a2b1e60a49e811c766d2a2a698cb06a"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv02",
+      "baseline_sha256": "fcc59771b927b8840be1f1c08a583d0444cf2d7969b6056e149e0bde2f59986d",
+      "candidate_without_two_metadata_keys_sha256": "fcc59771b927b8840be1f1c08a583d0444cf2d7969b6056e149e0bde2f59986d"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv03",
+      "baseline_sha256": "228fc253c85e1216240c89a5b5fe7b506466192d2ff42fadebadd3b8a3ae16b0",
+      "candidate_without_two_metadata_keys_sha256": "228fc253c85e1216240c89a5b5fe7b506466192d2ff42fadebadd3b8a3ae16b0"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv04",
+      "baseline_sha256": "f6eb16a335b086c2efe60b74930d699815816fb9f15684662f51dcdd666c994e",
+      "candidate_without_two_metadata_keys_sha256": "f6eb16a335b086c2efe60b74930d699815816fb9f15684662f51dcdd666c994e"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv05",
+      "baseline_sha256": "26345caff803240248092d98c366dac304315ce0903ba2d927c2b418355e09cd",
+      "candidate_without_two_metadata_keys_sha256": "26345caff803240248092d98c366dac304315ce0903ba2d927c2b418355e09cd"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv06",
+      "baseline_sha256": "74f414e5b32870bbf981671cdc61f19422fc7af90ac0b23765bd65e1f3b82cce",
+      "candidate_without_two_metadata_keys_sha256": "74f414e5b32870bbf981671cdc61f19422fc7af90ac0b23765bd65e1f3b82cce"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv07",
+      "baseline_sha256": "ab54218e699185dce497d5f4d2444db48f288a7618a33a2f611ae52c17efdfd1",
+      "candidate_without_two_metadata_keys_sha256": "ab54218e699185dce497d5f4d2444db48f288a7618a33a2f611ae52c17efdfd1"
+    },
+    {
+      "suite": "negation/clinical",
+      "id": "nv08",
+      "baseline_sha256": "05d2d2476b89dd8383e48dacfff80f5c79211432ec77eb0b50124737e3363dcd",
+      "candidate_without_two_metadata_keys_sha256": "05d2d2476b89dd8383e48dacfff80f5c79211432ec77eb0b50124737e3363dcd"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cv01",
+      "baseline_sha256": "960c30798425d635271e4b887cb5f02f00e12d7cb2cb4a201347d98c558dd109",
+      "candidate_without_two_metadata_keys_sha256": "960c30798425d635271e4b887cb5f02f00e12d7cb2cb4a201347d98c558dd109"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cv02",
+      "baseline_sha256": "c32154c5fdd74ebc7f5c26d0ead2065301282e283f1eddc4c5135b10bc53fa80",
+      "candidate_without_two_metadata_keys_sha256": "c32154c5fdd74ebc7f5c26d0ead2065301282e283f1eddc4c5135b10bc53fa80"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cv03",
+      "baseline_sha256": "7accfb2f8c418a5367ad9de6eb5c2a627d54c7122e5a93f6f6d18df5fb7a1bb7",
+      "candidate_without_two_metadata_keys_sha256": "7accfb2f8c418a5367ad9de6eb5c2a627d54c7122e5a93f6f6d18df5fb7a1bb7"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cv04",
+      "baseline_sha256": "4fafc4deddfca4140789892f6faa4c0aa8aa0ac94eebeaba5555e8c5347d67f3",
+      "candidate_without_two_metadata_keys_sha256": "4fafc4deddfca4140789892f6faa4c0aa8aa0ac94eebeaba5555e8c5347d67f3"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cv05",
+      "baseline_sha256": "703d0e6081d7b1d17d072ec90b0e5cc03a9148e8cfa7daa8a4256e26a8f931a1",
+      "candidate_without_two_metadata_keys_sha256": "703d0e6081d7b1d17d072ec90b0e5cc03a9148e8cfa7daa8a4256e26a8f931a1"
+    },
+    {
+      "suite": "partial/controls",
+      "id": "cv06",
+      "baseline_sha256": "64a557789259c1f60e413f868eb9973e3f1410a29b28482943091654bdddd98a",
+      "candidate_without_two_metadata_keys_sha256": "64a557789259c1f60e413f868eb9973e3f1410a29b28482943091654bdddd98a"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "nvc01",
+      "baseline_sha256": "93d8579425480ea8b71ff24fd0b3564c69d4da1813ce14b1bfeb0a57c935ec53",
+      "candidate_without_two_metadata_keys_sha256": "93d8579425480ea8b71ff24fd0b3564c69d4da1813ce14b1bfeb0a57c935ec53"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "nvc02",
+      "baseline_sha256": "5a45445351f0be840c4cc00a6bf1a9408583ba90f95e5c0423ea35da13ef07f2",
+      "candidate_without_two_metadata_keys_sha256": "5a45445351f0be840c4cc00a6bf1a9408583ba90f95e5c0423ea35da13ef07f2"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "nvc03",
+      "baseline_sha256": "1a8b1485148f0d2240a4fa3462439741b5b81b17b4d5e210ccd810c23e1b55ac",
+      "candidate_without_two_metadata_keys_sha256": "1a8b1485148f0d2240a4fa3462439741b5b81b17b4d5e210ccd810c23e1b55ac"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "nvc04",
+      "baseline_sha256": "872086535f178b12c35568330d88668f941ed323714d118dcdfa2cf792b8e38a",
+      "candidate_without_two_metadata_keys_sha256": "872086535f178b12c35568330d88668f941ed323714d118dcdfa2cf792b8e38a"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "nvc05",
+      "baseline_sha256": "780da100364dec30c0f46a42ddbff01846bf8596568447fd42a0ff6efea23b79",
+      "candidate_without_two_metadata_keys_sha256": "780da100364dec30c0f46a42ddbff01846bf8596568447fd42a0ff6efea23b79"
+    },
+    {
+      "suite": "negation/controls",
+      "id": "nvc06",
+      "baseline_sha256": "0ac548ffa7ccae41a937bc2b659b9e8e1b88b1ebc4ba1bf697b8490e9f783ac5",
+      "candidate_without_two_metadata_keys_sha256": "0ac548ffa7ccae41a937bc2b659b9e8e1b88b1ebc4ba1bf697b8490e9f783ac5"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv01",
+      "baseline_sha256": "ed0b73e27032c4dbf5c3b7efae34fd43ca73e78f8cbd5188e66265b44b193c21",
+      "candidate_without_two_metadata_keys_sha256": "ed0b73e27032c4dbf5c3b7efae34fd43ca73e78f8cbd5188e66265b44b193c21"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv02",
+      "baseline_sha256": "7ae7ad468ffc7be05a9583534950db0954f986c1e24094aeb9e074abe840a409",
+      "candidate_without_two_metadata_keys_sha256": "7ae7ad468ffc7be05a9583534950db0954f986c1e24094aeb9e074abe840a409"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv03",
+      "baseline_sha256": "edcbc70055811e7cdc66186f5c82513cf6b99db2f4dd124b50b1d6dde69bccd7",
+      "candidate_without_two_metadata_keys_sha256": "edcbc70055811e7cdc66186f5c82513cf6b99db2f4dd124b50b1d6dde69bccd7"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv04",
+      "baseline_sha256": "45cc83aa9cf875f1acb26137b51d505f1f7ccdbb4eb4f1aafd235530f38aa2fc",
+      "candidate_without_two_metadata_keys_sha256": "45cc83aa9cf875f1acb26137b51d505f1f7ccdbb4eb4f1aafd235530f38aa2fc"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv05",
+      "baseline_sha256": "5df1de3fefb4cb800b2424d2efccaa4b5631f40c46d0080900c58eb9283f908a",
+      "candidate_without_two_metadata_keys_sha256": "5df1de3fefb4cb800b2424d2efccaa4b5631f40c46d0080900c58eb9283f908a"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv06",
+      "baseline_sha256": "a130e47f60a84492bf2dcbd06c9a8542eee4a109c6fe590868e6df017cc17380",
+      "candidate_without_two_metadata_keys_sha256": "a130e47f60a84492bf2dcbd06c9a8542eee4a109c6fe590868e6df017cc17380"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv07",
+      "baseline_sha256": "eb115c45cd92a23570bb93c38462a19be7f891ad0a089e4d6adc34102f11d7e7",
+      "candidate_without_two_metadata_keys_sha256": "eb115c45cd92a23570bb93c38462a19be7f891ad0a089e4d6adc34102f11d7e7"
+    },
+    {
+      "suite": "untyped",
+      "id": "uv08",
+      "baseline_sha256": "ccad51d6600224124791fc750bc913ba2c0fe453f7ad678ca287a11c39cecf90",
+      "candidate_without_two_metadata_keys_sha256": "ccad51d6600224124791fc750bc913ba2c0fe453f7ad678ca287a11c39cecf90"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucv01",
+      "baseline_sha256": "042e7a48c76313c429092c29fe2eb62b24dacc9edcd8eff645b4644d71f5c411",
+      "candidate_without_two_metadata_keys_sha256": "042e7a48c76313c429092c29fe2eb62b24dacc9edcd8eff645b4644d71f5c411"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucv02",
+      "baseline_sha256": "06f4cb57d3e309a71add7482fef7d3366c840054ab585f47d7ffb95ec913bb1b",
+      "candidate_without_two_metadata_keys_sha256": "06f4cb57d3e309a71add7482fef7d3366c840054ab585f47d7ffb95ec913bb1b"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucv03",
+      "baseline_sha256": "830f4fbec58dd5f403d9893af26f3959fbc6216a20ace07e181b75fff7739165",
+      "candidate_without_two_metadata_keys_sha256": "830f4fbec58dd5f403d9893af26f3959fbc6216a20ace07e181b75fff7739165"
+    },
+    {
+      "suite": "untyped",
+      "id": "ucv04",
+      "baseline_sha256": "99415323455a165ff2c1ec6ca48e320c5382193f2dd24d39fcac94ec09dbb82a",
+      "candidate_without_two_metadata_keys_sha256": "99415323455a165ff2c1ec6ca48e320c5382193f2dd24d39fcac94ec09dbb82a"
+    },
+    {
+      "suite": "untyped",
+      "id": "usv02",
+      "baseline_sha256": "ae4fe829a13cf05dbbd8da7408511405d6744519acaaed7c2c0c2a63ce921224",
+      "candidate_without_two_metadata_keys_sha256": "ae4fe829a13cf05dbbd8da7408511405d6744519acaaed7c2c0c2a63ce921224"
+    },
+    {
+      "suite": "untyped",
+      "id": "usv03",
+      "baseline_sha256": "e7f19a132384e8ca100c1f04be85fbfb56fadf13452ad69858a5ee3ca8f617f4",
+      "candidate_without_two_metadata_keys_sha256": "e7f19a132384e8ca100c1f04be85fbfb56fadf13452ad69858a5ee3ca8f617f4"
+    },
+    {
+      "suite": "untyped",
+      "id": "usv01",
+      "baseline_sha256": "a2e9000bb336c4d432de81f9a6973e6d4a879c5fb554492634e08bd3d8498c95",
+      "candidate_without_two_metadata_keys_sha256": "a2e9000bb336c4d432de81f9a6973e6d4a879c5fb554492634e08bd3d8498c95"
+    },
+    {
+      "suite": "untyped",
+      "id": "usv04",
+      "baseline_sha256": "8f6d970c93a1f34a1ac8d365874d7994aa947234b8ca91fbe983e12a7fd348c6",
+      "candidate_without_two_metadata_keys_sha256": "8f6d970c93a1f34a1ac8d365874d7994aa947234b8ca91fbe983e12a7fd348c6"
+    },
+    {
+      "suite": "context-audit",
+      "id": "ua01",
+      "baseline_sha256": "e892f9ee726652337ae8e88c26cec89902280a5d5be804136daff07e413e9f0d",
+      "candidate_without_two_metadata_keys_sha256": "e892f9ee726652337ae8e88c26cec89902280a5d5be804136daff07e413e9f0d"
+    },
+    {
+      "suite": "context-audit",
+      "id": "ua02",
+      "baseline_sha256": "bdf8b0735aa706d2dbff19ab0f0e39d86a28be62f821c058899a78178630a65c",
+      "candidate_without_two_metadata_keys_sha256": "bdf8b0735aa706d2dbff19ab0f0e39d86a28be62f821c058899a78178630a65c"
+    },
+    {
+      "suite": "context-validation",
+      "id": "ucx01",
+      "baseline_sha256": "e473d05d5b8a1c79c219c164deb3cbd93a751a0821f00e2ff5bfc242823b3c36",
+      "candidate_without_two_metadata_keys_sha256": "e473d05d5b8a1c79c219c164deb3cbd93a751a0821f00e2ff5bfc242823b3c36"
+    },
+    {
+      "suite": "context-validation",
+      "id": "ucx02",
+      "baseline_sha256": "bb4fe0c1afcdbf38f40fd245e20f178bdc497b4ca68fb1ffa3fbd1289b422566",
+      "candidate_without_two_metadata_keys_sha256": "bb4fe0c1afcdbf38f40fd245e20f178bdc497b4ca68fb1ffa3fbd1289b422566"
+    },
+    {
+      "suite": "context-validation",
+      "id": "ucx03",
+      "baseline_sha256": "820fcfb88ab24c24480cd3421121dea34cdf22f1dbaeec08eab070f727a43c8c",
+      "candidate_without_two_metadata_keys_sha256": "820fcfb88ab24c24480cd3421121dea34cdf22f1dbaeec08eab070f727a43c8c"
+    },
+    {
+      "suite": "context-validation",
+      "id": "ucx04",
+      "baseline_sha256": "36894d887b31e1fd20a7ca18c44e698f76862cdffd6cfdb54cf42d729f646fd6",
+      "candidate_without_two_metadata_keys_sha256": "36894d887b31e1fd20a7ca18c44e698f76862cdffd6cfdb54cf42d729f646fd6"
+    }
+  ]
+}
