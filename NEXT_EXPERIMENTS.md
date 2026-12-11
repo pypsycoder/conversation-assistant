@@ -562,3 +562,6 @@ aliases/hint и не редактировать историю/старые ру
 рубли null; h02/x01 SHA прежние,fq01–fq04 не отправлялись,контроль8fd5bb2
 не переключён.25 локальных hash-ошибок не исправлялись.
 [Отчёт](reports/2026-12-11.md).
+
+Публикация: [draft PR #42](https://github.com/pypsycoder/conversation-assistant/pull/42),
+ветка research/card-lifecycle-2026-12-11, основа PR #41. Без auto-merge.
