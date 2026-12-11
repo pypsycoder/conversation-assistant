@@ -986,3 +986,36 @@ aliases/не закрывать историю автоматически; пр�
 
 Публикация: [draft PR #41](https://github.com/pypsycoder/conversation-assistant/pull/41),
 ветка research/clarification-cards-2026-12-10, основа PR #40. Без auto-merge.
+
+
+## 11.12.2026 — lifecycle metadata карточек
+
+Базаc625b3c/PR41, протоколb9358a9, кандидат66f018d +schema-hardeningc729472
+до validation; тестированc729472.16 сценариев(10/6),34 снимка/37 карточек.
+Новые read-only state_token/request_evidence_status:37/37 статусов,15/15
+отношений(7 меняются/8 стабильны). id группы стабилен; unrelated revision
+не меняет token. Это новый контракт чтения, НЕ исправление37 клинических FN.
+current_source/older_source/unverifiable/no_evidence относятся лишь к
+request.evidence, не к достоверности симптома/не к proposal.evidence.
+
+Группы37/0/0 и клинические4/0/0/активные3/0/0 сохранены,H3/3,C/H/L0/3/0.
+Четыре вхождения двух synthetic фактов, не независимые пациенты.34 raw record/
+повтора точны; writer закрытия/открытия не добавлялся. Resolved/corrupted
+markers явно synthetic observations, не новая медицинская процедура.
+Schema citation проверяется до сравнения: bool True не integer revision1.
+
+297 опубликованных тестов(11 новых), SQLite bytes точны;287 старых сценариев
+и их клинические записи/старые поля точны. Из сравнения убраны ТОЛЬКО
+state_token/request_evidence_status у card objects, не raw. UI не реализован.
+Статус scoped_card_lifecycle_metadata_passed_awaiting_physician_review_not_promoted.
+Следующий опыт — mixed request evidence нескольких source/version, приоритет
+unverifiable над older_source, локальность token в targeted/held запросах.
+Полный новый gold/свежий контроль; token не право закрыть вопрос. Не менять
+aliases/hint и не редактировать историю/старые рубрики ради успеха.
+0 генераций/токенов/API-секунд; GigaChat-сеть не проверялась,fresh metrics/
+рубли null; h02/x01 SHA прежние,fq01–fq04 не отправлялись,контроль8fd5bb2
+не переключён.25 локальных hash-ошибок не исправлялись.
+[Отчёт](reports/2026-12-11.md).
+
+Публикация: [draft PR #42](https://github.com/pypsycoder/conversation-assistant/pull/42),
+ветка research/card-lifecycle-2026-12-11, основа PR #41. Без auto-merge.
