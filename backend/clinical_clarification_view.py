@@ -1,6 +1,6 @@
 """Lossless read-only cards for compatible, literally identical clarification evidence."""
 import copy
-from backend.clinical_semantics import ClinicalContractError,cite,digest,source_ref
+from backend.clinical_semantics import ClinicalContractError,cite,digest,source_ref,require_schema
 from backend.clinical_semantic_extraction import (
     UNTYPED_ATTACKS_CLARIFICATION,CORRECTION,_subject,reported_frame,untyped_attacks_statement,
 )
@@ -15,6 +15,7 @@ def _untyped_evidence(record,request):
     e=evidence[0]
     if e.get("kind")!="context":return None
     try:
+        require_schema("evidence",e)
         source=next(s for s in record["sources"]if s["id"]==e["source_id"]and s["revision"]==e["source_revision"])
         segment=next(s for s in source["segments"]if s["id"]==e["segment_id"])
         if cite(source,e["segment_id"],e["quote"],kind="context",start=e["start_char"])!=e:return None
@@ -44,6 +45,7 @@ def _request_context(record,requests):
             invalid=True;continue
         if isinstance(e.get("source_id"),str):referenced.add(e["source_id"])
         try:
+            require_schema("evidence",e)
             if e.get("kind")not in {"support","context"}:raise ClinicalContractError("evidence","Unsupported citation kind")
             source=next(s for s in record["sources"]if s["id"]==e["source_id"]and s["revision"]==e["source_revision"])
             if cite(source,e["segment_id"],e["quote"],kind=e["kind"],start=e["start_char"])!=e:

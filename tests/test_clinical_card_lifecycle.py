@@ -77,4 +77,12 @@ class CardLifecycleTests(unittest.TestCase):
         a=clarification_cards(record);b=clarification_cards(record)
         self.assertEqual(a,b);self.assertEqual(record,before)
         self.assertTrue(all(len(c["state_token"])==64 for c in a["cards"]))
+    def test_boolean_revision_is_not_accepted_as_integer_provenance(self):
+        record=self.rec("ld01")
+        record["clarifications"][0]["evidence"][0]["source_revision"]=True
+        before=copy.deepcopy(record);cards=clarification_cards(record)["cards"]
+        self.assertEqual(len(cards),2)
+        self.assertEqual(cards[0]["request_evidence_status"],"unverifiable")
+        self.assertEqual(cards[0]["kind"],"existing")
+        self.assertEqual(record,before)
 if __name__=="__main__":unittest.main()
