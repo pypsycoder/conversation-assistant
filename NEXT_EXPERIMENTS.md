@@ -565,3 +565,25 @@ aliases/hint и не редактировать историю/старые ру
 
 Публикация: [draft PR #42](https://github.com/pypsycoder/conversation-assistant/pull/42),
 ветка research/card-lifecycle-2026-12-11, основа PR #41. Без auto-merge.
+
+
+## Вне расписания11.12.2026 — пользователь требует свежие тесты Ultra
+
+Live не начат: api.giga.chat TCP проходит, TLS timeout даже30с; TLS1.2/1.3/
+Windows curl/public-DNS IP с правильным SNI не помогли. OAuth/legacy TLS
+проверены, авторизация legacy работает, полный каталог БЕЗ3Ultra,
+configured_model=null, selected2-Max, scopePERS. Пользователь не выбрал2-Max:
+попросил искать варианты именно3 Ultra. Не подменять модель.
+Официально точная3Ultra: api.giga.chat, PERS/Freemium; нужен другой рабочий
+маршрут (без нынешнего VPN/TUN или другой доверенный хост; ещё не проверен).
+Официальная альтернатива3.5 Ultra — Cloud.ru ai-sage/GigaChat3.5-432B-A28B,
+другой model/API/key, только отдельный выбор. Cloud endpoint сейчасtimeout.
+Настройки сети/сертификатов/.env не менялись, креды не экспортировались.
+0 генераций/токенов, clinical metrics null. h02/x01 SHA прежние.
+Приоритет — восстановить маршрут exact Ultra, затем заморозить synthetic
+тесты и запускать с --direct. Не повторять те же TLS-пробы без нового условия.
+[Отчёт/источники](reports/2026-12-11.md),
+evidence/gigachat-access-2026-12-11/status.json.
+
+Диагностика доступа и варианты Ultra: [draft PR #43](https://github.com/pypsycoder/conversation-assistant/pull/43),
+ветка research/gigachat-latest-2026-12-11, основа PR #42. Без auto-merge.

@@ -1,0 +1,131 @@
+{
+  "check": "fixed-host verified TLS with SNI; no HTTP or authorization",
+  "hosts": [
+    {
+      "label": "models",
+      "host": "api.giga.chat",
+      "port": 443,
+      "dns_ok": true,
+      "attempts": [
+        {
+          "family": "IPv4",
+          "address": "155.212.234.167",
+          "address_scope": "public",
+          "ok": false,
+          "verify_code": null,
+          "category": "timeout",
+          "stage": "tls",
+          "seconds": 6.015999999999622
+        }
+      ],
+      "http_sent": false,
+      "credentials_loaded": false,
+      "dns_category": "resolved",
+      "seconds": 6.15599999999904
+    },
+    {
+      "label": "oauth",
+      "host": "ngw.devices.sberbank.ru",
+      "port": 9443,
+      "dns_ok": true,
+      "attempts": [
+        {
+          "family": "IPv4",
+          "address": "185.157.96.243",
+          "address_scope": "public",
+          "ok": true,
+          "verify_code": null,
+          "category": "verified",
+          "tls_version": "TLSv1.3",
+          "stage": "tls",
+          "seconds": 0.13999999999941792
+        }
+      ],
+      "http_sent": false,
+      "credentials_loaded": false,
+      "dns_category": "resolved",
+      "seconds": 0.2649999999994179
+    },
+    {
+      "label": "official_alternative",
+      "host": "gigachat.devices.sberbank.ru",
+      "port": 443,
+      "dns_ok": true,
+      "attempts": [
+        {
+          "family": "IPv4",
+          "address": "84.252.147.216",
+          "address_scope": "public",
+          "ok": true,
+          "verify_code": null,
+          "category": "verified",
+          "tls_version": "TLSv1.2",
+          "stage": "tls",
+          "seconds": 0.18800000000010186
+        }
+      ],
+      "http_sent": false,
+      "credentials_loaded": false,
+      "dns_category": "resolved",
+      "seconds": 0.3279999999995198
+    },
+    {
+      "label": "github_api_control",
+      "host": "api.github.com",
+      "port": 443,
+      "dns_ok": true,
+      "attempts": [
+        {
+          "family": "IPv4",
+          "address": "140.82.121.6",
+          "address_scope": "public",
+          "ok": true,
+          "verify_code": null,
+          "category": "verified",
+          "tls_version": "TLSv1.3",
+          "stage": "tls",
+          "seconds": 0.26599999999962165
+        }
+      ],
+      "http_sent": false,
+      "credentials_loaded": false,
+      "dns_category": "resolved",
+      "seconds": 0.4219999999986612
+    },
+    {
+      "label": "github_git_control",
+      "host": "github.com",
+      "port": 443,
+      "dns_ok": true,
+      "attempts": [
+        {
+          "family": "IPv4",
+          "address": "140.82.121.3",
+          "address_scope": "public",
+          "ok": true,
+          "verify_code": null,
+          "category": "verified",
+          "tls_version": "TLSv1.3",
+          "stage": "tls",
+          "seconds": 0.28100000000085856
+        }
+      ],
+      "http_sent": false,
+      "credentials_loaded": false,
+      "dns_category": "resolved",
+      "seconds": 0.43699999999989814
+    }
+  ],
+  "seconds": 6.234000000000378,
+  "max_seconds": 1732,
+  "public_project_ca_loaded": true,
+  "public_ca_sha256": "125b966dc746b028dcb6de518aa6bae9ece8d2c7d51020e82581c4a087aa8c55",
+  "environment_ca_override_read": false,
+  "hostname_check": true,
+  "certificate_required": true,
+  "http_calls": 0,
+  "generation_calls": 0,
+  "credentials_loaded": false,
+  "private_addresses_published": false,
+  "settings_changed": false
+}
