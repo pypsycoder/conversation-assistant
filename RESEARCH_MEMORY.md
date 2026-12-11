@@ -1038,3 +1038,6 @@ configured_model=null, selected2-Max, scopePERS. Пользователь не �
 тесты и запускать с --direct. Не повторять те же TLS-пробы без нового условия.
 [Отчёт/источники](reports/2026-12-11.md),
 evidence/gigachat-access-2026-12-11/status.json.
+
+Диагностика доступа и варианты Ultra: [draft PR #43](https://github.com/pypsycoder/conversation-assistant/pull/43),
+ветка research/gigachat-latest-2026-12-11, основа PR #42. Без auto-merge.
