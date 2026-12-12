@@ -56,7 +56,7 @@ class DiagnosticGigaChatClient(GigaChatClient):
                 self.failure = safe_failure(error, stage)
             raise
 
-def probe(max_seconds, expected_model="GigaChat-3-Ultra"):
+def probe(max_seconds, expected_model="GigaChat-3-Ultra", api_proxy=None):
     # The existing client allows up to 120s for OAuth and 120s for /models.
     # Never start this pair if that bound does not fit the remaining cycle.
     if max_seconds < 245:
@@ -65,9 +65,10 @@ def probe(max_seconds, expected_model="GigaChat-3-Ultra"):
     client = None
     stage = "configuration"
     result = dict(ok=False, direct=True, tls_verification=True, generation_calls=0,
-                  max_seconds=max_seconds, retry_count=0)
+                  max_seconds=max_seconds, retry_count=0,
+                  api_transport="loopback_proxy" if api_proxy else "direct", oauth_direct=True)
     try:
-        client = DiagnosticGigaChatClient(use_system_proxy=False)
+        client = DiagnosticGigaChatClient(use_system_proxy=False, **({"api_proxy": api_proxy} if api_proxy else {}))
         stage = "models"
         info = client.models()
         selected = info["selected_model"]
@@ -86,10 +87,11 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--max-seconds", type=int, required=True)
+    p.add_argument("--api-proxy", help="Existing loopback HTTP proxy for API only; OAuth stays direct")
     args = p.parse_args()
     if args.output.exists():
         raise FileExistsError("Output must be new")
-    result = probe(args.max_seconds)
+    result = probe(args.max_seconds, api_proxy=args.api_proxy)
     save(args.output, result)
     print(result)
     return 0 if result["ok"] else 1

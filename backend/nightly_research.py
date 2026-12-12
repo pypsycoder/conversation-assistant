@@ -160,6 +160,7 @@ def run(args):
              "max_tokens": args.max_tokens, "max_seconds": args.max_seconds,
              "expected_model_revision": expected_revision, "source_first": source_first,
              "api_proxy": getattr(args, "api_proxy", None), "oauth_direct": args.direct,
+             "expected_model": getattr(args, "expected_model", None),
              "created_at": datetime.now(timezone.utc).isoformat()})
         began = time.monotonic()
         calls = tokens = 0
@@ -175,6 +176,8 @@ def run(args):
             if args.live:
                 client = GigaChatClient(use_system_proxy=not args.direct, **({"api_proxy": args.api_proxy} if getattr(args, "api_proxy", None) else {}))
                 summary["provider"] = client.models()
+                if getattr(args, "expected_model", None) and summary["provider"]["selected_model"] != args.expected_model:
+                    raise RuntimeError("Selected model differs from expected model; no generation started")
             for iteration in range(1, args.iterations + 1):
                 for case in cases:
                     verify()
@@ -258,6 +261,7 @@ def main():
                         help="Stop if the provider returns a different model revision")
     runner.add_argument("--live", action="store_true")
     runner.add_argument("--direct", action="store_true")
+    runner.add_argument("--expected-model", help="Reject a different catalog model before generation")
     runner.add_argument("--api-proxy", help="Explicit loopback HTTP proxy for API only; OAuth remains direct")
     evaluate = sub.add_parser("score")
     for name in ("gold", "response", "review", "output"):
