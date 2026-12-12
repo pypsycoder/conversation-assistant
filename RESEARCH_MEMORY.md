@@ -1081,3 +1081,6 @@ UNKNOWN явно подтверждённым NEGATED/RESOLVED, без авто�
 h02/x01 SHA прежние,не повторялись; rubric/final/контроль8fd5bb2 неизменны.
 API-секунды и квитанциивотчёте,рублиnull,тарифнеизвестен.
 [Отчёт](reports/2026-12-12.md),evidence/ultra-live-2026-12-12.
+
+Публикация: [draft PR #44](https://github.com/pypsycoder/conversation-assistant/pull/44),
+ветка research/ultra-live-proxy-2026-12-12, основа PR #43. Без auto-merge.
