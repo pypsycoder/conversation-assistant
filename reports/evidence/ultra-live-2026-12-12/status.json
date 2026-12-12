@@ -1,0 +1,83 @@
+{
+  "status": "live_ultra_completed_semantic_errors_not_promoted",
+  "model": "GigaChat-3-Ultra:32.9.16.9",
+  "proxy": "http://127.0.0.1:10809",
+  "oauth_direct": true,
+  "tls_verification": true,
+  "global_network_settings_changed": false,
+  "base_commit": "f195678",
+  "corpus_and_live_transport_commit": "067fef3",
+  "future_model_guard_commit": "fc1c9c4",
+  "tested_commit": "138046c",
+  "samples": 3,
+  "diagnostic_samples": 2,
+  "validation_samples": 1,
+  "clinical_review": "agent_authored_not_physician_approved",
+  "generation_calls": 3,
+  "total_tokens": 7308,
+  "prompt_tokens": 5281,
+  "completion_tokens": 2027,
+  "api_seconds": 14.960634599992773,
+  "rubles": null,
+  "metrics_before": {
+    "gold_facts": 13,
+    "output_rows": 16,
+    "tp": 12,
+    "fp": 1,
+    "fn": 1,
+    "required_placements": 14,
+    "covered_placements": 11,
+    "correct_placements": 11,
+    "predicted_placements": 13,
+    "unsupported_atoms": 1,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "metrics_after": {
+    "gold_facts": 13,
+    "output_rows": 16,
+    "tp": 12,
+    "fp": 1,
+    "fn": 1,
+    "required_placements": 14,
+    "covered_placements": 11,
+    "correct_placements": 11,
+    "predicted_placements": 13,
+    "unsupported_atoms": 1,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "gap_status_errors_before": 2,
+  "gap_status_errors_after": 2,
+  "answers_unchanged_after_semantic_layer": true,
+  "semantic_warnings": 2,
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "tests": 300,
+  "new_transport_tests": 3,
+  "pending_attempts": [
+    {
+      "path": "data\\nightly\\2026-11-18T200206-symptom-time-candidate\\iteration-01\\h02\\attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data\\nightly\\2026-11-19T1117-history-boundaries-live\\iteration-01\\x01\\attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "pending_sha256_unchanged": true,
+  "parallel_runner_observed": false,
+  "production_payload_changed_on_validation": false,
+  "code_sha256": {
+    "backend\\gigachat.py": "b1bc55283498c90a27fdac45c2eb9ad279f4c8ad0d599c9a9626df4e012e9377",
+    "backend\\nightly_research.py": "c117d533020ef374416c43441e5d367d646242c99245ab1027f02cd937d34c51",
+    "backend\\gigachat_diagnostics.py": "bcf70879b6d22e75ac66538dfefae6cfe1912f37ccac44298dd64683267a0545"
+  },
+  "started_utc": "2026-12-12T20:00:10.525Z",
+  "measured_utc": "2026-12-12T20:23:27.639398+00:00",
+  "elapsed_seconds": 1397.114398
+}

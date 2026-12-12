@@ -1,0 +1,3457 @@
+{
+  "extraction_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Повышенное настроение",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "У меня повышенное настроение есть."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "В 2020 году было сниженное настроение.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "В 2020 году было сниженное настроение."
+            }
+          ]
+        },
+        {
+          "text": "Ранее отмечал сниженное настроение, затем исправил: сниженного настроения нет.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "У меня есть сниженное настроение. Исправляю: у меня сниженного настроения нет."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "У матери раньше были панические атаки.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "У матери раньше были панические атаки"
+            }
+          ]
+        },
+        {
+          "text": "Последние три месяца у матери панических атак нет.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "последние три месяца их нет."
+            }
+          ]
+        },
+        {
+          "text": "Неизвестно, лечился ли отец.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, лечился ли отец."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "father_treatment",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, лечился ли отец."
+          }
+        ]
+      }
+    ]
+  },
+  "clinical_record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "u02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q1",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Какое настроение сейчас?"
+          },
+          {
+            "id": "a1",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "У меня есть сниженное настроение. Исправляю: у меня сниженного настроения нет. У меня повышенное настроение есть."
+          },
+          {
+            "id": "q2",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Какое настроение было раньше?"
+          },
+          {
+            "id": "a2",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "В 2020 году было сниженное настроение."
+          },
+          {
+            "id": "q3",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Что известно о приступах у матери?"
+          },
+          {
+            "id": "a3",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "У матери раньше были панические атаки, последние три месяца их нет."
+          },
+          {
+            "id": "q4",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Что известно об отце?"
+          },
+          {
+            "id": "a4",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Не знаю, лечился ли отец."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "fact-9bd06eae2905e3010a182f6c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня есть сниженное настроение.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 33,
+            "quote": "У меня есть сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-8297fa0ca45dacfa28fdb36c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "CORRECTED",
+        "corrected_state": "NEGATED",
+        "text": "Исправляю: у меня сниженного настроения нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 34,
+            "end_char": 78,
+            "quote": "Исправляю: у меня сниженного настроения нет.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": "fact-9bd06eae2905e3010a182f6c",
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-cebb90aaf3dd311847de480d",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня повышенное настроение есть.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 79,
+            "end_char": 113,
+            "quote": "У меня повышенное настроение есть.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-56cd788b0d87ba291be54dde",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "В 2020 году было сниженное настроение.",
+        "temporal": {
+          "scope": "PAST",
+          "text": "В 2020 году"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "В 2020 году было сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "ba5f5f89604f2b69ab2941e8c684f2fa7c79047aad87e82785d3109581622593"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-6221fc181a4bb098f5abb1a5",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:mother",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние три месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 67,
+            "quote": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "d8d4fd60144664a9b08ca060c8c3b42721f9e478ee867038744d7f0ebebdc3ef"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-23fcbbdaddccea731c84d567",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6ab35d3ebe222c50cd4fc86a",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-0367d6623b1419ad8414fc07",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9cdd22e5493550a63c917fde",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b8bd97a7c59adeb7bc6cbcf7",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e0a8f09ed5fff51833efe7dd",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a0e0b4b1640fec3e2f6ba5d0",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a87e3bae9ab75d2b8060654d",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b7f6e496cbca4282f977de10",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-9bd06eae2905e3010a182f6c",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть сниженное настроение.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "У меня есть сниженное настроение.",
+                "kind": "support",
+                "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:1",
+        "operation": "CORRECT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "CORRECT",
+          "target_id": "fact-9bd06eae2905e3010a182f6c",
+          "fact": {
+            "id": "fact-8297fa0ca45dacfa28fdb36c",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "CORRECTED",
+            "corrected_state": "NEGATED",
+            "text": "Исправляю: у меня сниженного настроения нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 34,
+                "end_char": 78,
+                "quote": "Исправляю: у меня сниженного настроения нет.",
+                "kind": "support",
+                "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": "fact-9bd06eae2905e3010a182f6c",
+            "assessment_reason": null
+          },
+          "reason": "Explicit source correction"
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:2",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-cebb90aaf3dd311847de480d",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня повышенное настроение есть.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 79,
+                "end_char": 113,
+                "quote": "У меня повышенное настроение есть.",
+                "kind": "support",
+                "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:3",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-56cd788b0d87ba291be54dde",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "В 2020 году было сниженное настроение.",
+            "temporal": {
+              "scope": "PAST",
+              "text": "В 2020 году"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "В 2020 году было сниженное настроение.",
+                "kind": "support",
+                "segment_sha256": "ba5f5f89604f2b69ab2941e8c684f2fa7c79047aad87e82785d3109581622593"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:4",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-6221fc181a4bb098f5abb1a5",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние три месяца"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 67,
+                "quote": "У матери раньше были панические атаки, последние три месяца их нет.",
+                "kind": "support",
+                "segment_sha256": "d8d4fd60144664a9b08ca060c8c3b42721f9e478ee867038744d7f0ebebdc3ef"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:5",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-23fcbbdaddccea731c84d567",
+            "concept": "medication_use",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:6",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-6ab35d3ebe222c50cd4fc86a",
+            "concept": "medication_name",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:7",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-0367d6623b1419ad8414fc07",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:8",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-9cdd22e5493550a63c917fde",
+            "concept": "drug_reaction",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:9",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-b8bd97a7c59adeb7bc6cbcf7",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:10",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-e0a8f09ed5fff51833efe7dd",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:11",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-a0e0b4b1640fec3e2f6ba5d0",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:12",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-a87e3bae9ab75d2b8060654d",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:13",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-b7f6e496cbca4282f977de10",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      }
+    ],
+    "clarifications": [],
+    "requests": {
+      "extract-8d63f32a93183c9d47a88d74a40cd8d4": {
+        "digest": "b1df2497e76391efeb2ec5864b62d1937501a194babf07e57b48f3622f6a71fc",
+        "revision": 1,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        }
+      }
+    }
+  },
+  "clinical_view": {
+    "revision": 1,
+    "active": [
+      {
+        "id": "fact-8297fa0ca45dacfa28fdb36c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "CORRECTED",
+        "corrected_state": "NEGATED",
+        "text": "Исправляю: у меня сниженного настроения нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 34,
+            "end_char": 78,
+            "quote": "Исправляю: у меня сниженного настроения нет.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": "fact-9bd06eae2905e3010a182f6c",
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-cebb90aaf3dd311847de480d",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня повышенное настроение есть.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 79,
+            "end_char": 113,
+            "quote": "У меня повышенное настроение есть.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-56cd788b0d87ba291be54dde",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "В 2020 году было сниженное настроение.",
+        "temporal": {
+          "scope": "PAST",
+          "text": "В 2020 году"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "В 2020 году было сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "ba5f5f89604f2b69ab2941e8c684f2fa7c79047aad87e82785d3109581622593"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-6221fc181a4bb098f5abb1a5",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:mother",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние три месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 67,
+            "quote": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "d8d4fd60144664a9b08ca060c8c3b42721f9e478ee867038744d7f0ebebdc3ef"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "history": [
+      {
+        "id": "fact-9bd06eae2905e3010a182f6c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня есть сниженное настроение.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 33,
+            "quote": "У меня есть сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-8297fa0ca45dacfa28fdb36c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "CORRECTED",
+        "corrected_state": "NEGATED",
+        "text": "Исправляю: у меня сниженного настроения нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 34,
+            "end_char": 78,
+            "quote": "Исправляю: у меня сниженного настроения нет.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": "fact-9bd06eae2905e3010a182f6c",
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-cebb90aaf3dd311847de480d",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня повышенное настроение есть.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 79,
+            "end_char": 113,
+            "quote": "У меня повышенное настроение есть.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-56cd788b0d87ba291be54dde",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "В 2020 году было сниженное настроение.",
+        "temporal": {
+          "scope": "PAST",
+          "text": "В 2020 году"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "В 2020 году было сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "ba5f5f89604f2b69ab2941e8c684f2fa7c79047aad87e82785d3109581622593"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-6221fc181a4bb098f5abb1a5",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:mother",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние три месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 67,
+            "quote": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "d8d4fd60144664a9b08ca060c8c3b42721f9e478ee867038744d7f0ebebdc3ef"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-23fcbbdaddccea731c84d567",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6ab35d3ebe222c50cd4fc86a",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-0367d6623b1419ad8414fc07",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9cdd22e5493550a63c917fde",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b8bd97a7c59adeb7bc6cbcf7",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e0a8f09ed5fff51833efe7dd",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a0e0b4b1640fec3e2f6ba5d0",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a87e3bae9ab75d2b8060654d",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b7f6e496cbca4282f977de10",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "assessment_history": [
+      {
+        "id": "fact-23fcbbdaddccea731c84d567",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6ab35d3ebe222c50cd4fc86a",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-0367d6623b1419ad8414fc07",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9cdd22e5493550a63c917fde",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b8bd97a7c59adeb7bc6cbcf7",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e0a8f09ed5fff51833efe7dd",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a0e0b4b1640fec3e2f6ba5d0",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a87e3bae9ab75d2b8060654d",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b7f6e496cbca4282f977de10",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "audit": [
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-9bd06eae2905e3010a182f6c",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня есть сниженное настроение.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "У меня есть сниженное настроение.",
+                "kind": "support",
+                "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:1",
+        "operation": "CORRECT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "CORRECT",
+          "target_id": "fact-9bd06eae2905e3010a182f6c",
+          "fact": {
+            "id": "fact-8297fa0ca45dacfa28fdb36c",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "CORRECTED",
+            "corrected_state": "NEGATED",
+            "text": "Исправляю: у меня сниженного настроения нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 34,
+                "end_char": 78,
+                "quote": "Исправляю: у меня сниженного настроения нет.",
+                "kind": "support",
+                "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": "fact-9bd06eae2905e3010a182f6c",
+            "assessment_reason": null
+          },
+          "reason": "Explicit source correction"
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:2",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-cebb90aaf3dd311847de480d",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "У меня повышенное настроение есть.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 79,
+                "end_char": 113,
+                "quote": "У меня повышенное настроение есть.",
+                "kind": "support",
+                "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:3",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-56cd788b0d87ba291be54dde",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "В 2020 году было сниженное настроение.",
+            "temporal": {
+              "scope": "PAST",
+              "text": "В 2020 году"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "В 2020 году было сниженное настроение.",
+                "kind": "support",
+                "segment_sha256": "ba5f5f89604f2b69ab2941e8c684f2fa7c79047aad87e82785d3109581622593"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:4",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-6221fc181a4bb098f5abb1a5",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "relative:mother",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние три месяца"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [
+              {
+                "source_id": "u02",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 67,
+                "quote": "У матери раньше были панические атаки, последние три месяца их нет.",
+                "kind": "support",
+                "segment_sha256": "d8d4fd60144664a9b08ca060c8c3b42721f9e478ee867038744d7f0ebebdc3ef"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:5",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-23fcbbdaddccea731c84d567",
+            "concept": "medication_use",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:6",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-6ab35d3ebe222c50cd4fc86a",
+            "concept": "medication_name",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:7",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-0367d6623b1419ad8414fc07",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:8",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-9cdd22e5493550a63c917fde",
+            "concept": "drug_reaction",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:9",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-b8bd97a7c59adeb7bc6cbcf7",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:10",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-e0a8f09ed5fff51833efe7dd",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:11",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-a0e0b4b1640fec3e2f6ba5d0",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:12",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-a87e3bae9ab75d2b8060654d",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-8d63f32a93183c9d47a88d74a40cd8d4:13",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-b7f6e496cbca4282f977de10",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "u02",
+              "revision": 1,
+              "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [],
+    "three_sections": {
+      "sections": {
+        "complaints": [
+          {
+            "text": "У меня повышенное настроение есть.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "У меня повышенное настроение есть."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "Исправляю: у меня сниженного настроения нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Исправляю: у меня сниженного настроения нет."
+              }
+            ]
+          },
+          {
+            "text": "У меня повышенное настроение есть.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "У меня повышенное настроение есть."
+              }
+            ]
+          },
+          {
+            "text": "В 2020 году было сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "В 2020 году было сниженное настроение."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "У матери раньше были панические атаки, последние три месяца их нет."
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": []
+    }
+  },
+  "semantic_extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "u02",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q1",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Какое настроение сейчас?"
+        },
+        {
+          "id": "a1",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "У меня есть сниженное настроение. Исправляю: у меня сниженного настроения нет. У меня повышенное настроение есть."
+        },
+        {
+          "id": "q2",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Какое настроение было раньше?"
+        },
+        {
+          "id": "a2",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "В 2020 году было сниженное настроение."
+        },
+        {
+          "id": "q3",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Что известно о приступах у матери?"
+        },
+        {
+          "id": "a3",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "У матери раньше были панические атаки, последние три месяца их нет."
+        },
+        {
+          "id": "q4",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Что известно об отце?"
+        },
+        {
+          "id": "a4",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Не знаю, лечился ли отец."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "id": "fact-9bd06eae2905e3010a182f6c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня есть сниженное настроение.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 33,
+            "quote": "У меня есть сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-8297fa0ca45dacfa28fdb36c",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "CORRECTED",
+        "corrected_state": "NEGATED",
+        "text": "Исправляю: у меня сниженного настроения нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 34,
+            "end_char": 78,
+            "quote": "Исправляю: у меня сниженного настроения нет.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": "fact-9bd06eae2905e3010a182f6c",
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-cebb90aaf3dd311847de480d",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "У меня повышенное настроение есть.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 79,
+            "end_char": 113,
+            "quote": "У меня повышенное настроение есть.",
+            "kind": "support",
+            "segment_sha256": "c33f20a9453dae512f7bf251470f1ee4bd58fafae45635d6513a993631c17a75"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-56cd788b0d87ba291be54dde",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "В 2020 году было сниженное настроение.",
+        "temporal": {
+          "scope": "PAST",
+          "text": "В 2020 году"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "В 2020 году было сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "ba5f5f89604f2b69ab2941e8c684f2fa7c79047aad87e82785d3109581622593"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-6221fc181a4bb098f5abb1a5",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:mother",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "У матери раньше были панические атаки, последние три месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние три месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [
+          {
+            "source_id": "u02",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 67,
+            "quote": "У матери раньше были панические атаки, последние три месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "d8d4fd60144664a9b08ca060c8c3b42721f9e478ee867038744d7f0ebebdc3ef"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-23fcbbdaddccea731c84d567",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6ab35d3ebe222c50cd4fc86a",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-0367d6623b1419ad8414fc07",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9cdd22e5493550a63c917fde",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b8bd97a7c59adeb7bc6cbcf7",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e0a8f09ed5fff51833efe7dd",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a0e0b4b1640fec3e2f6ba5d0",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-a87e3bae9ab75d2b8060654d",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-b7f6e496cbca4282f977de10",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "u02",
+          "revision": 1,
+          "sha256": "02dbe45302a45f75ca3235b3dcf8cf9b05c42e0cb334f57e0150b6a4621a5a58"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "clarifications": []
+  },
+  "semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "replayed": false
+}
