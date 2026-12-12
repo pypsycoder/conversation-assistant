@@ -88,3 +88,24 @@ Python: `.venv\Scripts\python.exe`, jsonschema 4.26.0 уже установле�
 DNS-worker включает время запуска процесса. Успех контрольного host не доказывает
 работу GigaChat. Если текущий models не достиг проверенного TLS, preflight и
 генерации не запускать; не отключать проверку сертификата ради продолжения.
+
+
+## Проверенный раздельный маршрут —12.12.2026
+
+Найдены работающие локальные входыVPN10809HTTP/10808SOCKS. Явный HTTP CONNECT
+через10809 подтвердилTLS1.3 дляapi.giga.chat; OAuth должен оставаться прямым.
+Системные настройки/.env не меняются. Номера портов перед следующим запуском
+проверять структурированной выдачей Get-NetTCPConnection, затем credential-free TLS.
+Табличный вывод разнотипных PowerShell-объектов способен скрыть порты.
+
+После проверенного TLS новый preflight:
+.venv/Scripts/python.exe -B -m backend.gigachat_diagnostics --api-proxy http://127.0.0.1:10809 --output НОВЫЙ_ПУТЬ --max-seconds ОСТАТОК
+
+Live runner: обычный backend.nightly_research run с --direct
+--api-proxy http://127.0.0.1:10809 --expected-model GigaChat-3-Ultra
+и прежними budget/corpus/output flags. --direct здесь гарантирует прямой OAuth,
+а API получает только ЯВНО указанный loopback proxy. TLS/hostname/NoRedirect
+не отключаются, headers авторизации не логируются. Внешние proxy и credentials
+в proxy URL отвергаются. Default без нового флага сохранён.
+--expected-model проверяет каталог до первой генерации, --expected-model-revision
+проверяет ответы. Не переключать Ultra на2Max/3.5. Не повторять pending.

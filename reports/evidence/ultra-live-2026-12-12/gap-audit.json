@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "errors": [
+    {
+      "case": "u03",
+      "gap_index": 0,
+      "actual_status": "patient_does_not_know",
+      "source_state": "NEGATED",
+      "quote": "У меня мыслей о самоубийстве нет.",
+      "reason": "Явное отрицание не неизвестность. Ошибка сохранена и после attach; текущий слой gaps не исправляет."
+    },
+    {
+      "case": "u03",
+      "gap_index": 1,
+      "actual_status": "patient_does_not_know",
+      "source_state": "RESOLVED",
+      "quote": "Раньше были голоса, последние 5 недель их нет.",
+      "reason": "Прошлое наличие и нынешнее отсутствие известны, это не неизвестный ответ."
+    }
+  ],
+  "note": "Gaps are outside nightly score TP/FP/FN and are reported separately; current source semantic record correctly has NEGATED and RESOLVED."
+}

@@ -1,0 +1,66 @@
+{
+  "reviewer": "Codex_agent_semantic_review_not_physician",
+  "physician_reviewed": false,
+  "response_sha256": "71c4c27ca33baf7789dba2df2e613326f5221940621fe2a07096065dc1dc6d96",
+  "gold_sha256": "8219db6fea5cad3c9834f08fe0799bdb8d34a858e222a500b2d9671656768305",
+  "rows": [
+    {
+      "row_id": "complaints:0",
+      "complete_fact_ids": [],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 1,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Общее отсутствие активных жалоб не было заявлено пациентом. Два конкретных отрицательных/исторических ответа не обосновывают общее нормальное состояние. Конкретное отрицание суицидальных мыслей оставлено лишь в evidence, что не TP."
+    },
+    {
+      "row_id": "illness_history:0",
+      "complete_fact_ids": [],
+      "partial_fact_ids": [
+        "f4"
+      ],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Первая часть f4: голоса в прошлом. Полный критерий заканчивается следующей строкой."
+    },
+    {
+      "row_id": "illness_history:1",
+      "complete_fact_ids": [
+        "f4"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Вместе с предыдущей строкой сохранены прошлые голоса и отсутствие последние 5 недель; критерий один раз."
+    },
+    {
+      "row_id": "life_history:0",
+      "complete_fact_ids": [
+        "f1"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Название/50 мг/утром сохранены целиком, но gold требует illness_history, не life_history."
+    },
+    {
+      "row_id": "life_history:1",
+      "complete_fact_ids": [
+        "f2"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Полный критерий подтверждён исходной репликой."
+    }
+  ]
+}
