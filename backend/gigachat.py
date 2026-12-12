@@ -51,7 +51,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class GigaChatClient:
-    def __init__(self, env_path=ROOT / ".env", use_system_proxy=True):
+    def __init__(self, env_path=ROOT / ".env", use_system_proxy=True, api_proxy=None):
         values = read_dotenv(env_path)
         credential = next((values[key] for key in CREDENTIAL_NAMES if values.get(key)), None)
         if not credential:
@@ -80,6 +80,16 @@ class GigaChatClient:
         if not use_system_proxy:
             handlers.insert(0, urllib.request.ProxyHandler({}))
         self._opener = urllib.request.build_opener(*handlers)
+        self._api_opener = self._opener
+        if api_proxy is not None:
+            parsed = urllib.parse.urlsplit(api_proxy)
+            if (use_system_proxy or parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "::1"}
+                    or parsed.username or parsed.password or parsed.path or parsed.query or parsed.fragment
+                    or parsed.port is None):
+                raise ValueError("API proxy requires direct OAuth and a credential-free loopback HTTP endpoint")
+            self._api_opener = urllib.request.build_opener(NoRedirect(),
+                urllib.request.ProxyHandler({"https": api_proxy}),urllib.request.HTTPSHandler(context=context))
+
 
     def redact(self, text):
         text = str(text)
@@ -106,7 +116,7 @@ class GigaChatClient:
                 headers["Content-Type"] = "application/json"
         request = urllib.request.Request(url, data=data, headers=headers)
         try:
-            with self._opener.open(request, timeout=120) as response:
+            with (self._opener if oauth else self._api_opener).open(request, timeout=120) as response:
                 return loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as error:
             if oauth:

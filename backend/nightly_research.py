@@ -126,6 +126,8 @@ def run(args):
     from backend.three_sections import SCHEMA, SYSTEM_V2, provenance_errors, link_sources
     if not 1 <= args.iterations <= 10:
         raise ValueError("iterations must be 1..10")
+    if getattr(args, "api_proxy", None) and not args.direct:
+        raise ValueError("--api-proxy requires --direct for OAuth")
     corpus = args.corpus.resolve()
     manifest = read(corpus / "manifest.json")
     if manifest.get("synthetic") is not True:
@@ -157,6 +159,7 @@ def run(args):
              "iterations": args.iterations, "max_calls": args.max_calls,
              "max_tokens": args.max_tokens, "max_seconds": args.max_seconds,
              "expected_model_revision": expected_revision, "source_first": source_first,
+             "api_proxy": getattr(args, "api_proxy", None), "oauth_direct": args.direct,
              "created_at": datetime.now(timezone.utc).isoformat()})
         began = time.monotonic()
         calls = tokens = 0
@@ -170,7 +173,7 @@ def run(args):
         try:
             client = None
             if args.live:
-                client = GigaChatClient(use_system_proxy=not args.direct)
+                client = GigaChatClient(use_system_proxy=not args.direct, **({"api_proxy": args.api_proxy} if getattr(args, "api_proxy", None) else {}))
                 summary["provider"] = client.models()
             for iteration in range(1, args.iterations + 1):
                 for case in cases:
@@ -255,6 +258,7 @@ def main():
                         help="Stop if the provider returns a different model revision")
     runner.add_argument("--live", action="store_true")
     runner.add_argument("--direct", action="store_true")
+    runner.add_argument("--api-proxy", help="Explicit loopback HTTP proxy for API only; OAuth remains direct")
     evaluate = sub.add_parser("score")
     for name in ("gold", "response", "review", "output"):
         evaluate.add_argument("--" + name, type=Path, required=True)
