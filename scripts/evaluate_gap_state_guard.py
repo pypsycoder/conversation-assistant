@@ -60,7 +60,10 @@ def evaluate(output):
         before=baseline(raw,src);after=attach_to_three_sections(raw,src)
         immutable={k:before[k]==after[k] for k in before if k!="semantic_warnings"}
         if not all(immutable.values()):raise AssertionError("Legacy replay mutation")
-        gold=read(ROOT/"examples/ultra-live-v1"/(cid+".gold.json"));review=read(old/(cid+"-review.json"))
+        gold_path=ROOT/"examples/ultra-live-v1"/(cid+".gold.json")
+        gold=read(gold_path);review=read(old/(cid+"-review.json"))
+        if review["response_sha256"]!=sha(old/(cid+"-response.json")) or review["gold_sha256"]!=sha(gold_path):
+            raise AssertionError("Frozen review receipt mismatch")
         row=dict(id=cid,response_sha256=sha(old/(cid+"-response.json")),new_generation=False,
             before_warnings=relevant(before),after_warnings=relevant(after),unchanged_fields=immutable,
             narrative_before=score(gold,before["extraction_result"],review),
