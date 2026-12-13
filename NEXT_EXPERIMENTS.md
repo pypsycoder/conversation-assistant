@@ -654,3 +654,6 @@ TimeoutError20с. Без OAuth/preflight/генераций:0 новых calls/t
 preflight и fresh runner g01–g04 с revision32.9.16.9/оставшимся бюджетом.
 Не подгонять u03; после свежего контроля — полнота illness_history.
 [Отчёт](reports/2026-12-13.md), evidence/gap-state-2026-12-13/status.json.
+
+Публикация: [draft PR #45](https://github.com/pypsycoder/conversation-assistant/pull/45), ветка
+research/gap-state-guard-2026-12-13, основа PR #44. Без auto-merge.
