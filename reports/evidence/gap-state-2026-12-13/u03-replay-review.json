@@ -1,0 +1,155 @@
+{
+  "id": "u03",
+  "response_sha256": "71c4c27ca33baf7789dba2df2e613326f5221940621fe2a07096065dc1dc6d96",
+  "new_generation": false,
+  "before_warnings": [],
+  "after_warnings": [
+    {
+      "code": "gap_unknown_contradicts_cited_state",
+      "row_id": "gaps:0",
+      "concept": "suicidal_thoughts",
+      "fact_ids": [
+        "fact-8f65d8bf714a1befc0d941b5"
+      ],
+      "cited_states": [
+        {
+          "fact_id": "fact-8f65d8bf714a1befc0d941b5",
+          "state": "NEGATED",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "u03",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "У меня мыслей о самоубийстве нет.",
+          "kind": "support",
+          "segment_sha256": "a6d9b9f70825c65919ec1c131c453ea35ade3ecce28ce14d96cb9e1711cbf0d9"
+        },
+        {
+          "source_id": "u03",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли мысли о самоубийстве?",
+          "kind": "context",
+          "segment_sha256": "30bc4c53bd53d4a3c28e3f5f1ab1cc28a14e493f9b64d15457d4ca37e4620cc2"
+        }
+      ]
+    },
+    {
+      "code": "gap_unknown_contradicts_cited_state",
+      "row_id": "gaps:1",
+      "concept": "voices",
+      "fact_ids": [
+        "fact-3924c427cad9bd22d3c1874d"
+      ],
+      "cited_states": [
+        {
+          "fact_id": "fact-3924c427cad9bd22d3c1874d",
+          "state": "RESOLVED",
+          "temporal": {
+            "scope": "PAST_TO_CURRENT",
+            "text": "последние 5 недель"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "u03",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 46,
+          "quote": "Раньше были голоса, последние 5 недель их нет.",
+          "kind": "support",
+          "segment_sha256": "05f4d970c435f8849ad19ff6b787203ec32641c464b00fa22bbc1138d53e8d40"
+        },
+        {
+          "source_id": "u03",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Слышали ли раньше голоса?",
+          "kind": "context",
+          "segment_sha256": "f39989a25f157fbc15644154ecc8ca09d47c9e10711468ec16220a42e8c537e9"
+        }
+      ]
+    }
+  ],
+  "unchanged_fields": {
+    "extraction_result": true,
+    "clinical_record": true,
+    "clinical_view": true,
+    "semantic_extraction": true,
+    "requires_clinician_review": true,
+    "export_ready": true,
+    "replayed": true
+  },
+  "narrative_before": {
+    "gold_facts": 4,
+    "output_rows": 5,
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "required_placements": 4,
+    "covered_placements": 2,
+    "correct_placements": 2,
+    "predicted_placements": 3,
+    "unsupported_atoms": 1,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0,
+    "reviewer": "Codex_agent_semantic_review_not_physician",
+    "physician_reviewed": false
+  },
+  "narrative_after": {
+    "gold_facts": 4,
+    "output_rows": 5,
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "required_placements": 4,
+    "covered_placements": 2,
+    "correct_placements": 2,
+    "predicted_placements": 3,
+    "unsupported_atoms": 1,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0,
+    "reviewer": "Codex_agent_semantic_review_not_physician",
+    "physician_reviewed": false
+  }
+}

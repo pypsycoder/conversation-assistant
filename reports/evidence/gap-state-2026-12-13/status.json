@@ -1,0 +1,103 @@
+{
+  "status": "offline_gap_guard_passed_fresh_ultra_blocked_by_tls",
+  "started_utc": "2026-12-13T20:02:12.174Z",
+  "measured_utc": "2026-12-13T20:16:35.532919+00:00",
+  "corpus_commit": "9d17b9227336f4f3363a3ba975918f7f1fd1e804",
+  "implementation_commit": "9989ad6",
+  "evaluator_commit": "e9cc3d7",
+  "branch": "research/gap-state-guard-2026-12-13",
+  "offline_samples": 18,
+  "warning_detection_before": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "tn": 14
+  },
+  "warning_detection_after": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 14
+  },
+  "fresh_corpus_samples": 4,
+  "fresh_corpus_gold_criteria": 13,
+  "fresh_api_metrics": null,
+  "fresh_generations": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "rubles": null,
+  "tariff_known": false,
+  "prior_unknown_receipt_usage_not_resolved": true,
+  "legacy_replayed_responses": 3,
+  "legacy_model": "GigaChat-3-Ultra:32.9.16.9",
+  "legacy_narrative_before": {
+    "gold_facts": 13,
+    "output_rows": 16,
+    "tp": 12,
+    "fp": 1,
+    "fn": 1,
+    "required_placements": 14,
+    "covered_placements": 11,
+    "correct_placements": 11,
+    "predicted_placements": 13,
+    "unsupported_atoms": 1,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "legacy_narrative_after": {
+    "gold_facts": 13,
+    "output_rows": 16,
+    "tp": 12,
+    "fp": 1,
+    "fn": 1,
+    "required_placements": 14,
+    "covered_placements": 11,
+    "correct_placements": 11,
+    "predicted_placements": 13,
+    "unsupported_atoms": 1,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "legacy_gap_status_errors": 2,
+  "legacy_gap_errors_flagged_before": 0,
+  "legacy_gap_errors_flagged_after": 2,
+  "legacy_raw_gap_errors_repaired": 0,
+  "all_existing_fields_unchanged": true,
+  "tests": 310,
+  "new_tests": 10,
+  "test_status": {
+    "commit": "9989ad6",
+    "exit_code": 0,
+    "seconds": 10.625,
+    "command": "python -B -m unittest discover -s tests"
+  },
+  "physician_reviewed": false,
+  "independent_blinded_review": false,
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "pending_attempts": [
+    {
+      "path": "data\\nightly\\2026-11-18T200206-symptom-time-candidate\\iteration-01\\h02\\attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data\\nightly\\2026-11-19T1117-history-boundaries-live\\iteration-01\\x01\\attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "pending_sha256_unchanged": true,
+  "parallel_runner_observed": false,
+  "code_sha256": {
+    "backend\\clinical_gap_review.py": "ddbcdf6eb2c483e25515ca43d5bf68b2c8748bd4b21c93f04729eeea2e3d00f7",
+    "backend\\clinical_semantic_pipeline.py": "c1348dfd293b1cb21bb4bfab322107eebb7ca3c6837ae33203675354d3c04c1e",
+    "scripts\\evaluate_gap_state_guard.py": "c56ce69eda6369e693dafa7ea98371e15318d9aa7ff232d8b2fe350924713e94"
+  },
+  "elapsed_seconds": 863.358919,
+  "pull_request": "https://github.com/pypsycoder/conversation-assistant/pull/45",
+  "base_pull_request": 44
+}
