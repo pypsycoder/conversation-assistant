@@ -630,3 +630,27 @@ API-секунды и квитанциивотчёте,рублиnull,тариф
 
 Публикация: [draft PR #44](https://github.com/pypsycoder/conversation-assistant/pull/44),
 ветка research/ultra-live-proxy-2026-12-12, основа PR #43. Без auto-merge.
+
+
+## 13.12.2026 — source-grounded gap warning, fresh Ultra blocked
+
+Новый корпус/протокол9d17b92 до кода:18 offline +4 свежих g01–g04/13 критериев
+(diagnostic6,validation7), пока НЕ отправлены. Код9989ad6 добавляет только
+предупреждение gap_unknown_contradicts_cited_state: точный topic, полная
+цитата одного подтверждённого пациента, тот же source/version, активный
+распознанный NEGATED/RESOLVED/effective CORRECTED. Не угадывать объект/лицо/время.
+Офлайн warning TP/FP/FN/TN:0/0/4/14 →4/0/0/14. Это не полнота извлечения.
+Все прежние поля/разделы/история идентичны baseline.310 clean Git tests,
+10 новых; корректный discovery без -t ., evaluator e9cc3d7 с SHA receipts.
+На3 сохранённых ответах Ultra обе известные u03 gap-ошибки отмечены,
+raw-ошибки остались2; текстовые12/1/1 и разделы11/14 не изменились.
+Это replay, не новая/слепая/врачебная проверка. export_ready=false.
+
+Порты10808/10809 есть, HTTP CONNECT принят, но текущий TLS api.giga.chat
+TimeoutError20с. Без OAuth/preflight/генераций:0 новых calls/tokens,
+свежие метрики null, рубли null. Не менять модель/отключать TLS/повторять API.
+Старых pending ровно2 h02/x01, SHA прежние, не повторялись; параллельной
+сессии не обнаружено. При новом цикле сначала credential-free TLS, затем
+preflight и fresh runner g01–g04 с revision32.9.16.9/оставшимся бюджетом.
+Не подгонять u03; после свежего контроля — полнота illness_history.
+[Отчёт](reports/2026-12-13.md), evidence/gap-state-2026-12-13/status.json.

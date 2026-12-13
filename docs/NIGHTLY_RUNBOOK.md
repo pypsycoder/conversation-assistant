@@ -109,3 +109,15 @@ Live runner: обычный backend.nightly_research run с --direct
 в proxy URL отвергаются. Default без нового флага сохранён.
 --expected-model проверяет каталог до первой генерации, --expected-model-revision
 проверяет ответы. Не переключать Ultra на2Max/3.5. Не повторять pending.
+
+
+## Офлайн-сравнение gap warnings — 13.12.2026
+
+python -B -m scripts.evaluate_gap_state_guard --output НОВЫЙ_КАТАЛОГ
+читает только заранее frozen synthetic examples/gap-state-v1 и3 сохранённых
+ответа Ultra от12.12. Нужна Git-история baseline61bfe8a; SHA response/gold
+сверяются с прежней оценкой. Никаких API-вызовов. TP/FP/FN этого18-case набора
+относятся к обнаружению предупреждения, не клиническому извлечению.
+Для чистого Git-архива tests без __init__.py: python -B -m unittest discover -s tests.
+Если credential-free TLS через текущий proxy истёк, API-часть этого цикла
+останавливается до OAuth. Результат preflight/свежих метрик остаётся null.
