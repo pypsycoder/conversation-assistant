@@ -84,6 +84,8 @@ def attach_to_three_sections(result,source,*,record=None,concepts=None,authority
         if any(f["id"] not in current_ids for f in referenced):
             warnings.append(dict(code="inactive_or_conflicted_complaint",row_id="complaints:"+str(index),
                                  fact_ids=[f["id"] for f in referenced]))
+    from backend.clinical_gap_review import gap_state_warnings
+    warnings.extend(gap_state_warnings(result["gaps"],normalize_source(source),analysis["view"]["active"]))
     return dict(extraction_result=copy.deepcopy(result),clinical_record=analysis["record"],
                 clinical_view=analysis["view"],semantic_extraction=analysis["extraction"],
                 semantic_warnings=warnings,requires_clinician_review=True,export_ready=False,
