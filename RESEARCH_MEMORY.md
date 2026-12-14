@@ -1138,3 +1138,6 @@ g01–g04 не отправлялись, u03/final не повторялись. 
 4g-диалога +заранее frozen2 новых семейных live-контроля, не более6 calls.
 Без live не продвигать клиническую готовность; потом полнота illness_history.
 [Отчёт](reports/2026-12-14.md), evidence/family-answer-scope-2026-12-14/status.json.
+
+Публикация: [draft PR #46](https://github.com/pypsycoder/conversation-assistant/pull/46), ветка
+research/family-answer-scope-2026-12-14, основа PR #45. Без auto-merge.
