@@ -148,10 +148,33 @@ def object_supported(match):
               "есть","отсутствует","отсутствуют","неизвестна","прошла","исчезла"}
     return not any(word in reserved for word in match["qualifier"].casefold().split())
 
+def ambiguous_family_question(question):
+    """Bounded abstention; explicit own-person framing remains a control."""
+    return bool(re.search(r"мам|матер|отц|брат|сестр|родствен|пациент|\bмать\b|\bотец\b",question,re.I)) and not bool(
+        re.search(r"\bу (?:вас|тебя)\b",question,re.I))
+
+def contextual_answer(text):
+    assertion=text.strip().rstrip(".!")
+    correction=CORRECTION.fullmatch(assertion)
+    if correction:assertion=correction[1]
+    if assertion.casefold() in {"да","нет","не знаю","не помню"}:return True
+    return any(re.fullmatch(CATALOG[c]["nom"],assertion,re.I) for c in {"low_mood","elevated_mood"})
+
+def ambiguous_question_subject(fact,source):
+    """Identify a historical unsupported patient assignment without mutating it."""
+    if not source or fact["subject"]!="patient" or not fact["speaker"] or fact["speaker"]["role"]!="patient":return False
+    support=[e for e in fact["evidence"] if e["kind"]=="support"]
+    questions=[e for e in fact["evidence"] if e["kind"]=="context" and e["speaker_role"]=="doctor"]
+    if len(support)!=1 or len(questions)!=1 or not contextual_answer(support[0]["quote"]):return False
+    segments=source["segments"];q=questions[0]
+    qi=next((i for i,s in enumerate(segments) if s["id"]==q["segment_id"]),-10)
+    ai=next((i for i,s in enumerate(segments) if s["id"]==support[0]["segment_id"]),-20)
+    return ai==qi+1 and q["quote"]==segments[qi]["text"] and ambiguous_family_question(q["quote"])
+
 def short_answer_allowed(question,concept):
     if concept in {"medication_use","medication_name","drug_allergy","drug_reaction"}:
         return False
-    return (question.count("?")==1 and mentions(question)=={concept} and
+    return (question.count("?")==1 and mentions(question)=={concept} and not ambiguous_family_question(question) and
             not re.search(r"\bне\b|никогда|нет|мам|матер|отц|брат|сестр|родствен|пациент",question,re.I))
 
 def contextual_time(assertion,concept,match,question):
@@ -224,6 +247,14 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
             correction=CORRECTION.fullmatch(assertion.rstrip(".!"))
             if correction:assertion=correction[1]
             short=assertion.rstrip(".!").casefold()
+            if segment["role"]=="patient" and question and ambiguous_family_question(question["text"]) and contextual_answer(assertion):
+                relevant=(mentions(question["text"]) | mentions(assertion)) & set(selected)
+                if relevant:
+                    evidence=[cite(source,question["id"],question["text"],kind="context",start=0),
+                              cite(source,segment["id"],quote,kind="context",start=offset)]
+                    clarifications.append(dict(code="ambiguous_question_subject",concepts=sorted(relevant),evidence=evidence))
+                    for concept in relevant:contexts[concept]=evidence[-1]
+                    continue
             matches=[]
             for concept in selected:
                 match=match_assertion(assertion,concept,hint)
@@ -321,6 +352,7 @@ def semantic_check(fact,source=None):
         if (ai==qi+1 and question["quote"]==segments[qi]["text"] and question["quote"].count("?")==1):
             frame_question=question["quote"]
             if mentions(question["quote"])=={fact["concept"]}:hint=fact["concept"]
+    if ambiguous_question_subject(fact,source):return "ambiguous_question_subject"
     if fact["concept"] not in CATALOG:return "unrecognized"
     if fact["domain"]!=CATALOG[fact["concept"]]["domain"]:return "domain_mismatch"
     if not object_supported(dict(qualifier=fact["qualifier"])):return "object_mismatch"
