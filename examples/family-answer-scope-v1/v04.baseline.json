@@ -1,0 +1,589 @@
+{
+  "version": "clinical-semantics-v1",
+  "record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "family-scope-v04",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Совершал ли ваш отец попытки самоубийства?"
+          },
+          {
+            "id": "a",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Не помню."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "fact-730e2aeff2de59e7602a9913",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не помню.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v04",
+          "revision": 1,
+          "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "support",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          },
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 42,
+            "quote": "Совершал ли ваш отец попытки самоубийства?",
+            "kind": "context",
+            "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-c57706019aa5fe2679fcc4c6db2a7f4c:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-730e2aeff2de59e7602a9913",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "UNKNOWN",
+            "corrected_state": null,
+            "text": "Не помню.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-v04",
+              "revision": 1,
+              "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-v04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+              },
+              {
+                "source_id": "family-scope-v04",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Совершал ли ваш отец попытки самоубийства?",
+                "kind": "context",
+                "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarifications": [],
+    "requests": {
+      "extract-c57706019aa5fe2679fcc4c6db2a7f4c": {
+        "digest": "f7e1228bd94bfaf0d95797bc17a1932734425339fd6732005f7900083c80dffc",
+        "revision": 1,
+        "source": {
+          "id": "family-scope-v04",
+          "revision": 1,
+          "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+        }
+      }
+    }
+  },
+  "view": {
+    "revision": 1,
+    "active": [
+      {
+        "id": "fact-730e2aeff2de59e7602a9913",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не помню.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v04",
+          "revision": 1,
+          "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "support",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          },
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 42,
+            "quote": "Совершал ли ваш отец попытки самоубийства?",
+            "kind": "context",
+            "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "history": [
+      {
+        "id": "fact-730e2aeff2de59e7602a9913",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не помню.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v04",
+          "revision": 1,
+          "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "support",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          },
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 42,
+            "quote": "Совершал ли ваш отец попытки самоубийства?",
+            "kind": "context",
+            "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "assessment_history": [],
+    "audit": [
+      {
+        "id": "extract-c57706019aa5fe2679fcc4c6db2a7f4c:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-730e2aeff2de59e7602a9913",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "UNKNOWN",
+            "corrected_state": null,
+            "text": "Не помню.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-v04",
+              "revision": 1,
+              "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-v04",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+              },
+              {
+                "source_id": "family-scope-v04",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Совершал ли ваш отец попытки самоубийства?",
+                "kind": "context",
+                "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Не помню.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Не помню."
+              },
+              {
+                "segment_id": "q",
+                "quote": "Совершал ли ваш отец попытки самоубийства?"
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "gaps": [
+        {
+          "topic": "suicide_attempts",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "Не помню."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Совершал ли ваш отец попытки самоубийства?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "family-scope-v04",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Совершал ли ваш отец попытки самоубийства?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Не помню."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "id": "fact-730e2aeff2de59e7602a9913",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не помню.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v04",
+          "revision": 1,
+          "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "support",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          },
+          {
+            "source_id": "family-scope-v04",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 42,
+            "quote": "Совершал ли ваш отец попытки самоубийства?",
+            "kind": "context",
+            "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "clarifications": []
+  },
+  "request": {
+    "request_id": "extract-c57706019aa5fe2679fcc4c6db2a7f4c",
+    "expected_revision": 0,
+    "operations": [
+      {
+        "operation": "SET",
+        "fact": {
+          "id": "fact-730e2aeff2de59e7602a9913",
+          "concept": "suicide_attempts",
+          "domain": "suicidality",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "UNKNOWN",
+          "corrected_state": null,
+          "text": "Не помню.",
+          "temporal": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "family-scope-v04",
+            "revision": 1,
+            "sha256": "94983b9055afa41bca2d7a725a05404972bd6d42645a40540b05c3c5d9ba7fae"
+          },
+          "evidence": [
+            {
+              "source_id": "family-scope-v04",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 9,
+              "quote": "Не помню.",
+              "kind": "support",
+              "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+            },
+            {
+              "source_id": "family-scope-v04",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 42,
+              "quote": "Совершал ли ваш отец попытки самоубийства?",
+              "kind": "context",
+              "segment_sha256": "a4e0c611e55ba54374efc02c973547de4634a1f137451fe2427f8eb0b8c27c48"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      }
+    ]
+  },
+  "replayed": false
+}

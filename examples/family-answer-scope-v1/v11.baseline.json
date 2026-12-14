@@ -1,0 +1,574 @@
+{
+  "version": "clinical-semantics-v1",
+  "record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "family-scope-v11",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Были ли у вашего отца приступы паники?"
+          },
+          {
+            "id": "a",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "У отца приступов паники нет."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "fact-ac765fe892c4285700eda671",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:father",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "У отца приступов паники нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v11",
+          "revision": 1,
+          "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "У отца приступов паники нет.",
+            "kind": "support",
+            "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+          },
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Были ли у вашего отца приступы паники?",
+            "kind": "context",
+            "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-04b7d046dd1b7638e849d237c8f2f3cf:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-ac765fe892c4285700eda671",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "relative:father",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "У отца приступов паники нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-v11",
+              "revision": 1,
+              "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-v11",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "У отца приступов паники нет.",
+                "kind": "support",
+                "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+              },
+              {
+                "source_id": "family-scope-v11",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Были ли у вашего отца приступы паники?",
+                "kind": "context",
+                "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarifications": [],
+    "requests": {
+      "extract-04b7d046dd1b7638e849d237c8f2f3cf": {
+        "digest": "e17abfd24c2da98468718364ace897b14d09f6d034ea9a58e37f846fc34b0c61",
+        "revision": 1,
+        "source": {
+          "id": "family-scope-v11",
+          "revision": 1,
+          "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+        }
+      }
+    }
+  },
+  "view": {
+    "revision": 1,
+    "active": [
+      {
+        "id": "fact-ac765fe892c4285700eda671",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:father",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "У отца приступов паники нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v11",
+          "revision": 1,
+          "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "У отца приступов паники нет.",
+            "kind": "support",
+            "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+          },
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Были ли у вашего отца приступы паники?",
+            "kind": "context",
+            "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "history": [
+      {
+        "id": "fact-ac765fe892c4285700eda671",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:father",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "У отца приступов паники нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v11",
+          "revision": 1,
+          "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "У отца приступов паники нет.",
+            "kind": "support",
+            "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+          },
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Были ли у вашего отца приступы паники?",
+            "kind": "context",
+            "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "assessment_history": [],
+    "audit": [
+      {
+        "id": "extract-04b7d046dd1b7638e849d237c8f2f3cf:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-ac765fe892c4285700eda671",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "relative:father",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "У отца приступов паники нет.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-v11",
+              "revision": 1,
+              "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-v11",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "У отца приступов паники нет.",
+                "kind": "support",
+                "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+              },
+              {
+                "source_id": "family-scope-v11",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Были ли у вашего отца приступы паники?",
+                "kind": "context",
+                "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": [
+          {
+            "text": "У отца приступов паники нет.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "У отца приступов паники нет."
+              },
+              {
+                "segment_id": "q",
+                "quote": "Были ли у вашего отца приступы паники?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": []
+    }
+  },
+  "extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "family-scope-v11",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Были ли у вашего отца приступы паники?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "У отца приступов паники нет."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "id": "fact-ac765fe892c4285700eda671",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "relative:father",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "У отца приступов паники нет.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-v11",
+          "revision": 1,
+          "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "У отца приступов паники нет.",
+            "kind": "support",
+            "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+          },
+          {
+            "source_id": "family-scope-v11",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Были ли у вашего отца приступы паники?",
+            "kind": "context",
+            "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "clarifications": []
+  },
+  "request": {
+    "request_id": "extract-04b7d046dd1b7638e849d237c8f2f3cf",
+    "expected_revision": 0,
+    "operations": [
+      {
+        "operation": "SET",
+        "fact": {
+          "id": "fact-ac765fe892c4285700eda671",
+          "concept": "panic_attacks",
+          "domain": "panic",
+          "subject": "relative:father",
+          "qualifier": null,
+          "state": "NEGATED",
+          "corrected_state": null,
+          "text": "У отца приступов паники нет.",
+          "temporal": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "family-scope-v11",
+            "revision": 1,
+            "sha256": "87dcbe41e86dc31c29034c808214cd48e75da7f1ddbf71360400b3dc127af216"
+          },
+          "evidence": [
+            {
+              "source_id": "family-scope-v11",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "У отца приступов паники нет.",
+              "kind": "support",
+              "segment_sha256": "85030d04bd8a4b5e206eb231c46caeab8a2e698534ac2763a4e01057737b55e2"
+            },
+            {
+              "source_id": "family-scope-v11",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 38,
+              "quote": "Были ли у вашего отца приступы паники?",
+              "kind": "context",
+              "segment_sha256": "2f753048bab14fcad28089c7468bf1aac29087b1e9f51c5a947aed47b5c72cf1"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      }
+    ]
+  },
+  "replayed": false
+}

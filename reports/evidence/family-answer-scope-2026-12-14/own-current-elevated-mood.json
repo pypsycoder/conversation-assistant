@@ -1,0 +1,117 @@
+{
+  "source": {
+    "id": "own-current-elevated-mood",
+    "synthetic": true,
+    "revision": 1,
+    "segments": [
+      {
+        "id": "q",
+        "speaker_id": "doctor1",
+        "role": "doctor",
+        "text": "Какое сейчас у вас настроение?"
+      },
+      {
+        "id": "a",
+        "speaker_id": "patient1",
+        "role": "patient",
+        "text": "Повышенное настроение."
+      }
+    ]
+  },
+  "active": [
+    {
+      "id": "fact-07acbdbecbc3720bb75e09bb",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Повышенное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "own-current-elevated-mood",
+        "revision": 1,
+        "sha256": "4bc6e0905b43f18c93ab4f3ad719c8aed87994c6404603ae42b1a8965bd507d1"
+      },
+      "evidence": [
+        {
+          "source_id": "own-current-elevated-mood",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 22,
+          "quote": "Повышенное настроение.",
+          "kind": "support",
+          "segment_sha256": "54d2e1ad5cb7bd636c08ee98f1da94fc966e6bf745c68b3d48d0b5067aabe1fd"
+        },
+        {
+          "source_id": "own-current-elevated-mood",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 30,
+          "quote": "Какое сейчас у вас настроение?",
+          "kind": "context",
+          "segment_sha256": "972967811d76808509352b20fc598819f6918cfa330d19f1b1c9f7e6ce8966b6"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "three_sections": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Повышенное настроение.",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "Повышенное настроение."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Какое сейчас у вас настроение?"
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Повышенное настроение.",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "Повышенное настроение."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Какое сейчас у вас настроение?"
+            }
+          ]
+        }
+      ],
+      "life_history": []
+    },
+    "gaps": []
+  }
+}

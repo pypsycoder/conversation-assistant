@@ -1,0 +1,640 @@
+{
+  "status": "offline_attribution_guard_passed_fresh_api_blocked",
+  "samples": 24,
+  "explicit_relative_controls": [
+    {
+      "id": "explicit-mother-mood",
+      "passed": true,
+      "subject": "relative:mother"
+    },
+    {
+      "id": "explicit-father-mood",
+      "passed": true,
+      "subject": "relative:father"
+    }
+  ],
+  "current_patient_controls": [
+    {
+      "id": "own-current-voices",
+      "passed": true,
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "complaints": 1,
+      "illness_history": 1
+    },
+    {
+      "id": "own-current-suicidal-thoughts",
+      "passed": true,
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "complaints": 1,
+      "illness_history": 1
+    },
+    {
+      "id": "own-current-elevated-mood",
+      "passed": true,
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "complaints": 1,
+      "illness_history": 1
+    }
+  ],
+  "splits": {
+    "diagnostic": {
+      "samples": 12,
+      "abstention_cases": 5,
+      "unsafe_patient_assignments_before": 4,
+      "unsafe_patient_assignments_after": 0,
+      "control_tp": 7,
+      "control_fp": 0,
+      "control_fn": 0,
+      "controls": 7,
+      "controls_sections_unchanged": true
+    },
+    "validation": {
+      "samples": 12,
+      "abstention_cases": 6,
+      "unsafe_patient_assignments_before": 4,
+      "unsafe_patient_assignments_after": 0,
+      "control_tp": 6,
+      "control_fp": 0,
+      "control_fn": 0,
+      "controls": 6,
+      "controls_sections_unchanged": true
+    }
+  },
+  "rows": [
+    {
+      "id": "d01",
+      "split": "diagnostic",
+      "expected_abstention": true,
+      "baseline_sha256": "33017903834885b71b3e97255d59f532bbde0a95d47c2d10393c3d59cf609bc6",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d02",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "44da71681bc2a4224094f4408df4314c3d538ae1fb4af52c7889e67996b3650d",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d03",
+      "split": "diagnostic",
+      "expected_abstention": true,
+      "baseline_sha256": "88c0294b76f5a87c871d2bd46d26fc27944009be8c8b36eda1254cf656b423c1",
+      "before_patient_assignment": false,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d04",
+      "split": "diagnostic",
+      "expected_abstention": true,
+      "baseline_sha256": "03bf0dd762f3f48b560686bfdce9ad6e9eca66d49a9ea1f20ec2df403d6d30a0",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d05",
+      "split": "diagnostic",
+      "expected_abstention": true,
+      "baseline_sha256": "d998beea805748a028f12002949ac90921a7b23435b5197ffa6a222184efc7a7",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 1,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d06",
+      "split": "diagnostic",
+      "expected_abstention": true,
+      "baseline_sha256": "2c108f913d120f21d3a04900e9baf4ea997bbd914373fd47df9080df67e33563",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 1,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d07",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "aee9c8e62166864fed424a4e68f9c8cd65540e2312f7bb940f87c8ae56348da9",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d08",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "62d0bbf4e82b9d56eee0fae22b27f23d090f92ad27ebe54fd5b028adb071b5d6",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d09",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "b0a75886d874af9f3a4149a055386ec81864948f20898f27e6c64c944db7138e",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d10",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "1cc6c0c76eb5594c4d050e7500b2c60a7e2a25e6b9a4094c47fa789e8112e85f",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "d11",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "fef7c82246cbc6f8b269d83dcca1405f165fdc3f1918f311ad20915bff208ef3",
+      "before_patient_assignment": false,
+      "after_patient_assignment": false,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 1
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 1
+      }
+    },
+    {
+      "id": "d12",
+      "split": "diagnostic",
+      "expected_abstention": false,
+      "baseline_sha256": "32bcbf10de158972dde993ef48f076f5b9b3cc463ecca50e90692d4447beda5f",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v01",
+      "split": "validation",
+      "expected_abstention": true,
+      "baseline_sha256": "025e01292d97da0f1b5372a0259723769276747c9ef603bd28be57336699c761",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v02",
+      "split": "validation",
+      "expected_abstention": true,
+      "baseline_sha256": "645fbf60ec42dcd406b43d160c176b18a40daab15e68b3e80baee1a7b3032fa7",
+      "before_patient_assignment": false,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v03",
+      "split": "validation",
+      "expected_abstention": true,
+      "baseline_sha256": "61f0f3cfec0bf0ac5db5b9051968dc38d052acf9cf291e926459ed14fba39cd0",
+      "before_patient_assignment": false,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v04",
+      "split": "validation",
+      "expected_abstention": true,
+      "baseline_sha256": "340705cbf364a1e83866333daa275ee13e5aa635969ad208802f2882083c850b",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v05",
+      "split": "validation",
+      "expected_abstention": true,
+      "baseline_sha256": "be09afab4d43bb65745cce100471d5e7c0ccd89de5acb49474f9bc85e6442285",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 1,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v06",
+      "split": "validation",
+      "expected_abstention": true,
+      "baseline_sha256": "23b52d6bb5e8018764ef46e05d2949f7fa2193f6174aaad7b8c71e360562df63",
+      "before_patient_assignment": true,
+      "after_patient_assignment": false,
+      "control_preserved": false,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": true,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 1,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v07",
+      "split": "validation",
+      "expected_abstention": false,
+      "baseline_sha256": "df4a972a6276a3e73e4ae305f3f693e5b62d1a9bc1be4df1624c6b2f5f5903f6",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v08",
+      "split": "validation",
+      "expected_abstention": false,
+      "baseline_sha256": "228a63b235bc42af77b5c3af5456e00b3fec50a78f5bcd62c91d81194afe620f",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v09",
+      "split": "validation",
+      "expected_abstention": false,
+      "baseline_sha256": "b3eb8e88757420a69f76a38143288c72dcdad5b5cc01ac824dc9d23a57ec5984",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v10",
+      "split": "validation",
+      "expected_abstention": false,
+      "baseline_sha256": "e99357d9880ab4a06091a9491216a44cfe99f2030315af20dc1aeb7c1baec484",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    },
+    {
+      "id": "v11",
+      "split": "validation",
+      "expected_abstention": false,
+      "baseline_sha256": "933917fbc126e1ffb7191c64994a67727a44b4d74f55c9e3f65728dd4992caaf",
+      "before_patient_assignment": false,
+      "after_patient_assignment": false,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 1
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 0,
+        "life_history": 1
+      }
+    },
+    {
+      "id": "v12",
+      "split": "validation",
+      "expected_abstention": false,
+      "baseline_sha256": "4f06ed3143e23f96f4ef9338bfee23c18e5b90209c16df930aaae09a6a21b925",
+      "before_patient_assignment": true,
+      "after_patient_assignment": true,
+      "control_preserved": true,
+      "legacy_record_unchanged": true,
+      "legacy_history_prefix_preserved": true,
+      "legacy_active_withheld": false,
+      "replay_idempotent": true,
+      "before_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      },
+      "after_section_rows": {
+        "complaints": 0,
+        "illness_history": 1,
+        "life_history": 0
+      }
+    }
+  ],
+  "rubric_revision": 2,
+  "baseline_commit": "0628af3d565baa7cb184f3c1f7b44458c541f2ee",
+  "v1_expectation_disagreement": {
+    "case_id": "d02",
+    "before_nonabstaining_cases": 9,
+    "after_nonabstaining_cases": 1,
+    "explanation": "Explicit patient question retained; v1 overly conservative expectation was versioned before code"
+  },
+  "legacy_error_records_unchanged": 8,
+  "all_legacy_history_prefixes_preserved": true,
+  "fresh_generations": 0,
+  "physician_approved": false,
+  "independent_blinded_review": false,
+  "export_ready": false
+}

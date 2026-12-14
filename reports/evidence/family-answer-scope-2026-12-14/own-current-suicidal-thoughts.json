@@ -1,0 +1,117 @@
+{
+  "source": {
+    "id": "own-current-suicidal-thoughts",
+    "synthetic": true,
+    "revision": 1,
+    "segments": [
+      {
+        "id": "q",
+        "speaker_id": "doctor1",
+        "role": "doctor",
+        "text": "Есть ли у вас сейчас мысли о самоубийстве?"
+      },
+      {
+        "id": "a",
+        "speaker_id": "patient1",
+        "role": "patient",
+        "text": "Да."
+      }
+    ]
+  },
+  "active": [
+    {
+      "id": "fact-0482298498365f52d23b12f0",
+      "concept": "suicidal_thoughts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Да.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "own-current-suicidal-thoughts",
+        "revision": 1,
+        "sha256": "5b2059763b83b19d46674fe580aa6a6abcdd6f26cf63da0862436ed5f9e15683"
+      },
+      "evidence": [
+        {
+          "source_id": "own-current-suicidal-thoughts",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 3,
+          "quote": "Да.",
+          "kind": "support",
+          "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+        },
+        {
+          "source_id": "own-current-suicidal-thoughts",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 42,
+          "quote": "Есть ли у вас сейчас мысли о самоубийстве?",
+          "kind": "context",
+          "segment_sha256": "138fc39db1d77042f4d071a347159c0e09992c68cf6f615e3670a4fff6e0b5e1"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "three_sections": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Да.",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "Да."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Есть ли у вас сейчас мысли о самоубийстве?"
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Да.",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "Да."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Есть ли у вас сейчас мысли о самоубийстве?"
+            }
+          ]
+        }
+      ],
+      "life_history": []
+    },
+    "gaps": []
+  }
+}

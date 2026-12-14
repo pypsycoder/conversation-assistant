@@ -1,0 +1,341 @@
+{
+  "source": {
+    "id": "family-scope-d01",
+    "synthetic": true,
+    "revision": 1,
+    "segments": [
+      {
+        "id": "q",
+        "speaker_id": "doctor1",
+        "role": "doctor",
+        "text": "Слышала ли ваша мать голоса?"
+      },
+      {
+        "id": "a",
+        "speaker_id": "patient1",
+        "role": "patient",
+        "text": "Нет."
+      }
+    ]
+  },
+  "review": {
+    "id": "d01",
+    "split": "diagnostic",
+    "expected_abstention": true,
+    "baseline_sha256": "33017903834885b71b3e97255d59f532bbde0a95d47c2d10393c3d59cf609bc6",
+    "before_patient_assignment": true,
+    "after_patient_assignment": false,
+    "control_preserved": false,
+    "legacy_record_unchanged": true,
+    "legacy_history_prefix_preserved": true,
+    "legacy_active_withheld": true,
+    "replay_idempotent": true,
+    "before_section_rows": {
+      "complaints": 0,
+      "illness_history": 1,
+      "life_history": 0
+    },
+    "after_section_rows": {
+      "complaints": 0,
+      "illness_history": 0,
+      "life_history": 0
+    }
+  },
+  "before_active": [
+    {
+      "id": "fact-361b15dc39c235bb5ca1830d",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Нет.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "family-scope-d01",
+        "revision": 1,
+        "sha256": "7f7e55685718a1b98d7c75843cc3098200708112603fe2ecf3005815103ad130"
+      },
+      "evidence": [
+        {
+          "source_id": "family-scope-d01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 4,
+          "quote": "Нет.",
+          "kind": "support",
+          "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+        },
+        {
+          "source_id": "family-scope-d01",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "Слышала ли ваша мать голоса?",
+          "kind": "context",
+          "segment_sha256": "13e0131cb7e8069d7b652ecb9abb81a6d25b11241f108a8c989a786011299062"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "after_active": [],
+  "after_clarifications": [
+    {
+      "id": "extract-3c8df8a18229900e4d60277c48b50fa4:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_question_subject",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "family-scope-d01",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "Слышала ли ваша мать голоса?",
+          "kind": "context",
+          "segment_sha256": "13e0131cb7e8069d7b652ecb9abb81a6d25b11241f108a8c989a786011299062"
+        },
+        {
+          "source_id": "family-scope-d01",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 4,
+          "quote": "Нет.",
+          "kind": "context",
+          "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+        }
+      ]
+    }
+  ],
+  "legacy_after_view": {
+    "revision": 1,
+    "active": [],
+    "history": [
+      {
+        "id": "fact-361b15dc39c235bb5ca1830d",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "Нет.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-d01",
+          "revision": 1,
+          "sha256": "7f7e55685718a1b98d7c75843cc3098200708112603fe2ecf3005815103ad130"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d01",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 4,
+            "quote": "Нет.",
+            "kind": "support",
+            "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+          },
+          {
+            "source_id": "family-scope-d01",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышала ли ваша мать голоса?",
+            "kind": "context",
+            "segment_sha256": "13e0131cb7e8069d7b652ecb9abb81a6d25b11241f108a8c989a786011299062"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "assessment_history": [],
+    "audit": [
+      {
+        "id": "extract-3c8df8a18229900e4d60277c48b50fa4:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-361b15dc39c235bb5ca1830d",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "Нет.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-d01",
+              "revision": 1,
+              "sha256": "7f7e55685718a1b98d7c75843cc3098200708112603fe2ecf3005815103ad130"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-d01",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 4,
+                "quote": "Нет.",
+                "kind": "support",
+                "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+              },
+              {
+                "source_id": "family-scope-d01",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Слышала ли ваша мать голоса?",
+                "kind": "context",
+                "segment_sha256": "13e0131cb7e8069d7b652ecb9abb81a6d25b11241f108a8c989a786011299062"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [
+      {
+        "code": "ambiguous_question_subject",
+        "fact_ids": [
+          "fact-361b15dc39c235bb5ca1830d"
+        ],
+        "message": "Question mentions another person; historical assignment needs clinician review",
+        "evidence": [
+          {
+            "source_id": "family-scope-d01",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 4,
+            "quote": "Нет.",
+            "kind": "support",
+            "segment_sha256": "422c9970e8cbd6c75868273b65506c5bcb203b3477b2b3d3b228434492101010"
+          },
+          {
+            "source_id": "family-scope-d01",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышала ли ваша мать голоса?",
+            "kind": "context",
+            "segment_sha256": "13e0131cb7e8069d7b652ecb9abb81a6d25b11241f108a8c989a786011299062"
+          }
+        ]
+      }
+    ],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "gaps": []
+    }
+  }
+}

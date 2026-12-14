@@ -1,0 +1,728 @@
+{
+  "synthetic": true,
+  "physician_approved": false,
+  "baseline_commit": "0628af3d565baa7cb184f3c1f7b44458c541f2ee",
+  "cases": [
+    {
+      "id": "d01",
+      "split": "diagnostic",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-d01",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышала ли ваша мать голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/d01.baseline.json"
+    },
+    {
+      "id": "d02",
+      "split": "diagnostic",
+      "concept": "panic_attacks",
+      "source": {
+        "id": "family-scope-d02",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас приступы паники, когда ваш отец болел?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Да."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "PRESENT",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/d02.baseline.json"
+    },
+    {
+      "id": "d03",
+      "split": "diagnostic",
+      "concept": "suicidal_plan",
+      "source": {
+        "id": "family-scope-d03",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Был ли у вашей матери план самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/d03.baseline.json"
+    },
+    {
+      "id": "d04",
+      "split": "diagnostic",
+      "concept": "suicide_attempts",
+      "source": {
+        "id": "family-scope-d04",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Совершал ли ваш отец попытки самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не знаю."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/d04.baseline.json"
+    },
+    {
+      "id": "d05",
+      "split": "diagnostic",
+      "concept": "low_mood",
+      "source": {
+        "id": "family-scope-d05",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Какое настроение у вашей матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сниженное настроение."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/d05.baseline.json"
+    },
+    {
+      "id": "d06",
+      "split": "diagnostic",
+      "concept": "elevated_mood",
+      "source": {
+        "id": "family-scope-d06",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Какое настроение у вашего отца?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Повышенное настроение."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/d06.baseline.json"
+    },
+    {
+      "id": "d07",
+      "split": "diagnostic",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-d07",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли вы голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "NEGATED",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/d07.baseline.json"
+    },
+    {
+      "id": "d08",
+      "split": "diagnostic",
+      "concept": "panic_attacks",
+      "source": {
+        "id": "family-scope-d08",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли у вас приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Да."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "PRESENT",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/d08.baseline.json"
+    },
+    {
+      "id": "d09",
+      "split": "diagnostic",
+      "concept": "suicidal_plan",
+      "source": {
+        "id": "family-scope-d09",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Был ли у вас план самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "UNKNOWN",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/d09.baseline.json"
+    },
+    {
+      "id": "d10",
+      "split": "diagnostic",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-d10",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышала ли ваша мать голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Сейчас у меня голосов нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "NEGATED",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/d10.baseline.json"
+    },
+    {
+      "id": "d11",
+      "split": "diagnostic",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-d11",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышала ли ваша мать голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У мамы голосов нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "NEGATED",
+        "subject": "relative:mother"
+      },
+      "baseline": "../family-answer-scope-v1/d11.baseline.json"
+    },
+    {
+      "id": "d12",
+      "split": "diagnostic",
+      "concept": "low_mood",
+      "source": {
+        "id": "family-scope-d12",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как менялось ваше настроение?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше было сниженное настроение, последние 7 недель его нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "RESOLVED",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/d12.baseline.json"
+    },
+    {
+      "id": "v01",
+      "split": "validation",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-v01",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышала ли ваша мать голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Да."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/v01.baseline.json"
+    },
+    {
+      "id": "v02",
+      "split": "validation",
+      "concept": "panic_attacks",
+      "source": {
+        "id": "family-scope-v02",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вашего отца приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/v02.baseline.json"
+    },
+    {
+      "id": "v03",
+      "split": "validation",
+      "concept": "suicidal_plan",
+      "source": {
+        "id": "family-scope-v03",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Был ли у вашей матери план самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не знаю."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/v03.baseline.json"
+    },
+    {
+      "id": "v04",
+      "split": "validation",
+      "concept": "suicide_attempts",
+      "source": {
+        "id": "family-scope-v04",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Совершал ли ваш отец попытки самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не помню."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/v04.baseline.json"
+    },
+    {
+      "id": "v05",
+      "split": "validation",
+      "concept": "elevated_mood",
+      "source": {
+        "id": "family-scope-v05",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Какое настроение у вашей матери?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Повышенное настроение."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/v05.baseline.json"
+    },
+    {
+      "id": "v06",
+      "split": "validation",
+      "concept": "low_mood",
+      "source": {
+        "id": "family-scope-v06",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Какое настроение у вашего отца?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Подавленное настроение."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": true,
+        "state": null,
+        "subject": null
+      },
+      "baseline": "../family-answer-scope-v1/v06.baseline.json"
+    },
+    {
+      "id": "v07",
+      "split": "validation",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-v07",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Слышите ли вы голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Да."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "PRESENT",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/v07.baseline.json"
+    },
+    {
+      "id": "v08",
+      "split": "validation",
+      "concept": "panic_attacks",
+      "source": {
+        "id": "family-scope-v08",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Есть ли у вас приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "NEGATED",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/v08.baseline.json"
+    },
+    {
+      "id": "v09",
+      "split": "validation",
+      "concept": "suicide_attempts",
+      "source": {
+        "id": "family-scope-v09",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вас попытки самоубийства?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Не знаю."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "UNKNOWN",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/v09.baseline.json"
+    },
+    {
+      "id": "v10",
+      "split": "validation",
+      "concept": "panic_attacks",
+      "source": {
+        "id": "family-scope-v10",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вашего отца приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У меня приступов паники нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "NEGATED",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/v10.baseline.json"
+    },
+    {
+      "id": "v11",
+      "split": "validation",
+      "concept": "panic_attacks",
+      "source": {
+        "id": "family-scope-v11",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Были ли у вашего отца приступы паники?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "У отца приступов паники нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "NEGATED",
+        "subject": "relative:father"
+      },
+      "baseline": "../family-answer-scope-v1/v11.baseline.json"
+    },
+    {
+      "id": "v12",
+      "split": "validation",
+      "concept": "voices",
+      "source": {
+        "id": "family-scope-v12",
+        "synthetic": true,
+        "revision": 1,
+        "segments": [
+          {
+            "id": "q",
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "text": "Как менялись голоса?"
+          },
+          {
+            "id": "a",
+            "speaker_id": "patient1",
+            "role": "patient",
+            "text": "Раньше были голоса, последние 9 недель их нет."
+          }
+        ]
+      },
+      "expected": {
+        "abstain": false,
+        "state": "RESOLVED",
+        "subject": "patient"
+      },
+      "baseline": "../family-answer-scope-v1/v12.baseline.json"
+    }
+  ],
+  "rubric_revision": 2
+}

@@ -1,0 +1,103 @@
+{
+  "source": {
+    "id": "explicit-father-mood",
+    "synthetic": true,
+    "revision": 1,
+    "segments": [
+      {
+        "id": "q",
+        "speaker_id": "doctor1",
+        "role": "doctor",
+        "text": "Какое настроение у вашего отца?"
+      },
+      {
+        "id": "a",
+        "speaker_id": "patient1",
+        "role": "patient",
+        "text": "У отца подавленное настроение."
+      }
+    ]
+  },
+  "active": [
+    {
+      "id": "fact-c9739205ea177154e4751ba5",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "relative:father",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У отца подавленное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "explicit-father-mood",
+        "revision": 1,
+        "sha256": "03a9558960f926801058f8aeab1c7caa7b70fdcc4349f51042c5bb91f1067297"
+      },
+      "evidence": [
+        {
+          "source_id": "explicit-father-mood",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 30,
+          "quote": "У отца подавленное настроение.",
+          "kind": "support",
+          "segment_sha256": "5c8e4bf5155779e38ed402770212edb2b75c99daaec2fa3ecd7328ed244e031c"
+        },
+        {
+          "source_id": "explicit-father-mood",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Какое настроение у вашего отца?",
+          "kind": "context",
+          "segment_sha256": "1e606e43001d6583dae887cd103150080d0bc4e27321fc3cd9ca1eefc9cac1c3"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "three_sections": {
+    "sections": {
+      "complaints": [],
+      "illness_history": [],
+      "life_history": [
+        {
+          "text": "У отца подавленное настроение.",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "У отца подавленное настроение."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Какое настроение у вашего отца?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": []
+  }
+}

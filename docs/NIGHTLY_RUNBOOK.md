@@ -121,3 +121,15 @@ python -B -m scripts.evaluate_gap_state_guard --output НОВЫЙ_КАТАЛОГ
 Для чистого Git-архива tests без __init__.py: python -B -m unittest discover -s tests.
 Если credential-free TLS через текущий proxy истёк, API-часть этого цикла
 останавливается до OAuth. Результат preflight/свежих метрик остаётся null.
+
+
+## Контекстный субъект короткого ответа —14.12.2026
+
+python -B -m scripts.evaluate_family_answer_scope --output НОВЫЙ_КАТАЛОГ
+проверяет24 frozen synthetic/старые JSON-записи +2 явных семейных mood +3
+текущих own controls; без API и без требования Git-истории. Рубрикаv2 до
+кода сохраняет явное «у вас»; v1 сохранена и считается отдельно.
+Старое ambiguous_question_subject выводится как read-only уточнение в view:
+обычная active/проекция исключает неподдержанное, facts/audit не переписываются.
+include_conflicted — для явного разбора, не готового экспорта. Не принимать
+NOT_ASSESSED за NEGATED/UNKNOWN и не объявлять воздержание семейным фактом.

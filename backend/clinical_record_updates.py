@@ -9,7 +9,7 @@ from backend.clinical_semantics import (
     ClinicalContractError,canonical,digest,require_schema,normalize_source,source_ref,
     validate_fact,effective_state,fact_key,cite,
 )
-from backend.clinical_semantic_extraction import semantic_check
+from backend.clinical_semantic_extraction import semantic_check,ambiguous_question_subject
 
 @dataclass(frozen=True)
 class UpdateAuthority:
@@ -61,6 +61,7 @@ def active_facts(record,*,include_conflicted=False):
                 if f["state"]=="CORRECTED" and f["id"] not in pending }
     blocked=set()
     if not include_conflicted:
+        blocked.update(f["id"] for f in record["facts"] if ambiguous_question_subject(f,_source(record,f["source"])))
         for c in record["clarifications"]:
             if not c.get("resolved",False):blocked.update(c.get("fact_ids",[]))
     return [copy.deepcopy(f) for f in record["facts"] if f["id"] not in pending|superseded|set(record["removed_fact_ids"])|blocked
@@ -324,6 +325,8 @@ def record_view(record):
     from backend.clinical_clarification_view import clarification_cards
     active=active_facts(record)
     active_ids={f["id"] for f in active}
+    ambiguous=[f for f in active_facts(record,include_conflicted=True)
+               if ambiguous_question_subject(f,_source(record,f["source"]))]
     latest={}
     for source in record["sources"]:
         if source["revision"]>latest.get(source["id"],{}).get("revision",0):latest[source["id"]]=source
@@ -337,6 +340,9 @@ def record_view(record):
         audit=copy.deepcopy(record["events"]),clarification_cards=clarification_cards(record),
         removed_fact_ids=list(record["removed_fact_ids"]),
         clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+
+            [dict(code="ambiguous_question_subject",fact_ids=[f["id"]],
+                  message="Question mentions another person; historical assignment needs clinician review",
+                  evidence=copy.deepcopy(f["evidence"])) for f in ambiguous]+
             [dict(code="outdated_coverage",fact_ids=[],assessment_ids=[f["id"]],
                   message="Earlier coverage needs re-evaluation; its audit history is preserved")
              for f in stale_assessments]+

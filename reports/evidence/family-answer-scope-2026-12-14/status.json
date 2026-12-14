@@ -1,0 +1,103 @@
+{
+  "status": "offline_attribution_guard_passed_fresh_api_blocked",
+  "started_utc": "2026-12-14T20:01:32.980Z",
+  "measured_utc": "2026-12-14T20:17:54.543560+00:00",
+  "elapsed_seconds": 981.56356,
+  "branch": "research/family-answer-scope-2026-12-14",
+  "base_commit": "0628af3d565baa7cb184f3c1f7b44458c541f2ee",
+  "corpus_v1_commit": "7a32924",
+  "rubric_v2_commit_before_code": "47e0162",
+  "initial_candidate_commit": "d34f4f4",
+  "explicit_relative_controls_commit": "e16ae2b",
+  "tested_clinical_commit": "76558d2",
+  "supplementary_current_controls_commit": "59627a5",
+  "evaluator_commit": "3c7a887",
+  "main_samples": 24,
+  "diagnostic_samples": 12,
+  "validation_samples": 12,
+  "explicit_relative_controls": 2,
+  "supplementary_current_controls": 3,
+  "unsafe_patient_assignments_before": 8,
+  "unsafe_patient_assignments_after": 0,
+  "clinical_control_before": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0
+  },
+  "clinical_control_after": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0
+  },
+  "main_control_section_rows_before": {
+    "complaints": 0,
+    "illness_history": 11,
+    "life_history": 2
+  },
+  "main_control_section_rows_after": {
+    "complaints": 0,
+    "illness_history": 11,
+    "life_history": 2
+  },
+  "supplementary_current_sections": {
+    "complaints": 3,
+    "illness_history": 3
+  },
+  "current_time_texts_preserved": [
+    "сейчас",
+    "сейчас",
+    "сейчас"
+  ],
+  "resolved_control_times_preserved": [
+    "последние 7 недель",
+    "последние 9 недель"
+  ],
+  "legacy_error_records_unchanged": 8,
+  "all_history_prefixes_preserved": true,
+  "initial_relative_mood_regressions": 2,
+  "remaining_measured_relative_mood_regressions": 0,
+  "tests": 319,
+  "new_tests": 9,
+  "test_status": {
+    "commit": "76558d2ea73644e3d5995737e593e7c8278f26a5",
+    "exit_code": 0,
+    "seconds": 9.421999999962281,
+    "command": "python -B -m unittest discover -s tests"
+  },
+  "physician_approved": false,
+  "independent_blinded_review": false,
+  "export_ready": false,
+  "requires_clinician_review": true,
+  "catalog_checked_this_cycle": false,
+  "actual_live_model_this_cycle": null,
+  "expected_model": "GigaChat-3-Ultra:32.9.16.9",
+  "fresh_generations": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "fresh_api_metrics": null,
+  "api_generation_seconds": 0,
+  "tls_probe_seconds": 20.03200000000652,
+  "rubles": null,
+  "tariff_known": false,
+  "prior_unknown_receipt_usage_not_resolved": true,
+  "pending_attempts": [
+    {
+      "path": "data\\nightly\\2026-11-18T200206-symptom-time-candidate\\iteration-01\\h02\\attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data\\nightly\\2026-11-19T1117-history-boundaries-live\\iteration-01\\x01\\attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "pending_sha256_unchanged": true,
+  "parallel_runner_observed": false,
+  "code_sha256": {
+    "backend\\clinical_semantic_extraction.py": "9fb4af4d8cdfb8335f4229e8857863eff5c57350f514f2531471d2a86456b699",
+    "backend\\clinical_record_updates.py": "9d7eb052bde7fe50d1a6db018d36686d3415bbb8d17d72af80bc852cbdd20ead",
+    "scripts\\evaluate_family_answer_scope.py": "f5d0dd7d902f17348df606768843b750485045d0fcb6c1962552946ce4d6c065"
+  },
+  "pull_request": "https://github.com/pypsycoder/conversation-assistant/pull/46",
+  "base_pull_request": 45
+}
