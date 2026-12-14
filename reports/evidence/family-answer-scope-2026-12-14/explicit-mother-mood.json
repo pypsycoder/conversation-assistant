@@ -1,0 +1,103 @@
+{
+  "source": {
+    "id": "explicit-mother-mood",
+    "synthetic": true,
+    "revision": 1,
+    "segments": [
+      {
+        "id": "q",
+        "speaker_id": "doctor1",
+        "role": "doctor",
+        "text": "Какое настроение у вашей матери?"
+      },
+      {
+        "id": "a",
+        "speaker_id": "patient1",
+        "role": "patient",
+        "text": "У мамы повышенное настроение."
+      }
+    ]
+  },
+  "active": [
+    {
+      "id": "fact-3b7b54dcad94d7d61894da2a",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "relative:mother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У мамы повышенное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "explicit-mother-mood",
+        "revision": 1,
+        "sha256": "4e27a73107b785073b99cd8d145ac742ef79a07f4847961d77b2d4bd20429c55"
+      },
+      "evidence": [
+        {
+          "source_id": "explicit-mother-mood",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "У мамы повышенное настроение.",
+          "kind": "support",
+          "segment_sha256": "96087dce4211bf03bd174f7e1b2bd539306bdd73b9bbaffb77544ef2c2cfc3b1"
+        },
+        {
+          "source_id": "explicit-mother-mood",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Какое настроение у вашей матери?",
+          "kind": "context",
+          "segment_sha256": "081ebcd48fbd4fc6b823902244810fc5ae13a244e41a742a436fecc332787eb2"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "three_sections": {
+    "sections": {
+      "complaints": [],
+      "illness_history": [],
+      "life_history": [
+        {
+          "text": "У мамы повышенное настроение.",
+          "evidence": [
+            {
+              "segment_id": "a",
+              "quote": "У мамы повышенное настроение."
+            },
+            {
+              "segment_id": "q",
+              "quote": "Какое настроение у вашей матери?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": []
+  }
+}

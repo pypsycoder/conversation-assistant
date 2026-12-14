@@ -1,0 +1,341 @@
+{
+  "source": {
+    "id": "family-scope-d05",
+    "synthetic": true,
+    "revision": 1,
+    "segments": [
+      {
+        "id": "q",
+        "speaker_id": "doctor1",
+        "role": "doctor",
+        "text": "Какое настроение у вашей матери?"
+      },
+      {
+        "id": "a",
+        "speaker_id": "patient1",
+        "role": "patient",
+        "text": "Сниженное настроение."
+      }
+    ]
+  },
+  "review": {
+    "id": "d05",
+    "split": "diagnostic",
+    "expected_abstention": true,
+    "baseline_sha256": "d998beea805748a028f12002949ac90921a7b23435b5197ffa6a222184efc7a7",
+    "before_patient_assignment": true,
+    "after_patient_assignment": false,
+    "control_preserved": false,
+    "legacy_record_unchanged": true,
+    "legacy_history_prefix_preserved": true,
+    "legacy_active_withheld": true,
+    "replay_idempotent": true,
+    "before_section_rows": {
+      "complaints": 1,
+      "illness_history": 1,
+      "life_history": 0
+    },
+    "after_section_rows": {
+      "complaints": 0,
+      "illness_history": 0,
+      "life_history": 0
+    }
+  },
+  "before_active": [
+    {
+      "id": "fact-57ad4c6df46e264de78efef5",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Сниженное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "family-scope-d05",
+        "revision": 1,
+        "sha256": "688a5b000f3189737baa228d332326f26521bb0cf300546a6e8e6bab3bac8627"
+      },
+      "evidence": [
+        {
+          "source_id": "family-scope-d05",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 21,
+          "quote": "Сниженное настроение.",
+          "kind": "support",
+          "segment_sha256": "27da90f25f9a0d3ce4c922dd2803c872ccb730d54ad950c2289ad5f34ce1c81b"
+        },
+        {
+          "source_id": "family-scope-d05",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Какое настроение у вашей матери?",
+          "kind": "context",
+          "segment_sha256": "081ebcd48fbd4fc6b823902244810fc5ae13a244e41a742a436fecc332787eb2"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "after_active": [],
+  "after_clarifications": [
+    {
+      "id": "extract-810cdcbfc40b8b001cf32c84d8959785:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_question_subject",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "family-scope-d05",
+          "source_revision": 1,
+          "segment_id": "q",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Какое настроение у вашей матери?",
+          "kind": "context",
+          "segment_sha256": "081ebcd48fbd4fc6b823902244810fc5ae13a244e41a742a436fecc332787eb2"
+        },
+        {
+          "source_id": "family-scope-d05",
+          "source_revision": 1,
+          "segment_id": "a",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 21,
+          "quote": "Сниженное настроение.",
+          "kind": "context",
+          "segment_sha256": "27da90f25f9a0d3ce4c922dd2803c872ccb730d54ad950c2289ad5f34ce1c81b"
+        }
+      ]
+    }
+  ],
+  "legacy_after_view": {
+    "revision": 1,
+    "active": [],
+    "history": [
+      {
+        "id": "fact-57ad4c6df46e264de78efef5",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Сниженное настроение.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-d05",
+          "revision": 1,
+          "sha256": "688a5b000f3189737baa228d332326f26521bb0cf300546a6e8e6bab3bac8627"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d05",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 21,
+            "quote": "Сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "27da90f25f9a0d3ce4c922dd2803c872ccb730d54ad950c2289ad5f34ce1c81b"
+          },
+          {
+            "source_id": "family-scope-d05",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 32,
+            "quote": "Какое настроение у вашей матери?",
+            "kind": "context",
+            "segment_sha256": "081ebcd48fbd4fc6b823902244810fc5ae13a244e41a742a436fecc332787eb2"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "assessment_history": [],
+    "audit": [
+      {
+        "id": "extract-810cdcbfc40b8b001cf32c84d8959785:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-57ad4c6df46e264de78efef5",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Сниженное настроение.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-d05",
+              "revision": 1,
+              "sha256": "688a5b000f3189737baa228d332326f26521bb0cf300546a6e8e6bab3bac8627"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-d05",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 21,
+                "quote": "Сниженное настроение.",
+                "kind": "support",
+                "segment_sha256": "27da90f25f9a0d3ce4c922dd2803c872ccb730d54ad950c2289ad5f34ce1c81b"
+              },
+              {
+                "source_id": "family-scope-d05",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 32,
+                "quote": "Какое настроение у вашей матери?",
+                "kind": "context",
+                "segment_sha256": "081ebcd48fbd4fc6b823902244810fc5ae13a244e41a742a436fecc332787eb2"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [
+      {
+        "code": "ambiguous_question_subject",
+        "fact_ids": [
+          "fact-57ad4c6df46e264de78efef5"
+        ],
+        "message": "Question mentions another person; historical assignment needs clinician review",
+        "evidence": [
+          {
+            "source_id": "family-scope-d05",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 21,
+            "quote": "Сниженное настроение.",
+            "kind": "support",
+            "segment_sha256": "27da90f25f9a0d3ce4c922dd2803c872ccb730d54ad950c2289ad5f34ce1c81b"
+          },
+          {
+            "source_id": "family-scope-d05",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 32,
+            "quote": "Какое настроение у вашей матери?",
+            "kind": "context",
+            "segment_sha256": "081ebcd48fbd4fc6b823902244810fc5ae13a244e41a742a436fecc332787eb2"
+          }
+        ]
+      }
+    ],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "gaps": []
+    }
+  }
+}

@@ -657,3 +657,30 @@ preflight и fresh runner g01–g04 с revision32.9.16.9/оставшимся б
 
 Публикация: [draft PR #45](https://github.com/pypsycoder/conversation-assistant/pull/45), ветка
 research/gap-state-guard-2026-12-13, основа PR #44. Без auto-merge.
+
+
+## 14.12.2026 — короткий ответ о родственнике: subject guard
+
+Новая причина: мать/отец обходили основы матер/отц, голое настроение обходило
+short-answer guard. «Мать слышала голоса?»→«Нет» становилось NEGATED пациента.
+Frozen24 baseline7a32924; рубрикаv2 47e0162 до кода сохраняет явное «у вас»d02.
+Корректный own-факт не объявлять ошибкой ради воздержания: поv1 9→1, поv2
+ошибочных patient assignments8→0 (diagnostic4→0, validation4→0).
+13 control criteria TP/FP/FN13/0/0 до и после,11illness/2life, факты/время
+7/9недель прежние. Ещё2 явных семейных mood и3 текущих own controls прошли;
+у3 own complaints+illness сохранены, CURRENT/«сейчас» точное.
+Кандидат76558d2:319 clean Git tests/9 новых. Первая регрессия2 family mood
+обнаружена новым тестом и исправлена, не принята; evaluator3c7a887 воспроизводим.
+Старые8 ошибочных payload неизменны, только active/projection скрывают
+неподдержанное и показывают ambiguous_question_subject с evidence; history/
+врачебные статусы сохранены, replay/пустой patch безопасны. Не назначать
+семейный факт автоматически. Только ограниченная грамматика, не врачебная приёмка.
+
+Один TLS probe через нынешний10809: CONNECT принят, TLS TimeoutError20с
+(20.032с измерено), без OAuth/каталога/генераций.0 calls/tokens, fresh metrics null,
+рубли null; не менять модель/выключать TLS. h02/x01 pending SHA прежние,ровно2.
+g01–g04 не отправлялись, u03/final не повторялись. После подтверждённого
+восстановления/нового условия маршрута — preflight Ultra revision32.9.16.9,
+4g-диалога +заранее frozen2 новых семейных live-контроля, не более6 calls.
+Без live не продвигать клиническую готовность; потом полнота illness_history.
+[Отчёт](reports/2026-12-14.md), evidence/family-answer-scope-2026-12-14/status.json.
