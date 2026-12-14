@@ -59,9 +59,24 @@ def evaluate(output):
         validate_fact(out["view"]["active"][0],normalize_source(src))
         explicit_controls.append(dict(id=c["id"],passed=True,subject=c["subject"]))
         save(output/(c["id"]+".json"),dict(source=src,after=out))
-    summary=dict(status="offline_attribution_guard_passed_fresh_api_blocked",samples=len(rows),explicit_relative_controls=explicit_controls,splits=splits,
+    current_controls=[]
+    for c in read(corpus/"current-patient-controls.json")["cases"]:
+        src=dict(id=c["id"],synthetic=True,revision=1,segments=[
+            dict(id="q",speaker_id="doctor1",role="doctor",text=c["question"]),
+            dict(id="a",speaker_id="patient1",role="patient",text=c["answer"])])
+        out=process_dialogue(src,concepts=[c["concept"]])
+        active=out["view"]["active"]
+        if len(active)!=1 or active[0]["subject"]!="patient" or active[0]["state"]!=c["state"] or active[0]["temporal"]!={"scope":c["temporal_scope"],"text":c["temporal_text"]}:
+            raise AssertionError(c["id"])
+        validate_fact(active[0],normalize_source(src))
+        if any(len(out["view"]["three_sections"]["sections"][key])!=1 for key in ["complaints","illness_history"]):raise AssertionError(c["id"])
+        current_controls.append(dict(id=c["id"],passed=True,temporal=active[0]["temporal"],complaints=1,illness_history=1))
+        save(output/(c["id"]+".json"),dict(source=src,after=out))
+    v1={c["id"]:c for c in read(ROOT/"examples/family-answer-scope-v1/cases.json")["cases"]}
+    summary=dict(status="offline_attribution_guard_passed_fresh_api_blocked",samples=len(rows),explicit_relative_controls=explicit_controls,current_patient_controls=current_controls,splits=splits,
         rows=rows,rubric_revision=2,baseline_commit=frozen["baseline_commit"],
-        v1_expectation_disagreement=dict(case_id="d02",before_nonabstaining_cases=9,after_nonabstaining_cases=1,
+        v1_expectation_disagreement=dict(case_id="d02",before_nonabstaining_cases=sum(v1[r["id"]]["expected"]["abstain"] and r["before_patient_assignment"] for r in rows),
+            after_nonabstaining_cases=sum(v1[r["id"]]["expected"]["abstain"] and r["after_patient_assignment"] for r in rows),
             explanation="Explicit patient question retained; v1 overly conservative expectation was versioned before code"),
         legacy_error_records_unchanged=sum(r["expected_abstention"] and r["before_patient_assignment"] and r["legacy_record_unchanged"] for r in rows),
         all_legacy_history_prefixes_preserved=True,fresh_generations=0,physician_approved=False,
