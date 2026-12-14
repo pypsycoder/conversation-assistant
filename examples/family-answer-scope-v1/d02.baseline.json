@@ -1,0 +1,574 @@
+{
+  "version": "clinical-semantics-v1",
+  "record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "family-scope-d02",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Были ли у вас приступы паники, когда ваш отец болел?"
+          },
+          {
+            "id": "a",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Да."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "fact-e8bbe9a130f453c3c06cc6ac",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "PAST",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-d02",
+          "revision": 1,
+          "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+          },
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 52,
+            "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+            "kind": "context",
+            "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-a6b977a18e0beebb31a655191c07c1a6:0",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-e8bbe9a130f453c3c06cc6ac",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Да.",
+            "temporal": {
+              "scope": "PAST",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-d02",
+              "revision": 1,
+              "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-d02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 3,
+                "quote": "Да.",
+                "kind": "support",
+                "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+              },
+              {
+                "source_id": "family-scope-d02",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 52,
+                "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+                "kind": "context",
+                "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarifications": [],
+    "requests": {
+      "extract-a6b977a18e0beebb31a655191c07c1a6": {
+        "digest": "c3c69c14513d9af3ebaec04e4804c08b725d3c9830f0f74f41f1778c2c20bbca",
+        "revision": 1,
+        "source": {
+          "id": "family-scope-d02",
+          "revision": 1,
+          "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+        }
+      }
+    }
+  },
+  "view": {
+    "revision": 1,
+    "active": [
+      {
+        "id": "fact-e8bbe9a130f453c3c06cc6ac",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "PAST",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-d02",
+          "revision": 1,
+          "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+          },
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 52,
+            "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+            "kind": "context",
+            "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "history": [
+      {
+        "id": "fact-e8bbe9a130f453c3c06cc6ac",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "PAST",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-d02",
+          "revision": 1,
+          "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+          },
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 52,
+            "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+            "kind": "context",
+            "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "assessment_history": [],
+    "audit": [
+      {
+        "id": "extract-a6b977a18e0beebb31a655191c07c1a6:0",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-e8bbe9a130f453c3c06cc6ac",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Да.",
+            "temporal": {
+              "scope": "PAST",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "family-scope-d02",
+              "revision": 1,
+              "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-d02",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 3,
+                "quote": "Да.",
+                "kind": "support",
+                "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+              },
+              {
+                "source_id": "family-scope-d02",
+                "source_revision": 1,
+                "segment_id": "q",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 52,
+                "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+                "kind": "context",
+                "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Да.",
+            "evidence": [
+              {
+                "segment_id": "a",
+                "quote": "Да."
+              },
+              {
+                "segment_id": "q",
+                "quote": "Были ли у вас приступы паники, когда ваш отец болел?"
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "gaps": []
+    }
+  },
+  "extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "family-scope-d02",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Были ли у вас приступы паники, когда ваш отец болел?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Да."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "id": "fact-e8bbe9a130f453c3c06cc6ac",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "PAST",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "family-scope-d02",
+          "revision": 1,
+          "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+          },
+          {
+            "source_id": "family-scope-d02",
+            "source_revision": 1,
+            "segment_id": "q",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 52,
+            "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+            "kind": "context",
+            "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [],
+    "clarifications": []
+  },
+  "request": {
+    "request_id": "extract-a6b977a18e0beebb31a655191c07c1a6",
+    "expected_revision": 0,
+    "operations": [
+      {
+        "operation": "APPEND_EVENT",
+        "fact": {
+          "id": "fact-e8bbe9a130f453c3c06cc6ac",
+          "concept": "panic_attacks",
+          "domain": "panic",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "PRESENT",
+          "corrected_state": null,
+          "text": "Да.",
+          "temporal": {
+            "scope": "PAST",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": {
+            "id": "patient1",
+            "role": "patient"
+          },
+          "source": {
+            "id": "family-scope-d02",
+            "revision": 1,
+            "sha256": "1be5d4de4aa531570ed014e78764b7f53d993cc43b9a0aa24fd7a772a0a39cc4"
+          },
+          "evidence": [
+            {
+              "source_id": "family-scope-d02",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 3,
+              "quote": "Да.",
+              "kind": "support",
+              "segment_sha256": "2d7594179fd8dfc608bba4e2508cdae6e42e8ec4fb88c4c03ad80cc67852d158"
+            },
+            {
+              "source_id": "family-scope-d02",
+              "source_revision": 1,
+              "segment_id": "q",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 52,
+              "quote": "Были ли у вас приступы паники, когда ваш отец болел?",
+              "kind": "context",
+              "segment_sha256": "77b44393b68e2982f684d8ab218d00d2bff594b6be372c03b68dfcda3deb47cc"
+            }
+          ],
+          "reliability": "REPORTED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": null
+        }
+      }
+    ]
+  },
+  "replayed": false
+}

@@ -1,0 +1,634 @@
+{
+  "version": "clinical-semantics-v1",
+  "record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "family-scope-d03",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Был ли у вашей матери план самоубийства?"
+          },
+          {
+            "id": "a",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Не помню."
+          }
+        ]
+      }
+    ],
+    "facts": [],
+    "assessments": [
+      {
+        "id": "fact-809bf252d555ae1af0e02df2",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "family-scope-d03",
+          "revision": 1,
+          "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      }
+    ],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-809bf252d555ae1af0e02df2",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "family-scope-d03",
+              "revision": 1,
+              "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-d03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "context",
+                "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:1",
+        "operation": "REQUEST_CLARIFICATION",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "CLARIFICATION",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "REQUEST_CLARIFICATION",
+          "reason": "ambiguous_or_unsupported_statement",
+          "evidence": [
+            {
+              "source_id": "family-scope-d03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 9,
+              "quote": "Не помню.",
+              "kind": "context",
+              "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+            }
+          ]
+        }
+      }
+    ],
+    "clarifications": [
+      {
+        "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ]
+      }
+    ],
+    "requests": {
+      "extract-41fb130d12aeb80d3f2eeb7692924dfb": {
+        "digest": "fcedaf400b55ca9d11c800ba4b1bbae52453bbed80fdbf60edc16b9744b73bf0",
+        "revision": 1,
+        "source": {
+          "id": "family-scope-d03",
+          "revision": 1,
+          "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+        }
+      }
+    }
+  },
+  "view": {
+    "revision": 1,
+    "active": [],
+    "history": [],
+    "assessments": [
+      {
+        "id": "fact-809bf252d555ae1af0e02df2",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "family-scope-d03",
+          "revision": 1,
+          "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      }
+    ],
+    "assessment_history": [
+      {
+        "id": "fact-809bf252d555ae1af0e02df2",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "family-scope-d03",
+          "revision": 1,
+          "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      }
+    ],
+    "audit": [
+      {
+        "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-809bf252d555ae1af0e02df2",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "family-scope-d03",
+              "revision": 1,
+              "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+            },
+            "evidence": [
+              {
+                "source_id": "family-scope-d03",
+                "source_revision": 1,
+                "segment_id": "a",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "context",
+                "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:1",
+        "operation": "REQUEST_CLARIFICATION",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "CLARIFICATION",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "REQUEST_CLARIFICATION",
+          "reason": "ambiguous_or_unsupported_statement",
+          "evidence": [
+            {
+              "source_id": "family-scope-d03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 9,
+              "quote": "Не помню.",
+              "kind": "context",
+              "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+            }
+          ]
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [
+        {
+          "id": "clarification-card-a776fd2ab052ca1a975798c2f1c46123",
+          "kind": "existing",
+          "request_ids": [
+            "extract-41fb130d12aeb80d3f2eeb7692924dfb:clarification:0"
+          ],
+          "reasons": [
+            "ambiguous_or_unsupported_statement"
+          ],
+          "requests": [
+            {
+              "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:clarification:0",
+              "code": "requested",
+              "fact_ids": [],
+              "message": "ambiguous_or_unsupported_statement",
+              "resolved": false,
+              "evidence": [
+                {
+                  "source_id": "family-scope-d03",
+                  "source_revision": 1,
+                  "segment_id": "a",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 9,
+                  "quote": "Не помню.",
+                  "kind": "context",
+                  "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+                }
+              ]
+            }
+          ],
+          "request_evidence_status": "current_source",
+          "state_token": "28ad820eb123b852a15d1ea2c168d668803e3604bcf9ff73b6aeefe839e30e3e"
+        }
+      ],
+      "raw_active_requests": 1,
+      "card_count": 1,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [
+      {
+        "id": "extract-41fb130d12aeb80d3f2eeb7692924dfb:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ]
+      }
+    ],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [],
+        "life_history": []
+      },
+      "gaps": []
+    }
+  },
+  "extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "family-scope-d03",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Был ли у вашей матери план самоубийства?"
+        },
+        {
+          "id": "a",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Не помню."
+        }
+      ]
+    },
+    "facts": [],
+    "assessments": [
+      {
+        "id": "fact-809bf252d555ae1af0e02df2",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "family-scope-d03",
+          "revision": 1,
+          "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+        },
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      }
+    ],
+    "clarifications": [
+      {
+        "code": "ambiguous_or_unsupported_statement",
+        "concepts": [
+          "suicidal_plan"
+        ],
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "request_id": "extract-41fb130d12aeb80d3f2eeb7692924dfb",
+    "expected_revision": 0,
+    "operations": [
+      {
+        "operation": "SET",
+        "fact": {
+          "id": "fact-809bf252d555ae1af0e02df2",
+          "concept": "suicidal_plan",
+          "domain": "suicidality",
+          "subject": "patient",
+          "qualifier": null,
+          "state": "NOT_ASSESSED",
+          "corrected_state": null,
+          "text": "Достоверные сведения по теме не установлены.",
+          "temporal": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "attributes": {},
+          "speaker": null,
+          "source": {
+            "id": "family-scope-d03",
+            "revision": 1,
+            "sha256": "4cb99f7b222f806fb7fef3c5c0d89424a82ca39e68082f37e40ba94eed9fa404"
+          },
+          "evidence": [
+            {
+              "source_id": "family-scope-d03",
+              "source_revision": 1,
+              "segment_id": "a",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 9,
+              "quote": "Не помню.",
+              "kind": "context",
+              "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+            }
+          ],
+          "reliability": "UNASSESSED",
+          "review_status": "PROPOSED",
+          "supersedes_fact_id": null,
+          "assessment_reason": "UNRESOLVED_MENTION"
+        }
+      },
+      {
+        "operation": "REQUEST_CLARIFICATION",
+        "reason": "ambiguous_or_unsupported_statement",
+        "evidence": [
+          {
+            "source_id": "family-scope-d03",
+            "source_revision": 1,
+            "segment_id": "a",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "context",
+            "segment_sha256": "49626299f3ac150c977a83d780ed28b8a1939e0b57f41826b539df78455a78b0"
+          }
+        ]
+      }
+    ]
+  },
+  "replayed": false
+}
