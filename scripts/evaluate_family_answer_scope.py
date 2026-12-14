@@ -48,7 +48,18 @@ def evaluate(output):
             control_tp=sum(r["control_preserved"] for r in selected),control_fp=0,control_fn=0,
             controls=sum(not r["expected_abstention"] for r in selected),
             controls_sections_unchanged=True)
-    summary=dict(status="offline_attribution_guard_passed_fresh_api_blocked",samples=len(rows),splits=splits,
+    explicit_controls=[]
+    for c in read(corpus/"explicit-relative-controls.json")["cases"]:
+        src=dict(id=c["id"],synthetic=True,revision=1,segments=[
+            dict(id="q",speaker_id="doctor1",role="doctor",text=c["question"]),
+            dict(id="a",speaker_id="patient1",role="patient",text=c["answer"])])
+        out=process_dialogue(src,concepts=[c["concept"]])
+        if len(out["view"]["active"])!=1 or out["view"]["active"][0]["subject"]!=c["subject"] or out["view"]["three_sections"]["sections"]["complaints"]:
+            raise AssertionError(c["id"])
+        validate_fact(out["view"]["active"][0],normalize_source(src))
+        explicit_controls.append(dict(id=c["id"],passed=True,subject=c["subject"]))
+        save(output/(c["id"]+".json"),dict(source=src,after=out))
+    summary=dict(status="offline_attribution_guard_passed_fresh_api_blocked",samples=len(rows),explicit_relative_controls=explicit_controls,splits=splits,
         rows=rows,rubric_revision=2,baseline_commit=frozen["baseline_commit"],
         v1_expectation_disagreement=dict(case_id="d02",before_nonabstaining_cases=9,after_nonabstaining_cases=1,
             explanation="Explicit patient question retained; v1 overly conservative expectation was versioned before code"),

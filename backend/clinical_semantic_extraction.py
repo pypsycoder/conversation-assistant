@@ -247,7 +247,7 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
             correction=CORRECTION.fullmatch(assertion.rstrip(".!"))
             if correction:assertion=correction[1]
             short=assertion.rstrip(".!").casefold()
-            if segment["role"]=="patient" and question and ambiguous_family_question(question["text"]) and contextual_answer(assertion):
+            if segment["role"]=="patient" and subject=="patient" and question and ambiguous_family_question(question["text"]) and contextual_answer(assertion):
                 relevant=(mentions(question["text"]) | mentions(assertion)) & set(selected)
                 if relevant:
                     evidence=[cite(source,question["id"],question["text"],kind="context",start=0),

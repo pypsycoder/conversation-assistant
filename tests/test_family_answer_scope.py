@@ -99,3 +99,16 @@ class FamilyAnswerScopeTests(unittest.TestCase):
             again=process_dialogue(c["source"],record=r["record"],concepts=[c["concept"]])
             self.assertTrue(again["replayed"])
             self.assertEqual(again["record"],r["record"])
+
+    def test_explicit_relative_mood_is_not_treated_as_an_unframed_patient_reply(self):
+        rows=json.loads((CORPUS/"explicit-relative-controls.json").read_text(encoding="utf-8"))["cases"]
+        for c in rows:
+            with self.subTest(case=c["id"]):
+                src=dict(id=c["id"],synthetic=True,revision=1,segments=[
+                    dict(id="q",speaker_id="doctor1",role="doctor",text=c["question"]),
+                    dict(id="a",speaker_id="patient1",role="patient",text=c["answer"])])
+                out=process_dialogue(src,concepts=[c["concept"]])
+                self.assertEqual(len(out["view"]["active"]),1)
+                self.assertEqual(out["view"]["active"][0]["subject"],c["subject"])
+                self.assertEqual(out["view"]["three_sections"]["sections"]["complaints"],[])
+                self.assertEqual(len(out["view"]["three_sections"]["sections"]["life_history"]),1)
