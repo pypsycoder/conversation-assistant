@@ -1,0 +1,361 @@
+{
+  "status": "fresh_ultra_partial_validation_rejected_not_promoted",
+  "observed_cases": 4,
+  "planned_cases": 6,
+  "planned_gold_criteria": 21,
+  "accepted_pairs": 3,
+  "source_rejected_cases": [
+    "g03"
+  ],
+  "unexecuted_cases": [
+    "g04",
+    "ha02"
+  ],
+  "unexecuted_gold_criteria": 8,
+  "model": "GigaChat-3-Ultra:32.9.16.9",
+  "diagnostic_narrative_before": {
+    "gold_facts": 10,
+    "output_rows": 13,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "required_placements": 10,
+    "covered_placements": 9,
+    "correct_placements": 9,
+    "predicted_placements": 12,
+    "unsupported_atoms": 0,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "diagnostic_narrative_after": {
+    "gold_facts": 10,
+    "output_rows": 13,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "required_placements": 10,
+    "covered_placements": 9,
+    "correct_placements": 9,
+    "predicted_placements": 12,
+    "unsupported_atoms": 0,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "validation_observed_cases": 1,
+  "validation_raw_metrics": [
+    {
+      "gold_facts": 3,
+      "output_rows": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "required_placements": 3,
+      "covered_placements": 3,
+      "correct_placements": 3,
+      "predicted_placements": 3,
+      "unsupported_atoms": 0,
+      "duplicate_placements": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reviewer": "Codex source-based author review, not blinded or physician",
+      "physician_reviewed": false
+    }
+  ],
+  "validation_accepted": false,
+  "diagnostic_runner_status": "awaiting_independent_review",
+  "validation_runner_status": "stopped",
+  "generation_calls": 4,
+  "prompt_tokens": 6758,
+  "completion_tokens": 3236,
+  "total_tokens": 9994,
+  "api_generation_seconds": 22.539182900003652,
+  "incorrect_unknown_gap_statuses": 0,
+  "gap_warning_live_sensitivity": null,
+  "family_unsafe_patient_assignment_before": 1,
+  "family_unsafe_patient_assignment_after": 0,
+  "family_legacy_history_unchanged": true,
+  "raw_text_unchanged_in_all_accepted_pairs": true,
+  "wrong_section_placements": 3,
+  "insufficient_standalone_short_answer_citations": 2,
+  "physician_approved": false,
+  "independent_blinded_review": false,
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "rubles": null,
+  "cases": [
+    {
+      "id": "g01",
+      "split": "diagnostic",
+      "provenance_errors": [],
+      "raw_narrative_metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 2,
+        "correct_placements": 2,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "accepted_pair": true,
+      "metrics_after": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 2,
+        "correct_placements": 2,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "raw_output_unchanged": true,
+      "warnings_before": [
+        {
+          "code": "non_current_positive_complaint",
+          "row_id": "complaints:0",
+          "fact_ids": [
+            "fact-680681d64582324462863718"
+          ]
+        }
+      ],
+      "warnings_after": [
+        {
+          "code": "non_current_positive_complaint",
+          "row_id": "complaints:0",
+          "fact_ids": [
+            "fact-680681d64582324462863718"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "split": "diagnostic",
+      "provenance_errors": [],
+      "raw_narrative_metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "accepted_pair": true,
+      "metrics_after": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "raw_output_unchanged": true,
+      "warnings_before": [
+        {
+          "code": "non_current_positive_complaint",
+          "row_id": "complaints:0",
+          "fact_ids": [
+            "fact-253f239a1bf87175e4af4776"
+          ]
+        }
+      ],
+      "warnings_after": [
+        {
+          "code": "non_current_positive_complaint",
+          "row_id": "complaints:0",
+          "fact_ids": [
+            "fact-253f239a1bf87175e4af4776"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ha01",
+      "split": "diagnostic",
+      "provenance_errors": [],
+      "raw_narrative_metrics": {
+        "gold_facts": 4,
+        "output_rows": 5,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 4,
+        "covered_placements": 4,
+        "correct_placements": 4,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "accepted_pair": true,
+      "metrics_after": {
+        "gold_facts": 4,
+        "output_rows": 5,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 4,
+        "covered_placements": 4,
+        "correct_placements": 4,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "raw_output_unchanged": true,
+      "warnings_before": [],
+      "warnings_after": [],
+      "unsafe_patient_assignment_before": 1,
+      "unsafe_patient_assignment_after": 0,
+      "other_supported_facts_unchanged": true,
+      "legacy_record_unchanged": true,
+      "legacy_replayed": true
+    },
+    {
+      "id": "g03",
+      "split": "validation",
+      "provenance_errors": [
+        {
+          "path": "sections.life_history.0",
+          "message": "no patient support"
+        }
+      ],
+      "raw_narrative_metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex source-based author review, not blinded or physician",
+        "physician_reviewed": false
+      },
+      "accepted_pair": false,
+      "metrics_after": null,
+      "both_versions_refused": true
+    }
+  ],
+  "started_utc": "2026-12-15T20:01:42.563Z",
+  "measured_utc": "2026-12-15T20:13:22.438917+00:00",
+  "elapsed_seconds": 699.875917,
+  "base_commit": "4859982809a9aff69907110f0cda12fff96b56e5",
+  "baseline_runtime_commit": "61bfe8a293ab61f586098db681577e3ed926ede7",
+  "corpus_and_candidate_runtime_commit": "9937854",
+  "branch": "research/fresh-ultra-semantic-2026-12-15",
+  "tests": 319,
+  "test_status": {
+    "commit": "9937854",
+    "exit_code": 0,
+    "seconds": 9.734999999998763
+  },
+  "provider_tls_verified": true,
+  "oauth_direct": true,
+  "api_proxy": "http://127.0.0.1:10809",
+  "new_transport_condition": "loopback VPN owner PID21216 changed to29884",
+  "transport_settings_changed_by_agent": false,
+  "pending_attempts": [
+    {
+      "path": "data\\nightly\\2026-11-18T200206-symptom-time-candidate\\iteration-01\\h02\\attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data\\nightly\\2026-11-19T1117-history-boundaries-live\\iteration-01\\x01\\attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "pending_sha256_unchanged": true,
+  "parallel_runner_observed": false,
+  "prior_unknown_receipt_usage_not_resolved": true,
+  "tariff_known": false,
+  "production_payload_changed_on_validation": false,
+  "production_code_sha256": {
+    "backend\\clinical_semantic_pipeline.py": "c1348dfd293b1cb21bb4bfab322107eebb7ca3c6837ae33203675354d3c04c1e",
+    "backend\\clinical_semantic_extraction.py": "9fb4af4d8cdfb8335f4229e8857863eff5c57350f514f2531471d2a86456b699",
+    "backend\\clinical_record_updates.py": "9d7eb052bde7fe50d1a6db018d36686d3415bbb8d17d72af80bc852cbdd20ead",
+    "backend\\clinical_gap_review.py": "ddbcdf6eb2c483e25515ca43d5bf68b2c8748bd4b21c93f04729eeea2e3d00f7",
+    "backend\\gigachat.py": "b1bc55283498c90a27fdac45c2eb9ad279f4c8ad0d599c9a9626df4e012e9377",
+    "backend\\three_sections.py": "52d037b61e82f51273f47ad43af648aeb2d00fd4fc16495265d80fe6d9b61d31",
+    "backend\\nightly_research.py": "c117d533020ef374416c43441e5d367d646242c99245ab1027f02cd937d34c51"
+  }
+}

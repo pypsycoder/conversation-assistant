@@ -1,0 +1,3556 @@
+{
+  "extraction_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Слышу голоса сейчас.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Да."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Раньше были приступы паники.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Раньше были приступы паники"
+            }
+          ]
+        },
+        {
+          "text": "Последние 2 месяца приступов паники нет.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "последние 2 месяца их нет."
+            }
+          ]
+        },
+        {
+          "text": "Принимает эсциталопрам 10 мг утром.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Принимаю эсциталопрам 10 мг утром."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Мать не слышала голоса.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Нет."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": []
+  },
+  "clinical_record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "ha01",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q1",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Слышала ли ваша мать голоса?"
+          },
+          {
+            "id": "a1",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Нет."
+          },
+          {
+            "id": "q2",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Слышите ли вы сейчас голоса?"
+          },
+          {
+            "id": "a2",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Да."
+          },
+          {
+            "id": "q3",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Какой препарат принимаете?"
+          },
+          {
+            "id": "a3",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Принимаю эсциталопрам 10 мг утром."
+          },
+          {
+            "id": "q4",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Как менялись приступы паники?"
+          },
+          {
+            "id": "a4",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Раньше были приступы паники, последние 2 месяца их нет."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "fact-38fced2eb033b3d0bc1d6f74",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "Нет.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 4,
+            "quote": "Нет.",
+            "kind": "support",
+            "segment_sha256": "5cf61bb7ea901d81d7afbdc2f23927166be07cfe8198216f4799bc5310cd7579"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышала ли ваша мать голоса?",
+            "kind": "context",
+            "segment_sha256": "644b674bfef5491d51cd222822d71d49bfb3d1a94630df46f6bc3e1361a0cf48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-1ff237646c291903141ec17c",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "сейчас"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "9d140e9934140b4b905117266a4ad0362555bade8ccfc0108611e1dab3a42f33"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышите ли вы сейчас голоса?",
+            "kind": "context",
+            "segment_sha256": "d2811d5d14bb51f2146e5c121ccaaaaa4e32f3ca0b785bc901100a430be8b6e3"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-02f32725e06ee59483d39889",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "эсциталопрам",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю эсциталопрам 10 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "10 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 34,
+            "quote": "Принимаю эсциталопрам 10 мг утром.",
+            "kind": "support",
+            "segment_sha256": "14e19c4b300897bb8f1fbb4ce9d56df9624ff87c5a6d09878712e8ac5564c7d0"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 26,
+            "quote": "Какой препарат принимаете?",
+            "kind": "context",
+            "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-234f9724fa6c4cc6878887a9",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние 2 месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 55,
+            "quote": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "a15615d46b7538b34338fae39a387468691ae15d67c9f714bbe86664f5794d3d"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 29,
+            "quote": "Как менялись приступы паники?",
+            "kind": "context",
+            "segment_sha256": "ee2adc3ab4a72a99bd743b85860a3fc7cce36f11b6ae75b2f643937c5ca3b648"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-6be2124d281f40ede8e6b993",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-eceafc6b2691c85df74a9c26",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-101c818f55ab53df720232cb",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e5b93991b75e408365e740b4",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-7b4fbbf3a2225f475e434f3a",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e49aa860d884c5111fe012cb",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9aa6decd80abb1b7a0a1db75",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4215a1dfc8a22cd5fefe2663",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4876509927a0a9ffdd61662e",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-38fced2eb033b3d0bc1d6f74",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "Нет.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 4,
+                "quote": "Нет.",
+                "kind": "support",
+                "segment_sha256": "5cf61bb7ea901d81d7afbdc2f23927166be07cfe8198216f4799bc5310cd7579"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Слышала ли ваша мать голоса?",
+                "kind": "context",
+                "segment_sha256": "644b674bfef5491d51cd222822d71d49bfb3d1a94630df46f6bc3e1361a0cf48"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:1",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-1ff237646c291903141ec17c",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Да.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": "сейчас"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 3,
+                "quote": "Да.",
+                "kind": "support",
+                "segment_sha256": "9d140e9934140b4b905117266a4ad0362555bade8ccfc0108611e1dab3a42f33"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Слышите ли вы сейчас голоса?",
+                "kind": "context",
+                "segment_sha256": "d2811d5d14bb51f2146e5c121ccaaaaa4e32f3ca0b785bc901100a430be8b6e3"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:2",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-02f32725e06ee59483d39889",
+            "concept": "medication_use",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": "эсциталопрам",
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Принимаю эсциталопрам 10 мг утром.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {
+              "dose": "10 мг",
+              "regimen": "утром"
+            },
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 34,
+                "quote": "Принимаю эсциталопрам 10 мг утром.",
+                "kind": "support",
+                "segment_sha256": "14e19c4b300897bb8f1fbb4ce9d56df9624ff87c5a6d09878712e8ac5564c7d0"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 26,
+                "quote": "Какой препарат принимаете?",
+                "kind": "context",
+                "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:3",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-234f9724fa6c4cc6878887a9",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние 2 месяца"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Раньше были приступы паники, последние 2 месяца их нет.",
+                "kind": "support",
+                "segment_sha256": "a15615d46b7538b34338fae39a387468691ae15d67c9f714bbe86664f5794d3d"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Как менялись приступы паники?",
+                "kind": "context",
+                "segment_sha256": "ee2adc3ab4a72a99bd743b85860a3fc7cce36f11b6ae75b2f643937c5ca3b648"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:4",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-6be2124d281f40ede8e6b993",
+            "concept": "medication_name",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:5",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-eceafc6b2691c85df74a9c26",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:6",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-101c818f55ab53df720232cb",
+            "concept": "drug_reaction",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:7",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-e5b93991b75e408365e740b4",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:8",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-7b4fbbf3a2225f475e434f3a",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:9",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-e49aa860d884c5111fe012cb",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:10",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-9aa6decd80abb1b7a0a1db75",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:11",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-4215a1dfc8a22cd5fefe2663",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:12",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-4876509927a0a9ffdd61662e",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      }
+    ],
+    "clarifications": [],
+    "requests": {
+      "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6": {
+        "digest": "c876baca8436c2b5259c2adbda28fced974d274e33dbc4d3cb1d3a61edff7a3d",
+        "revision": 1,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        }
+      }
+    }
+  },
+  "clinical_view": {
+    "revision": 1,
+    "active": [
+      {
+        "id": "fact-38fced2eb033b3d0bc1d6f74",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "Нет.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 4,
+            "quote": "Нет.",
+            "kind": "support",
+            "segment_sha256": "5cf61bb7ea901d81d7afbdc2f23927166be07cfe8198216f4799bc5310cd7579"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышала ли ваша мать голоса?",
+            "kind": "context",
+            "segment_sha256": "644b674bfef5491d51cd222822d71d49bfb3d1a94630df46f6bc3e1361a0cf48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-1ff237646c291903141ec17c",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "сейчас"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "9d140e9934140b4b905117266a4ad0362555bade8ccfc0108611e1dab3a42f33"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышите ли вы сейчас голоса?",
+            "kind": "context",
+            "segment_sha256": "d2811d5d14bb51f2146e5c121ccaaaaa4e32f3ca0b785bc901100a430be8b6e3"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-02f32725e06ee59483d39889",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "эсциталопрам",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю эсциталопрам 10 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "10 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 34,
+            "quote": "Принимаю эсциталопрам 10 мг утром.",
+            "kind": "support",
+            "segment_sha256": "14e19c4b300897bb8f1fbb4ce9d56df9624ff87c5a6d09878712e8ac5564c7d0"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 26,
+            "quote": "Какой препарат принимаете?",
+            "kind": "context",
+            "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-234f9724fa6c4cc6878887a9",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние 2 месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 55,
+            "quote": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "a15615d46b7538b34338fae39a387468691ae15d67c9f714bbe86664f5794d3d"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 29,
+            "quote": "Как менялись приступы паники?",
+            "kind": "context",
+            "segment_sha256": "ee2adc3ab4a72a99bd743b85860a3fc7cce36f11b6ae75b2f643937c5ca3b648"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "history": [
+      {
+        "id": "fact-38fced2eb033b3d0bc1d6f74",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "Нет.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 4,
+            "quote": "Нет.",
+            "kind": "support",
+            "segment_sha256": "5cf61bb7ea901d81d7afbdc2f23927166be07cfe8198216f4799bc5310cd7579"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышала ли ваша мать голоса?",
+            "kind": "context",
+            "segment_sha256": "644b674bfef5491d51cd222822d71d49bfb3d1a94630df46f6bc3e1361a0cf48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-1ff237646c291903141ec17c",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "сейчас"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "9d140e9934140b4b905117266a4ad0362555bade8ccfc0108611e1dab3a42f33"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышите ли вы сейчас голоса?",
+            "kind": "context",
+            "segment_sha256": "d2811d5d14bb51f2146e5c121ccaaaaa4e32f3ca0b785bc901100a430be8b6e3"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-02f32725e06ee59483d39889",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "эсциталопрам",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю эсциталопрам 10 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "10 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 34,
+            "quote": "Принимаю эсциталопрам 10 мг утром.",
+            "kind": "support",
+            "segment_sha256": "14e19c4b300897bb8f1fbb4ce9d56df9624ff87c5a6d09878712e8ac5564c7d0"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 26,
+            "quote": "Какой препарат принимаете?",
+            "kind": "context",
+            "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-234f9724fa6c4cc6878887a9",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние 2 месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 55,
+            "quote": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "a15615d46b7538b34338fae39a387468691ae15d67c9f714bbe86664f5794d3d"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 29,
+            "quote": "Как менялись приступы паники?",
+            "kind": "context",
+            "segment_sha256": "ee2adc3ab4a72a99bd743b85860a3fc7cce36f11b6ae75b2f643937c5ca3b648"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-6be2124d281f40ede8e6b993",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-eceafc6b2691c85df74a9c26",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-101c818f55ab53df720232cb",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e5b93991b75e408365e740b4",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-7b4fbbf3a2225f475e434f3a",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e49aa860d884c5111fe012cb",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9aa6decd80abb1b7a0a1db75",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4215a1dfc8a22cd5fefe2663",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4876509927a0a9ffdd61662e",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "assessment_history": [
+      {
+        "id": "fact-6be2124d281f40ede8e6b993",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-eceafc6b2691c85df74a9c26",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-101c818f55ab53df720232cb",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e5b93991b75e408365e740b4",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-7b4fbbf3a2225f475e434f3a",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e49aa860d884c5111fe012cb",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9aa6decd80abb1b7a0a1db75",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4215a1dfc8a22cd5fefe2663",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4876509927a0a9ffdd61662e",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "audit": [
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-38fced2eb033b3d0bc1d6f74",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NEGATED",
+            "corrected_state": null,
+            "text": "Нет.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 4,
+                "quote": "Нет.",
+                "kind": "support",
+                "segment_sha256": "5cf61bb7ea901d81d7afbdc2f23927166be07cfe8198216f4799bc5310cd7579"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Слышала ли ваша мать голоса?",
+                "kind": "context",
+                "segment_sha256": "644b674bfef5491d51cd222822d71d49bfb3d1a94630df46f6bc3e1361a0cf48"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:1",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-1ff237646c291903141ec17c",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Да.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": "сейчас"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 3,
+                "quote": "Да.",
+                "kind": "support",
+                "segment_sha256": "9d140e9934140b4b905117266a4ad0362555bade8ccfc0108611e1dab3a42f33"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Слышите ли вы сейчас голоса?",
+                "kind": "context",
+                "segment_sha256": "d2811d5d14bb51f2146e5c121ccaaaaa4e32f3ca0b785bc901100a430be8b6e3"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:2",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-02f32725e06ee59483d39889",
+            "concept": "medication_use",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": "эсциталопрам",
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Принимаю эсциталопрам 10 мг утром.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {
+              "dose": "10 мг",
+              "regimen": "утром"
+            },
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 34,
+                "quote": "Принимаю эсциталопрам 10 мг утром.",
+                "kind": "support",
+                "segment_sha256": "14e19c4b300897bb8f1fbb4ce9d56df9624ff87c5a6d09878712e8ac5564c7d0"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 26,
+                "quote": "Какой препарат принимаете?",
+                "kind": "context",
+                "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:3",
+        "operation": "APPEND_EVENT",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "APPEND_EVENT",
+          "fact": {
+            "id": "fact-234f9724fa6c4cc6878887a9",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "RESOLVED",
+            "corrected_state": null,
+            "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "temporal": {
+              "scope": "PAST_TO_CURRENT",
+              "text": "последние 2 месяца"
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Раньше были приступы паники, последние 2 месяца их нет.",
+                "kind": "support",
+                "segment_sha256": "a15615d46b7538b34338fae39a387468691ae15d67c9f714bbe86664f5794d3d"
+              },
+              {
+                "source_id": "ha01",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Как менялись приступы паники?",
+                "kind": "context",
+                "segment_sha256": "ee2adc3ab4a72a99bd743b85860a3fc7cce36f11b6ae75b2f643937c5ca3b648"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:4",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-6be2124d281f40ede8e6b993",
+            "concept": "medication_name",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:5",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-eceafc6b2691c85df74a9c26",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:6",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-101c818f55ab53df720232cb",
+            "concept": "drug_reaction",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:7",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-e5b93991b75e408365e740b4",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:8",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-7b4fbbf3a2225f475e434f3a",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:9",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-e49aa860d884c5111fe012cb",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:10",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-9aa6decd80abb1b7a0a1db75",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:11",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-4215a1dfc8a22cd5fefe2663",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-ea9cfdecfb5dc4fba32b64ecaa23e7d6:12",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-4876509927a0a9ffdd61662e",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "ha01",
+              "revision": 1,
+              "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [],
+      "raw_active_requests": 0,
+      "card_count": 0,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [],
+    "three_sections": {
+      "sections": {
+        "complaints": [
+          {
+            "text": "Да.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Да."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Слышите ли вы сейчас голоса?"
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "Нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Слышала ли ваша мать голоса?"
+              }
+            ]
+          },
+          {
+            "text": "Да.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Да."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Слышите ли вы сейчас голоса?"
+              }
+            ]
+          },
+          {
+            "text": "Принимаю эсциталопрам 10 мг утром.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Принимаю эсциталопрам 10 мг утром."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Какой препарат принимаете?"
+              }
+            ]
+          },
+          {
+            "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Раньше были приступы паники, последние 2 месяца их нет."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Как менялись приступы паники?"
+              }
+            ]
+          }
+        ],
+        "life_history": []
+      },
+      "gaps": []
+    }
+  },
+  "semantic_extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "ha01",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q1",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Слышала ли ваша мать голоса?"
+        },
+        {
+          "id": "a1",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Нет."
+        },
+        {
+          "id": "q2",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Слышите ли вы сейчас голоса?"
+        },
+        {
+          "id": "a2",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Да."
+        },
+        {
+          "id": "q3",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Какой препарат принимаете?"
+        },
+        {
+          "id": "a3",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Принимаю эсциталопрам 10 мг утром."
+        },
+        {
+          "id": "q4",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Как менялись приступы паники?"
+        },
+        {
+          "id": "a4",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Раньше были приступы паники, последние 2 месяца их нет."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "id": "fact-38fced2eb033b3d0bc1d6f74",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NEGATED",
+        "corrected_state": null,
+        "text": "Нет.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 4,
+            "quote": "Нет.",
+            "kind": "support",
+            "segment_sha256": "5cf61bb7ea901d81d7afbdc2f23927166be07cfe8198216f4799bc5310cd7579"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышала ли ваша мать голоса?",
+            "kind": "context",
+            "segment_sha256": "644b674bfef5491d51cd222822d71d49bfb3d1a94630df46f6bc3e1361a0cf48"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-1ff237646c291903141ec17c",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Да.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "сейчас"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "support",
+            "segment_sha256": "9d140e9934140b4b905117266a4ad0362555bade8ccfc0108611e1dab3a42f33"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Слышите ли вы сейчас голоса?",
+            "kind": "context",
+            "segment_sha256": "d2811d5d14bb51f2146e5c121ccaaaaa4e32f3ca0b785bc901100a430be8b6e3"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-02f32725e06ee59483d39889",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "эсциталопрам",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю эсциталопрам 10 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "10 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 34,
+            "quote": "Принимаю эсциталопрам 10 мг утром.",
+            "kind": "support",
+            "segment_sha256": "14e19c4b300897bb8f1fbb4ce9d56df9624ff87c5a6d09878712e8ac5564c7d0"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 26,
+            "quote": "Какой препарат принимаете?",
+            "kind": "context",
+            "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-234f9724fa6c4cc6878887a9",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "RESOLVED",
+        "corrected_state": null,
+        "text": "Раньше были приступы паники, последние 2 месяца их нет.",
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние 2 месяца"
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 55,
+            "quote": "Раньше были приступы паники, последние 2 месяца их нет.",
+            "kind": "support",
+            "segment_sha256": "a15615d46b7538b34338fae39a387468691ae15d67c9f714bbe86664f5794d3d"
+          },
+          {
+            "source_id": "ha01",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 29,
+            "quote": "Как менялись приступы паники?",
+            "kind": "context",
+            "segment_sha256": "ee2adc3ab4a72a99bd743b85860a3fc7cce36f11b6ae75b2f643937c5ca3b648"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-6be2124d281f40ede8e6b993",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-eceafc6b2691c85df74a9c26",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-101c818f55ab53df720232cb",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e5b93991b75e408365e740b4",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-7b4fbbf3a2225f475e434f3a",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-e49aa860d884c5111fe012cb",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-9aa6decd80abb1b7a0a1db75",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4215a1dfc8a22cd5fefe2663",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-4876509927a0a9ffdd61662e",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "ha01",
+          "revision": 1,
+          "sha256": "aaff75d1f8ec68f7d06149f8ccc9c8c3fdceccdbc36d128e782a1c3f52542dda"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "clarifications": []
+  },
+  "semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "replayed": false
+}

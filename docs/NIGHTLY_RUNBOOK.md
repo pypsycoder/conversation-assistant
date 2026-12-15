@@ -133,3 +133,15 @@ python -B -m scripts.evaluate_family_answer_scope --output НОВЫЙ_КАТАЛ
 обычная active/проекция исключает неподдержанное, facts/audit не переписываются.
 include_conflicted — для явного разбора, не готового экспорта. Не принимать
 NOT_ASSESSED за NEGATED/UNKNOWN и не объявлять воздержание семейным фактом.
+
+
+## Парные свежие Ultra-ответы —15.12.2026
+
+python -B -m scripts.evaluate_ultra_semantic_live --evidence
+reports/evidence/fresh-ultra-2026-12-15 --output НОВЫЙ_КАТАЛОГ
+проверяет SHA ответов/gold/review, независимые оценки, парные attach и
+историю; API/credentials не читает. Raw nonclinical_metadata может иметь
+TP/FP/FN без ошибки симптома, но provenance FAIL остаётся блокирующим.
+Такой случай не включать в принятую проверочную группу; обе версии должны
+отказать, нельзя вырезать строку ради прохождения. Неотправленные случаи
+не FN модели. При source-gate сбое остановить API, не повторять тот же ответ.
