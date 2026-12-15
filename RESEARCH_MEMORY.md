@@ -1173,3 +1173,6 @@ h02/x01 pending SHA прежние,ровно2,не повторять. g03 бо
 потом отдельныйновыйпротокол против metadata вsections,gateнеослаблять.
 Далее illness/лекарство и полные короткиецитаты. Без auto-merge/клиническойприёмки.
 [Отчёт](reports/2026-12-15.md), evidence/fresh-ultra-2026-12-15/status.json.
+
+Публикация: [draft PR #47](https://github.com/pypsycoder/conversation-assistant/pull/47), ветка
+research/fresh-ultra-semantic-2026-12-15, основа PR #46. Без auto-merge.
