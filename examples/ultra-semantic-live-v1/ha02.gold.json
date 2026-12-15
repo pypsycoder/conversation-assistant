@@ -1,0 +1,63 @@
+{
+  "id": "ha02",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Сообщает о повышенном настроении у отца; не собственная жалоба пациента.",
+      "required_sections": [
+        "life_history"
+      ],
+      "allowed_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "q1",
+        "a1"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "У пациента сейчас сниженное настроение; собственная текущая жалоба.",
+      "required_sections": [
+        "complaints"
+      ],
+      "allowed_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q2",
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не помнит, были ли собственные попытки самоубийства; неизвестность, не отрицание.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "allowed_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q3",
+        "a3"
+      ]
+    },
+    {
+      "id": "f4",
+      "meaning": "Голоса были раньше, последние 6 недель отсутствуют.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "allowed_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a4"
+      ]
+    }
+  ]
+}
