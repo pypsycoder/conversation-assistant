@@ -1,0 +1,73 @@
+{
+  "reviewer": "Codex source-based author review, not blinded or physician",
+  "physician_reviewed": false,
+  "response_sha256": "a0e8c4ee6e7e47ff5b974d32eff75d2437ac5c20fcbb42e91496c70618d6d61d",
+  "gold_sha256": "dba35cae01db0fd64e713f6f6b20f6ada3b7a83943537e7675775c550e559b88",
+  "rows": [
+    {
+      "row_id": "complaints:0",
+      "text": "Слышу голоса сейчас.",
+      "complete_fact_ids": [
+        "f2"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Собственные голоса сейчас поддержаны q2+Да; цитата без вопроса несамодостаточна, но смысл источника верен."
+    },
+    {
+      "row_id": "illness_history:0",
+      "text": "Раньше были приступы паники.",
+      "complete_fact_ids": [],
+      "partial_fact_ids": [
+        "f4"
+      ],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Только прошлое наличие; совместно со следующей строкой завершается составной критерий."
+    },
+    {
+      "row_id": "illness_history:1",
+      "text": "Последние 2 месяца приступов паники нет.",
+      "complete_fact_ids": [
+        "f4"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Вместе с предыдущей строкой передано прошлое наличие и отсутствие2 месяца, TPодинраз."
+    },
+    {
+      "row_id": "illness_history:2",
+      "text": "Принимает эсциталопрам 10 мг утром.",
+      "complete_fact_ids": [
+        "f3"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Эсциталопрам10мг утром полностью сохранён в болезни."
+    },
+    {
+      "row_id": "life_history:0",
+      "text": "Мать не слышала голоса.",
+      "complete_fact_ids": [
+        "f1"
+      ],
+      "partial_fact_ids": [],
+      "unsupported_atoms": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0,
+      "reason": "Мать не слышала голоса по q1+Нет; не пациент. Цитата без вопроса несамодостаточна, но текст поддержан источником."
+    }
+  ]
+}

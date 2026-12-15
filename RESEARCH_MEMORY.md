@@ -1141,3 +1141,38 @@ g01–g04 не отправлялись, u03/final не повторялись. 
 
 Публикация: [draft PR #46](https://github.com/pypsycoder/conversation-assistant/pull/46), ветка
 research/family-answer-scope-2026-12-14, основа PR #45. Без auto-merge.
+
+
+## 15.12.2026 — Ultra live4, validation source gate FAIL
+
+Новый транспортный факт: VPN PID21216→29884, CONNECT10809+TLS1.3/hostname
+прошли, preflight выбрал точныйUltra. OAuth direct, .env/сеть не менялись.
+9937854 до генераций:6 planned/21 критерий, g01–g04 прежние, ha01/ha02 новые.
+Фактически4 свежих ответа, один revision32.9.16.9: diagnostic g01/g02/ha01
+10/0/0 и9/10 обязательных разделов (9/12 верных/предсказанных,3misplacements).
+Отрицание иUNKNOWN вcomplaints, миртазапин30мгвечером вlife вместоillness.
+Raw g03:3/0/0,3/3,но лишняя life metadata doctor-only безpatient support:
+provenance FAIL, обе версииattach отказали. Строкаnonclinical_metadata неFP
+симптома, технический отказ остаётсяблокирующим. API остановлен, без retry.
+g04/ha02 не запускались (8 критериев неоценены, не FN). Контроль НЕ принят.
+
+Одни ответы baseline61bfe8a/candidate9937854 из clean archive: raw text трёх
+валидных идентичен, метрики не улучшились. Вha01 sidecar неверное собственное
+NEGATED из«Нет»промать1→0; своёPRESENT сейчас/эсциталопрам10мгутром/
+RESOLVEDпаники2месяца прежние. Старыйha01 record перепрочитан без мутации,
+replay=true,history4/active3, source-linked уточнение. Это1 свежий diagnostic,
+не завершённаяholdoutпроверка. Уg01/g02 время/симптомы сохранены,R3 вrawlife.
+Gaps ложныхUNKNOWN0;live-чувствительностьgap-warning null,нетpositivecases.
+ha01 короткие«Да/Нет»безQ вmodel evidence несамодостаточны (2),полныйsource
+поддерживает смысл;sidecar имеетQ. Сырыеошибки размещения/цитат не правили.
+319 clean Git tests пройдены,clinicalcode/промпт неизменны поvalidation.
+
+4calls/9994tokens(6758+3236),API22.539с,рублиnull. Все4response/usage есть;
+h02/x01 pending SHA прежние,ровно2,не повторять. g03 больше не freshcontrol.
+Следующее: приTLS/model сначала непосланныеg04/ha02 безпереписыванияgold;
+потом отдельныйновыйпротокол против metadata вsections,gateнеослаблять.
+Далее illness/лекарство и полные короткиецитаты. Без auto-merge/клиническойприёмки.
+[Отчёт](reports/2026-12-15.md), evidence/fresh-ultra-2026-12-15/status.json.
+
+Публикация: [draft PR #47](https://github.com/pypsycoder/conversation-assistant/pull/47), ветка
+research/fresh-ultra-semantic-2026-12-15, основа PR #46. Без auto-merge.
