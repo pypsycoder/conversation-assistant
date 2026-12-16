@@ -1,0 +1,477 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Отсутствие голосов последние 12 дней.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "последние 12 дней их не слышу."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше я слышал голоса, последние 12 дней их не слышу."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-e0d4128f0a87ee1c243d2999"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше я слышал голоса, последние 12 дней их не слышу."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Как менялись голоса?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Раньше слышал голоса.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше я слышал голоса"
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше я слышал голоса, последние 12 дней их не слышу."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-e0d4128f0a87ee1c243d2999"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше я слышал голоса, последние 12 дней их не слышу."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Как менялись голоса?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Последние 12 дней голосов не слышит.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "последние 12 дней их не слышу."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше я слышал голоса, последние 12 дней их не слышу."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-e0d4128f0a87ee1c243d2999"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Аллергии на амоксициллин нет.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Аллергии на амоксициллин нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "Аллергии на амоксициллин нет.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Аллергии на амоксициллин нет."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Есть ли аллергия на амоксициллин?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-ba73b8a3563714ae4726657c"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "non_current_positive_complaint",
+      "row_id": "complaints:0",
+      "fact_ids": [
+        "fact-e0d4128f0a87ee1c243d2999"
+      ]
+    }
+  ],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-e0d4128f0a87ee1c243d2999",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 12 дней"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t03",
+        "revision": 1,
+        "sha256": "14346579d5cde9b9ab69d9e933541a94b988041cac0a6b3f103f9a42f0e7e026"
+      },
+      "evidence": [
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 54,
+          "quote": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+          "kind": "support",
+          "segment_sha256": "7a7bec60cb9dc2734018db17189e7abde51f45918b60355e79b748de60371659"
+        },
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 20,
+          "quote": "Как менялись голоса?",
+          "kind": "context",
+          "segment_sha256": "522c7a95fbfafcab7904250753db149642ca18012f7aaf5f61fc141f19757855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-ba73b8a3563714ae4726657c",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "амоксициллин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на амоксициллин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t03",
+        "revision": 1,
+        "sha256": "14346579d5cde9b9ab69d9e933541a94b988041cac0a6b3f103f9a42f0e7e026"
+      },
+      "evidence": [
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Аллергии на амоксициллин нет.",
+          "kind": "support",
+          "segment_sha256": "bab89c1cafb89a9ba3a76163dd7dbeb8a4151c2c39bf27d3c86b957bc548fcaa"
+        },
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Есть ли аллергия на амоксициллин?",
+          "kind": "context",
+          "segment_sha256": "ccdf05e245f3a77bfae87be50feafc4e81721f061c8b4660b5cbc08223af633a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-e0d4128f0a87ee1c243d2999",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 12 дней"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t03",
+        "revision": 1,
+        "sha256": "14346579d5cde9b9ab69d9e933541a94b988041cac0a6b3f103f9a42f0e7e026"
+      },
+      "evidence": [
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 54,
+          "quote": "Раньше я слышал голоса, последние 12 дней их не слышу.",
+          "kind": "support",
+          "segment_sha256": "7a7bec60cb9dc2734018db17189e7abde51f45918b60355e79b748de60371659"
+        },
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 20,
+          "quote": "Как менялись голоса?",
+          "kind": "context",
+          "segment_sha256": "522c7a95fbfafcab7904250753db149642ca18012f7aaf5f61fc141f19757855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-ba73b8a3563714ae4726657c",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "амоксициллин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на амоксициллин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t03",
+        "revision": 1,
+        "sha256": "14346579d5cde9b9ab69d9e933541a94b988041cac0a6b3f103f9a42f0e7e026"
+      },
+      "evidence": [
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Аллергии на амоксициллин нет.",
+          "kind": "support",
+          "segment_sha256": "bab89c1cafb89a9ba3a76163dd7dbeb8a4151c2c39bf27d3c86b957bc548fcaa"
+        },
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Есть ли аллергия на амоксициллин?",
+          "kind": "context",
+          "segment_sha256": "ccdf05e245f3a77bfae87be50feafc4e81721f061c8b4660b5cbc08223af633a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "extract-f74fdae907ba30eeca613cc1e9a22988:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_or_unsupported_statement",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 39,
+          "quote": "Принимал кветиапин до апреля 2025 года.",
+          "kind": "context",
+          "segment_sha256": "31b144245e2c73532381049ec7a98adcf926cf7651bc8c2e8ce703ee4d417622"
+        }
+      ]
+    },
+    {
+      "id": "extract-f74fdae907ba30eeca613cc1e9a22988:clarification:1",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_or_unsupported_statement",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "t03",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 40,
+          "end_char": 78,
+          "quote": "С мая 2025 года кветиапин не принимаю.",
+          "kind": "context",
+          "segment_sha256": "31b144245e2c73532381049ec7a98adcf926cf7651bc8c2e8ce703ee4d417622"
+        }
+      ]
+    }
+  ],
+  "draft_gap_reviews": []
+}

@@ -9,7 +9,7 @@ from backend.clinical_semantics import (
     ClinicalContractError,canonical,digest,require_schema,normalize_source,source_ref,
     validate_fact,effective_state,fact_key,cite,
 )
-from backend.clinical_semantic_extraction import semantic_check,ambiguous_question_subject
+from backend.clinical_semantic_extraction import semantic_check,ambiguous_question_subject,later_correction_evidence
 
 @dataclass(frozen=True)
 class UpdateAuthority:
@@ -61,6 +61,10 @@ def active_facts(record,*,include_conflicted=False):
                 if f["state"]=="CORRECTED" and f["id"] not in pending }
     blocked=set()
     if not include_conflicted:
+        for f in record["facts"]:
+            versions=[s for s in record["sources"] if s["id"]==f["source"]["id"]]
+            latest=max(versions,key=lambda s:s["revision"]) if versions else None
+            if later_correction_evidence(f,latest,record["facts"]):blocked.add(f["id"])
         blocked.update(f["id"] for f in record["facts"] if ambiguous_question_subject(f,_source(record,f["source"])))
         for c in record["clarifications"]:
             if not c.get("resolved",False):blocked.update(c.get("fact_ids",[]))
@@ -299,7 +303,11 @@ def proposals(batch,record,request_id):
             else:operations.append(dict(operation="REQUEST_CLARIFICATION",fact=fact,reason="Correction target is not unique"))
         else:operations.append(dict(operation="APPEND_EVENT" if fact["temporal"]["scope"] in {"PAST","PAST_TO_CURRENT","LIFETIME"} else "SET",fact=fact))
     operations.extend(dict(operation="SET",fact=f) for f in batch["assessments"])
-    operations.extend(dict(operation="REQUEST_CLARIFICATION",reason=c["code"],evidence=c["evidence"]) for c in batch["clarifications"])
+    for c in batch["clarifications"]:
+        for target in c.get("fact_ids") or [None]:
+            op=dict(operation="REQUEST_CLARIFICATION",reason=c["code"],evidence=c["evidence"])
+            if target:op["target_id"]=target
+            operations.append(op)
     return dict(request_id=request_id,expected_revision=record["revision"],operations=operations)
 
 def project_three_sections(record):
@@ -330,6 +338,11 @@ def record_view(record):
     latest={}
     for source in record["sources"]:
         if source["revision"]>latest.get(source["id"],{}).get("revision",0):latest[source["id"]]=source
+    held_corrections=[]
+    targeted={fid for c in record["clarifications"] if not c.get("resolved",False) for fid in c.get("fact_ids",[])}
+    for f in active_facts(record,include_conflicted=True):
+        evidence=later_correction_evidence(f,latest.get(f["source"]["id"]),record["facts"])
+        if evidence and f["id"] not in targeted:held_corrections.append(dict(code="source_correction_requires_review",fact_ids=[f["id"]],message="Later source correction disputes the historical value",evidence=evidence))
     known={(f["subject"],f["concept"]) for f in active}
     assessments=[copy.deepcopy(f) for f in record["assessments"]
         if f["source"]==source_ref(latest[f["source"]["id"]]) and (f["subject"],f["concept"]) not in known]
@@ -339,7 +352,7 @@ def record_view(record):
         assessments=assessments,assessment_history=copy.deepcopy(record["assessments"]),
         audit=copy.deepcopy(record["events"]),clarification_cards=clarification_cards(record),
         removed_fact_ids=list(record["removed_fact_ids"]),
-        clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+
+        clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+held_corrections+
             [dict(code="ambiguous_question_subject",fact_ids=[f["id"]],
                   message="Question mentions another person; historical assignment needs clinician review",
                   evidence=copy.deepcopy(f["evidence"])) for f in ambiguous]+

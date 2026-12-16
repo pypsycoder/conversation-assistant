@@ -1,0 +1,688 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Панические атаки: отрицает, уточняет, что их никогда не было.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Нет, я ошибся: панических атак никогда не было."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «У меня бывают панические атаки». Исправлено: «Нет, я ошибся: панических атак никогда не было».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "У меня бывают панические атаки."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Есть ли панические атаки?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Нет, я ошибся: панических атак никогда не было."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-964983d098d7a599a5dff8d9"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:1",
+      "before": {
+        "text": "Голоса: сейчас не слышит.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Сейчас я не слышу голосов."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас я не слышу голосов.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас я не слышу голосов."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Слышите ли сейчас голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-e78921e1c19f258de152afa5"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Ранее ошибочно сообщено: «У меня бывают панические атаки». Исправлено: «Нет, я ошибся: панических атак никогда не было».",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "У меня бывают панические атаки."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Есть ли панические атаки?"
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Нет, я ошибся: панических атак никогда не было."
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Панические атаки: отрицает наличие в анамнезе и сейчас.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Нет, я ошибся: панических атак никогда не было."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «У меня бывают панические атаки». Исправлено: «Нет, я ошибся: панических атак никогда не было».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "У меня бывают панические атаки."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Есть ли панические атаки?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Нет, я ошибся: панических атак никогда не было."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-964983d098d7a599a5dff8d9"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Сейчас я не слышу голосов.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Сейчас я не слышу голосов."
+          },
+          {
+            "segment_id": "q3",
+            "quote": "Слышите ли сейчас голоса?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Голоса: в настоящее время не слышит.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Сейчас я не слышу голосов."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас я не слышу голосов.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас я не слышу голосов."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Слышите ли сейчас голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-e78921e1c19f258de152afa5"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Текущее лечение: агомелатин 25 мг вечером.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Принимаю агомелатин 25 мг вечером."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Принимаю агомелатин 25 мг вечером.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Принимаю агомелатин 25 мг вечером."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Какой препарат принимаете?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-711e27cb70bbc8f264e6d5c4"
+      ]
+    },
+    {
+      "code": "remove_gap_contradicted_by_source",
+      "row_id": "gaps:0",
+      "before": {
+        "topic": "Панические атаки",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "У меня бывают панические атаки."
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Нет, я ошибся: панических атак никогда не было."
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-964983d098d7a599a5dff8d9"
+      ]
+    },
+    {
+      "code": "remove_gap_contradicted_by_source",
+      "row_id": "gaps:1",
+      "before": {
+        "topic": "Голоса",
+        "status": "not_discussed",
+        "evidence": []
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-e78921e1c19f258de152afa5"
+      ]
+    },
+    {
+      "code": "quarantine_overbroad_missing_topic",
+      "row_id": "gaps:3",
+      "before": {
+        "topic": "Анамнез болезни: начало, динамика, влияние на жизнь, прежние эпизоды, госпитализации",
+        "status": "not_discussed",
+        "evidence": []
+      },
+      "after": null
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "non_current_positive_complaint",
+      "row_id": "complaints:0",
+      "fact_ids": [
+        "fact-964983d098d7a599a5dff8d9"
+      ]
+    },
+    {
+      "code": "non_current_positive_complaint",
+      "row_id": "complaints:1",
+      "fact_ids": [
+        "fact-e78921e1c19f258de152afa5"
+      ]
+    }
+  ],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-964983d098d7a599a5dff8d9",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "CORRECTED",
+      "corrected_state": "NEGATED",
+      "text": "Нет, я ошибся: панических атак никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 47,
+          "quote": "Нет, я ошибся: панических атак никогда не было.",
+          "kind": "support",
+          "segment_sha256": "94cc7ac0435f2c5002d72b26e882fb9e01f849e2ec3887abcad3ea167d2613ef"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-6b14174122a78d17d6de8734",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-e78921e1c19f258de152afa5",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас я не слышу голосов.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Сейчас я не слышу голосов.",
+          "kind": "support",
+          "segment_sha256": "33bfc94a21230ae91c8f8ccb854dcf44ea4932d5e144c6b622474c36c95d7550"
+        },
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Слышите ли сейчас голоса?",
+          "kind": "context",
+          "segment_sha256": "93160327897d7d218a78336c1917c240c444e9d954932ea8f04b768c78a7f4b0"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-711e27cb70bbc8f264e6d5c4",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "агомелатин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю агомелатин 25 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "25 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Принимаю агомелатин 25 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "46c96ceac59a35f49f029a18fefe0ea0f587ddebbc0b8fe3f5b48fc8342e6471"
+        },
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Какой препарат принимаете?",
+          "kind": "context",
+          "segment_sha256": "ad738cf6aecdd32583cefac953fb3f7da2c4e11909af83c3ba5f389572663a1e"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-6b14174122a78d17d6de8734",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У меня бывают панические атаки.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "У меня бывают панические атаки.",
+          "kind": "support",
+          "segment_sha256": "68a9dfba4ca2bce2c210d6f75a1cad56a255f31f3bb7d2ef63527b4a2218db65"
+        },
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Есть ли панические атаки?",
+          "kind": "context",
+          "segment_sha256": "6f5ed98270cfe86636a3c3b91d87f0b1c31c177b1be5f2d71f842c04fbe3d318"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-964983d098d7a599a5dff8d9",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "CORRECTED",
+      "corrected_state": "NEGATED",
+      "text": "Нет, я ошибся: панических атак никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 47,
+          "quote": "Нет, я ошибся: панических атак никогда не было.",
+          "kind": "support",
+          "segment_sha256": "94cc7ac0435f2c5002d72b26e882fb9e01f849e2ec3887abcad3ea167d2613ef"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-6b14174122a78d17d6de8734",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-e78921e1c19f258de152afa5",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас я не слышу голосов.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Сейчас я не слышу голосов.",
+          "kind": "support",
+          "segment_sha256": "33bfc94a21230ae91c8f8ccb854dcf44ea4932d5e144c6b622474c36c95d7550"
+        },
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Слышите ли сейчас голоса?",
+          "kind": "context",
+          "segment_sha256": "93160327897d7d218a78336c1917c240c444e9d954932ea8f04b768c78a7f4b0"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-711e27cb70bbc8f264e6d5c4",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "агомелатин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю агомелатин 25 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "25 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t04",
+        "revision": 1,
+        "sha256": "5aeb207912621c3b74ace09e243a2e2fd8da165e0f1be6db4c0d46b1f14e1081"
+      },
+      "evidence": [
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Принимаю агомелатин 25 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "46c96ceac59a35f49f029a18fefe0ea0f587ddebbc0b8fe3f5b48fc8342e6471"
+        },
+        {
+          "source_id": "t04",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Какой препарат принимаете?",
+          "kind": "context",
+          "segment_sha256": "ad738cf6aecdd32583cefac953fb3f7da2c4e11909af83c3ba5f389572663a1e"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": [
+    {
+      "code": "gap_scope_requires_review",
+      "row_id": "gaps:4",
+      "topic": "Анамнез жизни: возраст, семья в детстве, обучение, профессия и стаж, семейное положение, дети, жильё и поддержка, семейный психиатрический анамнез, соматический анамнез/операции/травмы, алкоголь/никотин/другие вещества/кофеин",
+      "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+      "evidence": []
+    }
+  ]
+}

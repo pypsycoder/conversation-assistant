@@ -20,6 +20,7 @@ def main():
     extract.add_argument("--record",type=Path)
     extract.add_argument("--concept",action="append")
     extract.add_argument("--three-sections-result",type=Path)
+    extract.add_argument("--raw-attachment",action="store_true",help="Strict legacy audit without draft normalization")
     update=sub.add_parser("update")
     update.add_argument("--record",type=Path,required=True)
     update.add_argument("--request",type=Path,required=True)
@@ -47,7 +48,9 @@ def main():
             if args.command=="extract":
                 source=read(args.source);record=unwrap(read(args.record)) if args.record else None
                 if args.three_sections_result:
-                    value=attach_to_three_sections(read(args.three_sections_result),source,record=record,concepts=args.concept,authority=authority)
+                    from backend.clinical_draft import prepare_clinical_draft
+                    prepare=attach_to_three_sections if args.raw_attachment else prepare_clinical_draft
+                    value=prepare(read(args.three_sections_result),source,record=record,concepts=args.concept,authority=authority)
                 else:value=process_dialogue(source,record=record,concepts=args.concept,authority=authority)
             else:
                 request=read(args.request);source=read(args.source) if args.source else None

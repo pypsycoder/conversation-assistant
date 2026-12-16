@@ -1,7 +1,7 @@
 """Explicit integration of semantic states with the existing three-section extractor."""
 import copy
 from backend.clinical_semantics import normalize_source,source_ref,digest,effective_state
-from backend.clinical_semantic_extraction import extract_clinical_facts,DEFAULT_CONCEPTS,semantic_check,UNTYPED_ATTACKS_CLARIFICATION
+from backend.clinical_semantic_extraction import extract_clinical_facts,DEFAULT_CONCEPTS,semantic_check,UNTYPED_ATTACKS_CLARIFICATION,UNPARSED_CORRECTION
 from backend.clinical_record_updates import empty_record,validate_record,active_facts,proposals,apply_updates,record_view
 
 def process_dialogue(source,*,record=None,concepts=None,authority=None):
@@ -36,7 +36,7 @@ def process_dialogue(source,*,record=None,concepts=None,authority=None):
         # Only this new nonclinical clarification can refresh a cached source
         # without facts or stale coverage. Previously resolved decisions count
         # as recorded too; replay must not reopen them.
-        new_untyped=[c for c in recognition["clarifications"] if c["code"]==UNTYPED_ATTACKS_CLARIFICATION and not any(
+        new_untyped=[c for c in recognition["clarifications"] if c["code"] in {UNTYPED_ATTACKS_CLARIFICATION,UNPARSED_CORRECTION} and not any(
             old.get("code")=="requested" and old.get("message")==c["code"]
             and old.get("evidence")==c["evidence"] for old in record["clarifications"])]
         if stale or eligible or new_untyped:
@@ -64,6 +64,14 @@ def attach_to_three_sections(result,source,*,record=None,concepts=None,authority
     if provenance_errors(result,source):
         raise ValueError("Existing extraction must have valid provenance")
     analysis=process_dialogue(source,record=record,concepts=concepts,authority=authority)
+    warnings=semantic_warnings(result,source,analysis)
+    return dict(extraction_result=copy.deepcopy(result),clinical_record=analysis["record"],
+                clinical_view=analysis["view"],semantic_extraction=analysis["extraction"],
+                semantic_warnings=warnings,requires_clinician_review=True,export_ready=False,
+                replayed=analysis["replayed"])
+
+
+def semantic_warnings(result,source,analysis):
     warnings=[]
     current_ids={f["id"] for f in analysis["view"]["active"]}
     for index,row in enumerate(result["sections"]["complaints"]):
@@ -86,7 +94,4 @@ def attach_to_three_sections(result,source,*,record=None,concepts=None,authority
                                  fact_ids=[f["id"] for f in referenced]))
     from backend.clinical_gap_review import gap_state_warnings
     warnings.extend(gap_state_warnings(result["gaps"],normalize_source(source),analysis["view"]["active"]))
-    return dict(extraction_result=copy.deepcopy(result),clinical_record=analysis["record"],
-                clinical_view=analysis["view"],semantic_extraction=analysis["extraction"],
-                semantic_warnings=warnings,requires_clinician_review=True,export_ready=False,
-                replayed=analysis["replayed"])
+    return warnings

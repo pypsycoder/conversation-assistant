@@ -1,0 +1,525 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Приступов паники никогда не было.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Приступов паники никогда не было."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Приступов паники никогда не было.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Приступов паники никогда не было."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Были ли у вас приступы паники?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-d1ec4ffce766d01ebd10d83a"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Не помнит, были ли голоса.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Не помню, были ли голоса."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Не помню, были ли голоса.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню, были ли голоса."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Слышали ли вы раньше голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-d4b7dbd125a85539ac6a0b24"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:2",
+      "before": {
+        "text": "Принимает пароксетин 20 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Принимаю пароксетин 20 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Принимаю пароксетин 20 мг утром.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Принимаю пароксетин 20 мг утром."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Какой препарат сейчас принимаете?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-f7716cffe24e2cb5f7ea5543"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Принимаю пароксетин 20 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Принимаю пароксетин 20 мг утром."
+          },
+          {
+            "segment_id": "q3",
+            "quote": "Какой препарат сейчас принимаете?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Принимает пароксетин 20 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Принимаю пароксетин 20 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Принимаю пароксетин 20 мг утром.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Принимаю пароксетин 20 мг утром."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Какой препарат сейчас принимаете?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-f7716cffe24e2cb5f7ea5543"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-d1ec4ffce766d01ebd10d83a",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Приступов паники никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t01",
+        "revision": 1,
+        "sha256": "1a1ce1d2795349fe0590d9769b3cfb42f856e6f02dadc02124431978157d9622"
+      },
+      "evidence": [
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Приступов паники никогда не было.",
+          "kind": "support",
+          "segment_sha256": "14f8a874dbc10667e1902a4611e3b2558eb86c33435cf14f4acb612d6417dc97"
+        },
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 30,
+          "quote": "Были ли у вас приступы паники?",
+          "kind": "context",
+          "segment_sha256": "713e16194d62c5cf6fc1ba8dacf7439174fe551edf1335cfe8c49e3a4e05ae9d"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-d4b7dbd125a85539ac6a0b24",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не помню, были ли голоса.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t01",
+        "revision": 1,
+        "sha256": "1a1ce1d2795349fe0590d9769b3cfb42f856e6f02dadc02124431978157d9622"
+      },
+      "evidence": [
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Не помню, были ли голоса.",
+          "kind": "support",
+          "segment_sha256": "2f91f9fc36f7a2cdf39448ae8a6482ffd2880c38142c73cc291929eccd3299ac"
+        },
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "Слышали ли вы раньше голоса?",
+          "kind": "context",
+          "segment_sha256": "de0942306fc61015752d7b4e8a10ed90296f5da2d42487cd6afc9c365ea47ae7"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-f7716cffe24e2cb5f7ea5543",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "пароксетин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю пароксетин 20 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "20 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t01",
+        "revision": 1,
+        "sha256": "1a1ce1d2795349fe0590d9769b3cfb42f856e6f02dadc02124431978157d9622"
+      },
+      "evidence": [
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Принимаю пароксетин 20 мг утром.",
+          "kind": "support",
+          "segment_sha256": "9932fee335b72ecc95adc9191082037b11e189c5bf6f49970952f122db20592a"
+        },
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Какой препарат сейчас принимаете?",
+          "kind": "context",
+          "segment_sha256": "9c0f098257110e4cb9faafb51ad12d050304b95c24fb0787eb46943b2a9ad511"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-d1ec4ffce766d01ebd10d83a",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Приступов паники никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t01",
+        "revision": 1,
+        "sha256": "1a1ce1d2795349fe0590d9769b3cfb42f856e6f02dadc02124431978157d9622"
+      },
+      "evidence": [
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Приступов паники никогда не было.",
+          "kind": "support",
+          "segment_sha256": "14f8a874dbc10667e1902a4611e3b2558eb86c33435cf14f4acb612d6417dc97"
+        },
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 30,
+          "quote": "Были ли у вас приступы паники?",
+          "kind": "context",
+          "segment_sha256": "713e16194d62c5cf6fc1ba8dacf7439174fe551edf1335cfe8c49e3a4e05ae9d"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-d4b7dbd125a85539ac6a0b24",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не помню, были ли голоса.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t01",
+        "revision": 1,
+        "sha256": "1a1ce1d2795349fe0590d9769b3cfb42f856e6f02dadc02124431978157d9622"
+      },
+      "evidence": [
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Не помню, были ли голоса.",
+          "kind": "support",
+          "segment_sha256": "2f91f9fc36f7a2cdf39448ae8a6482ffd2880c38142c73cc291929eccd3299ac"
+        },
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "Слышали ли вы раньше голоса?",
+          "kind": "context",
+          "segment_sha256": "de0942306fc61015752d7b4e8a10ed90296f5da2d42487cd6afc9c365ea47ae7"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-f7716cffe24e2cb5f7ea5543",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "пароксетин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю пароксетин 20 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "20 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t01",
+        "revision": 1,
+        "sha256": "1a1ce1d2795349fe0590d9769b3cfb42f856e6f02dadc02124431978157d9622"
+      },
+      "evidence": [
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Принимаю пароксетин 20 мг утром.",
+          "kind": "support",
+          "segment_sha256": "9932fee335b72ecc95adc9191082037b11e189c5bf6f49970952f122db20592a"
+        },
+        {
+          "source_id": "t01",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Какой препарат сейчас принимаете?",
+          "kind": "context",
+          "segment_sha256": "9c0f098257110e4cb9faafb51ad12d050304b95c24fb0787eb46943b2a9ad511"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": []
+}

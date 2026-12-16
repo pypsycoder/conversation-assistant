@@ -51,7 +51,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class GigaChatClient:
-    def __init__(self, env_path=ROOT / ".env", use_system_proxy=True, api_proxy=None):
+    def __init__(self, env_path=ROOT / ".env", use_system_proxy=True, api_proxy=None, api_interface_index=None, api_source_address=None):
         values = read_dotenv(env_path)
         credential = next((values[key] for key in CREDENTIAL_NAMES if values.get(key)), None)
         if not credential:
@@ -81,6 +81,11 @@ class GigaChatClient:
             handlers.insert(0, urllib.request.ProxyHandler({}))
         self._opener = urllib.request.build_opener(*handlers)
         self._api_opener = self._opener
+        if api_interface_index is not None or api_source_address is not None:
+            if use_system_proxy or api_proxy is not None:raise ValueError("Bound API interface requires direct OAuth and no API proxy")
+            from backend.gigachat_transport import InterfaceHTTPSHandler
+            self._api_opener=urllib.request.build_opener(NoRedirect(),urllib.request.ProxyHandler({}),
+                InterfaceHTTPSHandler(context=context,interface_index=api_interface_index,local_ipv4=api_source_address))
         if api_proxy is not None:
             parsed = urllib.parse.urlsplit(api_proxy)
             if (use_system_proxy or parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "::1"}

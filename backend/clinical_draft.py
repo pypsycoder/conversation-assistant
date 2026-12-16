@@ -1,0 +1,203 @@
+"""Audited source-grounded clinical draft preparation; original model output is immutable."""
+import copy
+import re
+from jsonschema import Draft202012Validator
+from backend.three_sections import SCHEMA,provenance_errors
+from backend.clinical_semantic_pipeline import process_dialogue,semantic_warnings
+from backend.clinical_semantic_extraction import mentions,semantic_check,_subject,ambiguous_family_question,reported_frame,CATALOG
+from backend.clinical_semantics import normalize_source,effective_state,digest
+
+SECTIONS=("complaints","illness_history","life_history")
+
+def norm(text):return re.sub(r"\s+"," ",text).strip().rstrip(".!").casefold()
+
+def metadata(row,source):
+    text=row["text"].strip()
+    if any(s["role"]=="patient" and text in s["text"] for s in source["segments"]):return False
+    absence=re.fullmatch(r"(?:текущие |активные )?жалобы не сообщены[.!]?",text,re.I)
+    listed=re.fullmatch(r"(?:сведения о .+|возраст.+|анамнез жизни.+) не обсуждал[аи]сь[.!]?",text,re.I)
+    # Pure interview metadata only: do not discard a medical assertion carrying
+    # an additional predicate, numerical value, or explicit clinical denial.
+    return bool(absence or (listed and not re.search(r"\d|\b(?:есть|были|было|был|нет|принимает|отрицает)\b",text,re.I)))
+
+def targets(f):
+    if f["subject"]!="patient" or f["domain"]=="allergy":return ["life_history"]
+    result=["illness_history"]
+    if effective_state(f)=="PRESENT" and f["temporal"]["scope"]=="CURRENT" and f["domain"] not in {"medication","allergy"}:result.insert(0,"complaints")
+    return result
+
+def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None):
+    """Prepare a reviewable note, never a silently approved/exported record.
+
+    Facts/state/history and narrative edits are separate. Only bounded source
+    facts replace model paraphrases. Unrecognized medical rows keep provenance
+    requirements; unknown facts are never manufactured from missing fields.
+    """
+    if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
+    original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
+    order={s["id"]:i for i,s in enumerate(src["segments"])}
+    analysis=process_dialogue(source,record=record,concepts=concepts,authority=authority)
+    facts=analysis["record"]["facts"];by_id={f["id"]:f for f in facts}
+    def available(e):
+        s=index.get(e["segment_id"])
+        return s and e["source_id"]==src["id"] and digest(s)==e["segment_sha256"] and e["quote"] in s["text"]
+    active=[f for f in analysis["view"]["active"] if f["source"]["id"]==src["id"] and
+            all(available(e) for e in f["evidence"]) and semantic_check(f,src)=="recognized"]
+    active_ids={f["id"] for f in active};replacement={}
+    for f in active:
+        previous=f.get("supersedes_fact_id")
+        while previous and previous in by_id:
+            replacement[previous]=f;previous=by_id[previous].get("supersedes_fact_id")
+    def references(e,include_context=False):
+        result=[]
+        for f in facts:
+            if f["id"] not in active_ids and f["id"] not in replacement:continue
+            for support in f["evidence"]:
+                if (include_context or support["kind"]=="support") and available(support) and support["segment_id"]==e["segment_id"] and (e["quote"] in support["quote"] or support["quote"] in e["quote"]):
+                    result.append(replacement.get(f["id"],f));break
+        return list({f["id"]:f for f in result}.values())
+    changes=[];gap_reviews=[];draft=dict(sections={s:[] for s in SECTIONS},gaps=[]);covered=set()
+    def change(code,row_id,before,after=None,**extra):changes.append(dict(code=code,row_id=row_id,before=copy.deepcopy(before),after=copy.deepcopy(after),**extra))
+    def evidence_for(f):
+        return [dict(segment_id=e["segment_id"],quote=e["quote"]) for e in f["evidence"] if available(e)]
+    def contextual_text(quote,evidence):
+        if norm(quote) in {"да","нет","не знаю","не помню"}:
+            questions=[e["quote"] for e in evidence if index[e["segment_id"]]["role"]=="doctor"]
+            if len(questions)==1:return "На вопрос «"+questions[0]+"» пациент ответил: «"+quote.rstrip(".!")+"»."
+        return quote
+    def contextual_evidence(evidence):
+        result=copy.deepcopy(evidence)
+        for e in evidence:
+            pos=order.get(e["segment_id"],0)
+            if norm(e["quote"]) in {"да","нет","не знаю","не помню"} and pos:
+                q=src["segments"][pos-1]
+                if q["role"]=="doctor" and q["role_confirmed"] and q["text"].count("?")==1:
+                    context=dict(segment_id=q["id"],quote=q["text"])
+                    if context not in result:result.append(context)
+        return result
+    def unknown_statement(quote):return bool(re.search(r"\b(?:не знаю|не помню|неизвестно|неизвестен|неизвестна)\b",quote,re.I))
+    def unknown_destination(evidence):
+        text=" ".join(e["quote"] for e in contextual_evidence(evidence))
+        return "life_history" if re.search(r"аллерги|мам|матер|\bотец\b|отца|брат|сестр|возраст|сколько вам лет|образован|семейн",text,re.I) else "illness_history"
+    def canonical(f):
+        evidence=evidence_for(f);text=contextual_text(f["text"],evidence)
+        if f["state"]=="CORRECTED" and f.get("supersedes_fact_id") in by_id:
+            previous=by_id[f["supersedes_fact_id"]]
+            prior=evidence_for(previous)
+            if prior:
+                text="Ранее ошибочно сообщено: «"+previous["text"].rstrip(".!")+"». Исправлено: «"+f["text"].rstrip(".!")+"»."
+                evidence=prior+evidence
+            else:text="Исправление ранее сообщённых сведений: «"+f["text"]+"»."
+        return dict(text=text,evidence=[dict(x) for x in { (e["segment_id"],e["quote"]):e for e in evidence}.values()])
+    def emit(section,row,row_id):
+        signature=(norm(row["text"]),tuple(sorted((e["segment_id"],e["quote"]) for e in row["evidence"])))
+        if any((norm(old["text"]),tuple(sorted((e["segment_id"],e["quote"]) for e in old["evidence"])))==signature for old in draft["sections"][section]):
+            change("deduplicate",row_id,row,destination=section);return
+        draft["sections"][section].append(copy.deepcopy(row))
+    for section in SECTIONS:
+        for i,row in enumerate(original["sections"][section]):
+            rid=section+":"+str(i)
+            if metadata(row,src):change("omit_interview_metadata",rid,row);continue
+            patient=[e for e in row["evidence"] if e["segment_id"] in index and index[e["segment_id"]]["role"]=="patient"]
+            matched=[references(e) for e in patient];refs=list({f["id"]:f for fs in matched for f in fs}.values())
+            covered.update(f["id"] for f in refs)
+            if patient and all(matched):
+                rendered=[]
+                for f in refs:
+                    value=canonical(f)
+                    for target in targets(f):emit(target,value,rid);rendered.append(dict(section=target,row=value))
+                change("render_verified_source_facts",rid,row,rendered,fact_ids=[f["id"] for f in refs]);continue
+            value=copy.deepcopy(row);destination=section
+            if patient and all(unknown_statement(e["quote"]) and index[e["segment_id"]]["role_confirmed"] and not reported_frame(index[e["segment_id"]]["text"]) for e in patient):
+                value=dict(text=" ".join(contextual_text(e["quote"],contextual_evidence([e])) for e in patient),evidence=contextual_evidence(patient))
+                destination=unknown_destination(patient);change("restate_explicit_unknown",rid,row,value,destination=destination)
+            if refs and all(f["domain"]=="medication" and f["subject"]=="patient" for f in refs):destination="illness_history"
+            # Preserve free-text temporal/function detail by literal restatement,
+            # only for a bounded first-person course phrase or a known currently
+            # negated concept with explicit historical/recurrent source framing.
+            quotes=[e["quote"] for e in patient]
+            functional=quotes and all(re.match(r"^В эти периоды (?:сокращаю|читаю|работаю|пропускаю|занимаюсь|не могу)\b",q,re.I) for q in quotes)
+            own=all(index[e["segment_id"]]["role_confirmed"] and not reported_frame(index[e["segment_id"]]["text"]) and _subject(index[e["segment_id"]],e["quote"])[0]=="patient" and not (order[e["segment_id"]]>0 and ambiguous_family_question(src["segments"][order[e["segment_id"]]-1]["text"])) for e in patient)
+            concepts_in_row=mentions(row["text"]+" "+" ".join(quotes))
+            speakers={index[e["segment_id"]]["speaker_id"] for e in patient}
+            current_negative={f["concept"] for f in active if f["subject"]=="patient" and f["speaker"]["id"] in speakers and f["temporal"]["scope"]=="CURRENT" and effective_state(f)=="NEGATED"}
+            historical=own and bool(concepts_in_row&current_negative) and any(re.search(r"\b(?:раньше|в прошлом|с \d{4} года|каждую (?:осень|весну|зиму))\b",q,re.I) for q in quotes)
+            if functional or historical:
+                destination="illness_history";value["text"]=" ".join(dict.fromkeys(quotes));change("restate_source_course",rid,row,value,destination=destination)
+            # A short answer requires its immediately preceding verbatim question.
+            for e in patient:
+                if norm(e["quote"]) in {"да","нет","не знаю","не помню"}:
+                    pos=order[e["segment_id"]]
+                    if pos and src["segments"][pos-1]["role"]=="doctor" and src["segments"][pos-1]["text"].count("?")==1:
+                        q=src["segments"][pos-1];context=dict(segment_id=q["id"],quote=q["text"])
+                        if context not in value["evidence"]:value["evidence"].append(context);change("add_short_answer_context",rid,row,value)
+            if destination!=section:change("route_supported_row",rid,row,value,destination=destination)
+            emit(destination,value,rid)
+    for f in active:
+        if f["id"] not in covered:
+            row=canonical(f)
+            for target in targets(f):emit(target,row,"source:"+f["id"])
+            change("recover_explicit_source_fact","source:"+f["id"],None,row,fact_ids=[f["id"]])
+    # Recover only a literal, actually uttered uncertainty; never infer UNKNOWN
+    # or a clinical negative from an absent topic. Unrecognized grammar stays text.
+    for segment in src["segments"]:
+        if segment["role"]!="patient" or not segment["role_confirmed"] or reported_frame(segment["text"]) or not unknown_statement(segment["text"]):continue
+        quote=segment["text"]
+        represented=any(any(e["segment_id"]==segment["id"] and (e["quote"] in quote or quote in e["quote"]) for e in row["evidence"]) and re.search(r"не (?:зна|помн)|неизвест",row["text"],re.I) for rows in draft["sections"].values() for row in rows)
+        if not represented:
+            evidence=contextual_evidence([dict(segment_id=segment["id"],quote=quote)])
+            row=dict(text=contextual_text(quote,evidence),evidence=evidence);target=unknown_destination(evidence)
+            emit(target,row,"source:"+segment["id"]);change("recover_literal_uncertainty","source:"+segment["id"],None,row,destination=target)
+    # Gaps are not clinical states. Correct only an exact named concept and a
+    # matching literal citation/context, or a wholly explicit unqualified topic.
+    aliases={"голоса":"voices","панические атаки":"panic_attacks","приступы паники":"panic_attacks","мысли о самоубийстве":"suicidal_thoughts","суицидальные мысли":"suicidal_thoughts","план самоубийства":"suicidal_plan","plan_suicide":"suicidal_plan","попытки самоубийства":"suicide_attempts"}
+    for i,gap in enumerate(original["gaps"]):
+        broad=next((section for section in ("illness_history","life_history") if norm(gap["topic"]).startswith({"illness_history":"анамнез болезни","life_history":"анамнез жизни"}[section]) or norm(gap["topic"])==section),None)
+        if gap["status"]=="not_discussed" and broad and draft["sections"][broad]:
+            change("quarantine_overbroad_missing_topic","gaps:"+str(i),gap);continue
+        relevant=list({f["id"]:f for e in gap["evidence"] for f in references(e,True)}.values())
+        topic=aliases.get(norm(gap["topic"]),norm(gap["topic"]) if norm(gap["topic"]) in CATALOG else None)
+        if topic is None:
+            named=mentions(gap["topic"])
+            if len(named)==1:
+                topic=next(iter(named))
+                relevant=[f for f in relevant if f["concept"]==topic and (not f["qualifier"] or any(re.search(r"\b"+re.escape(name)+r"\b",gap["topic"],re.I) for name in {f["qualifier"],f["qualifier"][:-1] if f["qualifier"].endswith("а") else f["qualifier"]}))]
+        else:
+            relevant=[f for f in relevant if f["concept"]==topic]
+            if not gap["evidence"]:relevant=[f for f in active if f["concept"]==topic and f["subject"]=="patient"]
+        # A known symptom does not establish its cause, duration or past drug
+        # name. State contradictions require a whole named state/object topic.
+        exact_state_topic=norm(gap["topic"]) in aliases or norm(gap["topic"]) in CATALOG
+        if topic in CATALOG:
+            rule=CATALOG[topic]
+            exact_state_topic |= any(re.fullmatch(rule[k],norm(gap["topic"]),re.I) for k in ("nom","gen") if k in rule)
+            if topic in {"drug_allergy","drug_reaction"}:
+                exact_state_topic |= bool(re.fullmatch(r"(?:аллерги[яи]|реакци[яи]) (?:на|после) [а-яёa-z][а-яёa-z0-9-]*",norm(gap["topic"]),re.I))
+        if gap["status"]=="question_without_answer":
+            answered=[]
+            named=mentions(gap["topic"])
+            for e in gap["evidence"]:
+                pos=order.get(e["segment_id"],-1)
+                if pos<0 or pos+1>=len(src["segments"]):continue
+                q=src["segments"][pos];a=src["segments"][pos+1]
+                if q["role"]!="doctor" or not q["role_confirmed"] or e["quote"]!=q["text"] or a["role"]!="patient" or not a["role_confirmed"]:continue
+                for f in active:
+                    names={f["qualifier"],f["qualifier"][:-1] if f["qualifier"] and f["qualifier"].endswith("а") else f["qualifier"]}
+                    same_object=not f["qualifier"] or any(re.search(r"\b"+re.escape(name)+r"\b",gap["topic"]+" "+q["text"],re.I) for name in names if name)
+                    if same_object and f["concept"] in named and any(x["kind"]=="support" and x["segment_id"]==a["id"] for x in f["evidence"]):answered.append(f["id"])
+            if answered:
+                change("quarantine_answered_question_gap","gaps:"+str(i),gap,fact_ids=sorted(set(answered)));continue
+        states={effective_state(f) for f in relevant}
+        contradict=exact_state_topic and ((gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states))
+        if contradict:change("remove_gap_contradicted_by_source","gaps:"+str(i),gap,fact_ids=[f["id"] for f in relevant]);continue
+        if not exact_state_topic and (any(f["concept"] in mentions(gap["topic"]) for f in active) or gap["topic"].count(",")>=2):
+            gap_reviews.append(dict(code="gap_scope_requires_review",row_id="gaps:"+str(i),topic=gap["topic"],
+                message="Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",evidence=copy.deepcopy(gap["evidence"])))
+        draft["gaps"].append(copy.deepcopy(gap))
+    errors=provenance_errors(draft,source)
+    if errors:raise ValueError("Prepared medical draft still has invalid provenance")
+    return dict(extraction_result=original,draft_result=draft,clinical_record=analysis["record"],clinical_view=analysis["view"],
+        semantic_extraction=analysis["extraction"],semantic_warnings=semantic_warnings(original,source,analysis),
+        draft_semantic_warnings=semantic_warnings(draft,source,analysis),draft_gap_reviews=gap_reviews,normalization_actions=changes,
+        original_provenance_errors=provenance_errors(original,source),draft_provenance_errors=errors,
+        requires_clinician_review=True,export_ready=False,replayed=analysis["replayed"])

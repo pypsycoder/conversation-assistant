@@ -1,0 +1,585 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Сейчас нет голосов.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "последние 17 дней их нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше были голоса, последние 17 дней их нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше были голоса, последние 17 дней их нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-eb0f506eaad811f33dadedda"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Раньше были голоса, последние 17 дней их нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше были голоса, последние 17 дней их нет."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Как менялись голоса?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Раньше были голоса.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше были голоса"
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше были голоса, последние 17 дней их нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше были голоса, последние 17 дней их нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-eb0f506eaad811f33dadedda"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Раньше были голоса, последние 17 дней их нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше были голоса, последние 17 дней их нет."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Как менялись голоса?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Последние 17 дней голосов нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "последние 17 дней их нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше были голоса, последние 17 дней их нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше были голоса, последние 17 дней их нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-eb0f506eaad811f33dadedda"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:2",
+      "before": {
+        "text": "В настоящее время не принимает никаких препаратов.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Сейчас не принимаю никаких препаратов."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас не принимаю никаких препаратов.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас не принимаю никаких препаратов."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Какие препараты сейчас принимаете?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-600eda53a22e7cf89a89b7e8"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "У брата сейчас сниженное настроение.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "У брата сейчас сниженное настроение."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "У брата сейчас сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "У брата сейчас сниженное настроение."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-27e601a01364c356f61e79cc"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "non_current_positive_complaint",
+      "row_id": "complaints:0",
+      "fact_ids": [
+        "fact-eb0f506eaad811f33dadedda"
+      ]
+    }
+  ],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-eb0f506eaad811f33dadedda",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше были голоса, последние 17 дней их нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 17 дней"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k02",
+        "revision": 1,
+        "sha256": "e80030ee175bf6751143963cd94a5cd267fde2bcc5b57da165e31119397b794e"
+      },
+      "evidence": [
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 45,
+          "quote": "Раньше были голоса, последние 17 дней их нет.",
+          "kind": "support",
+          "segment_sha256": "d6796576c4b5e1da3da09a8f5394d4d7999a63e4d6b7bbc1c5ff7967d5b3e3bb"
+        },
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 20,
+          "quote": "Как менялись голоса?",
+          "kind": "context",
+          "segment_sha256": "522c7a95fbfafcab7904250753db149642ca18012f7aaf5f61fc141f19757855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-27e601a01364c356f61e79cc",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "relative:brother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У брата сейчас сниженное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k02",
+        "revision": 1,
+        "sha256": "e80030ee175bf6751143963cd94a5cd267fde2bcc5b57da165e31119397b794e"
+      },
+      "evidence": [
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "У брата сейчас сниженное настроение.",
+          "kind": "support",
+          "segment_sha256": "85fc3d9093c0ffe5e0864f049b4cef58391a56de2d283f64d481a6652afbcac4"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-600eda53a22e7cf89a89b7e8",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас не принимаю никаких препаратов.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k02",
+        "revision": 1,
+        "sha256": "e80030ee175bf6751143963cd94a5cd267fde2bcc5b57da165e31119397b794e"
+      },
+      "evidence": [
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Сейчас не принимаю никаких препаратов.",
+          "kind": "support",
+          "segment_sha256": "9181d7280646e91b93d53998b40d52375979494dcc0e5f4794ab3d8c20ad09a6"
+        },
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Какие препараты сейчас принимаете?",
+          "kind": "context",
+          "segment_sha256": "3b90367e7c54dcbc957a3743f93b1d4b9dd5665b8245c42e1c793afbc1215c72"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-eb0f506eaad811f33dadedda",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше были голоса, последние 17 дней их нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 17 дней"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k02",
+        "revision": 1,
+        "sha256": "e80030ee175bf6751143963cd94a5cd267fde2bcc5b57da165e31119397b794e"
+      },
+      "evidence": [
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 45,
+          "quote": "Раньше были голоса, последние 17 дней их нет.",
+          "kind": "support",
+          "segment_sha256": "d6796576c4b5e1da3da09a8f5394d4d7999a63e4d6b7bbc1c5ff7967d5b3e3bb"
+        },
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 20,
+          "quote": "Как менялись голоса?",
+          "kind": "context",
+          "segment_sha256": "522c7a95fbfafcab7904250753db149642ca18012f7aaf5f61fc141f19757855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-27e601a01364c356f61e79cc",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "relative:brother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У брата сейчас сниженное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k02",
+        "revision": 1,
+        "sha256": "e80030ee175bf6751143963cd94a5cd267fde2bcc5b57da165e31119397b794e"
+      },
+      "evidence": [
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "У брата сейчас сниженное настроение.",
+          "kind": "support",
+          "segment_sha256": "85fc3d9093c0ffe5e0864f049b4cef58391a56de2d283f64d481a6652afbcac4"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-600eda53a22e7cf89a89b7e8",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас не принимаю никаких препаратов.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k02",
+        "revision": 1,
+        "sha256": "e80030ee175bf6751143963cd94a5cd267fde2bcc5b57da165e31119397b794e"
+      },
+      "evidence": [
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Сейчас не принимаю никаких препаратов.",
+          "kind": "support",
+          "segment_sha256": "9181d7280646e91b93d53998b40d52375979494dcc0e5f4794ab3d8c20ad09a6"
+        },
+        {
+          "source_id": "k02",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Какие препараты сейчас принимаете?",
+          "kind": "context",
+          "segment_sha256": "3b90367e7c54dcbc957a3743f93b1d4b9dd5665b8245c42e1c793afbc1215c72"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": [
+    {
+      "code": "gap_scope_requires_review",
+      "row_id": "gaps:0",
+      "topic": "детали голосов в прошлом",
+      "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+      "evidence": [
+        {
+          "segment_id": "q1",
+          "quote": "Как менялись голоса?"
+        }
+      ]
+    },
+    {
+      "code": "gap_scope_requires_review",
+      "row_id": "gaps:1",
+      "topic": "длительность и динамика сниженного настроения брата",
+      "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+      "evidence": [
+        {
+          "segment_id": "q2",
+          "quote": "Что известно о настроении брата?"
+        }
+      ]
+    },
+    {
+      "code": "gap_scope_requires_review",
+      "row_id": "gaps:2",
+      "topic": "причина прекращения препаратов и их названия/дозы в прошлом",
+      "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+      "evidence": [
+        {
+          "segment_id": "q3",
+          "quote": "Какие препараты сейчас принимаете?"
+        }
+      ]
+    }
+  ]
+}

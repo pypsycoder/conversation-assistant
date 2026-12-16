@@ -1,0 +1,100 @@
+{
+  "normalization_actions": [
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Причину головной боли не знает.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Причину головной боли не знаю."
+          }
+        ]
+      },
+      "after": {
+        "text": "Причину головной боли не знаю.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Причину головной боли не знаю."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "omit_interview_metadata",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Сведения о возрасте, семье, образовании, профессии, семейном положении, детях, жилье, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, употреблении алкоголя/никотина/других веществ/кофеине не обсуждались.",
+        "evidence": [
+          {
+            "segment_id": "q1",
+            "quote": "Что вас беспокоит?"
+          },
+          {
+            "segment_id": "q2",
+            "quote": "Что известно о причине головной боли?"
+          },
+          {
+            "segment_id": "q3",
+            "quote": "Какие лекарства сейчас принимаете?"
+          }
+        ]
+      },
+      "after": null
+    }
+  ],
+  "original_provenance_errors": [
+    {
+      "path": "sections.life_history.0",
+      "message": "no patient support"
+    }
+  ],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "unverified_complaint_semantics",
+      "row_id": "complaints:0",
+      "fact_ids": []
+    }
+  ],
+  "draft_semantic_warnings": [
+    {
+      "code": "unverified_complaint_semantics",
+      "row_id": "complaints:0",
+      "fact_ids": []
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [],
+  "clinical_history": [],
+  "clarifications": [
+    {
+      "id": "extract-4e5ce6d35c5babac5f57ef2a2dd18b33:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_or_unsupported_statement",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "t08",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Сейчас никаких лекарств не принимаю.",
+          "kind": "context",
+          "segment_sha256": "79987592c3ef399cde83048369cb7867e4d10250d6c158b59961a4c09df75d99"
+        }
+      ]
+    }
+  ],
+  "draft_gap_reviews": []
+}

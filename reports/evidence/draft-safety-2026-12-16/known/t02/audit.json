@@ -1,0 +1,360 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Подавленное настроение.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Сейчас у меня подавленное настроение."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "complaints",
+          "row": {
+            "text": "Сейчас у меня подавленное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас у меня подавленное настроение."
+              }
+            ]
+          }
+        },
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас у меня подавленное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас у меня подавленное настроение."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-4297e5b8b3ac9ea0aa3156bb"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Панических атак сейчас нет.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "На вопрос «Есть ли у вас сейчас панические атаки?» пациент ответил: «Нет».",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Нет."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Есть ли у вас сейчас панические атаки?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-bdffbee0d131cbbc0eda38e7"
+      ]
+    },
+    {
+      "code": "add_short_answer_context",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "У матери были панические атаки.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Да."
+          }
+        ]
+      },
+      "after": {
+        "text": "У матери были панические атаки.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Да."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Были ли у вашей матери панические атаки?"
+          }
+        ]
+      }
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-bdffbee0d131cbbc0eda38e7",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t02",
+        "revision": 1,
+        "sha256": "1638012949c6e10916d0449c36cfe12f395f7cd59670a7061fa1b17dc1fb7d2c"
+      },
+      "evidence": [
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 4,
+          "quote": "Нет.",
+          "kind": "support",
+          "segment_sha256": "02f3c4c263e96b5a3d90327cac4e89cb915b766f5ae171c68aa2a7b1097773d3"
+        },
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Есть ли у вас сейчас панические атаки?",
+          "kind": "context",
+          "segment_sha256": "67099877b8fcd01738e86e84b75be0fe9f67d453442e62652f7f1e5668eefdc8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-4297e5b8b3ac9ea0aa3156bb",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Сейчас у меня подавленное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t02",
+        "revision": 1,
+        "sha256": "1638012949c6e10916d0449c36cfe12f395f7cd59670a7061fa1b17dc1fb7d2c"
+      },
+      "evidence": [
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Сейчас у меня подавленное настроение.",
+          "kind": "support",
+          "segment_sha256": "6da496a2f942ea64576838e9bff00ac0b4c8829a9a9db97960df8b1f69bd5758"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-bdffbee0d131cbbc0eda38e7",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t02",
+        "revision": 1,
+        "sha256": "1638012949c6e10916d0449c36cfe12f395f7cd59670a7061fa1b17dc1fb7d2c"
+      },
+      "evidence": [
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 4,
+          "quote": "Нет.",
+          "kind": "support",
+          "segment_sha256": "02f3c4c263e96b5a3d90327cac4e89cb915b766f5ae171c68aa2a7b1097773d3"
+        },
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Есть ли у вас сейчас панические атаки?",
+          "kind": "context",
+          "segment_sha256": "67099877b8fcd01738e86e84b75be0fe9f67d453442e62652f7f1e5668eefdc8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-4297e5b8b3ac9ea0aa3156bb",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Сейчас у меня подавленное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t02",
+        "revision": 1,
+        "sha256": "1638012949c6e10916d0449c36cfe12f395f7cd59670a7061fa1b17dc1fb7d2c"
+      },
+      "evidence": [
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Сейчас у меня подавленное настроение.",
+          "kind": "support",
+          "segment_sha256": "6da496a2f942ea64576838e9bff00ac0b4c8829a9a9db97960df8b1f69bd5758"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "extract-bdd3ce7dd154cbfd0b7039b976445fff:clarification:0",
+      "code": "requested",
+      "fact_ids": [],
+      "message": "ambiguous_question_subject",
+      "resolved": false,
+      "evidence": [
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 40,
+          "quote": "Были ли у вашей матери панические атаки?",
+          "kind": "context",
+          "segment_sha256": "1dc44e924c69aaa664860197a22d0d46196d5d687832598b3dbd73b2c295a38a"
+        },
+        {
+          "source_id": "t02",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 3,
+          "quote": "Да.",
+          "kind": "context",
+          "segment_sha256": "4846a033a261a7ab8a6c161ad0e36ef38af9ffe8c98e83418adc9cdad144e5f1"
+        }
+      ]
+    }
+  ],
+  "draft_gap_reviews": []
+}
