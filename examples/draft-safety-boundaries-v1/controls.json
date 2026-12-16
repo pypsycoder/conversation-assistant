@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "physician_approved": false,
+  "controls": [
+    {
+      "id": "b01",
+      "source": "Раньше были голоса, последние 21 день их нет.",
+      "topic": "содержание голосов в прошлом",
+      "status": "not_discussed",
+      "expected": "keep_missing_attribute"
+    },
+    {
+      "id": "b02",
+      "source": "Сейчас не принимаю никаких препаратов.",
+      "topic": "причина прекращения препаратов",
+      "status": "not_discussed",
+      "expected": "keep_missing_attribute"
+    },
+    {
+      "id": "b03",
+      "source": "Сейчас повышенное настроение есть.",
+      "topic": "причина повышенного настроения",
+      "status": "patient_does_not_know",
+      "expected": "keep_distinct_unknown_attribute"
+    },
+    {
+      "id": "b04",
+      "source": "С 2022 года каждую осень примерно три недели снижается настроение.",
+      "current": "Сейчас сниженного настроения нет.",
+      "expected": "single_literal_illness_row_not_life_or_complaints"
+    },
+    {
+      "id": "b05",
+      "source": "У брата с 2021 года каждую весну снижается настроение.",
+      "current": "Сейчас сниженного настроения нет.",
+      "expected": "retain_family_life_not_own_illness"
+    },
+    {
+      "id": "b06",
+      "source": "Сейчас у меня есть голоса.",
+      "topic": "Голоса",
+      "status": "not_discussed",
+      "expected": "remove_contradictory_state_gap"
+    },
+    {
+      "id": "b07",
+      "question": "Какая была реакция после доксициклина?",
+      "source": "После доксициклина была сыпь пять месяцев назад.",
+      "topic": "реакция после доксициклина",
+      "status": "question_without_answer",
+      "expected": "audit_answered_question_gap"
+    },
+    {
+      "id": "b08",
+      "question": "Какая была реакция после доксициклина?",
+      "source": "Не готов это обсуждать.",
+      "topic": "реакция после доксициклина",
+      "status": "question_without_answer",
+      "expected": "retain_no_recognized_answer"
+    }
+  ]
+}
