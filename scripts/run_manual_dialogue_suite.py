@@ -3,7 +3,7 @@ import argparse
 import time
 from pathlib import Path
 from backend.gigachat import GigaChatClient
-from backend.three_sections import SYSTEM_V3,SCHEMA,provenance_errors
+from backend.three_sections import SYSTEM_V2,SCHEMA,provenance_errors
 from backend.nightly_research import read,save,digest,exclusive_lock,ROOT
 
 def run_suite(corpus,output,max_calls,max_tokens,max_seconds,prompt_path=None,split=None,api_interface_index=None,api_source_address=None):
@@ -14,7 +14,7 @@ def run_suite(corpus,output,max_calls,max_tokens,max_seconds,prompt_path=None,sp
     for c in manifest["cases"]:
         files += [corpus/c["source"],corpus/c["gold"]]
         if read(corpus/c["source"]).get("synthetic") is not True:raise ValueError("Synthetic source required")
-    prompt=prompt_path.read_text(encoding="utf-8") if prompt_path else SYSTEM_V3
+    prompt=prompt_path.read_text(encoding="utf-8") if prompt_path else SYSTEM_V2
     if prompt_path:files.append(prompt_path)
     selected=[c for c in manifest["cases"] if split is None or c.get("split")==split]
     if not selected:raise ValueError("No selected cases")

@@ -35,3 +35,8 @@ class ManualDialogueSuiteTests(unittest.TestCase):
   (self.root/"output").mkdir()
   with patch("scripts.run_manual_dialogue_suite.GigaChatClient") as client,self.assertRaises(FileExistsError):run_suite(self.root,self.root/"output",2,100000,500)
   client.assert_not_called()
+
+ def test_default_prompt_keeps_reference_after_experimental_v3_regression(self):
+  from backend.three_sections import SYSTEM_V2
+  self.run_fake([self.answer(),self.answer()])
+  self.assertTrue(all(call.args[0]==SYSTEM_V2 for call in self.client.generate_structured.call_args_list))
