@@ -790,3 +790,6 @@ nf01 уже получен: raw1/1/2 и1/3 разделов, подготовк�
 их в остатке ночи16.12 после остановки. Не считать их пропусками модели.
 
 Отчёт reports/2026-12-16.md. Проверка врачом остаётся необходимой; auto-merge запрещён.
+
+
+Публикация: [draft PR #50](https://github.com/pypsycoder/conversation-assistant/pull/50), ветка `research/draft-fresh-control-2026-12-16`, основа PR #49. Без auto-merge.

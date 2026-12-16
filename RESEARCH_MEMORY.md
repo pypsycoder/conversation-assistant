@@ -1262,3 +1262,6 @@ API после сбоя остановлен: nf01 не повторять, nf02
 новыхunknownreceipt0. Следующий набор examples/draft-fresh-control-remaining-v1
 исключаетnf01; запуск только в новом бюджете. Отчёт reports/2026-12-16.md,
 evidence/draft-fresh-control-2026-12-16. Врачебной валидации нет, export_ready=false.
+
+
+Публикация: [draft PR #50](https://github.com/pypsycoder/conversation-assistant/pull/50), ветка `research/draft-fresh-control-2026-12-16`, основа PR #49. Без auto-merge.
