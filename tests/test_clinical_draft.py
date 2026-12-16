@@ -100,3 +100,42 @@ class ClinicalDraftTests(unittest.TestCase):
   src=source("Цитирую выписку: не помню название препарата.")
   r=prepare_clinical_draft(raw(),src)["draft_result"]
   self.assertTrue(all(not rows for rows in r["sections"].values()))
+
+class DraftBoundaryTests(unittest.TestCase):
+ def controls(self):
+  return json.loads((ROOT/"examples/draft-safety-boundaries-v1/controls.json").read_text(encoding="utf-8"))["controls"]
+ def test_unknown_attributes_survive_known_states(self):
+  for c in self.controls()[:3]:
+   with self.subTest(case=c["id"]):
+    src=source(c["source"]);value=raw(gaps=[dict(topic=c["topic"],status=c["status"],evidence=[dict(segment_id="a",quote=c["source"])])])
+    self.assertEqual(prepare_clinical_draft(value,src)["draft_result"]["gaps"],value["gaps"])
+ def test_unqualified_state_contradiction_is_still_removed(self):
+  c=self.controls()[5];src=source(c["source"]);value=raw(gaps=[dict(topic=c["topic"],status=c["status"],evidence=[dict(segment_id="a",quote=c["source"])])])
+  self.assertEqual(prepare_clinical_draft(value,src)["draft_result"]["gaps"],[])
+ def test_recognized_following_answer_and_unrecognized_reply_are_distinct(self):
+  for c in self.controls()[6:]:
+   with self.subTest(case=c["id"]):
+    src=source(c["source"],c["question"]);value=raw(gaps=[dict(topic=c["topic"],status=c["status"],evidence=[dict(segment_id="q",quote=c["question"])])])
+    p=prepare_clinical_draft(value,src)
+    self.assertEqual(bool(p["draft_result"]["gaps"]),c["id"]=="b08")
+    self.assertEqual(any(a["code"]=="quarantine_answered_question_gap" for a in p["normalization_actions"]),c["id"]=="b07")
+ def test_same_historical_source_is_canonical_in_all_three_sections(self):
+  c=self.controls()[3];src=source(c["source"])
+  src["segments"].append(dict(id="now",speaker_id="patient1",role="patient",text=c["current"]))
+  value=raw(complaints=[row("Осенью снижено настроение.",c["source"])],illness=[row("Три недели осенью снижается настроение.",c["source"])],life=[row("Эпизоды с2022года.",c["source"])])
+  p=prepare_clinical_draft(value,src);r=p["draft_result"]
+  self.assertEqual(r["sections"]["complaints"],[]);self.assertEqual(r["sections"]["life_history"],[])
+  self.assertEqual(sum(x["text"]==c["source"] for x in r["sections"]["illness_history"]),1)
+  self.assertEqual(prepare_clinical_draft(r,src,record=p["clinical_record"])["draft_result"],r)
+ def test_family_historical_course_is_not_rewritten_as_patient(self):
+  c=self.controls()[4];src=source(c["source"])
+  src["segments"].append(dict(id="now",speaker_id="patient1",role="patient",text=c["current"]))
+  value=raw(life=[row(c["source"],c["source"])])
+  r=prepare_clinical_draft(value,src)["draft_result"]
+  self.assertEqual(r["sections"]["life_history"],value["sections"]["life_history"])
+  self.assertTrue(all("брата" not in x["text"] for x in r["sections"]["illness_history"]))
+
+ def test_answer_about_another_drug_does_not_close_question(self):
+  src=source("После кларитромицина была сыпь пять месяцев назад.","Какая была реакция после доксициклина?")
+  value=raw(gaps=[dict(topic="реакция после доксициклина",status="question_without_answer",evidence=[dict(segment_id="q",quote=src["segments"][0]["text"])])])
+  self.assertEqual(prepare_clinical_draft(value,src)["draft_result"]["gaps"],value["gaps"])

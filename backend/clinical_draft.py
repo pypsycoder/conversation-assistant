@@ -4,7 +4,7 @@ import re
 from jsonschema import Draft202012Validator
 from backend.three_sections import SCHEMA,provenance_errors
 from backend.clinical_semantic_pipeline import process_dialogue,semantic_warnings
-from backend.clinical_semantic_extraction import mentions,semantic_check,_subject,ambiguous_family_question,reported_frame
+from backend.clinical_semantic_extraction import mentions,semantic_check,_subject,ambiguous_family_question,reported_frame,CATALOG
 from backend.clinical_semantics import normalize_source,effective_state,digest
 
 SECTIONS=("complaints","illness_history","life_history")
@@ -117,11 +117,11 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             # negated concept with explicit historical/recurrent source framing.
             quotes=[e["quote"] for e in patient]
             functional=quotes and all(re.match(r"^В эти периоды (?:сокращаю|читаю|работаю|пропускаю|занимаюсь|не могу)\b",q,re.I) for q in quotes)
-            own=all(_subject(index[e["segment_id"]],e["quote"])[0]=="patient" and not (order[e["segment_id"]]>0 and ambiguous_family_question(src["segments"][order[e["segment_id"]]-1]["text"])) for e in patient)
+            own=all(index[e["segment_id"]]["role_confirmed"] and not reported_frame(index[e["segment_id"]]["text"]) and _subject(index[e["segment_id"]],e["quote"])[0]=="patient" and not (order[e["segment_id"]]>0 and ambiguous_family_question(src["segments"][order[e["segment_id"]]-1]["text"])) for e in patient)
             concepts_in_row=mentions(row["text"]+" "+" ".join(quotes))
             speakers={index[e["segment_id"]]["speaker_id"] for e in patient}
             current_negative={f["concept"] for f in active if f["subject"]=="patient" and f["speaker"]["id"] in speakers and f["temporal"]["scope"]=="CURRENT" and effective_state(f)=="NEGATED"}
-            historical=section=="complaints" and own and bool(concepts_in_row&current_negative) and any(re.search(r"\b(?:раньше|в прошлом|с \d{4} года|каждую (?:осень|весну|зиму))\b",q,re.I) for q in quotes)
+            historical=own and bool(concepts_in_row&current_negative) and any(re.search(r"\b(?:раньше|в прошлом|с \d{4} года|каждую (?:осень|весну|зиму))\b",q,re.I) for q in quotes)
             if functional or historical:
                 destination="illness_history";value["text"]=" ".join(dict.fromkeys(quotes));change("restate_source_course",rid,row,value,destination=destination)
             # A short answer requires its immediately preceding verbatim question.
@@ -165,8 +165,30 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         else:
             relevant=[f for f in relevant if f["concept"]==topic]
             if not gap["evidence"]:relevant=[f for f in active if f["concept"]==topic and f["subject"]=="patient"]
+        # A known symptom does not establish its cause, duration or past drug
+        # name. State contradictions require a whole named state/object topic.
+        exact_state_topic=norm(gap["topic"]) in aliases or norm(gap["topic"]) in CATALOG
+        if topic in CATALOG:
+            rule=CATALOG[topic]
+            exact_state_topic |= any(re.fullmatch(rule[k],norm(gap["topic"]),re.I) for k in ("nom","gen") if k in rule)
+            if topic in {"drug_allergy","drug_reaction"}:
+                exact_state_topic |= bool(re.fullmatch(r"(?:аллерги[яи]|реакци[яи]) (?:на|после) [а-яёa-z][а-яёa-z0-9-]*",norm(gap["topic"]),re.I))
+        if gap["status"]=="question_without_answer":
+            answered=[]
+            named=mentions(gap["topic"])
+            for e in gap["evidence"]:
+                pos=order.get(e["segment_id"],-1)
+                if pos<0 or pos+1>=len(src["segments"]):continue
+                q=src["segments"][pos];a=src["segments"][pos+1]
+                if q["role"]!="doctor" or not q["role_confirmed"] or e["quote"]!=q["text"] or a["role"]!="patient" or not a["role_confirmed"]:continue
+                for f in active:
+                    names={f["qualifier"],f["qualifier"][:-1] if f["qualifier"] and f["qualifier"].endswith("а") else f["qualifier"]}
+                    same_object=not f["qualifier"] or any(re.search(r"\b"+re.escape(name)+r"\b",gap["topic"]+" "+q["text"],re.I) for name in names if name)
+                    if same_object and f["concept"] in named and any(x["kind"]=="support" and x["segment_id"]==a["id"] for x in f["evidence"]):answered.append(f["id"])
+            if answered:
+                change("quarantine_answered_question_gap","gaps:"+str(i),gap,fact_ids=sorted(set(answered)));continue
         states={effective_state(f) for f in relevant}
-        contradict=(gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states)
+        contradict=exact_state_topic and ((gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states))
         if contradict:change("remove_gap_contradicted_by_source","gaps:"+str(i),gap,fact_ids=[f["id"] for f in relevant]);continue
         draft["gaps"].append(copy.deepcopy(gap))
     errors=provenance_errors(draft,source)
