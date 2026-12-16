@@ -1,0 +1,496 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Сейчас панических атак нет.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Сейчас панических атак нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас панических атак нет.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Сейчас панических атак нет."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли сейчас панические атаки?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-2dd1ea5dce7c0119a14fb2a1"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Принимает венлафаксин 75 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «Принимаю венлафаксин 150 мг утром». Исправлено: «Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Принимаю венлафаксин 150 мг утром."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Какой препарат принимаете?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-ecbdadb6770c9beb24f29271"
+      ]
+    },
+    {
+      "code": "recover_explicit_source_fact",
+      "row_id": "source:fact-5c725e8e24876eadb6441b8d",
+      "before": null,
+      "after": {
+        "text": "Не знаю, есть ли аллергия на артикаин.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Не знаю, есть ли аллергия на артикаин."
+          },
+          {
+            "segment_id": "q3",
+            "quote": "Есть ли аллергия на артикаин?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-5c725e8e24876eadb6441b8d"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-ecbdadb6770c9beb24f29271",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "венлафаксин",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "75 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 56,
+          "quote": "Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром.",
+          "kind": "support",
+          "segment_sha256": "42aaef42c077a343e2c8d460ddcc9e7c1ca6df8f485d24e19f97852cc9973180"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-2a4fb4be2ff7b093b2a4beb9",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-5c725e8e24876eadb6441b8d",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "артикаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на артикаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Не знаю, есть ли аллергия на артикаин.",
+          "kind": "support",
+          "segment_sha256": "b275981f330653cb85f5d1cdd283be9782c4da3e309b7f0010fa62932e8cabaf"
+        },
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на артикаин?",
+          "kind": "context",
+          "segment_sha256": "7ff76de1ec79c1c254de066d461ec6a7ac1057c4fb3f4214c02dcffa6bca16b2"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-2dd1ea5dce7c0119a14fb2a1",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас панических атак нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 27,
+          "quote": "Сейчас панических атак нет.",
+          "kind": "support",
+          "segment_sha256": "272c14d3b3da031f2fe946ae8a1aa3dc9977280099fa2a0b21ecc49cfc838dd6"
+        },
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Есть ли сейчас панические атаки?",
+          "kind": "context",
+          "segment_sha256": "7b379653fd03c73b698ab3e98066d809b8c1546424efde025e40a5d164e8f988"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-2a4fb4be2ff7b093b2a4beb9",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "венлафаксин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю венлафаксин 150 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "150 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Принимаю венлафаксин 150 мг утром.",
+          "kind": "support",
+          "segment_sha256": "96ea0ab5e16272cc88a7b3f2e18edf44263d3e70cf7e551bdd38419d22fe0ddc"
+        },
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Какой препарат принимаете?",
+          "kind": "context",
+          "segment_sha256": "03d3fa0128722636471fb6332d598bd3244db64c04b5c03b1746efca6551bf9a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-ecbdadb6770c9beb24f29271",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "венлафаксин",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "75 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 56,
+          "quote": "Я ошибся с дозировкой: принимаю венлафаксин 75 мг утром.",
+          "kind": "support",
+          "segment_sha256": "42aaef42c077a343e2c8d460ddcc9e7c1ca6df8f485d24e19f97852cc9973180"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-2a4fb4be2ff7b093b2a4beb9",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-5c725e8e24876eadb6441b8d",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "артикаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на артикаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Не знаю, есть ли аллергия на артикаин.",
+          "kind": "support",
+          "segment_sha256": "b275981f330653cb85f5d1cdd283be9782c4da3e309b7f0010fa62932e8cabaf"
+        },
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на артикаин?",
+          "kind": "context",
+          "segment_sha256": "7ff76de1ec79c1c254de066d461ec6a7ac1057c4fb3f4214c02dcffa6bca16b2"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-2dd1ea5dce7c0119a14fb2a1",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас панических атак нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k01",
+        "revision": 1,
+        "sha256": "01ca48995fff289c2ca6ef244f8f9392d8a418a907c337573569128dc4da1a77"
+      },
+      "evidence": [
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 27,
+          "quote": "Сейчас панических атак нет.",
+          "kind": "support",
+          "segment_sha256": "272c14d3b3da031f2fe946ae8a1aa3dc9977280099fa2a0b21ecc49cfc838dd6"
+        },
+        {
+          "source_id": "k01",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Есть ли сейчас панические атаки?",
+          "kind": "context",
+          "segment_sha256": "7b379653fd03c73b698ab3e98066d809b8c1546424efde025e40a5d164e8f988"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": []
+}

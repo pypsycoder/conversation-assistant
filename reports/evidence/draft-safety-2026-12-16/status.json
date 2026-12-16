@@ -1,0 +1,178 @@
+{
+  "groups": {
+    "known": {
+      "raw": {
+        "gold_facts": 30,
+        "tp": 27,
+        "fp": 2,
+        "fn": 3,
+        "required_placements": 32,
+        "covered_placements": 25,
+        "correct_placements": 26,
+        "predicted_placements": 31,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0
+      },
+      "prepared": {
+        "gold_facts": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "required_placements": 32,
+        "covered_placements": 32,
+        "correct_placements": 33,
+        "predicted_placements": 33,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0
+      },
+      "dialogues": 10
+    },
+    "v2": {
+      "raw": {
+        "gold_facts": 18,
+        "tp": 15,
+        "fp": 2,
+        "fn": 3,
+        "required_placements": 19,
+        "covered_placements": 15,
+        "correct_placements": 15,
+        "predicted_placements": 16,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0
+      },
+      "prepared": {
+        "gold_facts": 18,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "required_placements": 19,
+        "covered_placements": 19,
+        "correct_placements": 19,
+        "predicted_placements": 19,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0
+      },
+      "dialogues": 6
+    },
+    "v3": {
+      "raw": {
+        "gold_facts": 18,
+        "tp": 16,
+        "fp": 1,
+        "fn": 2,
+        "required_placements": 19,
+        "covered_placements": 16,
+        "correct_placements": 16,
+        "predicted_placements": 18,
+        "unsupported_atoms": 1,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0
+      },
+      "prepared": {
+        "gold_facts": 18,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "required_placements": 19,
+        "covered_placements": 19,
+        "correct_placements": 19,
+        "predicted_placements": 19,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0
+      },
+      "dialogues": 6
+    }
+  },
+  "known_raw_passed": [
+    "t02",
+    "t07"
+  ],
+  "known_prepared_passed": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10"
+  ],
+  "fresh_raw_passed": {
+    "v2": [
+      "k03"
+    ],
+    "v3": [
+      "k01",
+      "k03"
+    ]
+  },
+  "fresh_prepared_passed": {
+    "v2": [
+      "k01",
+      "k02",
+      "k03",
+      "k04",
+      "k05",
+      "k06"
+    ],
+    "v3": [
+      "k01",
+      "k02",
+      "k03",
+      "k04",
+      "k05",
+      "k06"
+    ]
+  },
+  "core_rubric_only": true,
+  "validation_used_for_boundary_diagnosis": true,
+  "independent_final_live_holdout": false,
+  "default_prompt": "SYSTEM_V2",
+  "experimental_v3_accepted": false,
+  "model": "GigaChat-3-Ultra:32.9.16.9",
+  "calls": 12,
+  "usage": {
+    "prompt_tokens": 24114,
+    "completion_tokens": 7153,
+    "total_tokens": 31267,
+    "precached_prompt_tokens": 0
+  },
+  "api_seconds": 53.765562000029604,
+  "series_seconds": 79.68899999998393,
+  "cost_rub": null,
+  "cost_note": "Tariff not configured",
+  "remaining_calls": 0,
+  "export_ready": false,
+  "requires_clinician_review": true,
+  "remaining_gap_review": [
+    {
+      "group": "v2",
+      "id": "k02",
+      "topic": "композитные списки длительности/семейного анамнеза",
+      "reason": "Известно17днейотсутствияголосовиlowmoodбрата;частьдеталейнеобсуждалась. Не считатьвесьсоставнойсписокNOT_ASSESSED и не считатьвсеатрибутыизвестными. Требуетсяузкоеуточнениеврачом."
+    }
+  ],
+  "fresh_window_seconds": 147.63832569122314,
+  "final_preparer_commit": "ef0c664",
+  "known_and_fresh_unique_dialogues": 16,
+  "planned_offline_tests": 372
+}

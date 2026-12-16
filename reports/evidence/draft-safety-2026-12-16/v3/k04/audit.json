@@ -1,0 +1,548 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Принимает арипипразол 5 мг вечером.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «Принимаю арипипразол 10 мг вечером». Исправлено: «Я перепутал дозу: принимаю арипипразол 5 мг вечером».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Принимаю арипипразол 10 мг вечером."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Сколько арипипразола принимаете?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-968632715933b94c2efdc9cf"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Ранее ошибочно сообщено: «Принимаю арипипразол 10 мг вечером». Исправлено: «Я перепутал дозу: принимаю арипипразол 5 мг вечером».",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Принимаю арипипразол 10 мг вечером."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Сколько арипипразола принимаете?"
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером."
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Ранее ошибочно указал дозу арипипразола 10 мг вечером.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Принимаю арипипразол 10 мг вечером."
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «Принимаю арипипразол 10 мг вечером». Исправлено: «Я перепутал дозу: принимаю арипипразол 5 мг вечером».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Принимаю арипипразол 10 мг вечером."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Сколько арипипразола принимаете?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-968632715933b94c2efdc9cf"
+      ]
+    },
+    {
+      "code": "recover_explicit_source_fact",
+      "row_id": "source:fact-6a59bee4198bcaa47bf7f64a",
+      "before": null,
+      "after": {
+        "text": "Сейчас мыслей о самоубийстве нет.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Сейчас мыслей о самоубийстве нет."
+          },
+          {
+            "segment_id": "q3",
+            "quote": "Есть ли сейчас мысли о самоубийстве?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-6a59bee4198bcaa47bf7f64a"
+      ]
+    },
+    {
+      "code": "recover_explicit_source_fact",
+      "row_id": "source:fact-72f3c183d4ce75e119bd3873",
+      "before": null,
+      "after": {
+        "text": "Не помню, был ли план самоубийства.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не помню, был ли план самоубийства."
+          },
+          {
+            "segment_id": "q4",
+            "quote": "Был ли у вас план самоубийства?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-72f3c183d4ce75e119bd3873"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-968632715933b94c2efdc9cf",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "арипипразол",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я перепутал дозу: принимаю арипипразол 5 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "5 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 52,
+          "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "51f53d845984f8c96ffa4f4c0a7936f47f36f672abedff9c9570b9cebbaa00c4"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-8b047a82274f1cd3a059237f",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6a59bee4198bcaa47bf7f64a",
+      "concept": "suicidal_thoughts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас мыслей о самоубийстве нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Сейчас мыслей о самоубийстве нет.",
+          "kind": "support",
+          "segment_sha256": "96e1517cc15902c3337a065ea00bf9df3c4a0a7f695d042d6d10ede37dfa5147"
+        },
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Есть ли сейчас мысли о самоубийстве?",
+          "kind": "context",
+          "segment_sha256": "c9b00f54de9579d6a6250a6bca0ca5606c9cb85f0ad9b53e256411c1d4770123"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-72f3c183d4ce75e119bd3873",
+      "concept": "suicidal_plan",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не помню, был ли план самоубийства.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Не помню, был ли план самоубийства.",
+          "kind": "support",
+          "segment_sha256": "8b7ed03cdb4f38a744526525765ad4d9a2bb01fcc6e8c83d21979211c47c9a59"
+        },
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Был ли у вас план самоубийства?",
+          "kind": "context",
+          "segment_sha256": "143a646f8a62b55e2d9e380cec7d36047edd26ebb9f7112c06ca0581b5817f43"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-8b047a82274f1cd3a059237f",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "арипипразол",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю арипипразол 10 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "10 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Принимаю арипипразол 10 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "8de72bb01c27cd4fc779b435f915b82eb9f5cbef677d5762e4b1646babad30e3"
+        },
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Сколько арипипразола принимаете?",
+          "kind": "context",
+          "segment_sha256": "d4418ac4b6f13e57dad2f068933f2aa2cae7be43bf22dc3f53853bf5c48b8abd"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-968632715933b94c2efdc9cf",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "арипипразол",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я перепутал дозу: принимаю арипипразол 5 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "5 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 52,
+          "quote": "Я перепутал дозу: принимаю арипипразол 5 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "51f53d845984f8c96ffa4f4c0a7936f47f36f672abedff9c9570b9cebbaa00c4"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-8b047a82274f1cd3a059237f",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6a59bee4198bcaa47bf7f64a",
+      "concept": "suicidal_thoughts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас мыслей о самоубийстве нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Сейчас мыслей о самоубийстве нет.",
+          "kind": "support",
+          "segment_sha256": "96e1517cc15902c3337a065ea00bf9df3c4a0a7f695d042d6d10ede37dfa5147"
+        },
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Есть ли сейчас мысли о самоубийстве?",
+          "kind": "context",
+          "segment_sha256": "c9b00f54de9579d6a6250a6bca0ca5606c9cb85f0ad9b53e256411c1d4770123"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-72f3c183d4ce75e119bd3873",
+      "concept": "suicidal_plan",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не помню, был ли план самоубийства.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k04",
+        "revision": 1,
+        "sha256": "ff0484c71279399e3e9e45d01afcd25d90b8ac291f41afbca3e20e82cb66a4b9"
+      },
+      "evidence": [
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Не помню, был ли план самоубийства.",
+          "kind": "support",
+          "segment_sha256": "8b7ed03cdb4f38a744526525765ad4d9a2bb01fcc6e8c83d21979211c47c9a59"
+        },
+        {
+          "source_id": "k04",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Был ли у вас план самоубийства?",
+          "kind": "context",
+          "segment_sha256": "143a646f8a62b55e2d9e380cec7d36047edd26ebb9f7112c06ca0581b5817f43"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": []
+}

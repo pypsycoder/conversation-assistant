@@ -1,0 +1,485 @@
+{
+  "normalization_actions": [
+    {
+      "code": "omit_interview_metadata",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Текущие жалобы не сообщены.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Принимаю лекарство, название не помню."
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Дозировку тоже не помню."
+          },
+          {
+            "segment_id": "a3",
+            "quote": "У меня аллергия на лидокаин есть."
+          }
+        ]
+      },
+      "after": null
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Принимает лекарство, название и дозировку не помнит.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Принимаю лекарство, название не помню."
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Дозировку тоже не помню."
+          }
+        ]
+      },
+      "after": {
+        "text": "Принимаю лекарство, название не помню. Дозировку тоже не помню.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Принимаю лекарство, название не помню."
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Дозировку тоже не помню."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Аллергия на лидокаин.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "У меня аллергия на лидокаин есть."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "У меня аллергия на лидокаин есть.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "У меня аллергия на лидокаин есть."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Есть ли аллергия на лидокаин?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-787f91c8102bee731977bf71"
+      ]
+    },
+    {
+      "code": "omit_interview_metadata",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Сведения о жизни, семейном положении, образовании, работе, вредных привычках и семейном анамнезе не обсуждались.",
+        "evidence": [
+          {
+            "segment_id": "q1",
+            "quote": "Как называется принимаемый препарат?"
+          },
+          {
+            "segment_id": "q2",
+            "quote": "Какая дозировка?"
+          },
+          {
+            "segment_id": "q3",
+            "quote": "Есть ли аллергия на лидокаин?"
+          }
+        ]
+      },
+      "after": null
+    }
+  ],
+  "original_provenance_errors": [
+    {
+      "path": "sections.life_history.0",
+      "message": "no patient support"
+    }
+  ],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "non_current_positive_complaint",
+      "row_id": "complaints:0",
+      "fact_ids": [
+        "fact-e7e35c540989e1e5e6f7dbdc",
+        "fact-16aa9bca1da46787303d9a8b",
+        "fact-787f91c8102bee731977bf71"
+      ]
+    }
+  ],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-e7e35c540989e1e5e6f7dbdc",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю лекарство, название не помню.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t09",
+        "revision": 1,
+        "sha256": "50bdb0828e1dc054b62db7957b2acd455a091089604e7f6efb1c9e8c5d9e2631"
+      },
+      "evidence": [
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Принимаю лекарство, название не помню.",
+          "kind": "support",
+          "segment_sha256": "0b1428a609c6a2fe4d31272db09320b27787ea5aa122db59d065b54e9c016ce8"
+        },
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Как называется принимаемый препарат?",
+          "kind": "context",
+          "segment_sha256": "c87971288a4edf4ee9ed13be509a741287ead79d9295acacc99bd805668111f5"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-16aa9bca1da46787303d9a8b",
+      "concept": "medication_name",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Принимаю лекарство, название не помню.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t09",
+        "revision": 1,
+        "sha256": "50bdb0828e1dc054b62db7957b2acd455a091089604e7f6efb1c9e8c5d9e2631"
+      },
+      "evidence": [
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Принимаю лекарство, название не помню.",
+          "kind": "support",
+          "segment_sha256": "0b1428a609c6a2fe4d31272db09320b27787ea5aa122db59d065b54e9c016ce8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-787f91c8102bee731977bf71",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "лидокаин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У меня аллергия на лидокаин есть.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t09",
+        "revision": 1,
+        "sha256": "50bdb0828e1dc054b62db7957b2acd455a091089604e7f6efb1c9e8c5d9e2631"
+      },
+      "evidence": [
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "У меня аллергия на лидокаин есть.",
+          "kind": "support",
+          "segment_sha256": "ebf85095d43de606c8185b259c0253646a6aee42af2461de221eaef1479c63e1"
+        },
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на лидокаин?",
+          "kind": "context",
+          "segment_sha256": "0a1bcb4df84413b9d0d8238e6270560ae7684ef75fb39e77f71aae3b679f5997"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-e7e35c540989e1e5e6f7dbdc",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю лекарство, название не помню.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t09",
+        "revision": 1,
+        "sha256": "50bdb0828e1dc054b62db7957b2acd455a091089604e7f6efb1c9e8c5d9e2631"
+      },
+      "evidence": [
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Принимаю лекарство, название не помню.",
+          "kind": "support",
+          "segment_sha256": "0b1428a609c6a2fe4d31272db09320b27787ea5aa122db59d065b54e9c016ce8"
+        },
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Как называется принимаемый препарат?",
+          "kind": "context",
+          "segment_sha256": "c87971288a4edf4ee9ed13be509a741287ead79d9295acacc99bd805668111f5"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-16aa9bca1da46787303d9a8b",
+      "concept": "medication_name",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Принимаю лекарство, название не помню.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t09",
+        "revision": 1,
+        "sha256": "50bdb0828e1dc054b62db7957b2acd455a091089604e7f6efb1c9e8c5d9e2631"
+      },
+      "evidence": [
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Принимаю лекарство, название не помню.",
+          "kind": "support",
+          "segment_sha256": "0b1428a609c6a2fe4d31272db09320b27787ea5aa122db59d065b54e9c016ce8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-787f91c8102bee731977bf71",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "лидокаин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У меня аллергия на лидокаин есть.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t09",
+        "revision": 1,
+        "sha256": "50bdb0828e1dc054b62db7957b2acd455a091089604e7f6efb1c9e8c5d9e2631"
+      },
+      "evidence": [
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "У меня аллергия на лидокаин есть.",
+          "kind": "support",
+          "segment_sha256": "ebf85095d43de606c8185b259c0253646a6aee42af2461de221eaef1479c63e1"
+        },
+        {
+          "source_id": "t09",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на лидокаин?",
+          "kind": "context",
+          "segment_sha256": "0a1bcb4df84413b9d0d8238e6270560ae7684ef75fb39e77f71aae3b679f5997"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": [
+    {
+      "code": "gap_scope_requires_review",
+      "row_id": "gaps:0",
+      "topic": "Название препарата",
+      "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+      "evidence": [
+        {
+          "segment_id": "a1",
+          "quote": "Принимаю лекарство, название не помню."
+        }
+      ]
+    },
+    {
+      "code": "gap_scope_requires_review",
+      "row_id": "gaps:1",
+      "topic": "Дозировка препарата",
+      "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+      "evidence": [
+        {
+          "segment_id": "a2",
+          "quote": "Дозировку тоже не помню."
+        }
+      ]
+    }
+  ]
+}

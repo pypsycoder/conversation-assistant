@@ -1,0 +1,514 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "После азитромицина появилась сыпь два года назад.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "После азитромицина появилась сыпь два года назад."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "После азитромицина появилась сыпь два года назад.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "После азитромицина появилась сыпь два года назад."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Были ли реакции после азитромицина?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-bde3bbbaab654a5b1e093c67"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Принимает сертралин 50 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "принимаю сертралин 50 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «Принимаю сертралин 100 мг утром». Исправлено: «Я ошибся с дозой: принимаю сертралин 50 мг утром».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Принимаю сертралин 100 мг утром."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Сколько сертралина принимаете?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-c204aa12d1638f212cc2cb9b"
+      ]
+    },
+    {
+      "code": "recover_explicit_source_fact",
+      "row_id": "source:fact-488bca677a6c8e0614ffb4e2",
+      "before": null,
+      "after": {
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, есть ли аллергия на пенициллин."
+          },
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на пенициллин?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-488bca677a6c8e0614ffb4e2"
+      ]
+    },
+    {
+      "code": "remove_gap_contradicted_by_source",
+      "row_id": "gaps:1",
+      "before": {
+        "topic": "Реакции на азитромицин",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q3",
+            "quote": "Были ли реакции после азитромицина?"
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-bde3bbbaab654a5b1e093c67"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-c204aa12d1638f212cc2cb9b",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "сертралин",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "50 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+          "kind": "support",
+          "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-4ce60860e0f1199d0c354834",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-bde3bbbaab654a5b1e093c67",
+      "concept": "drug_reaction",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "азитромицина",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "После азитромицина появилась сыпь два года назад.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "два года назад"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "После азитромицина появилась сыпь два года назад.",
+          "kind": "support",
+          "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+        },
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Были ли реакции после азитромицина?",
+          "kind": "context",
+          "segment_sha256": "4e76dc2991b0a92ca83574222ff36e7f2ef3075ae7eb4eb4d82625a55f884ae8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-488bca677a6c8e0614ffb4e2",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "пенициллин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на пенициллин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 40,
+          "quote": "Не знаю, есть ли аллергия на пенициллин.",
+          "kind": "support",
+          "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+        },
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Есть ли аллергия на пенициллин?",
+          "kind": "context",
+          "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-4ce60860e0f1199d0c354834",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "сертралин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю сертралин 100 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "100 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Принимаю сертралин 100 мг утром.",
+          "kind": "support",
+          "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+        },
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 30,
+          "quote": "Сколько сертралина принимаете?",
+          "kind": "context",
+          "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-c204aa12d1638f212cc2cb9b",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "сертралин",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "50 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+          "kind": "support",
+          "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-4ce60860e0f1199d0c354834",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-bde3bbbaab654a5b1e093c67",
+      "concept": "drug_reaction",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "азитромицина",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "После азитромицина появилась сыпь два года назад.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "два года назад"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "После азитромицина появилась сыпь два года назад.",
+          "kind": "support",
+          "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+        },
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Были ли реакции после азитромицина?",
+          "kind": "context",
+          "segment_sha256": "4e76dc2991b0a92ca83574222ff36e7f2ef3075ae7eb4eb4d82625a55f884ae8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-488bca677a6c8e0614ffb4e2",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "пенициллин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на пенициллин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t05",
+        "revision": 1,
+        "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+      },
+      "evidence": [
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 40,
+          "quote": "Не знаю, есть ли аллергия на пенициллин.",
+          "kind": "support",
+          "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+        },
+        {
+          "source_id": "t05",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Есть ли аллергия на пенициллин?",
+          "kind": "context",
+          "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": []
+}

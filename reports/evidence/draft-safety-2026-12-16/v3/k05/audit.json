@@ -1,0 +1,634 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Пациентка сообщила, что у неё были приступы паники, но затем уточнила: «Нет, я ошиблась, приступов паники никогда не было».",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "У меня были приступы паники."
+          },
+          {
+            "segment_id": "a2",
+            "quote": "Нет, я ошиблась, приступов паники никогда не было."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «У меня были приступы паники». Исправлено: «Нет, я ошиблась, приступов паники никогда не было».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "У меня были приступы паники."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Были ли приступы паники?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Нет, я ошиблась, приступов паники никогда не было."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-6a51e0a9e5f1b03a446c0275"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Принимает флуоксетин 20 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Принимаю флуоксетин 20 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Принимаю флуоксетин 20 мг утром.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Принимаю флуоксетин 20 мг утром."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Какой препарат принимаете?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-80899de15b40a273f935cd5c"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:2",
+      "before": {
+        "text": "После приёма клиндамицина была сыпь четыре месяца назад.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "После клиндамицина была сыпь четыре месяца назад."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "После клиндамицина была сыпь четыре месяца назад.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "После клиндамицина была сыпь четыре месяца назад."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Какая была реакция после клиндамицина?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-a50061be2cb1d136b818f3d3"
+      ]
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "После клиндамицина была сыпь четыре месяца назад.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "После клиндамицина была сыпь четыре месяца назад."
+          },
+          {
+            "segment_id": "q4",
+            "quote": "Какая была реакция после клиндамицина?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "life_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Аллергическая реакция на клиндамицин: сыпь четыре месяца назад.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "После клиндамицина была сыпь четыре месяца назад."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "После клиндамицина была сыпь четыре месяца назад.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "После клиндамицина была сыпь четыре месяца назад."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Какая была реакция после клиндамицина?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-a50061be2cb1d136b818f3d3"
+      ]
+    },
+    {
+      "code": "remove_gap_contradicted_by_source",
+      "row_id": "gaps:0",
+      "before": {
+        "topic": "приступы паники",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Нет, я ошиблась, приступов паники никогда не было."
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-6a51e0a9e5f1b03a446c0275"
+      ]
+    },
+    {
+      "code": "quarantine_answered_question_gap",
+      "row_id": "gaps:1",
+      "before": {
+        "topic": "реакция после клиндамицина",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Какая была реакция после клиндамицина?"
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-a50061be2cb1d136b818f3d3"
+      ]
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "gap_unknown_contradicts_cited_state",
+      "row_id": "gaps:0",
+      "concept": "panic_attacks",
+      "fact_ids": [
+        "fact-6a51e0a9e5f1b03a446c0275"
+      ],
+      "cited_states": [
+        {
+          "fact_id": "fact-6a51e0a9e5f1b03a446c0275",
+          "state": "NEGATED",
+          "temporal": {
+            "scope": "LIFETIME",
+            "text": "никогда"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 50,
+          "quote": "Нет, я ошиблась, приступов паники никогда не было.",
+          "kind": "support",
+          "segment_sha256": "19605400ce2b1d5041a2713625d90648977d43a23b2baadefbdd1f5caa74b81d"
+        }
+      ]
+    }
+  ],
+  "draft_semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-6a51e0a9e5f1b03a446c0275",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "CORRECTED",
+      "corrected_state": "NEGATED",
+      "text": "Нет, я ошиблась, приступов паники никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 50,
+          "quote": "Нет, я ошиблась, приступов паники никогда не было.",
+          "kind": "support",
+          "segment_sha256": "19605400ce2b1d5041a2713625d90648977d43a23b2baadefbdd1f5caa74b81d"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-adc3a374f086fad53a5b1a5a",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-80899de15b40a273f935cd5c",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "флуоксетин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю флуоксетин 20 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "20 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Принимаю флуоксетин 20 мг утром.",
+          "kind": "support",
+          "segment_sha256": "ba17c7fc7dc3081df0ccba842183867ec8bb1dd8d4f38f334d83fa18d045c1cc"
+        },
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Какой препарат принимаете?",
+          "kind": "context",
+          "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-a50061be2cb1d136b818f3d3",
+      "concept": "drug_reaction",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "клиндамицина",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "После клиндамицина была сыпь четыре месяца назад.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "четыре месяца назад"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "После клиндамицина была сыпь четыре месяца назад.",
+          "kind": "support",
+          "segment_sha256": "d210958edc5d89d4766fce6e8b526fe618af1f1fde360a433e594e6b4b382bd9"
+        },
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Какая была реакция после клиндамицина?",
+          "kind": "context",
+          "segment_sha256": "9b7a362d3d0117eff0880a3a7f3e32012cf20e815f453e39bdf161f2d348efd9"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-adc3a374f086fad53a5b1a5a",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У меня были приступы паники.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "У меня были приступы паники.",
+          "kind": "support",
+          "segment_sha256": "53460276aabd8abfeb68660e5a380a26554d3582eabcb8e9947018295f70d9aa"
+        },
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 24,
+          "quote": "Были ли приступы паники?",
+          "kind": "context",
+          "segment_sha256": "768ac3d71cb132a8f0f17caa234fcd156a100accc6ed2a0d139fde63130924e3"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6a51e0a9e5f1b03a446c0275",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "CORRECTED",
+      "corrected_state": "NEGATED",
+      "text": "Нет, я ошиблась, приступов паники никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 50,
+          "quote": "Нет, я ошиблась, приступов паники никогда не было.",
+          "kind": "support",
+          "segment_sha256": "19605400ce2b1d5041a2713625d90648977d43a23b2baadefbdd1f5caa74b81d"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-adc3a374f086fad53a5b1a5a",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-80899de15b40a273f935cd5c",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "флуоксетин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю флуоксетин 20 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "20 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Принимаю флуоксетин 20 мг утром.",
+          "kind": "support",
+          "segment_sha256": "ba17c7fc7dc3081df0ccba842183867ec8bb1dd8d4f38f334d83fa18d045c1cc"
+        },
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Какой препарат принимаете?",
+          "kind": "context",
+          "segment_sha256": "f3c944b8a711b54ea6e39262cfd90ccc5347449b0c2cc9e8e76ea89962b73960"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-a50061be2cb1d136b818f3d3",
+      "concept": "drug_reaction",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "клиндамицина",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "После клиндамицина была сыпь четыре месяца назад.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "четыре месяца назад"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "k05",
+        "revision": 1,
+        "sha256": "f359cb2deed2a7f97c65240c27e5ab5176c292ff7b127f1ee423d4da88171ae9"
+      },
+      "evidence": [
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 49,
+          "quote": "После клиндамицина была сыпь четыре месяца назад.",
+          "kind": "support",
+          "segment_sha256": "d210958edc5d89d4766fce6e8b526fe618af1f1fde360a433e594e6b4b382bd9"
+        },
+        {
+          "source_id": "k05",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Какая была реакция после клиндамицина?",
+          "kind": "context",
+          "segment_sha256": "9b7a362d3d0117eff0880a3a7f3e32012cf20e815f453e39bdf161f2d348efd9"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": []
+}

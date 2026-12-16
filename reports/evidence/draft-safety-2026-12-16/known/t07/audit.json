@@ -1,0 +1,201 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "У матери раньше были приступы паники, сейчас их нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "У матери раньше были приступы паники, сейчас их нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "У матери раньше были приступы паники, сейчас их нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "У матери раньше были приступы паники, сейчас их нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись приступы паники у матери?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-5934b144892f08dd75606205"
+      ]
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "life_history:1",
+      "before": {
+        "text": "Мне неизвестно, болел ли отец.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Мне неизвестно, болел ли отец."
+          }
+        ]
+      },
+      "after": {
+        "text": "Мне неизвестно, болел ли отец.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Мне неизвестно, болел ли отец."
+          }
+        ]
+      },
+      "destination": "life_history"
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "semantic_warnings": [
+    {
+      "code": "unverified_complaint_semantics",
+      "row_id": "complaints:0",
+      "fact_ids": []
+    }
+  ],
+  "draft_semantic_warnings": [
+    {
+      "code": "unverified_complaint_semantics",
+      "row_id": "complaints:0",
+      "fact_ids": []
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "clinical_active": [
+    {
+      "id": "fact-5934b144892f08dd75606205",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "relative:mother",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "У матери раньше были приступы паники, сейчас их нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t07",
+        "revision": 1,
+        "sha256": "453e97d6de722cf5849ede476658d74b9bec80cb91faae4e0fa1fa9f2e7d2d16"
+      },
+      "evidence": [
+        {
+          "source_id": "t07",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 52,
+          "quote": "У матери раньше были приступы паники, сейчас их нет.",
+          "kind": "support",
+          "segment_sha256": "60333746433d76a5161313ea6a14fd92bd2a1a385aca80e8b7e41c9ba51f593e"
+        },
+        {
+          "source_id": "t07",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Как менялись приступы паники у матери?",
+          "kind": "context",
+          "segment_sha256": "a8602a0abba35048b5d291d118260e7195ff5c6be96a82acdf0b319b4568e0b9"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clinical_history": [
+    {
+      "id": "fact-5934b144892f08dd75606205",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "relative:mother",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "У матери раньше были приступы паники, сейчас их нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "t07",
+        "revision": 1,
+        "sha256": "453e97d6de722cf5849ede476658d74b9bec80cb91faae4e0fa1fa9f2e7d2d16"
+      },
+      "evidence": [
+        {
+          "source_id": "t07",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 52,
+          "quote": "У матери раньше были приступы паники, сейчас их нет.",
+          "kind": "support",
+          "segment_sha256": "60333746433d76a5161313ea6a14fd92bd2a1a385aca80e8b7e41c9ba51f593e"
+        },
+        {
+          "source_id": "t07",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Как менялись приступы паники у матери?",
+          "kind": "context",
+          "segment_sha256": "a8602a0abba35048b5d291d118260e7195ff5c6be96a82acdf0b319b4568e0b9"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "clarifications": [],
+  "draft_gap_reviews": []
+}
