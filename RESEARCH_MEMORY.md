@@ -1204,3 +1204,6 @@ runner/schema/prompt/clinicalcode прежние.4unitграницвызовов
 Pending h02/x01ровно2SHAпрежние. Всёавторское/неслепое/неврачебное,
 export_ready=false. Старыеg04/ha02неповторялись,эти10теперьдиагностика.
 [Отчёт](reports/2026-12-16-manual-ten.md),evidence/manual-ten-2026-12-16/status.json.
+
+Публикация: [draft PR #48](https://github.com/pypsycoder/conversation-assistant/pull/48), ветка
+research/ten-new-dialogues-2026-12-16, основа PR #47. Без auto-merge.

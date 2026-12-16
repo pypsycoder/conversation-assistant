@@ -116,3 +116,6 @@ TLS1.3/hostname и точная Ultra проверены, OAuth direct/API proxy
 распознавание исправления дозы. Не повторять эти10 генераций ради успеха и
 не подгонять текущий контроль. Далее история исправлений в raw, gaps и разделы.
 Результаты сохранены как провалы, клиническая готовность не заявляется.
+
+Публикация: [draft PR #48](https://github.com/pypsycoder/conversation-assistant/pull/48), ветка
+research/ten-new-dialogues-2026-12-16, основа PR #47. Без auto-merge.
