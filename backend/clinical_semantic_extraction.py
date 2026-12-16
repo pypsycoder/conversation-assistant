@@ -15,11 +15,11 @@ CATALOG={
     "suicide_attempts":dict(domain="suicidality",nom=r"попытки самоубийства",gen=r"попыток самоубийства",mention=r"попыт\w* самоубийств"),
     "voices":dict(domain="psychotic",nom=r"голоса",gen=r"голосов",mention=r"голос"),
     "persecutory_concern":dict(domain="psychotic",nom=r"опасения преследования",gen=r"опасений преследования",mention=r"преследован"),
-    "low_mood":dict(domain="affective",nom=r"(?:сниженное|подавленное) настроение",gen=r"(?:сниженного|подавленного) настроения",mention=r"снижен\w* настроен|подавлен\w* настроен"),
+    "low_mood":dict(domain="affective",nom=r"(?:сниженное|подавленное) настроение",gen=r"(?:сниженного|подавленного) настроения",mention=r"снижен\w* настроен|снижа(?:ется|лось) настроение|подавлен\w* настроен"),
     "elevated_mood":dict(domain="affective",nom=r"повышенное настроение",gen=r"повышенного настроения",mention=r"повышен\w* настроен"),
 }
 DEFAULT_CONCEPTS=tuple(CATALOG)
-CORRECTION=re.compile(r"^(?:нет[, ]+)?(?:вы меня неправильно поняли|я ошибся|я ошиблась|уточню|исправляю)[,: ]+(.+)$",re.I)
+CORRECTION=re.compile(r"^(?:нет[, ]+)?(?:вы меня неправильно поняли|я ошибся(?: с доз(?:ой|ировкой))?|я ошиблась(?: с доз(?:ой|ировкой))?|я перепутал(?:а)? (?:дозу|дозировку)|уточню(?: доз(?:у|ировку))?|исправляю(?: доз(?:у|ировку))?)[,: ]+(.+)$",re.I)
 UNCERTAIN=re.compile(r"\b(?:кажется|возможно|наверное|не уверен|предполагаю)\b",re.I)
 TIME_PREFIX=re.compile(r"^(сейчас|раньше|в прошлом|в \d{4} году)\s+",re.I)
 RESOLVED_TIME=r"(?:сейчас|теперь|последние (?:\d+|три|два|шесть) (?:месяца|месяцев|недели|недель|дня|дней))"
@@ -77,8 +77,8 @@ def match_assertion(text,concept,hint=None):
         resolved=re.fullmatch(rf"раньше (?:были|было) {nom}, (?:а )?({RESOLVED_TIME}) (?:{pronouns} )?нет",text.strip().rstrip(".!"),re.I)
         if resolved:
             return _state("RESOLVED","PAST_TO_CURRENT",resolved[1])
-        if re.fullmatch(rf"(?:не знаю|не помню),? (?:были|было|есть|возникали) ли {nom}",t,re.I):
-            return _state("UNKNOWN","PAST" if re.search(r"были|было|возникали",t,re.I) else "CURRENT" if re.search(r"\bесть\b",t,re.I) else scope,time_text)
+        if re.fullmatch(rf"(?:не знаю|не помню),? (?:были|было|был|есть|возникали) ли {nom}",t,re.I):
+            return _state("UNKNOWN","PAST" if re.search(r"были|было|был|возникали",t,re.I) else "CURRENT" if re.search(r"\bесть\b",t,re.I) else scope,time_text)
         if re.fullmatch(rf"(?:у меня )?(?:никогда )?не (?:было|были) {gen}|{gen} (?:никогда )?не (?:было|были)|{gen} нет|{nom} отсутствуют",t,re.I):
             return _state("NEGATED","LIFETIME" if "никогда" in t.casefold() else scope if scope!="UNSPECIFIED" else "CURRENT" if re.search(r"\bнет\b|отсутствуют",t,re.I) else "PAST",time_text or (re.search(r"\bникогда\b",t,re.I)[0] if "никогда" in t.casefold() else None))
         # Complete genitive self-negation only. Keep the existing time parser,
@@ -101,6 +101,8 @@ def match_assertion(text,concept,hint=None):
         m=re.fullmatch(rf"раньше (?:я )?слышал(?:а)? голоса, ({RESOLVED_TIME}) (?:их )?не слышу",text.strip().rstrip(".!"),re.I)
         if m:return _state("RESOLVED","PAST_TO_CURRENT",m[1])
     if concept=="medication_use":
+        if re.fullmatch(r"принимаю (?:лекарство|препарат), название не помню",t,re.I):
+            return _state("PRESENT","CURRENT",time_text)
         if re.fullmatch(r"не помню название принимаемого (?:препарата|лекарства)",t,re.I):
             return _state("PRESENT","CURRENT",time_text)
         if re.fullmatch(r"(?:я )?не принимаю (?:никаких )?(?:лекарств|препаратов)|лекарств не принимаю",t,re.I):
@@ -114,7 +116,7 @@ def match_assertion(text,concept,hint=None):
             if m["regimen"]:attrs["regimen"]=m["regimen"].strip()
             qualifier=None if m[2].casefold() in {"лекарство","лекарства","препарат","препараты"} else m[2]
             return _state("NEGATED" if m[1] else "PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT" if re.search("принимаю",t,re.I) else "PAST",time_text,qualifier,attrs)
-    if concept=="medication_name" and re.fullmatch(r"не помню название (?:принимаемого )?(?:препарата|лекарства)",t,re.I):
+    if concept=="medication_name" and re.fullmatch(r"не помню название (?:принимаемого )?(?:препарата|лекарства)|принимаю (?:лекарство|препарат), название не помню",t,re.I):
         return _state("UNKNOWN","CURRENT",time_text)
     if concept=="drug_allergy":
         # Preserve the patient's literal state report; never infer allergy
@@ -137,8 +139,8 @@ def match_assertion(text,concept,hint=None):
         m=re.fullmatch(rf"(?:у меня )?(?:есть )?аллергия на ({OBJECT})",t,re.I)
         if m:return _state("PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT",time_text,m[1])
     if concept=="drug_reaction":
-        m=re.fullmatch(r"после ([а-яёa-z][а-яёa-z0-9-]*) (?:была|появилась) сыпь",t,re.I)
-        if m:return _state("PRESENT","PAST",time_text,m[1])
+        m=re.fullmatch(r"после ([а-яёa-z][а-яёa-z0-9-]*) (?:была|появилась) сыпь(?: ((?:\d+|два|три|четыре|пять) (?:года|лет|месяца|месяцев|недели|недель) назад))?",t,re.I)
+        if m:return _state("PRESENT","PAST",m[2] or time_text,m[1])
     return None
 
 def object_supported(match):
@@ -210,6 +212,38 @@ def _sentences(text):
         if quote:
             yield quote,position+len(part)-len(part.lstrip())
 
+UNPARSED_CORRECTION="unparsed_correction_requires_review"
+CORRECTION_CUE=re.compile(r"^(?:нет[, ]+)?(?:я (?:ошибся|ошиблась|перепутал|перепутала)[^,:.!?]{0,60}|поправка[^,:.!?]{0,50}|уточняю[^,:.!?]{0,50})[:,]\s*(.+)$",re.I)
+
+def later_correction_evidence(fact,source,known_facts=()):
+    """Hold an earlier value when a later explicit same-person correction disputes it.
+
+    This is a review hold, never deletion or an invented replacement. A named
+    existing drug isolates its target; an unidentified target requires review.
+    """
+    if not source or not fact.get("speaker") or fact["speaker"]["role"]!="patient":return []
+    supports=[e for e in fact["evidence"] if e["kind"]=="support"]
+    if len(supports)!=1:return []
+    index={s["id"]:i for i,s in enumerate(source["segments"])}
+    if supports[0]["segment_id"] not in index:return []
+    start=index[supports[0]["segment_id"]];result=[]
+    for i,segment in enumerate(source["segments"]):
+        if i<start or segment["speaker_id"]!=fact["speaker"]["id"] or segment["role"]!="patient" or not segment["role_confirmed"] or reported_frame(segment["text"]):continue
+        for quote,offset in _sentences(segment["text"]):
+            if i==start and offset<=supports[0]["start_char"]:continue
+            subject,assertion=_subject(segment,quote)
+            correction=CORRECTION.fullmatch(assertion.rstrip(".!")) or CORRECTION_CUE.fullmatch(assertion.rstrip(".!"))
+            if not correction:continue
+            subject_after,body=_subject(segment,correction[1])
+            if subject_after!="patient":subject=subject_after
+            if subject!=fact["subject"] or fact["concept"] not in mentions(body):continue
+            match=match_assertion(body,fact["concept"])
+            named=(match or {}).get("qualifier")
+            known_names={(f.get("qualifier") or "").casefold() for f in known_facts if f["subject"]==subject and f["concept"]==fact["concept"]}
+            if named and named.casefold() in known_names and (fact.get("qualifier") or "").casefold()!=named.casefold():continue
+            result.append(cite(source,segment["id"],quote,kind="context",start=offset))
+    return result
+
 def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_history=()):
     source=normalize_source(raw_source)
     selected=tuple(DEFAULT_CONCEPTS if concepts is None else concepts)
@@ -245,7 +279,10 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
         for quote,offset in _sentences(text):
             subject,assertion=_subject(segment,quote)
             correction=CORRECTION.fullmatch(assertion.rstrip(".!"))
-            if correction:assertion=correction[1]
+            if correction:
+                assertion=correction[1]
+                corrected_subject,assertion=_subject(segment,assertion)
+                if corrected_subject!="patient":subject=corrected_subject
             short=assertion.rstrip(".!").casefold()
             if segment["role"]=="patient" and subject=="patient" and question and ambiguous_family_question(question["text"]) and contextual_answer(assertion):
                 relevant=(mentions(question["text"]) | mentions(assertion)) & set(selected)
@@ -268,6 +305,14 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     match=contextual_time(assertion,concept,match,question["text"] if question else None)
                     matches.append((concept,match))
             if not matches:
+                cue=correction or CORRECTION_CUE.fullmatch(quote.rstrip(".!"))
+                if cue and segment["role"]=="patient":
+                    targets=[f["id"] for f in working if any(e["segment_id"]==segment["id"] and e["quote"]==quote
+                        for e in later_correction_evidence(f,source,working))]
+                    if targets:
+                        clarifications.append(dict(code=UNPARSED_CORRECTION,concepts=sorted(mentions(quote)&set(selected)),
+                            fact_ids=targets,evidence=[cite(source,segment["id"],quote,kind="context",start=offset)]))
+                        continue
                 if hint is None and segment["role"] in {"patient","relative"} and untyped_attacks_statement(assertion):
                     clarifications.append(dict(code=UNTYPED_ATTACKS_CLARIFICATION,concepts=[],
                         evidence=[cite(source,segment["id"],quote,kind="context",start=offset)]))
@@ -287,7 +332,8 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                 if correction:
                     superseded={f["supersedes_fact_id"] for f in working if f.get("supersedes_fact_id")}
                     candidates=[f for f in working if f["id"] not in superseded and
-                        fact_key(f)==(subject,concept,(match["qualifier"] or "").casefold()) and f["state"]!="NOT_ASSESSED"]
+                        fact_key(f)==(subject,concept,(match["qualifier"] or "").casefold()) and f["state"]!="NOT_ASSESSED" and
+                        f["speaker"]==dict(id=segment["speaker_id"],role=segment["role"])]
                     if len(candidates)==1:target=candidates[0]["id"]
                     else:clarifications.append(dict(code="ambiguous_correction_target",concepts=[concept],evidence=evidence))
                 fact=make_fact(source,concept=concept,domain=CATALOG[concept]["domain"],text=quote,
