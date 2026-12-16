@@ -165,3 +165,19 @@ TLS/hostname/NoRedirect и allowlist сохранены. С `--api-proxy` не �
 Часть про прежний строгий source-gate относится к raw audit. Отдельный
 проверяемый `draft_result` использует [подготовитель](clinical-draft-safety.md)
 с сохранённым raw и журналом действий; медицинская неверная цитата не принимается.
+
+
+## Текстовые sources без меток — ночь 16.12.2026
+
+Каждый source проверяется до создания API-клиента: явный synthetic=true,
+согласованный revision/text_revision, корректные роли/ID и временные пары.
+Отсутствующее время допустимо: link_sources выдаёт start/end=null и
+not_available_text_only, не выдумывает аудиотайминг. Имеющиеся метки сохранены;
+частичная пара, нечисло, бесконечность, обратный интервал или конфликт версий — отказ.
+
+После сбоя API-часть ночи остановить даже при известной квитанции. Сохранённый
+response можно оценивать/перепривязывать офлайн; это не новая генерация. Офлайн:
+python -B -m scripts.evaluate_draft_fresh_control --evidence
+reports/evidence/draft-fresh-control-2026-12-16 --output НОВЫЙ_КАТАЛОГ.
+Для следующей ночи prepared manifest draft-fresh-control-remaining-v1 содержит
+только nf02–nf06; nf01 уже получен и не должен автоматически повторяться.
