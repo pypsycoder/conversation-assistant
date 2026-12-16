@@ -64,6 +64,14 @@ def attach_to_three_sections(result,source,*,record=None,concepts=None,authority
     if provenance_errors(result,source):
         raise ValueError("Existing extraction must have valid provenance")
     analysis=process_dialogue(source,record=record,concepts=concepts,authority=authority)
+    warnings=semantic_warnings(result,source,analysis)
+    return dict(extraction_result=copy.deepcopy(result),clinical_record=analysis["record"],
+                clinical_view=analysis["view"],semantic_extraction=analysis["extraction"],
+                semantic_warnings=warnings,requires_clinician_review=True,export_ready=False,
+                replayed=analysis["replayed"])
+
+
+def semantic_warnings(result,source,analysis):
     warnings=[]
     current_ids={f["id"] for f in analysis["view"]["active"]}
     for index,row in enumerate(result["sections"]["complaints"]):
@@ -86,7 +94,4 @@ def attach_to_three_sections(result,source,*,record=None,concepts=None,authority
                                  fact_ids=[f["id"] for f in referenced]))
     from backend.clinical_gap_review import gap_state_warnings
     warnings.extend(gap_state_warnings(result["gaps"],normalize_source(source),analysis["view"]["active"]))
-    return dict(extraction_result=copy.deepcopy(result),clinical_record=analysis["record"],
-                clinical_view=analysis["view"],semantic_extraction=analysis["extraction"],
-                semantic_warnings=warnings,requires_clinician_review=True,export_ready=False,
-                replayed=analysis["replayed"])
+    return warnings
