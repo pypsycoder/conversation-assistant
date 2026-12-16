@@ -174,7 +174,10 @@ def run(args):
         try:
             client = None
             if args.live:
-                client = GigaChatClient(use_system_proxy=not args.direct, **({"api_proxy": args.api_proxy} if getattr(args, "api_proxy", None) else {}))
+                transport={"api_proxy":args.api_proxy} if getattr(args,"api_proxy",None) else {}
+                if getattr(args,"api_interface_index",None) is not None or getattr(args,"api_source_address",None) is not None:
+                    transport.update(api_interface_index=getattr(args,"api_interface_index",None),api_source_address=getattr(args,"api_source_address",None))
+                client = GigaChatClient(use_system_proxy=not args.direct, **transport)
                 summary["provider"] = client.models()
                 if getattr(args, "expected_model", None) and summary["provider"]["selected_model"] != args.expected_model:
                     raise RuntimeError("Selected model differs from expected model; no generation started")
@@ -263,6 +266,8 @@ def main():
     runner.add_argument("--direct", action="store_true")
     runner.add_argument("--expected-model", help="Reject a different catalog model before generation")
     runner.add_argument("--api-proxy", help="Explicit loopback HTTP proxy for API only; OAuth remains direct")
+    runner.add_argument("--api-interface-index",type=int,help="Windows per-socket API interface; requires --direct")
+    runner.add_argument("--api-source-address",help="Literal local IPv4 for API interface")
     evaluate = sub.add_parser("score")
     for name in ("gold", "response", "review", "output"):
         evaluate.add_argument("--" + name, type=Path, required=True)

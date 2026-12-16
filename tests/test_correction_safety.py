@@ -69,3 +69,12 @@ class CorrectionSafetyTests(unittest.TestCase):
  def test_historical_reaction_retains_reported_time_and_object(self):
   r=process_dialogue(src("После азитромицина появилась сыпь два года назад."))
   f=r["view"]["active"][0];self.assertEqual(f["concept"],"drug_reaction");self.assertEqual(f["qualifier"],"азитромицина");self.assertEqual(f["temporal"]["text"],"два года назад")
+
+ def test_current_dose_correction_keeps_genuine_dated_medication_history(self):
+  r=process_dialogue(src("В 2020 году принимал сертралин 150 мг утром.","Принимаю сертралин 100 мг утром.","Я ошибся с дозой: принимаю сертралин 50 мг утром."))
+  values={(f["temporal"]["scope"],f["attributes"]["dose"]) for f in meds(r)}
+  self.assertEqual(values,{("PAST","150 мг"),("CURRENT","50 мг")})
+ def test_correction_in_one_past_year_does_not_replace_another_year(self):
+  r=process_dialogue(src("В 2018 году принимал сертралин 25 мг утром.","В 2020 году принимал сертралин 100 мг утром.","Я ошибся с дозой: в 2020 году принимал сертралин 50 мг утром."))
+  values={(f["temporal"]["text"],f["attributes"]["dose"]) for f in meds(r)}
+  self.assertEqual(values,{("В 2018 году","25 мг"),("в 2020 году","50 мг")})

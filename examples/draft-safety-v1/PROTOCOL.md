@@ -34,3 +34,13 @@ raw и журналом действий;3 новый отдельный promptV
 Если свежийконтроль пройдёт, итог поknown+fresh, значения/разделы/ошибки,
 расход/время/рублиnullбезтарифа, Gitbranch/PR безauto-merge.
 psydraft/.env/системнуюсеть/ASR/реальныхпациентовне менять.
+
+
+Сетевое дополнение до свежих генераций: основной TLS черезHTTP10809/SOCKS/
+обычныйdirect не прошёл, официальныйlegacy доступен,ноUltraвегоcatalogнет,
+другуюмодельнегенерировали. Новая гипотеза пер-сокет физического интерфейса
+подтвердилаTLS1.3/hostname иmain catalogUltra. Добавлен явныйпараметр
+api_interface_index+localIPv4 толькоAPI;OAuthdirect/TLS/NoRedirect/allowlist
+и системныеVPN/DNS/маршруты прежние. WinSock IP_UNICAST_IF применяется только
+к данному сокету: https://learn.microsoft.com/en-us/windows/win32/winsock/ipproto-ip-socket-options
+Подмена модели запрещена; все сравнимыеAPIвызовы будут на этом одном режиме.

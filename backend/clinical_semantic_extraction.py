@@ -238,6 +238,8 @@ def later_correction_evidence(fact,source,known_facts=()):
             if subject_after!="patient":subject=subject_after
             if subject!=fact["subject"] or fact["concept"] not in mentions(body):continue
             match=match_assertion(body,fact["concept"])
+            if match and match["scope"]=="CURRENT" and fact["temporal"]["scope"] in {"PAST","PAST_TO_CURRENT","LIFETIME"}:continue
+            if match and match["scope"]=="PAST" and fact["temporal"]["scope"]=="PAST" and match["time_text"] and fact["temporal"]["text"] and match["time_text"].casefold()!=fact["temporal"]["text"].casefold():continue
             named=(match or {}).get("qualifier")
             known_names={(f.get("qualifier") or "").casefold() for f in known_facts if f["subject"]==subject and f["concept"]==fact["concept"]}
             if named and named.casefold() in known_names and (fact.get("qualifier") or "").casefold()!=named.casefold():continue
@@ -334,6 +336,8 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     candidates=[f for f in working if f["id"] not in superseded and
                         fact_key(f)==(subject,concept,(match["qualifier"] or "").casefold()) and f["state"]!="NOT_ASSESSED" and
                         f["speaker"]==dict(id=segment["speaker_id"],role=segment["role"])]
+                    if match["scope"]=="CURRENT":candidates=[f for f in candidates if f["temporal"]["scope"] in {"CURRENT","UNSPECIFIED"}]
+                    if match["scope"]=="PAST" and match["time_text"]:candidates=[f for f in candidates if f["temporal"]["scope"]=="PAST" and (f["temporal"]["text"] or "").casefold()==match["time_text"].casefold()]
                     if len(candidates)==1:target=candidates[0]["id"]
                     else:clarifications.append(dict(code="ambiguous_correction_target",concepts=[concept],evidence=evidence))
                 fact=make_fact(source,concept=concept,domain=CATALOG[concept]["domain"],text=quote,
@@ -415,7 +419,7 @@ def semantic_check(fact,source=None):
     match=contextual_time(assertion,fact["concept"],match,frame_question)
     if match["state"]!=effective_state(fact):return "polarity_mismatch"
     if (match["qualifier"] or "").casefold()!=(fact["qualifier"] or "").casefold():return "object_mismatch"
-    if match["scope"]!=fact["temporal"]["scope"] or match["time_text"]!=fact["temporal"]["text"]:return "temporal_mismatch"
+    if match["scope"]!=fact["temporal"]["scope"] or match["time_text"].casefold()!=fact["temporal"]["text"].casefold():return "temporal_mismatch"
     if match["attributes"]!=fact["attributes"]:return "attribute_mismatch"
     if bool(correction)!=(fact["state"]=="CORRECTED"):return "correction_mismatch"
     return "recognized"
