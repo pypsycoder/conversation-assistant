@@ -1235,3 +1235,6 @@ pending h02/x01 прежние, новых неизвестных квитанц
 пер-сокет физическое соединение с TLS; системная сеть и psydraft не менялись.
 Отчёт reports/2026-12-16-draft-fix.md, evidence/draft-safety-2026-12-16/status.json.
 Следующее: новый независимый набор для финальной версии, затем врачебная разметка.
+
+
+Публикация: [draft PR #49](https://github.com/pypsycoder/conversation-assistant/pull/49), ветка `fix/clinical-draft-safety-2026-12-16`, основа PR #48. Без auto-merge. Итог: 373 теста и пересчёт доказательств из чистого Git-архива пройдены.
