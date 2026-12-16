@@ -156,7 +156,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         if gap["status"]=="not_discussed" and broad and draft["sections"][broad]:
             change("quarantine_overbroad_missing_topic","gaps:"+str(i),gap);continue
         relevant=list({f["id"]:f for e in gap["evidence"] for f in references(e,True)}.values())
-        topic=aliases.get(norm(gap["topic"]))
+        topic=aliases.get(norm(gap["topic"]),norm(gap["topic"]) if norm(gap["topic"]) in CATALOG else None)
         if topic is None:
             named=mentions(gap["topic"])
             if len(named)==1:

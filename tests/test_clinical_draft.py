@@ -148,3 +148,10 @@ class DraftBoundaryTests(unittest.TestCase):
   self.assertTrue(any(f["concept"]=="voices" for f in p["clinical_view"]["active"]))
   self.assertEqual(p["draft_gap_reviews"][0]["code"],"gap_scope_requires_review")
   self.assertFalse(p["export_ready"])
+
+ def test_english_state_key_cannot_use_another_concept_as_contradiction(self):
+  for answer,removed in (("Сейчас панических атак нет.",False),("Сейчас у меня есть голоса.",True)):
+   with self.subTest(answer=answer):
+    src=source(answer);value=raw(gaps=[dict(topic="voices",status="patient_does_not_know",evidence=[dict(segment_id="a",quote=answer)])])
+    r=prepare_clinical_draft(value,src)["draft_result"]
+    self.assertEqual(not r["gaps"],removed)
