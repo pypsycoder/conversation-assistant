@@ -1238,3 +1238,30 @@ pending h02/x01 прежние, новых неизвестных квитанц
 
 
 Публикация: [draft PR #49](https://github.com/pypsycoder/conversation-assistant/pull/49), ветка `fix/clinical-draft-safety-2026-12-16`, основа PR #48. Без auto-merge. Итог: 373 теста и пересчёт доказательств из чистого Git-архива пройдены.
+
+
+## Ночь 16.12.2026 — один свежий контроль и исправление текстового runner
+
+До API frozen nf01–nf06: 6 диалогов/22 критерия/24 размещения. Вызов только1:
+Ultra32.9.16.9 nf01. Raw TP/FP/FN1/1/2,1/3 обязательных; подготовка3/0/0,3/3.
+История реального приёма 2017 года и нынешняя поправка эсциталопрама10→5мгвечером
+различены; UNKNOWN аллергии вlife, ошибка10мгнеactive, NO_MENTION не NEGATED.
+Это1 свежий авторский контроль, не6 завершённых. Клинический код/промпт/gold прежние.
+
+Runner остановился KeyError после сохранённого response/usage/provenance=[]:
+новый source имел revision без text_revision/start/end. Набор подготовлен в схеме
+семантического модуля; проверка формата до отправки отсутствовала. Добавлена
+валидация каждого synthetic source до API-клиента; link_sources поддерживает
+согласованный revision и null время с not_available_text_only. Данные не мутируют,
+настоящие метки сохраняются; неверные пары/версии и несинтетика отказ до API.
+6 новых тестов;379 full clean Git pass, дневные и ночные доказательства пересчитаны.
+Клинический результат nf01 до/после runner-fix полностью равен.
+
+API после сбоя остановлен: nf01 не повторять, nf02–nf06 не отправлены и не FN.
+1call/2056tokens(1700+356),2.626сAPI,рублиnull. Старыеpending2SHAпрежние,
+новыхunknownreceipt0. Следующий набор examples/draft-fresh-control-remaining-v1
+исключаетnf01; запуск только в новом бюджете. Отчёт reports/2026-12-16.md,
+evidence/draft-fresh-control-2026-12-16. Врачебной валидации нет, export_ready=false.
+
+
+Публикация: [draft PR #50](https://github.com/pypsycoder/conversation-assistant/pull/50), ветка `research/draft-fresh-control-2026-12-16`, основа PR #49. Без auto-merge.

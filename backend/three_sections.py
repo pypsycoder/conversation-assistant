@@ -1,6 +1,7 @@
 """Three narrative sections, separate from the limited symptom-label experiment."""
 import copy
 import json
+import math
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
@@ -89,8 +90,28 @@ def provenance_errors(result, source):
     return errors
 
 
+def validate_link_source(source):
+    """Validate text provenance before any dispatch; absent audio time stays absent."""
+    from backend.clinical_semantics import normalize_source
+    normalized = normalize_source(source)
+    any_timed = False
+    for segment in source["segments"]:
+        start, end = segment.get("start"), segment.get("end")
+        if start is None and end is None:
+            continue
+        if (type(start) not in (int, float) or type(end) not in (int, float)
+                or not math.isfinite(start) or not math.isfinite(end) or start < 0 or end < start):
+            raise ValueError("Source timing requires a finite ordered pair or two absent values")
+        any_timed = True
+    origin = source.get("timing_origin", "provided_segment_times_unspecified_origin" if any_timed else "not_available_text_only")
+    if not isinstance(origin, str) or not origin.strip():
+        raise ValueError("Source timing origin must be a nonempty string")
+    return normalized["revision"], origin
+
+
 def link_sources(result, source):
     """Enrich existing citations deterministically, never repair model text or quotes."""
+    revision, timing_origin = validate_link_source(source)
     errors = provenance_errors(result, source)
     if errors:
         raise ValueError("Cannot link invalid provenance")
@@ -100,8 +121,8 @@ def link_sources(result, source):
     for item in items:
         for e in item["evidence"]:
             s = index[e["segment_id"]]
-            e.update(text_revision=source["text_revision"], role=s["role"], start=s["start"], end=s["end"])
-    return {"source_id": source["id"], "timing_origin": source["timing_origin"], "result": linked}
+            e.update(text_revision=revision, role=s["role"], start=s.get("start"), end=s.get("end"))
+    return {"source_id": source["id"], "timing_origin": timing_origin, "result": linked}
 
 
 def with_clinical_semantics(result, source, *, record=None, concepts=None, authority=None):

@@ -123,7 +123,7 @@ def section_result(answer):
 
 def run(args):
     from backend.gigachat import GigaChatClient
-    from backend.three_sections import SCHEMA, SYSTEM_V2, provenance_errors, link_sources
+    from backend.three_sections import SCHEMA, SYSTEM_V2, provenance_errors, link_sources, validate_link_source
     if not 1 <= args.iterations <= 10:
         raise ValueError("iterations must be 1..10")
     if getattr(args, "api_proxy", None) and not args.direct:
@@ -149,6 +149,10 @@ def run(args):
     if args.prompt:
         tracked.append(args.prompt)
     for case in cases:
+        source = read(corpus / case["source"])
+        if source.get("synthetic") is not True:
+            raise ValueError("Every source must explicitly be synthetic before dispatch")
+        validate_link_source(source)
         tracked += [corpus / case["source"], corpus / case["gold"]]
     hashes = {str(p.resolve()): digest(p) for p in tracked}
     expected_revision = getattr(args, "expected_model_revision", None)
