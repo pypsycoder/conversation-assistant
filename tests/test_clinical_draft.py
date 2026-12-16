@@ -139,3 +139,12 @@ class DraftBoundaryTests(unittest.TestCase):
   src=source("После кларитромицина была сыпь пять месяцев назад.","Какая была реакция после доксициклина?")
   value=raw(gaps=[dict(topic="реакция после доксициклина",status="question_without_answer",evidence=[dict(segment_id="q",quote=src["segments"][0]["text"])])])
   self.assertEqual(prepare_clinical_draft(value,src)["draft_result"]["gaps"],value["gaps"])
+
+ def test_partial_gap_has_explicit_review_without_inventing_attribute_state(self):
+  src=source("Раньше были голоса, последние 24 дня их нет.")
+  value=raw(gaps=[dict(topic="содержание, частота и длительность голосов",status="not_discussed",evidence=[])])
+  p=prepare_clinical_draft(value,src)
+  self.assertEqual(p["draft_result"]["gaps"],value["gaps"])
+  self.assertTrue(any(f["concept"]=="voices" for f in p["clinical_view"]["active"]))
+  self.assertEqual(p["draft_gap_reviews"][0]["code"],"gap_scope_requires_review")
+  self.assertFalse(p["export_ready"])

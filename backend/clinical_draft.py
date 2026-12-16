@@ -56,7 +56,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                 if (include_context or support["kind"]=="support") and available(support) and support["segment_id"]==e["segment_id"] and (e["quote"] in support["quote"] or support["quote"] in e["quote"]):
                     result.append(replacement.get(f["id"],f));break
         return list({f["id"]:f for f in result}.values())
-    changes=[];draft=dict(sections={s:[] for s in SECTIONS},gaps=[]);covered=set()
+    changes=[];gap_reviews=[];draft=dict(sections={s:[] for s in SECTIONS},gaps=[]);covered=set()
     def change(code,row_id,before,after=None,**extra):changes.append(dict(code=code,row_id=row_id,before=copy.deepcopy(before),after=copy.deepcopy(after),**extra))
     def evidence_for(f):
         return [dict(segment_id=e["segment_id"],quote=e["quote"]) for e in f["evidence"] if available(e)]
@@ -190,11 +190,14 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         states={effective_state(f) for f in relevant}
         contradict=exact_state_topic and ((gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states))
         if contradict:change("remove_gap_contradicted_by_source","gaps:"+str(i),gap,fact_ids=[f["id"] for f in relevant]);continue
+        if not exact_state_topic and (any(f["concept"] in mentions(gap["topic"]) for f in active) or gap["topic"].count(",")>=2):
+            gap_reviews.append(dict(code="gap_scope_requires_review",row_id="gaps:"+str(i),topic=gap["topic"],
+                message="Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",evidence=copy.deepcopy(gap["evidence"])))
         draft["gaps"].append(copy.deepcopy(gap))
     errors=provenance_errors(draft,source)
     if errors:raise ValueError("Prepared medical draft still has invalid provenance")
     return dict(extraction_result=original,draft_result=draft,clinical_record=analysis["record"],clinical_view=analysis["view"],
         semantic_extraction=analysis["extraction"],semantic_warnings=semantic_warnings(original,source,analysis),
-        draft_semantic_warnings=semantic_warnings(draft,source,analysis),normalization_actions=changes,
+        draft_semantic_warnings=semantic_warnings(draft,source,analysis),draft_gap_reviews=gap_reviews,normalization_actions=changes,
         original_provenance_errors=provenance_errors(original,source),draft_provenance_errors=errors,
         requires_clinician_review=True,export_ready=False,replayed=analysis["replayed"])
