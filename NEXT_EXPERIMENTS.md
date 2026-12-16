@@ -722,3 +722,34 @@ h02/x01 pending SHA прежние,ровно2,не повторять. g03 бо
 
 Публикация: [draft PR #47](https://github.com/pypsycoder/conversation-assistant/pull/47), ветка
 research/fresh-ultra-semantic-2026-12-15, основа PR #46. Без auto-merge.
+
+
+## 16.12.2026 — ручные10 новых GigaChat-диалогов
+
+Пользователь уточнил:10 новых диалогов с GigaChat (не unit-only). e1a404c:
+10 synthetic/30 критериев/32 размещения доAPI, ночной6-call лимит не меняли.
+Все10 ответовUltra32.9.16.9 получены без retry/сетевого сбоя. Поосновнойрубрикепрошли
+t02/t07,8имеютзамечания. TP/FP/FN27/2/3 (FP2=partial correction-history,
+не выдуманные симптомы), размещения25/32, верные/предсказанные26/31.
+Diagnostic12/2/3,10/15; validation15/0/0,15/17. Gaps3явныхошибки,
+6проблемныхстрокcomplaints/4metadata. t08/t09 provenanceFAIL,неприняты.
+
+КРИТИЧНО t05: rawGiga исправляетсертралин100→50мгутром,но текущийsidecar
+держит100мг active после«Я ошибся с дозой: принимаю сертралин 50 мг утром».
+Естьgeneric clarification,но безtarget/блокировкистарогоfact. НЕисправленовэтой
+проверке; приоритетновогоофлайнцикла — карантинустаревшегофактапри явном
+нераспознанномисправлении,сохранениеhistory/защищённыхправок, затемграмматика.
+Не считатьgenericуточнениедостаточнойзащитой. t04паника CORRECTED распознана.
+8attach rawнеизменны/2отказа;free-textсловарьнепокрываетвсефакты.
+
+Отдельныйmanualcollector1a1cab6:contentfailконкретноготеста сохраняется,
+следующий независимыйтест идёт;transport/model/unknownusage стоп. Nightly
+runner/schema/prompt/clinicalcode прежние.4unitграницвызововпрошли,
+полныйcleanGit323pass.10calls/21048provider.total(14206+6842),cached2688отдельно,
+рублиnull,API50.387с/71.453ссерию. APIдо30мин,offlineразборпозжеплана.
+Pending h02/x01ровно2SHAпрежние. Всёавторское/неслепое/неврачебное,
+export_ready=false. Старыеg04/ha02неповторялись,эти10теперьдиагностика.
+[Отчёт](reports/2026-12-16-manual-ten.md),evidence/manual-ten-2026-12-16/status.json.
+
+Публикация: [draft PR #48](https://github.com/pypsycoder/conversation-assistant/pull/48), ветка
+research/ten-new-dialogues-2026-12-16, основа PR #47. Без auto-merge.
