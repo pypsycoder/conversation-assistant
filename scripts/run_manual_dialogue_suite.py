@@ -49,4 +49,5 @@ def run_suite(corpus,output,max_calls,max_tokens,max_seconds):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--corpus",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
     p.add_argument("--max-calls",type=int,required=True);p.add_argument("--max-tokens",type=int,required=True);p.add_argument("--max-seconds",type=int,required=True)
-    a=p.parse_args();run_suite(a.corpus,a.output,a.max_calls,a.max_tokens,a.max_seconds)
+    a=p.parse_args();result=run_suite(a.corpus,a.output,a.max_calls,a.max_tokens,a.max_seconds)
+    raise SystemExit(0 if result["status"]=="completed_for_independent_review" else 1)
