@@ -1,0 +1,3387 @@
+{
+  "extraction_result": {
+    "sections": {
+      "complaints": [],
+      "illness_history": [
+        {
+          "text": "После азитромицина появилась сыпь два года назад.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "После азитромицина появилась сыпь два года назад."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Принимает сертралин 50 мг утром.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "принимаю сертралин 50 мг утром."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Аллергия на пенициллин",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, есть ли аллергия на пенициллин."
+          }
+        ]
+      },
+      {
+        "topic": "Реакции на азитромицин",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q3",
+            "quote": "Были ли реакции после азитромицина?"
+          }
+        ]
+      }
+    ]
+  },
+  "clinical_record": {
+    "version": "clinical-record-v1",
+    "revision": 1,
+    "sources": [
+      {
+        "id": "t05",
+        "revision": 1,
+        "synthetic": true,
+        "segments": [
+          {
+            "id": "q1",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Сколько сертралина принимаете?"
+          },
+          {
+            "id": "a1",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Принимаю сертралин 100 мг утром."
+          },
+          {
+            "id": "q2",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Уточните дозу сертралина."
+          },
+          {
+            "id": "a2",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Я ошибся с дозой: принимаю сертралин 50 мг утром."
+          },
+          {
+            "id": "q3",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Были ли реакции после азитромицина?"
+          },
+          {
+            "id": "a3",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "После азитромицина появилась сыпь два года назад."
+          },
+          {
+            "id": "q4",
+            "revision": 1,
+            "speaker_id": "doctor1",
+            "role": "doctor",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Есть ли аллергия на пенициллин?"
+          },
+          {
+            "id": "a4",
+            "revision": 1,
+            "speaker_id": "patient1",
+            "role": "patient",
+            "role_confirmed": true,
+            "kind": "utterance",
+            "text": "Не знаю, есть ли аллергия на пенициллин."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "fact-4ce60860e0f1199d0c354834",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "сертралин",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю сертралин 100 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "100 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 32,
+            "quote": "Принимаю сертралин 100 мг утром.",
+            "kind": "support",
+            "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 30,
+            "quote": "Сколько сертралина принимаете?",
+            "kind": "context",
+            "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-488bca677a6c8e0614ffb4e2",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": "пенициллин",
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Не знаю, есть ли аллергия на пенициллин.",
+            "kind": "support",
+            "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Есть ли аллергия на пенициллин?",
+            "kind": "context",
+            "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-1185970e75a82ee8c47b33aa",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d757fdb77ff8bf66a9552159",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-2186bdf61f53c0e51b4f2762",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      },
+      {
+        "id": "fact-090d14cc225c561b3cb38e63",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-bc635636af1e35663ae6467c",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-faec31233d434e3ecc79c672",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d2efc1bd72674af0ccd18597",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-f8035b229820578d797c6abb",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6f48cee7869381cde17e2407",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-3b5335fc591bdc76c06529e1",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "pending_fact_ids": [],
+    "removed_fact_ids": [],
+    "events": [
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-4ce60860e0f1199d0c354834",
+            "concept": "medication_use",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": "сертралин",
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Принимаю сертралин 100 мг утром.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {
+              "dose": "100 мг",
+              "regimen": "утром"
+            },
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 32,
+                "quote": "Принимаю сертралин 100 мг утром.",
+                "kind": "support",
+                "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+              },
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 30,
+                "quote": "Сколько сертралина принимаете?",
+                "kind": "context",
+                "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:1",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-488bca677a6c8e0614ffb4e2",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": "пенициллин",
+            "state": "UNKNOWN",
+            "corrected_state": null,
+            "text": "Не знаю, есть ли аллергия на пенициллин.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              },
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:2",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-1185970e75a82ee8c47b33aa",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:3",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-d757fdb77ff8bf66a9552159",
+            "concept": "medication_name",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:4",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-2186bdf61f53c0e51b4f2762",
+            "concept": "drug_reaction",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 49,
+                "quote": "После азитромицина появилась сыпь два года назад.",
+                "kind": "context",
+                "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:5",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-090d14cc225c561b3cb38e63",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:6",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-bc635636af1e35663ae6467c",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:7",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-faec31233d434e3ecc79c672",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:8",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-d2efc1bd72674af0ccd18597",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:9",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-f8035b229820578d797c6abb",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:10",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-6f48cee7869381cde17e2407",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:11",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-3b5335fc591bdc76c06529e1",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:12",
+        "operation": "REQUEST_CLARIFICATION",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "CLARIFICATION",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "REQUEST_CLARIFICATION",
+          "reason": "ambiguous_or_unsupported_statement",
+          "evidence": [
+            {
+              "source_id": "t05",
+              "source_revision": 1,
+              "segment_id": "a2",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 49,
+              "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+              "kind": "context",
+              "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+            }
+          ]
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:13",
+        "operation": "REQUEST_CLARIFICATION",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "CLARIFICATION",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "REQUEST_CLARIFICATION",
+          "reason": "ambiguous_or_unsupported_statement",
+          "evidence": [
+            {
+              "source_id": "t05",
+              "source_revision": 1,
+              "segment_id": "a3",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 49,
+              "quote": "После азитромицина появилась сыпь два года назад.",
+              "kind": "context",
+              "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+            }
+          ]
+        }
+      }
+    ],
+    "clarifications": [
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+            "kind": "context",
+            "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+          }
+        ]
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:1",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ]
+      }
+    ],
+    "requests": {
+      "extract-fe167f8889b09bf48a8487016fd3d429": {
+        "digest": "f1adfec80edd798cd936426d74602c9751fdafa6a76b8132e1d50717557b395c",
+        "revision": 1,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        }
+      }
+    }
+  },
+  "clinical_view": {
+    "revision": 1,
+    "active": [
+      {
+        "id": "fact-4ce60860e0f1199d0c354834",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "сертралин",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю сертралин 100 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "100 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 32,
+            "quote": "Принимаю сертралин 100 мг утром.",
+            "kind": "support",
+            "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 30,
+            "quote": "Сколько сертралина принимаете?",
+            "kind": "context",
+            "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-488bca677a6c8e0614ffb4e2",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": "пенициллин",
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Не знаю, есть ли аллергия на пенициллин.",
+            "kind": "support",
+            "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Есть ли аллергия на пенициллин?",
+            "kind": "context",
+            "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "history": [
+      {
+        "id": "fact-4ce60860e0f1199d0c354834",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "сертралин",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю сертралин 100 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "100 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 32,
+            "quote": "Принимаю сертралин 100 мг утром.",
+            "kind": "support",
+            "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 30,
+            "quote": "Сколько сертралина принимаете?",
+            "kind": "context",
+            "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-488bca677a6c8e0614ffb4e2",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": "пенициллин",
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Не знаю, есть ли аллергия на пенициллин.",
+            "kind": "support",
+            "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Есть ли аллергия на пенициллин?",
+            "kind": "context",
+            "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-1185970e75a82ee8c47b33aa",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d757fdb77ff8bf66a9552159",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-2186bdf61f53c0e51b4f2762",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      },
+      {
+        "id": "fact-090d14cc225c561b3cb38e63",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-bc635636af1e35663ae6467c",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-faec31233d434e3ecc79c672",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d2efc1bd72674af0ccd18597",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-f8035b229820578d797c6abb",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6f48cee7869381cde17e2407",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-3b5335fc591bdc76c06529e1",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "assessment_history": [
+      {
+        "id": "fact-1185970e75a82ee8c47b33aa",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d757fdb77ff8bf66a9552159",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-2186bdf61f53c0e51b4f2762",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      },
+      {
+        "id": "fact-090d14cc225c561b3cb38e63",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-bc635636af1e35663ae6467c",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-faec31233d434e3ecc79c672",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d2efc1bd72674af0ccd18597",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-f8035b229820578d797c6abb",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6f48cee7869381cde17e2407",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-3b5335fc591bdc76c06529e1",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "audit": [
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:0",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-4ce60860e0f1199d0c354834",
+            "concept": "medication_use",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": "сертралин",
+            "state": "PRESENT",
+            "corrected_state": null,
+            "text": "Принимаю сертралин 100 мг утром.",
+            "temporal": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "attributes": {
+              "dose": "100 мг",
+              "regimen": "утром"
+            },
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 32,
+                "quote": "Принимаю сертралин 100 мг утром.",
+                "kind": "support",
+                "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+              },
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 30,
+                "quote": "Сколько сертралина принимаете?",
+                "kind": "context",
+                "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:1",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "APPLIED",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-488bca677a6c8e0614ffb4e2",
+            "concept": "drug_allergy",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": "пенициллин",
+            "state": "UNKNOWN",
+            "corrected_state": null,
+            "text": "Не знаю, есть ли аллергия на пенициллин.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": {
+              "id": "patient1",
+              "role": "patient"
+            },
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              },
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              }
+            ],
+            "reliability": "REPORTED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": null
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:2",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-1185970e75a82ee8c47b33aa",
+            "concept": "panic_attacks",
+            "domain": "panic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:3",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-d757fdb77ff8bf66a9552159",
+            "concept": "medication_name",
+            "domain": "medication",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:4",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-2186bdf61f53c0e51b4f2762",
+            "concept": "drug_reaction",
+            "domain": "allergy",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [
+              {
+                "source_id": "t05",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 49,
+                "quote": "После азитромицина появилась сыпь два года назад.",
+                "kind": "context",
+                "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+              }
+            ],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "UNRESOLVED_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:5",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-090d14cc225c561b3cb38e63",
+            "concept": "suicidal_thoughts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:6",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-bc635636af1e35663ae6467c",
+            "concept": "suicidal_plan",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:7",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-faec31233d434e3ecc79c672",
+            "concept": "suicide_attempts",
+            "domain": "suicidality",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:8",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-d2efc1bd72674af0ccd18597",
+            "concept": "voices",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:9",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-f8035b229820578d797c6abb",
+            "concept": "persecutory_concern",
+            "domain": "psychotic",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:10",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-6f48cee7869381cde17e2407",
+            "concept": "low_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:11",
+        "operation": "SET",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "COVERAGE_ONLY",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "SET",
+          "fact": {
+            "id": "fact-3b5335fc591bdc76c06529e1",
+            "concept": "elevated_mood",
+            "domain": "affective",
+            "subject": "patient",
+            "qualifier": null,
+            "state": "NOT_ASSESSED",
+            "corrected_state": null,
+            "text": "Достоверные сведения по теме не установлены.",
+            "temporal": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "attributes": {},
+            "speaker": null,
+            "source": {
+              "id": "t05",
+              "revision": 1,
+              "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+            },
+            "evidence": [],
+            "reliability": "UNASSESSED",
+            "review_status": "PROPOSED",
+            "supersedes_fact_id": null,
+            "assessment_reason": "NO_MENTION"
+          }
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:12",
+        "operation": "REQUEST_CLARIFICATION",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "CLARIFICATION",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "REQUEST_CLARIFICATION",
+          "reason": "ambiguous_or_unsupported_statement",
+          "evidence": [
+            {
+              "source_id": "t05",
+              "source_revision": 1,
+              "segment_id": "a2",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 49,
+              "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+              "kind": "context",
+              "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+            }
+          ]
+        }
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:13",
+        "operation": "REQUEST_CLARIFICATION",
+        "actor_id": "automatic-extractor",
+        "actor_role": "automatic",
+        "record_revision": 1,
+        "outcome": "CLARIFICATION",
+        "permissions": {
+          "allow_reviewed_changes": false,
+          "allow_remove": false
+        },
+        "request": {
+          "operation": "REQUEST_CLARIFICATION",
+          "reason": "ambiguous_or_unsupported_statement",
+          "evidence": [
+            {
+              "source_id": "t05",
+              "source_revision": 1,
+              "segment_id": "a3",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 49,
+              "quote": "После азитромицина появилась сыпь два года назад.",
+              "kind": "context",
+              "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+            }
+          ]
+        }
+      }
+    ],
+    "clarification_cards": {
+      "version": "clarification-cards-v1",
+      "cards": [
+        {
+          "id": "clarification-card-0325116f96d4a0088a39c2db7edd16c9",
+          "kind": "existing",
+          "request_ids": [
+            "extract-fe167f8889b09bf48a8487016fd3d429:clarification:0"
+          ],
+          "reasons": [
+            "ambiguous_or_unsupported_statement"
+          ],
+          "requests": [
+            {
+              "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:0",
+              "code": "requested",
+              "fact_ids": [],
+              "message": "ambiguous_or_unsupported_statement",
+              "resolved": false,
+              "evidence": [
+                {
+                  "source_id": "t05",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 49,
+                  "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+                  "kind": "context",
+                  "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+                }
+              ]
+            }
+          ],
+          "request_evidence_status": "current_source",
+          "state_token": "beb2d114501930f6a0003d1f00bcf97e486cbe2871e75a03432688b496cab8bc"
+        },
+        {
+          "id": "clarification-card-d5e0741aa41c0460a6176d495cbbe23a",
+          "kind": "existing",
+          "request_ids": [
+            "extract-fe167f8889b09bf48a8487016fd3d429:clarification:1"
+          ],
+          "reasons": [
+            "ambiguous_or_unsupported_statement"
+          ],
+          "requests": [
+            {
+              "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:1",
+              "code": "requested",
+              "fact_ids": [],
+              "message": "ambiguous_or_unsupported_statement",
+              "resolved": false,
+              "evidence": [
+                {
+                  "source_id": "t05",
+                  "source_revision": 1,
+                  "segment_id": "a3",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 49,
+                  "quote": "После азитромицина появилась сыпь два года назад.",
+                  "kind": "context",
+                  "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+                }
+              ]
+            }
+          ],
+          "request_evidence_status": "current_source",
+          "state_token": "0c6f8bf205bb3fb6a2d71b4db86ae7cd403f35bc242fb79bd5550b46872fc070"
+        }
+      ],
+      "raw_active_requests": 2,
+      "card_count": 2,
+      "clinical_facts_created": 0,
+      "record_mutated": false
+    },
+    "removed_fact_ids": [],
+    "clarifications": [
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+            "kind": "context",
+            "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+          }
+        ]
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:1",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ]
+      }
+    ],
+    "three_sections": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Принимаю сертралин 100 мг утром.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Принимаю сертралин 100 мг утром."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Сколько сертралина принимаете?"
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, есть ли аллергия на пенициллин.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на пенициллин?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "drug_allergy",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на пенициллин?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "semantic_extraction": {
+    "version": "clinical-semantics-v1",
+    "source": {
+      "id": "t05",
+      "revision": 1,
+      "synthetic": true,
+      "segments": [
+        {
+          "id": "q1",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Сколько сертралина принимаете?"
+        },
+        {
+          "id": "a1",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Принимаю сертралин 100 мг утром."
+        },
+        {
+          "id": "q2",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Уточните дозу сертралина."
+        },
+        {
+          "id": "a2",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Я ошибся с дозой: принимаю сертралин 50 мг утром."
+        },
+        {
+          "id": "q3",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Были ли реакции после азитромицина?"
+        },
+        {
+          "id": "a3",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "После азитромицина появилась сыпь два года назад."
+        },
+        {
+          "id": "q4",
+          "revision": 1,
+          "speaker_id": "doctor1",
+          "role": "doctor",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Есть ли аллергия на пенициллин?"
+        },
+        {
+          "id": "a4",
+          "revision": 1,
+          "speaker_id": "patient1",
+          "role": "patient",
+          "role_confirmed": true,
+          "kind": "utterance",
+          "text": "Не знаю, есть ли аллергия на пенициллин."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "id": "fact-4ce60860e0f1199d0c354834",
+        "concept": "medication_use",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": "сертралин",
+        "state": "PRESENT",
+        "corrected_state": null,
+        "text": "Принимаю сертралин 100 мг утром.",
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "attributes": {
+          "dose": "100 мг",
+          "regimen": "утром"
+        },
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 32,
+            "quote": "Принимаю сертралин 100 мг утром.",
+            "kind": "support",
+            "segment_sha256": "5f8b007bf31071a9635e0fac71f3a6241a054546857cdc3f42a5fdda847802eb"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 30,
+            "quote": "Сколько сертралина принимаете?",
+            "kind": "context",
+            "segment_sha256": "c4e7f32d75a35075c6cd07d6689c13d3170e9c2cc1c5a76640c8181f4eb43656"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      },
+      {
+        "id": "fact-488bca677a6c8e0614ffb4e2",
+        "concept": "drug_allergy",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": "пенициллин",
+        "state": "UNKNOWN",
+        "corrected_state": null,
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": {
+          "id": "patient1",
+          "role": "patient"
+        },
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Не знаю, есть ли аллергия на пенициллин.",
+            "kind": "support",
+            "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+          },
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Есть ли аллергия на пенициллин?",
+            "kind": "context",
+            "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+          }
+        ],
+        "reliability": "REPORTED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": null
+      }
+    ],
+    "assessments": [
+      {
+        "id": "fact-1185970e75a82ee8c47b33aa",
+        "concept": "panic_attacks",
+        "domain": "panic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d757fdb77ff8bf66a9552159",
+        "concept": "medication_name",
+        "domain": "medication",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-2186bdf61f53c0e51b4f2762",
+        "concept": "drug_reaction",
+        "domain": "allergy",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "UNRESOLVED_MENTION"
+      },
+      {
+        "id": "fact-090d14cc225c561b3cb38e63",
+        "concept": "suicidal_thoughts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-bc635636af1e35663ae6467c",
+        "concept": "suicidal_plan",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-faec31233d434e3ecc79c672",
+        "concept": "suicide_attempts",
+        "domain": "suicidality",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-d2efc1bd72674af0ccd18597",
+        "concept": "voices",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-f8035b229820578d797c6abb",
+        "concept": "persecutory_concern",
+        "domain": "psychotic",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-6f48cee7869381cde17e2407",
+        "concept": "low_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      },
+      {
+        "id": "fact-3b5335fc591bdc76c06529e1",
+        "concept": "elevated_mood",
+        "domain": "affective",
+        "subject": "patient",
+        "qualifier": null,
+        "state": "NOT_ASSESSED",
+        "corrected_state": null,
+        "text": "Достоверные сведения по теме не установлены.",
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "attributes": {},
+        "speaker": null,
+        "source": {
+          "id": "t05",
+          "revision": 1,
+          "sha256": "2566c31021ace04a04b51a908c37af6ea4ba2c2f28bb48ae39120674bf6e3470"
+        },
+        "evidence": [],
+        "reliability": "UNASSESSED",
+        "review_status": "PROPOSED",
+        "supersedes_fact_id": null,
+        "assessment_reason": "NO_MENTION"
+      }
+    ],
+    "clarifications": [
+      {
+        "code": "ambiguous_or_unsupported_statement",
+        "concepts": [
+          "medication_use"
+        ],
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+            "kind": "context",
+            "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+          }
+        ]
+      },
+      {
+        "code": "ambiguous_or_unsupported_statement",
+        "concepts": [
+          "drug_reaction"
+        ],
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ]
+      }
+    ]
+  },
+  "semantic_warnings": [],
+  "requires_clinician_review": true,
+  "export_ready": false,
+  "replayed": false
+}

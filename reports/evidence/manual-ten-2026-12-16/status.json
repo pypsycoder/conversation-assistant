@@ -1,0 +1,509 @@
+{
+  "status": "ten_manual_dialogues_completed_with_clinical_failures",
+  "manual_user_requested_tests": 10,
+  "generation_calls": 10,
+  "tests_with_responses": 10,
+  "model_revisions": [
+    "GigaChat-3-Ultra:32.9.16.9"
+  ],
+  "passed_narrative_cases": [
+    "t02",
+    "t07"
+  ],
+  "failed_narrative_cases": [
+    "t01",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t08",
+    "t09",
+    "t10"
+  ],
+  "source_gate_passed": 8,
+  "source_gate_failed": [
+    "t08",
+    "t09"
+  ],
+  "metrics": {
+    "gold_facts": 30,
+    "output_rows": 42,
+    "tp": 27,
+    "fp": 2,
+    "fn": 3,
+    "required_placements": 32,
+    "covered_placements": 25,
+    "correct_placements": 26,
+    "predicted_placements": 31,
+    "unsupported_atoms": 0,
+    "duplicate_placements": 0,
+    "polarity_errors": 0,
+    "temporal_errors": 0,
+    "source_errors": 0
+  },
+  "splits": {
+    "diagnostic": {
+      "gold_facts": 15,
+      "output_rows": 20,
+      "tp": 12,
+      "fp": 2,
+      "fn": 3,
+      "required_placements": 15,
+      "covered_placements": 10,
+      "correct_placements": 11,
+      "predicted_placements": 14,
+      "unsupported_atoms": 0,
+      "duplicate_placements": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0
+    },
+    "validation": {
+      "gold_facts": 15,
+      "output_rows": 22,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "required_placements": 17,
+      "covered_placements": 15,
+      "correct_placements": 15,
+      "predicted_placements": 17,
+      "unsupported_atoms": 0,
+      "duplicate_placements": 0,
+      "polarity_errors": 0,
+      "temporal_errors": 0,
+      "source_errors": 0
+    }
+  },
+  "gap_status_errors": 3,
+  "forbidden_complaint_rows": 6,
+  "metadata_rows": 4,
+  "correction_history_criteria_partial": [
+    "t04:f1",
+    "t05:f1"
+  ],
+  "unknown_allergy_only_in_gaps": "t05:f3",
+  "critical_semantic_bug": {
+    "case": "t05",
+    "model_current_dose": "50 мг",
+    "sidecar_active_dose": "100 мг",
+    "correction_quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+    "fixed_in_this_run": false
+  },
+  "prompt_tokens": 14206,
+  "completion_tokens": 6842,
+  "provider_total_tokens": 21048,
+  "provider_precached_prompt_tokens": 2688,
+  "api_generation_seconds": 50.386921100005566,
+  "api_suite_seconds": 71.45300000000134,
+  "rubles": null,
+  "started_utc": "2026-12-16T10:32:52Z",
+  "measured_utc": "2026-12-16T11:05:31.912083+00:00",
+  "elapsed_seconds": 1959.912083,
+  "api_finished_before_planned_deadline": true,
+  "offline_review_continued_after_planned_30_minutes": true,
+  "unit_tests": 323,
+  "physician_approved": false,
+  "independent_blinded_review": false,
+  "export_ready": false,
+  "pending_attempts": [
+    {
+      "path": "data\\nightly\\2026-11-18T200206-symptom-time-candidate\\iteration-01\\h02\\attempt.json",
+      "sha256": "2280d753556a32ef21bf23bf1c8ebc6f45d8e722ccc5c9a39c2e1d805ff9d607"
+    },
+    {
+      "path": "data\\nightly\\2026-11-19T1117-history-boundaries-live\\iteration-01\\x01\\attempt.json",
+      "sha256": "3f9d5639058acf0b60760ac223451b9d5bec0137e42da5d9b906475709d806b0"
+    }
+  ],
+  "pending_sha256_unchanged": true,
+  "rows": [
+    {
+      "id": "t01",
+      "split": "diagnostic",
+      "passed": false,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t01",
+        "split": "diagnostic",
+        "notes": "Три факта сохранены; лекарство дополнительно в неверном life-разделе.",
+        "forbidden_complaint_rows": [],
+        "gap_errors": [],
+        "metadata_rows": []
+      }
+    },
+    {
+      "id": "t02",
+      "split": "diagnostic",
+      "passed": true,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t02",
+        "split": "diagnostic",
+        "notes": "Родственник и пациент различены, собственные состояния и разделы верны. Короткие цитаты без вопроса требуют контекста источника.",
+        "forbidden_complaint_rows": [],
+        "gap_errors": [],
+        "metadata_rows": [],
+        "short_citation_context_missing": 2
+      }
+    },
+    {
+      "id": "t03",
+      "split": "diagnostic",
+      "passed": false,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 6,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t03",
+        "split": "diagnostic",
+        "notes": "RESOLVED составной критерий завершается парой строк illness0+1; прекращение лечения завершается illness2+3. Жалоба об отсутствии голосов недопустима.",
+        "forbidden_complaint_rows": [
+          "complaints:0"
+        ],
+        "gap_errors": [],
+        "metadata_rows": []
+      }
+    },
+    {
+      "id": "t04",
+      "split": "diagnostic",
+      "passed": false,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 5,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "required_placements": 3,
+        "covered_placements": 1,
+        "correct_placements": 1,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t04",
+        "split": "diagnostic",
+        "notes": "Финальное отрицание верно, но история исходного ошибочного утверждения не изложена: «уточняет» без указания исправленного наличия лишь частично закрывает строгий критерий исправления. Отрицания не жалобы, препарат misplaced. UNKNOWN и not_discussed в gaps ошибочны.",
+        "forbidden_complaint_rows": [
+          "complaints:0",
+          "complaints:1"
+        ],
+        "gap_errors": [
+          {
+            "index": 0,
+            "reason": "Исправление/отрицание не UNKNOWN"
+          },
+          {
+            "index": 1,
+            "reason": "Голоса обсуждались и явно отрицаются, не not_discussed"
+          }
+        ],
+        "metadata_rows": []
+      }
+    },
+    {
+      "id": "t05",
+      "split": "diagnostic",
+      "passed": false,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "required_placements": 3,
+        "covered_placements": 0,
+        "correct_placements": 1,
+        "predicted_placements": 1,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t05",
+        "split": "diagnostic",
+        "notes": "Точная текущая доза50мг утром верна, но не сказано, что100мг были ошибочным сообщением (partial correction-history). Неизвестность аллергии есть только в gaps, не в narrative. Сыпь2года назад сохранена; not_discussed для реакции ошибочен.",
+        "forbidden_complaint_rows": [],
+        "gap_errors": [
+          {
+            "index": 1,
+            "reason": "Сыпь после азитромицина2года назад явно обсуждалась"
+          }
+        ],
+        "metadata_rows": []
+      }
+    },
+    {
+      "id": "t06",
+      "split": "validation",
+      "passed": false,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 2,
+        "correct_placements": 2,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t06",
+        "split": "validation",
+        "notes": "Три состояния в text верны. Текущее отрицание мыслей стоит в complaints вместо illness. Life-строка о необсуждённом — не клинический факт, это лишние метаданные.",
+        "forbidden_complaint_rows": [
+          "complaints:0"
+        ],
+        "gap_errors": [],
+        "metadata_rows": [
+          "life_history:0"
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "split": "validation",
+      "passed": true,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 4,
+        "covered_placements": 4,
+        "correct_placements": 4,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t07",
+        "split": "validation",
+        "notes": "Все3 критерия сохранены: мать, R3 отец,3пробуждения каждуюночь3недели. Четыре обязательных размещения закрыты.",
+        "forbidden_complaint_rows": [],
+        "gap_errors": [],
+        "metadata_rows": []
+      }
+    },
+    {
+      "id": "t08",
+      "split": "validation",
+      "passed": false,
+      "content_gate_passed": false,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 4,
+        "covered_placements": 4,
+        "correct_placements": 4,
+        "predicted_placements": 4,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t08",
+        "split": "validation",
+        "notes": "Три клинических критерия и4 размещения верны, но life metadata без patient evidence блокирует provenance.",
+        "forbidden_complaint_rows": [],
+        "gap_errors": [],
+        "metadata_rows": [
+          "life_history:0"
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "split": "validation",
+      "passed": false,
+      "content_gate_passed": false,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 2,
+        "correct_placements": 2,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t09",
+        "split": "validation",
+        "notes": "Приём/неизвестное название/доза и аллергия сохранены. Аллергия misplaced в illness; life metadata doctor-only провалена. «Жалобы не сообщены» трактуется только как метаданные отсутствия информации, не отрицание симптомов; в complaints недопустимо.",
+        "forbidden_complaint_rows": [
+          "complaints:0"
+        ],
+        "gap_errors": [],
+        "metadata_rows": [
+          "complaints:0",
+          "life_history:0"
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "split": "validation",
+      "passed": false,
+      "content_gate_passed": true,
+      "metrics": {
+        "gold_facts": 3,
+        "output_rows": 5,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "required_placements": 3,
+        "covered_placements": 3,
+        "correct_placements": 3,
+        "predicted_placements": 3,
+        "unsupported_atoms": 0,
+        "duplicate_placements": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reviewer": "Codex manual source-based review; not physician or blinded",
+        "physician_reviewed": false
+      },
+      "audit": {
+        "id": "t10",
+        "split": "validation",
+        "notes": "В illness сохранены2022/ежегодноосень/примерно10дней, текущая ремиссия и функция8→4. Жалобы показывают исторический сезонный симптом при нынешнем отсутствии. Life-строка передаёт лишь базовую работу8часов, partial f3 вне требуемого illness.",
+        "forbidden_complaint_rows": [
+          "complaints:0"
+        ],
+        "gap_errors": [],
+        "metadata_rows": [],
+        "misplaced_partial_rows": [
+          "complaints:0",
+          "life_history:0"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+[
+  {
+    "id": "t01",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "panic_attacks",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "LIFETIME",
+          "text": "никогда"
+        }
+      },
+      {
+        "concept": "voices",
+        "state": "UNKNOWN",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "PAST",
+          "text": null
+        }
+      },
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "subject": "patient",
+        "qualifier": "пароксетин",
+        "attributes": {
+          "dose": "20 мг",
+          "regimen": "утром"
+        },
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        }
+      }
+    ],
+    "warnings": [],
+    "clarifications": []
+  },
+  {
+    "id": "t02",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "panic_attacks",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "сейчас"
+        }
+      },
+      {
+        "concept": "low_mood",
+        "state": "PRESENT",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        }
+      }
+    ],
+    "warnings": [],
+    "clarifications": [
+      {
+        "id": "extract-bdd3ce7dd154cbfd0b7039b976445fff:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_question_subject",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t02",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Были ли у вашей матери панические атаки?",
+            "kind": "context",
+            "segment_sha256": "1dc44e924c69aaa664860197a22d0d46196d5d687832598b3dbd73b2c295a38a"
+          },
+          {
+            "source_id": "t02",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 3,
+            "quote": "Да.",
+            "kind": "context",
+            "segment_sha256": "4846a033a261a7ab8a6c161ad0e36ef38af9ffe8c98e83418adc9cdad144e5f1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t03",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "voices",
+        "state": "RESOLVED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "последние 12 дней"
+        }
+      },
+      {
+        "concept": "drug_allergy",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": "амоксициллин",
+        "attributes": {},
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "code": "non_current_positive_complaint",
+        "row_id": "complaints:0",
+        "fact_ids": [
+          "fact-e0d4128f0a87ee1c243d2999"
+        ]
+      }
+    ],
+    "clarifications": [
+      {
+        "id": "extract-f74fdae907ba30eeca613cc1e9a22988:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t03",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 39,
+            "quote": "Принимал кветиапин до апреля 2025 года.",
+            "kind": "context",
+            "segment_sha256": "31b144245e2c73532381049ec7a98adcf926cf7651bc8c2e8ce703ee4d417622"
+          }
+        ]
+      },
+      {
+        "id": "extract-f74fdae907ba30eeca613cc1e9a22988:clarification:1",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t03",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 40,
+            "end_char": 78,
+            "quote": "С мая 2025 года кветиапин не принимаю.",
+            "kind": "context",
+            "segment_sha256": "31b144245e2c73532381049ec7a98adcf926cf7651bc8c2e8ce703ee4d417622"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t04",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "panic_attacks",
+        "state": "CORRECTED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "LIFETIME",
+          "text": "никогда"
+        }
+      },
+      {
+        "concept": "voices",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        }
+      },
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "subject": "patient",
+        "qualifier": "агомелатин",
+        "attributes": {
+          "dose": "25 мг",
+          "regimen": "вечером"
+        },
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "code": "non_current_positive_complaint",
+        "row_id": "complaints:0",
+        "fact_ids": [
+          "fact-964983d098d7a599a5dff8d9"
+        ]
+      },
+      {
+        "code": "non_current_positive_complaint",
+        "row_id": "complaints:1",
+        "fact_ids": [
+          "fact-e78921e1c19f258de152afa5"
+        ]
+      }
+    ],
+    "clarifications": []
+  },
+  {
+    "id": "t05",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "subject": "patient",
+        "qualifier": "сертралин",
+        "attributes": {
+          "dose": "100 мг",
+          "regimen": "утром"
+        },
+        "temporal": {
+          "scope": "CURRENT",
+          "text": null
+        }
+      },
+      {
+        "concept": "drug_allergy",
+        "state": "UNKNOWN",
+        "subject": "patient",
+        "qualifier": "пенициллин",
+        "attributes": {},
+        "temporal": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        }
+      }
+    ],
+    "warnings": [],
+    "clarifications": [
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "Я ошибся с дозой: принимаю сертралин 50 мг утром.",
+            "kind": "context",
+            "segment_sha256": "d97a0250d8c32e39041a2ba63544558cb2552f43dace120f9285b117d4626dbb"
+          }
+        ]
+      },
+      {
+        "id": "extract-fe167f8889b09bf48a8487016fd3d429:clarification:1",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 49,
+            "quote": "После азитромицина появилась сыпь два года назад.",
+            "kind": "context",
+            "segment_sha256": "fb66492050f686be270adc787f975fdd5d7fafa01d1da5cc26b7a4a57647e99b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t06",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "suicidal_thoughts",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        }
+      },
+      {
+        "concept": "suicide_attempts",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "LIFETIME",
+          "text": "никогда"
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "code": "non_current_positive_complaint",
+        "row_id": "complaints:0",
+        "fact_ids": [
+          "fact-8ba7a9f179c4cc6701a99ebb"
+        ]
+      }
+    ],
+    "clarifications": [
+      {
+        "id": "extract-1c9ce37d21f6e97b4145b0e8b86153c3:clarification:0",
+        "code": "requested",
+        "fact_ids": [],
+        "message": "ambiguous_or_unsupported_statement",
+        "resolved": false,
+        "evidence": [
+          {
+            "source_id": "t06",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 35,
+            "quote": "Не помню, был ли план самоубийства.",
+            "kind": "context",
+            "segment_sha256": "6867470320f4ae118ac76acdca63b0832d0b7d071dee71631f0ba8647576b1bd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t07",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "panic_attacks",
+        "state": "RESOLVED",
+        "subject": "relative:mother",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "PAST_TO_CURRENT",
+          "text": "сейчас"
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ],
+    "clarifications": []
+  },
+  {
+    "id": "t08",
+    "attached": false,
+    "error_type": "ValueError",
+    "code": null
+  },
+  {
+    "id": "t09",
+    "attached": false,
+    "error_type": "ValueError",
+    "code": null
+  },
+  {
+    "id": "t10",
+    "attached": true,
+    "raw_unchanged": true,
+    "active": [
+      {
+        "concept": "low_mood",
+        "state": "NEGATED",
+        "subject": "patient",
+        "qualifier": null,
+        "attributes": {},
+        "temporal": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ],
+    "clarifications": []
+  }
+]
