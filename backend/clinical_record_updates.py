@@ -343,6 +343,7 @@ def _project_active(active):
 
 def record_view(record):
     from backend.clinical_clarification_view import _cards_for_validated_record
+    from backend.clinical_unresolved import unresolved_information
     validate_record(record)
     active=active_facts(record)
     active_ids={f["id"] for f in active}
@@ -376,6 +377,7 @@ def record_view(record):
              for f in stale_assessments]+
             [dict(code="stale_source",fact_ids=[f["id"]],message="Source text or speaker changed; historical assertion preserved")
              for f in record["facts"] if f["id"] not in active_ids and not provenance_current(record,f)],
+        unresolved_information=unresolved_information(latest.values(),record,active_ids),
         three_sections=_project_active(active))
 
 class SQLiteClinicalRecord:

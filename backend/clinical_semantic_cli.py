@@ -20,6 +20,7 @@ def main():
     extract.add_argument("--record",type=Path)
     extract.add_argument("--concept",action="append")
     extract.add_argument("--three-sections-result",type=Path)
+    extract.add_argument("--show-unresolved",action="store_true",help="Preview unanswered questions and explicit patient uncertainty")
     extract.add_argument("--raw-attachment",action="store_true",help="Strict legacy audit without draft normalization")
     update=sub.add_parser("update")
     update.add_argument("--record",type=Path,required=True)
@@ -62,7 +63,13 @@ def main():
         except (ClinicalContractError,ValueError,TypeError,KeyError) as error:
             json.dump(dict(error=getattr(error,"code","invalid_input"),message=str(error)),output,ensure_ascii=False)
             return 2
-    print(json.dumps(dict(output=str(args.output),status="written"),ensure_ascii=False))
+    if args.command=="extract" and args.show_unresolved:
+        from backend.clinical_unresolved import format_unresolved
+        view=value["clinical_view"] if args.three_sections_result else value["view"]
+        revision=source.get("revision",source.get("text_revision",1))
+        print(format_unresolved(view["unresolved_information"],source["id"],revision))
+    else:
+        print(json.dumps(dict(output=str(args.output),status="written"),ensure_ascii=False))
     return 0
 if __name__=="__main__":
     raise SystemExit(main())
