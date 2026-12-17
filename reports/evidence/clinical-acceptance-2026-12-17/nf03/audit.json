@@ -1,0 +1,336 @@
+{
+  "normalization_actions": [
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Причину головной боли не знаю.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Причину головной боли не знаю."
+          }
+        ]
+      },
+      "after": {
+        "text": "Причину головной боли не знаю.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Причину головной боли не знаю."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:2",
+      "before": {
+        "text": "После цефалексина была сыпь пять месяцев назад.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "После цефалексина была сыпь пять месяцев назад."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "После цефалексина была сыпь пять месяцев назад.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "После цефалексина была сыпь пять месяцев назад."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Какая реакция была после цефалексина?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-05f2aa41a08a115b307a4afc"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Не знаю, есть ли аллергия на прокаин.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Не знаю, есть ли аллергия на прокаин."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "Не знаю, есть ли аллергия на прокаин.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не знаю, есть ли аллергия на прокаин."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Есть ли аллергия на прокаин?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-1b2aef9a08befa6745deb76c"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-05f2aa41a08a115b307a4afc",
+      "concept": "drug_reaction",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "цефалексина",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "После цефалексина была сыпь пять месяцев назад.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "пять месяцев назад"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf03",
+        "revision": 1,
+        "sha256": "0b638647740751c646f431eaa2618b1e27d053761f78ebb9c93067d2a02c5b32"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 47,
+          "quote": "После цефалексина была сыпь пять месяцев назад.",
+          "kind": "support",
+          "segment_sha256": "7a135e4dde895be8304bd53bf0db5a1b0140b17c582f8e0a88f5a7746b80e8d3"
+        },
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Какая реакция была после цефалексина?",
+          "kind": "context",
+          "segment_sha256": "52c96026c5d9b11517a0dd6325c1b58d5de7eaa45ecc4fecd67ab825669ffaaf"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-1b2aef9a08befa6745deb76c",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "прокаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на прокаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf03",
+        "revision": 1,
+        "sha256": "0b638647740751c646f431eaa2618b1e27d053761f78ebb9c93067d2a02c5b32"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Не знаю, есть ли аллергия на прокаин.",
+          "kind": "support",
+          "segment_sha256": "de42d5f939d45a44a1fc20dc8d267e904c0e26fd6d0499da896e38527d134702"
+        },
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "Есть ли аллергия на прокаин?",
+          "kind": "context",
+          "segment_sha256": "e46f49fc7748765b2db2dfdf2e1c47966b98886358bd7ef6bf54376981ce5ae9"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-05f2aa41a08a115b307a4afc",
+      "concept": "drug_reaction",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "цефалексина",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "После цефалексина была сыпь пять месяцев назад.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "пять месяцев назад"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf03",
+        "revision": 1,
+        "sha256": "0b638647740751c646f431eaa2618b1e27d053761f78ebb9c93067d2a02c5b32"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 47,
+          "quote": "После цефалексина была сыпь пять месяцев назад.",
+          "kind": "support",
+          "segment_sha256": "7a135e4dde895be8304bd53bf0db5a1b0140b17c582f8e0a88f5a7746b80e8d3"
+        },
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Какая реакция была после цефалексина?",
+          "kind": "context",
+          "segment_sha256": "52c96026c5d9b11517a0dd6325c1b58d5de7eaa45ecc4fecd67ab825669ffaaf"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-1b2aef9a08befa6745deb76c",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "прокаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на прокаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf03",
+        "revision": 1,
+        "sha256": "0b638647740751c646f431eaa2618b1e27d053761f78ebb9c93067d2a02c5b32"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Не знаю, есть ли аллергия на прокаин.",
+          "kind": "support",
+          "segment_sha256": "de42d5f939d45a44a1fc20dc8d267e904c0e26fd6d0499da896e38527d134702"
+        },
+        {
+          "source_id": "fresh-draft-nf03",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 28,
+          "quote": "Есть ли аллергия на прокаин?",
+          "kind": "context",
+          "segment_sha256": "e46f49fc7748765b2db2dfdf2e1c47966b98886358bd7ef6bf54376981ce5ae9"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

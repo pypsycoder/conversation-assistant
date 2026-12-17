@@ -1,0 +1,387 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Повышенное настроение.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Сейчас у меня есть повышенное настроение."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "complaints",
+          "row": {
+            "text": "Сейчас у меня есть повышенное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Сейчас у меня есть повышенное настроение."
+              }
+            ]
+          }
+        },
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас у меня есть повышенное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Сейчас у меня есть повышенное настроение."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-6a71768f2e8558d61fc94b20"
+      ]
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Причину утомляемости не знаю.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Причину утомляемости не знаю."
+          }
+        ]
+      },
+      "after": {
+        "text": "Причину утомляемости не знаю.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Причину утомляемости не знаю."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Аллергии на лидокаин нет.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Аллергии на лидокаин нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "Аллергии на лидокаин нет.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Аллергии на лидокаин нет."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на лидокаин?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-778816b2898e0f2cebb98788"
+      ]
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "life_history:1",
+      "before": {
+        "text": "Не знаю, лечилась ли мать.",
+        "evidence": [
+          {
+            "segment_id": "a5",
+            "quote": "Не знаю, лечилась ли мать."
+          }
+        ]
+      },
+      "after": {
+        "text": "Не знаю, лечилась ли мать.",
+        "evidence": [
+          {
+            "segment_id": "a5",
+            "quote": "Не знаю, лечилась ли мать."
+          }
+        ]
+      },
+      "destination": "life_history"
+    },
+    {
+      "code": "quarantine_answered_opaque_gap",
+      "row_id": "gaps:0",
+      "before": {
+        "topic": "allergy_lidocaine",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на лидокаин?"
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-778816b2898e0f2cebb98788"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [
+    {
+      "code": "answered_gap_scope_requires_review",
+      "topic": "allergy_lidocaine",
+      "original_gap": {
+        "topic": "allergy_lidocaine",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на лидокаин?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-778816b2898e0f2cebb98788"
+      ],
+      "message": "The cited question has a bounded source answer; review the opaque label scope instead of asserting that it was not discussed",
+      "evidence": [
+        {
+          "segment_id": "q4",
+          "quote": "Есть ли аллергия на лидокаин?"
+        },
+        {
+          "segment_id": "a4",
+          "quote": "Аллергии на лидокаин нет."
+        }
+      ],
+      "row_id": "gaps:0"
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-6a71768f2e8558d61fc94b20",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Сейчас у меня есть повышенное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc02",
+        "revision": 1,
+        "sha256": "11320c6b8123cd058f080096926d2229e78436331cc5d4a7a785e3354b987d0d"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc02",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 41,
+          "quote": "Сейчас у меня есть повышенное настроение.",
+          "kind": "support",
+          "segment_sha256": "bf848b5871765606f1374d0dd2213f02c822af2eee4a08d9d4be0ca934f94702"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-778816b2898e0f2cebb98788",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "лидокаин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на лидокаин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc02",
+        "revision": 1,
+        "sha256": "11320c6b8123cd058f080096926d2229e78436331cc5d4a7a785e3354b987d0d"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc02",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Аллергии на лидокаин нет.",
+          "kind": "support",
+          "segment_sha256": "f7152e5bad93e7b1006690ec6ac95b0109161163959f7187a1e26f8a6af7f49c"
+        },
+        {
+          "source_id": "acceptance-final-zc02",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на лидокаин?",
+          "kind": "context",
+          "segment_sha256": "a5398b9462dbaa564755f9f525e8b2274350824ec6219e8a7036a510313caf3b"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-6a71768f2e8558d61fc94b20",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Сейчас у меня есть повышенное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc02",
+        "revision": 1,
+        "sha256": "11320c6b8123cd058f080096926d2229e78436331cc5d4a7a785e3354b987d0d"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc02",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 41,
+          "quote": "Сейчас у меня есть повышенное настроение.",
+          "kind": "support",
+          "segment_sha256": "bf848b5871765606f1374d0dd2213f02c822af2eee4a08d9d4be0ca934f94702"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-778816b2898e0f2cebb98788",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "лидокаин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на лидокаин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc02",
+        "revision": 1,
+        "sha256": "11320c6b8123cd058f080096926d2229e78436331cc5d4a7a785e3354b987d0d"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc02",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Аллергии на лидокаин нет.",
+          "kind": "support",
+          "segment_sha256": "f7152e5bad93e7b1006690ec6ac95b0109161163959f7187a1e26f8a6af7f49c"
+        },
+        {
+          "source_id": "acceptance-final-zc02",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на лидокаин?",
+          "kind": "context",
+          "segment_sha256": "a5398b9462dbaa564755f9f525e8b2274350824ec6219e8a7036a510313caf3b"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

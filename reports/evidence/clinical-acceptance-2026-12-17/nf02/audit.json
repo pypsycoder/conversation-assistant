@@ -1,0 +1,385 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Пациентка принимает дулоксетин 30 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «Принимаю дулоксетин 60 мг утром». Исправлено: «Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром».",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Принимаю дулоксетин 60 мг утром."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Какой препарат принимаете утром?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-6c2ccb5d8b109a7723432266"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:1",
+      "before": {
+        "text": "Пациентка принимает кветиапин 100 мг вечером.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Принимаю кветиапин 100 мг вечером."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Принимаю кветиапин 100 мг вечером.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Принимаю кветиапин 100 мг вечером."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Какой препарат принимаете вечером?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-72d5098d8b4307ec71d10752"
+      ]
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "life_history:2",
+      "before": {
+        "text": "Пациентка не знает, лечился ли отец.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, лечился ли отец."
+          }
+        ]
+      },
+      "after": {
+        "text": "Не знаю, лечился ли отец.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, лечился ли отец."
+          }
+        ]
+      },
+      "destination": "life_history"
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-72d5098d8b4307ec71d10752",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "кветиапин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю кветиапин 100 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "100 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf02",
+        "revision": 1,
+        "sha256": "9c2ff7b8eb1cd315163d73f48028a960b9a97f69fbc1d1e09ddcb20422cbd3e7"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Принимаю кветиапин 100 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "48c24e3f163fe8a4e0320b2627f818a2e688b015739ec11798620a273ae1050f"
+        },
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Какой препарат принимаете вечером?",
+          "kind": "context",
+          "segment_sha256": "fa34d394041b6482fab67d15abebced371aafe8f39511020a02124a05c802d38"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6c2ccb5d8b109a7723432266",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "дулоксетин",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "30 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf02",
+        "revision": 1,
+        "sha256": "9c2ff7b8eb1cd315163d73f48028a960b9a97f69fbc1d1e09ddcb20422cbd3e7"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 57,
+          "quote": "Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром.",
+          "kind": "support",
+          "segment_sha256": "aca300ec4114094c237bd7bfce80a6bb2f42f68a340edc9ec692a04528e2fa3f"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-0527b23124e8db87a7bd115d",
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-0527b23124e8db87a7bd115d",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "дулоксетин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю дулоксетин 60 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "60 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf02",
+        "revision": 1,
+        "sha256": "9c2ff7b8eb1cd315163d73f48028a960b9a97f69fbc1d1e09ddcb20422cbd3e7"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Принимаю дулоксетин 60 мг утром.",
+          "kind": "support",
+          "segment_sha256": "0ad762a230189f94b68a58da56f260e44d0ea9d31ee15b0994a3b150d1d1ed99"
+        },
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Какой препарат принимаете утром?",
+          "kind": "context",
+          "segment_sha256": "6707c53835cf2f6a2d7130126fc7a8394c041b2d70dc91d4b0a08f5c1cde186e"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-72d5098d8b4307ec71d10752",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "кветиапин",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю кветиапин 100 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "100 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf02",
+        "revision": 1,
+        "sha256": "9c2ff7b8eb1cd315163d73f48028a960b9a97f69fbc1d1e09ddcb20422cbd3e7"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Принимаю кветиапин 100 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "48c24e3f163fe8a4e0320b2627f818a2e688b015739ec11798620a273ae1050f"
+        },
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 34,
+          "quote": "Какой препарат принимаете вечером?",
+          "kind": "context",
+          "segment_sha256": "fa34d394041b6482fab67d15abebced371aafe8f39511020a02124a05c802d38"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6c2ccb5d8b109a7723432266",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "дулоксетин",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "30 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf02",
+        "revision": 1,
+        "sha256": "9c2ff7b8eb1cd315163d73f48028a960b9a97f69fbc1d1e09ddcb20422cbd3e7"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf02",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 57,
+          "quote": "Я ошиблась с дозировкой: принимаю дулоксетин 30 мг утром.",
+          "kind": "support",
+          "segment_sha256": "aca300ec4114094c237bd7bfce80a6bb2f42f68a340edc9ec692a04528e2fa3f"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-0527b23124e8db87a7bd115d",
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

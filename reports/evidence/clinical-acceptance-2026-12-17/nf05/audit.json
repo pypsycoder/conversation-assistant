@@ -1,0 +1,581 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Сейчас мыслей о самоубийстве нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Сейчас мыслей о самоубийстве нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас мыслей о самоубийстве нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Сейчас мыслей о самоубийстве нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Есть ли сейчас мысли о самоубийстве?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-8ad16af9bc1dadd27358a259"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:1",
+      "before": {
+        "text": "Не помнит, был ли план самоубийства.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Не помню, был ли план самоубийства."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Не помню, был ли план самоубийства.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню, был ли план самоубийства."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Был ли у вас план самоубийства?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-7064787f1f967b6cfbc7350e"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Попыток самоубийства никогда не было.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Попыток самоубийства никогда не было."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Попыток самоубийства никогда не было.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Попыток самоубийства никогда не было."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Были ли попытки самоубийства?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-5579323481f56225ceb44a93"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "У матери сейчас повышенное настроение.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "У матери сейчас повышенное настроение."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "У матери сейчас повышенное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "У матери сейчас повышенное настроение."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-10410cad37e50d076127e342"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-8ad16af9bc1dadd27358a259",
+      "concept": "suicidal_thoughts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас мыслей о самоубийстве нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Сейчас мыслей о самоубийстве нет.",
+          "kind": "support",
+          "segment_sha256": "20b04b1fab187ae4264f4da585d8be223ec9666f276fa2381ccd73c0222ec0fb"
+        },
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Есть ли сейчас мысли о самоубийстве?",
+          "kind": "context",
+          "segment_sha256": "2e7a1b609234bdfc18b7c73884c01bac100d052ae32e2a75670ffbf8178e361c"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-7064787f1f967b6cfbc7350e",
+      "concept": "suicidal_plan",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не помню, был ли план самоубийства.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Не помню, был ли план самоубийства.",
+          "kind": "support",
+          "segment_sha256": "6867470320f4ae118ac76acdca63b0832d0b7d071dee71631f0ba8647576b1bd"
+        },
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Был ли у вас план самоубийства?",
+          "kind": "context",
+          "segment_sha256": "19618932cdbdf7c2454c5225520306640544139a2e1e19dcf01ba67fe76ebc3e"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-5579323481f56225ceb44a93",
+      "concept": "suicide_attempts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Попыток самоубийства никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Попыток самоубийства никогда не было.",
+          "kind": "support",
+          "segment_sha256": "d49a146f82d8ff8f9c6161e1a1d4ca0a84ecf5824de5c29492cfef42d1dd98fa"
+        },
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Были ли попытки самоубийства?",
+          "kind": "context",
+          "segment_sha256": "3d92da275e1cb1ed8cb9e31a587c8d1006689a260caff2e9ba72c2ddf8d37d4b"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-10410cad37e50d076127e342",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "relative:mother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У матери сейчас повышенное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "У матери сейчас повышенное настроение.",
+          "kind": "support",
+          "segment_sha256": "f51e5cfdf3497b3dabffcadf65062ade315dbd49edcee79127584681d42e8855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-8ad16af9bc1dadd27358a259",
+      "concept": "suicidal_thoughts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас мыслей о самоубийстве нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Сейчас мыслей о самоубийстве нет.",
+          "kind": "support",
+          "segment_sha256": "20b04b1fab187ae4264f4da585d8be223ec9666f276fa2381ccd73c0222ec0fb"
+        },
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Есть ли сейчас мысли о самоубийстве?",
+          "kind": "context",
+          "segment_sha256": "2e7a1b609234bdfc18b7c73884c01bac100d052ae32e2a75670ffbf8178e361c"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-7064787f1f967b6cfbc7350e",
+      "concept": "suicidal_plan",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не помню, был ли план самоубийства.",
+      "temporal": {
+        "scope": "PAST",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Не помню, был ли план самоубийства.",
+          "kind": "support",
+          "segment_sha256": "6867470320f4ae118ac76acdca63b0832d0b7d071dee71631f0ba8647576b1bd"
+        },
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Был ли у вас план самоубийства?",
+          "kind": "context",
+          "segment_sha256": "19618932cdbdf7c2454c5225520306640544139a2e1e19dcf01ba67fe76ebc3e"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-5579323481f56225ceb44a93",
+      "concept": "suicide_attempts",
+      "domain": "suicidality",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Попыток самоубийства никогда не было.",
+      "temporal": {
+        "scope": "LIFETIME",
+        "text": "никогда"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 37,
+          "quote": "Попыток самоубийства никогда не было.",
+          "kind": "support",
+          "segment_sha256": "d49a146f82d8ff8f9c6161e1a1d4ca0a84ecf5824de5c29492cfef42d1dd98fa"
+        },
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Были ли попытки самоубийства?",
+          "kind": "context",
+          "segment_sha256": "3d92da275e1cb1ed8cb9e31a587c8d1006689a260caff2e9ba72c2ddf8d37d4b"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-10410cad37e50d076127e342",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "relative:mother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У матери сейчас повышенное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf05",
+        "revision": 1,
+        "sha256": "21db0ee423e31daf0f2b7b27e1574dead581e8fb9d183916739b7ff64fdc8dd2"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf05",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "У матери сейчас повышенное настроение.",
+          "kind": "support",
+          "segment_sha256": "f51e5cfdf3497b3dabffcadf65062ade315dbd49edcee79127584681d42e8855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

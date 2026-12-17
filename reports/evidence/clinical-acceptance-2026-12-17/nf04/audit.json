@@ -1,0 +1,587 @@
+{
+  "normalization_actions": [
+    {
+      "code": "restate_source_course",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Снижение настроения каждую осень примерно на три недели.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "after": {
+        "text": "С 2021 года каждую осень примерно три недели снижается настроение.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "route_supported_row",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Снижение настроения каждую осень примерно на три недели.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "after": {
+        "text": "С 2021 года каждую осень примерно три недели снижается настроение.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "restate_source_course",
+      "row_id": "complaints:1",
+      "before": {
+        "text": "Снижение работоспособности в эти периоды: работа по два часа вместо обычных шести.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "after": {
+        "text": "В эти периоды работаю по два часа вместо обычных шести часов.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "route_supported_row",
+      "row_id": "complaints:1",
+      "before": {
+        "text": "Снижение работоспособности в эти периоды: работа по два часа вместо обычных шести.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "after": {
+        "text": "В эти периоды работаю по два часа вместо обычных шести часов.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "restate_source_course",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Сезонное снижение настроения с 2021 года, каждую осень, длительность около трёх недель.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "after": {
+        "text": "С 2021 года каждую осень примерно три недели снижается настроение.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "С 2021 года каждую осень примерно три недели снижается настроение.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "С 2021 года каждую осень примерно три недели снижается настроение."
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "restate_source_course",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "В эти периоды работоспособность снижается: вместо обычных шести часов работает два часа.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "after": {
+        "text": "В эти периоды работаю по два часа вместо обычных шести часов.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "В эти периоды работаю по два часа вместо обычных шести часов.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:2",
+      "before": {
+        "text": "В настоящее время сниженного настроения нет.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Сейчас сниженного настроения нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас сниженного настроения нет.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Сейчас сниженного настроения нет."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-baf7dda971de06fc341e05df"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Аллергии на артикаин нет.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Аллергии на артикаин нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "Аллергии на артикаин нет.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Аллергии на артикаин нет."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на артикаин?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-b5da71460e30eba5ccae92f0"
+      ]
+    },
+    {
+      "code": "quarantine_answered_opaque_gap",
+      "row_id": "gaps:0",
+      "before": {
+        "topic": "current_mood",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q2",
+            "quote": "Какое настроение сейчас?"
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-baf7dda971de06fc341e05df"
+      ]
+    },
+    {
+      "code": "quarantine_answered_opaque_gap",
+      "row_id": "gaps:1",
+      "before": {
+        "topic": "work_impact",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q3",
+            "quote": "Как эти периоды влияют на работу?"
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": []
+    },
+    {
+      "code": "quarantine_answered_opaque_gap",
+      "row_id": "gaps:2",
+      "before": {
+        "topic": "allergy_articaine",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на артикаин?"
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-b5da71460e30eba5ccae92f0"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [
+    {
+      "code": "answered_gap_scope_requires_review",
+      "topic": "current_mood",
+      "original_gap": {
+        "topic": "current_mood",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q2",
+            "quote": "Какое настроение сейчас?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-baf7dda971de06fc341e05df"
+      ],
+      "message": "The cited question has a bounded source answer; review the opaque label scope instead of asserting that it was not discussed",
+      "evidence": [
+        {
+          "segment_id": "q2",
+          "quote": "Какое настроение сейчас?"
+        },
+        {
+          "segment_id": "a2",
+          "quote": "Сейчас сниженного настроения нет."
+        }
+      ],
+      "row_id": "gaps:0"
+    },
+    {
+      "code": "answered_gap_scope_requires_review",
+      "topic": "work_impact",
+      "original_gap": {
+        "topic": "work_impact",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q3",
+            "quote": "Как эти периоды влияют на работу?"
+          }
+        ]
+      },
+      "fact_ids": [],
+      "message": "The cited question has a bounded source answer; review the opaque label scope instead of asserting that it was not discussed",
+      "evidence": [
+        {
+          "segment_id": "q3",
+          "quote": "Как эти периоды влияют на работу?"
+        },
+        {
+          "segment_id": "a3",
+          "quote": "В эти периоды работаю по два часа вместо обычных шести часов."
+        }
+      ],
+      "row_id": "gaps:1"
+    },
+    {
+      "code": "answered_gap_scope_requires_review",
+      "topic": "allergy_articaine",
+      "original_gap": {
+        "topic": "allergy_articaine",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на артикаин?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-b5da71460e30eba5ccae92f0"
+      ],
+      "message": "The cited question has a bounded source answer; review the opaque label scope instead of asserting that it was not discussed",
+      "evidence": [
+        {
+          "segment_id": "q4",
+          "quote": "Есть ли аллергия на артикаин?"
+        },
+        {
+          "segment_id": "a4",
+          "quote": "Аллергии на артикаин нет."
+        }
+      ],
+      "row_id": "gaps:2"
+    }
+  ],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-baf7dda971de06fc341e05df",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас сниженного настроения нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf04",
+        "revision": 1,
+        "sha256": "02f59d26c752d6616d99cfdc28a18fdaefd132e2cfb02535d0661c93af627ee4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf04",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Сейчас сниженного настроения нет.",
+          "kind": "support",
+          "segment_sha256": "50c3b3f387fee9989fe894c2fd233b87546c7c7ded6390ad787f58e1e348f5d8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-b5da71460e30eba5ccae92f0",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "артикаин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на артикаин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf04",
+        "revision": 1,
+        "sha256": "02f59d26c752d6616d99cfdc28a18fdaefd132e2cfb02535d0661c93af627ee4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf04",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Аллергии на артикаин нет.",
+          "kind": "support",
+          "segment_sha256": "34ce9ec6cc3232b261245dcab1d46663ab44fc387326e836903a202167aebb93"
+        },
+        {
+          "source_id": "fresh-draft-nf04",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на артикаин?",
+          "kind": "context",
+          "segment_sha256": "3b5ccd4d613e09b2052ae705b19231dec8124f270e151529b53cfe34d192e72a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-baf7dda971de06fc341e05df",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас сниженного настроения нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf04",
+        "revision": 1,
+        "sha256": "02f59d26c752d6616d99cfdc28a18fdaefd132e2cfb02535d0661c93af627ee4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf04",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Сейчас сниженного настроения нет.",
+          "kind": "support",
+          "segment_sha256": "50c3b3f387fee9989fe894c2fd233b87546c7c7ded6390ad787f58e1e348f5d8"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-b5da71460e30eba5ccae92f0",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "артикаин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на артикаин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf04",
+        "revision": 1,
+        "sha256": "02f59d26c752d6616d99cfdc28a18fdaefd132e2cfb02535d0661c93af627ee4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf04",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 25,
+          "quote": "Аллергии на артикаин нет.",
+          "kind": "support",
+          "segment_sha256": "34ce9ec6cc3232b261245dcab1d46663ab44fc387326e836903a202167aebb93"
+        },
+        {
+          "source_id": "fresh-draft-nf04",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на артикаин?",
+          "kind": "context",
+          "segment_sha256": "3b5ccd4d613e09b2052ae705b19231dec8124f270e151529b53cfe34d192e72a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}
