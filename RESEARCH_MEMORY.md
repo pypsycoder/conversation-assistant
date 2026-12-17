@@ -1293,3 +1293,6 @@ UNKNOWN другой аллергии в zc01 сохранён. В zc01 «в э�
 Старыеpending2SHAпрежние,новыхunknownreceipt0. Все nf/ac/zc использованы, не повторять
 как свежийконтроль. Приемлемо как проверяемый синтетический черновик; врач проверяет
 неоднозначности. Отчёт reports/2026-12-17-acceptance.md, evidence/clinical-acceptance-2026-12-17.
+
+
+Публикация: [draft PR #51](https://github.com/pypsycoder/conversation-assistant/pull/51), ветка `fix/clinical-acceptance-2026-12-17`, основа PR #50. Без auto-merge.

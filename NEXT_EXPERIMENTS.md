@@ -808,3 +808,6 @@ nf02–nf06 уже получены; remaining manifest больше не явл
 Сохранять цитату/неопределённость и просьбу об уточнении, не диагноз или отрицание.
 Клинический экспорт остаётся под проверкой врача. Ночной бюджет6 не менялся;
 дневная приёмка имела8calls/19281tokens. Отчёт reports/2026-12-17-acceptance.md.
+
+
+Публикация: [draft PR #51](https://github.com/pypsycoder/conversation-assistant/pull/51), ветка `fix/clinical-acceptance-2026-12-17`, основа PR #50. Без auto-merge.
