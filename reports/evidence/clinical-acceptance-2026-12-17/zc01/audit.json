@@ -1,0 +1,450 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "complaints:0",
+      "before": {
+        "text": "Отсутствие повышенного настроения последние 19 дней.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "последние 19 дней его нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше было повышенное настроение, последние 19 дней его нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше было повышенное настроение, последние 19 дней его нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялось повышенное настроение?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-459b5ea7025720f87c37eace"
+      ]
+    },
+    {
+      "code": "restate_source_course",
+      "row_id": "complaints:1",
+      "before": {
+        "text": "Снижение работоспособности: работает по одному часу вместо обычных пяти часов.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "after": {
+        "text": "В эти периоды работаю по одному часу вместо обычных пяти часов.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "route_supported_row",
+      "row_id": "complaints:1",
+      "before": {
+        "text": "Снижение работоспособности: работает по одному часу вместо обычных пяти часов.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "after": {
+        "text": "В эти периоды работаю по одному часу вместо обычных пяти часов.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Раньше было повышенное настроение, последние 19 дней его нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше было повышенное настроение, последние 19 дней его нет."
+          },
+          {
+            "segment_id": "q1",
+            "quote": "Как менялось повышенное настроение?"
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Ранее было повышенное настроение, сейчас его нет последние 19 дней.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше было повышенное настроение, последние 19 дней его нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше было повышенное настроение, последние 19 дней его нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше было повышенное настроение, последние 19 дней его нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялось повышенное настроение?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-459b5ea7025720f87c37eace"
+      ]
+    },
+    {
+      "code": "restate_source_course",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "В периоды отсутствия повышенного настроения работоспособность снижается: вместо обычных пяти часов работает один час.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "after": {
+        "text": "В эти периоды работаю по одному часу вместо обычных пяти часов.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "deduplicate",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "В эти периоды работаю по одному часу вместо обычных пяти часов.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "В эти периоды работаю по одному часу вместо обычных пяти часов."
+          }
+        ]
+      },
+      "after": null,
+      "destination": "illness_history"
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Неизвестно, есть ли аллергия на ропивакаин.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Не знаю, есть ли аллергия на ропивакаин."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "Не знаю, есть ли аллергия на ропивакаин.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на ропивакаин."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Есть ли аллергия на ропивакаин?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-0d92942fb56a3bee5abf7d7a"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-459b5ea7025720f87c37eace",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше было повышенное настроение, последние 19 дней его нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 19 дней"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc01",
+        "revision": 1,
+        "sha256": "8443ee7c9a4bf08ddf4ad6bd4bb8dd262af0a20f5317c012fb8641953e4eadd1"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 61,
+          "quote": "Раньше было повышенное настроение, последние 19 дней его нет.",
+          "kind": "support",
+          "segment_sha256": "eb4aa8f054cccb042e1a6e36cb4ec9d3f65519a12666c9ec4140654e2a7d75df"
+        },
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Как менялось повышенное настроение?",
+          "kind": "context",
+          "segment_sha256": "9ef56f1b330740923dd9adeb072a7685130a91809a23c3875bfcd7390829aaaa"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-0d92942fb56a3bee5abf7d7a",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "ропивакаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на ропивакаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc01",
+        "revision": 1,
+        "sha256": "8443ee7c9a4bf08ddf4ad6bd4bb8dd262af0a20f5317c012fb8641953e4eadd1"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 40,
+          "quote": "Не знаю, есть ли аллергия на ропивакаин.",
+          "kind": "support",
+          "segment_sha256": "d557b23af6ec43cb0c5c4f9eec93008fde1156e17a6d22fe3d23d434b4efae92"
+        },
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Есть ли аллергия на ропивакаин?",
+          "kind": "context",
+          "segment_sha256": "695d1084616d49965992f73f2f96aef0fd7f03c6ac7450e3270537c359a4f31d"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-459b5ea7025720f87c37eace",
+      "concept": "elevated_mood",
+      "domain": "affective",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше было повышенное настроение, последние 19 дней его нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 19 дней"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc01",
+        "revision": 1,
+        "sha256": "8443ee7c9a4bf08ddf4ad6bd4bb8dd262af0a20f5317c012fb8641953e4eadd1"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 61,
+          "quote": "Раньше было повышенное настроение, последние 19 дней его нет.",
+          "kind": "support",
+          "segment_sha256": "eb4aa8f054cccb042e1a6e36cb4ec9d3f65519a12666c9ec4140654e2a7d75df"
+        },
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 35,
+          "quote": "Как менялось повышенное настроение?",
+          "kind": "context",
+          "segment_sha256": "9ef56f1b330740923dd9adeb072a7685130a91809a23c3875bfcd7390829aaaa"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-0d92942fb56a3bee5abf7d7a",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "ропивакаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на ропивакаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-final-zc01",
+        "revision": 1,
+        "sha256": "8443ee7c9a4bf08ddf4ad6bd4bb8dd262af0a20f5317c012fb8641953e4eadd1"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 40,
+          "quote": "Не знаю, есть ли аллергия на ропивакаин.",
+          "kind": "support",
+          "segment_sha256": "d557b23af6ec43cb0c5c4f9eec93008fde1156e17a6d22fe3d23d434b4efae92"
+        },
+        {
+          "source_id": "acceptance-final-zc01",
+          "source_revision": 1,
+          "segment_id": "q3",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Есть ли аллергия на ропивакаин?",
+          "kind": "context",
+          "segment_sha256": "695d1084616d49965992f73f2f96aef0fd7f03c6ac7450e3270537c359a4f31d"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

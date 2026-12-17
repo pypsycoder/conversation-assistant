@@ -1,0 +1,241 @@
+{
+  "normalization_actions": [
+    {
+      "code": "preserve_explicit_duration_quote",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Трудности с концентрацией на чтении появились четыре дня назад, возникают каждый вечер.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Последние четыре дня каждый вечер трудно сосредоточиться на чтении."
+          }
+        ]
+      },
+      "after": {
+        "text": "Последние четыре дня каждый вечер трудно сосредоточиться на чтении.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Последние четыре дня каждый вечер трудно сосредоточиться на чтении."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Причину ухудшения при чтении материала не знает.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Причину ухудшения при чтении материала не знаю."
+          }
+        ]
+      },
+      "after": {
+        "text": "Причину ухудшения при чтении материала не знаю.",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Причину ухудшения при чтении материала не знаю."
+          }
+        ]
+      },
+      "destination": "illness_history"
+    },
+    {
+      "code": "restate_explicit_unknown",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "Неизвестно, лечилась ли мать.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Не знаю, лечилась ли мать."
+          }
+        ]
+      },
+      "after": {
+        "text": "Не знаю, лечилась ли мать.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Не знаю, лечилась ли мать."
+          }
+        ]
+      },
+      "destination": "life_history"
+    },
+    {
+      "code": "recover_explicit_source_fact",
+      "row_id": "source:fact-5e46bf1bd2e061006b8f2ca7",
+      "before": null,
+      "after": {
+        "text": "Аллергии на пенициллин нет.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Аллергии на пенициллин нет."
+          },
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на пенициллин?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-5e46bf1bd2e061006b8f2ca7"
+      ]
+    },
+    {
+      "code": "remove_gap_contradicted_by_source",
+      "row_id": "gaps:0",
+      "before": {
+        "topic": "аллергия на пенициллин",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на пенициллин?"
+          },
+          {
+            "segment_id": "a4",
+            "quote": "Аллергии на пенициллин нет."
+          }
+        ]
+      },
+      "after": null,
+      "fact_ids": [
+        "fact-5e46bf1bd2e061006b8f2ca7"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-5e46bf1bd2e061006b8f2ca7",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "пенициллин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на пенициллин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-ac01",
+        "revision": 1,
+        "sha256": "4b14221fa821b3745e0d809a2f4c1d686df2cb527ec721af929fbf4455a52472"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-ac01",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 27,
+          "quote": "Аллергии на пенициллин нет.",
+          "kind": "support",
+          "segment_sha256": "01861f56bbe34cd6af101dc8b19798e01c5f9a4cc958f05ddc0ace765b354fc5"
+        },
+        {
+          "source_id": "acceptance-ac01",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Есть ли аллергия на пенициллин?",
+          "kind": "context",
+          "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-5e46bf1bd2e061006b8f2ca7",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "пенициллин",
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Аллергии на пенициллин нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "acceptance-ac01",
+        "revision": 1,
+        "sha256": "4b14221fa821b3745e0d809a2f4c1d686df2cb527ec721af929fbf4455a52472"
+      },
+      "evidence": [
+        {
+          "source_id": "acceptance-ac01",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 27,
+          "quote": "Аллергии на пенициллин нет.",
+          "kind": "support",
+          "segment_sha256": "01861f56bbe34cd6af101dc8b19798e01c5f9a4cc958f05ddc0ace765b354fc5"
+        },
+        {
+          "source_id": "acceptance-ac01",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 31,
+          "quote": "Есть ли аллергия на пенициллин?",
+          "kind": "context",
+          "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

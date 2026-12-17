@@ -1,0 +1,503 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "В 2017 году принимал эсциталопрам 5 мг утром.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "В 2017 году принимал эсциталопрам 5 мг утром."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "В 2017 году принимал эсциталопрам 5 мг утром.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "В 2017 году принимал эсциталопрам 5 мг утром."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Что принимали в 2017 году?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-bd981745bacf6688d96df742"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Сейчас принимает эсциталопрам 5 мг вечером.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Принимаю эсциталопрам 10 мг вечером."
+          },
+          {
+            "segment_id": "a3",
+            "quote": "Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Ранее ошибочно сообщено: «Принимаю эсциталопрам 10 мг вечером». Исправлено: «Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером».",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Принимаю эсциталопрам 10 мг вечером."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Какой препарат принимаете сейчас?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-2ead45c47ae15bc4b055f123"
+      ]
+    },
+    {
+      "code": "recover_explicit_source_fact",
+      "row_id": "source:fact-70628056eb479ed6c6d8a865",
+      "before": null,
+      "after": {
+        "text": "Не знаю, есть ли аллергия на лидокаин.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, есть ли аллергия на лидокаин."
+          },
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на лидокаин?"
+          }
+        ]
+      },
+      "fact_ids": [
+        "fact-70628056eb479ed6c6d8a865"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-bd981745bacf6688d96df742",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "эсциталопрам",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "В 2017 году принимал эсциталопрам 5 мг утром.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "В 2017 году"
+      },
+      "attributes": {
+        "dose": "5 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 45,
+          "quote": "В 2017 году принимал эсциталопрам 5 мг утром.",
+          "kind": "support",
+          "segment_sha256": "72c9e623d4e89fcfd08453688b20cd6da89fd54e66cd78a4e6543d27a1633056"
+        },
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Что принимали в 2017 году?",
+          "kind": "context",
+          "segment_sha256": "1be769f8fcdd43e32f18aeed937df5967ba19c7b94571ee5ca8b6dc9a54863f5"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-2ead45c47ae15bc4b055f123",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "эсциталопрам",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "5 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 53,
+          "quote": "Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "22a45ab19d66a0bba02feb0a35fe12fba726d5ac4e56fb1da4ec0cb4201566de"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-365bfd9aef6587309dacb688",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-70628056eb479ed6c6d8a865",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "лидокаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на лидокаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Не знаю, есть ли аллергия на лидокаин.",
+          "kind": "support",
+          "segment_sha256": "61d5d734383dbe5e96fa4e6fa2eb4e2f8253c460f6e5823d4fff1078d21f64c4"
+        },
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на лидокаин?",
+          "kind": "context",
+          "segment_sha256": "a5398b9462dbaa564755f9f525e8b2274350824ec6219e8a7036a510313caf3b"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-bd981745bacf6688d96df742",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "эсциталопрам",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "В 2017 году принимал эсциталопрам 5 мг утром.",
+      "temporal": {
+        "scope": "PAST",
+        "text": "В 2017 году"
+      },
+      "attributes": {
+        "dose": "5 мг",
+        "regimen": "утром"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 45,
+          "quote": "В 2017 году принимал эсциталопрам 5 мг утром.",
+          "kind": "support",
+          "segment_sha256": "72c9e623d4e89fcfd08453688b20cd6da89fd54e66cd78a4e6543d27a1633056"
+        },
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 26,
+          "quote": "Что принимали в 2017 году?",
+          "kind": "context",
+          "segment_sha256": "1be769f8fcdd43e32f18aeed937df5967ba19c7b94571ee5ca8b6dc9a54863f5"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-365bfd9aef6587309dacb688",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "эсциталопрам",
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "Принимаю эсциталопрам 10 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "10 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "Принимаю эсциталопрам 10 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "eb9abd3b7a31282c11a2d6b0a0f1e93b0823dddb1e66a39395a5e1d7f1fcb573"
+        },
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 33,
+          "quote": "Какой препарат принимаете сейчас?",
+          "kind": "context",
+          "segment_sha256": "548fce555bc50febdcaefe115be0f234b9dccd4eb4407fe49bf9dc5ad934a4fc"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-2ead45c47ae15bc4b055f123",
+      "concept": "medication_use",
+      "domain": "medication",
+      "subject": "patient",
+      "qualifier": "эсциталопрам",
+      "state": "CORRECTED",
+      "corrected_state": "PRESENT",
+      "text": "Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": null
+      },
+      "attributes": {
+        "dose": "5 мг",
+        "regimen": "вечером"
+      },
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a3",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 53,
+          "quote": "Я ошибся с дозой: принимаю эсциталопрам 5 мг вечером.",
+          "kind": "support",
+          "segment_sha256": "22a45ab19d66a0bba02feb0a35fe12fba726d5ac4e56fb1da4ec0cb4201566de"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": "fact-365bfd9aef6587309dacb688",
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-70628056eb479ed6c6d8a865",
+      "concept": "drug_allergy",
+      "domain": "allergy",
+      "subject": "patient",
+      "qualifier": "лидокаин",
+      "state": "UNKNOWN",
+      "corrected_state": null,
+      "text": "Не знаю, есть ли аллергия на лидокаин.",
+      "temporal": {
+        "scope": "UNSPECIFIED",
+        "text": null
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf01",
+        "revision": 1,
+        "sha256": "6a62f36f96f71e0dbcbb6fde0905ebd6f8831055d5969cb406b4219b8bec4fd4"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 38,
+          "quote": "Не знаю, есть ли аллергия на лидокаин.",
+          "kind": "support",
+          "segment_sha256": "61d5d734383dbe5e96fa4e6fa2eb4e2f8253c460f6e5823d4fff1078d21f64c4"
+        },
+        {
+          "source_id": "fresh-draft-nf01",
+          "source_revision": 1,
+          "segment_id": "q4",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 29,
+          "quote": "Есть ли аллергия на лидокаин?",
+          "kind": "context",
+          "segment_sha256": "a5398b9462dbaa564755f9f525e8b2274350824ec6219e8a7036a510313caf3b"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}

@@ -6,6 +6,7 @@ from backend.three_sections import SCHEMA,provenance_errors
 from backend.clinical_semantic_pipeline import process_dialogue,semantic_warnings
 from backend.clinical_semantic_extraction import mentions,semantic_check,_subject,ambiguous_family_question,reported_frame,CATALOG
 from backend.clinical_semantics import normalize_source,effective_state,digest
+from backend.gap_answer_scope import answered_scope_review
 
 SECTIONS=("complaints","illness_history","life_history")
 
@@ -78,7 +79,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     def unknown_statement(quote):return bool(re.search(r"\b(?:не знаю|не помню|неизвестно|неизвестен|неизвестна)\b",quote,re.I))
     def unknown_destination(evidence):
         text=" ".join(e["quote"] for e in contextual_evidence(evidence))
-        return "life_history" if re.search(r"аллерги|мам|матер|\bотец\b|отца|брат|сестр|возраст|сколько вам лет|образован|семейн",text,re.I) else "illness_history"
+        family=re.search(r"\b(?:мать|матери|матерью|мама|мамы|маме|маму|мамой|отец|отца|отцу|отцом|отце|брат|брата|брату|братом|брате|сестра|сестры|сестре|сестру|сестрой|сестёр)\b",text,re.I)
+        return "life_history" if family or re.search(r"аллерги|возраст|сколько вам лет|образован|семейн",text,re.I) else "illness_history"
     def canonical(f):
         evidence=evidence_for(f);text=contextual_text(f["text"],evidence)
         if f["state"]=="CORRECTED" and f.get("supersedes_fact_id") in by_id:
@@ -122,6 +124,12 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             speakers={index[e["segment_id"]]["speaker_id"] for e in patient}
             current_negative={f["concept"] for f in active if f["subject"]=="patient" and f["speaker"]["id"] in speakers and f["temporal"]["scope"]=="CURRENT" and effective_state(f)=="NEGATED"}
             historical=own and bool(concepts_in_row&current_negative) and any(re.search(r"\b(?:раньше|в прошлом|с \d{4} года|каждую (?:осень|весну|зиму))\b",q,re.I) for q in quotes)
+            duration=(len(patient)==1 and own and quotes[0]==index[patient[0]["segment_id"]]["text"]
+                and re.match(r"^(?:В\s+)?последн(?:ие|ий|юю)\b",quotes[0],re.I)
+                and not re.search(r"[.!?]\s+\S",quotes[0]))
+            if duration and norm(value["text"])!=norm(quotes[0]):
+                value["text"]=quotes[0]
+                change("preserve_explicit_duration_quote",rid,row,value,destination=destination)
             if functional or historical:
                 destination="illness_history";value["text"]=" ".join(dict.fromkeys(quotes));change("restate_source_course",rid,row,value,destination=destination)
             # A short answer requires its immediately preceding verbatim question.
@@ -190,6 +198,10 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         states={effective_state(f) for f in relevant}
         contradict=exact_state_topic and ((gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states))
         if contradict:change("remove_gap_contradicted_by_source","gaps:"+str(i),gap,fact_ids=[f["id"] for f in relevant]);continue
+        scope_review=answered_scope_review(gap,src,active,draft)
+        if scope_review:
+            scope_review["row_id"]="gaps:"+str(i);gap_reviews.append(scope_review)
+            change("quarantine_answered_opaque_gap","gaps:"+str(i),gap,fact_ids=scope_review["fact_ids"]);continue
         if not exact_state_topic and (any(f["concept"] in mentions(gap["topic"]) for f in active) or gap["topic"].count(",")>=2):
             gap_reviews.append(dict(code="gap_scope_requires_review",row_id="gaps:"+str(i),topic=gap["topic"],
                 message="Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",evidence=copy.deepcopy(gap["evidence"])))

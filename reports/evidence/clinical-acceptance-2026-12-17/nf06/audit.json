@@ -1,0 +1,431 @@
+{
+  "normalization_actions": [
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:0",
+      "before": {
+        "text": "Раньше были голоса, последние 22 дня их нет.",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Раньше были голоса, последние 22 дня их нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Раньше были голоса, последние 22 дня их нет.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Раньше были голоса, последние 22 дня их нет."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как менялись голоса?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-16c15176b7abdd256f93f88b"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "illness_history:1",
+      "before": {
+        "text": "Сейчас панических атак нет.",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Сейчас панических атак нет."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "illness_history",
+          "row": {
+            "text": "Сейчас панических атак нет.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Сейчас панических атак нет."
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Есть ли сейчас панические атаки?"
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-094490e01e30509603209dc6"
+      ]
+    },
+    {
+      "code": "render_verified_source_facts",
+      "row_id": "life_history:0",
+      "before": {
+        "text": "У брата сейчас сниженное настроение.",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "У брата сейчас сниженное настроение."
+          }
+        ]
+      },
+      "after": [
+        {
+          "section": "life_history",
+          "row": {
+            "text": "У брата сейчас сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "У брата сейчас сниженное настроение."
+              }
+            ]
+          }
+        }
+      ],
+      "fact_ids": [
+        "fact-6b81228433935b0c0e3e6166"
+      ]
+    }
+  ],
+  "draft_gap_reviews": [],
+  "original_provenance_errors": [],
+  "draft_provenance_errors": [],
+  "active": [
+    {
+      "id": "fact-16c15176b7abdd256f93f88b",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше были голоса, последние 22 дня их нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 22 дня"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf06",
+        "revision": 1,
+        "sha256": "0ec3ea8f72f5e69b542a24823207aa81623549f816b33e8861da6b050c052374"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 44,
+          "quote": "Раньше были голоса, последние 22 дня их нет.",
+          "kind": "support",
+          "segment_sha256": "f3235c02a88ee34daac6f2f6395ac5b5e568a14c7e0a6fcc5210d07a9ef2e66a"
+        },
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 20,
+          "quote": "Как менялись голоса?",
+          "kind": "context",
+          "segment_sha256": "522c7a95fbfafcab7904250753db149642ca18012f7aaf5f61fc141f19757855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-094490e01e30509603209dc6",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас панических атак нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf06",
+        "revision": 1,
+        "sha256": "0ec3ea8f72f5e69b542a24823207aa81623549f816b33e8861da6b050c052374"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 27,
+          "quote": "Сейчас панических атак нет.",
+          "kind": "support",
+          "segment_sha256": "098eab7c3f83d92bd6c4ae06a5bd6997051d4d6e374889f0dce22ca333e030d1"
+        },
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Есть ли сейчас панические атаки?",
+          "kind": "context",
+          "segment_sha256": "3e2827e38db08963fdcb0ecbb3bfa9218e09c5f4f15a2bc6e05d1331c5ba6451"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6b81228433935b0c0e3e6166",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "relative:brother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У брата сейчас сниженное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf06",
+        "revision": 1,
+        "sha256": "0ec3ea8f72f5e69b542a24823207aa81623549f816b33e8861da6b050c052374"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "У брата сейчас сниженное настроение.",
+          "kind": "support",
+          "segment_sha256": "e202f1f2612c0ffe8dc1c2e1df730b2ead464c491db53f61b42f732de12c6bd6"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "history": [
+    {
+      "id": "fact-16c15176b7abdd256f93f88b",
+      "concept": "voices",
+      "domain": "psychotic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "RESOLVED",
+      "corrected_state": null,
+      "text": "Раньше были голоса, последние 22 дня их нет.",
+      "temporal": {
+        "scope": "PAST_TO_CURRENT",
+        "text": "последние 22 дня"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf06",
+        "revision": 1,
+        "sha256": "0ec3ea8f72f5e69b542a24823207aa81623549f816b33e8861da6b050c052374"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "a1",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 44,
+          "quote": "Раньше были голоса, последние 22 дня их нет.",
+          "kind": "support",
+          "segment_sha256": "f3235c02a88ee34daac6f2f6395ac5b5e568a14c7e0a6fcc5210d07a9ef2e66a"
+        },
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "q1",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 20,
+          "quote": "Как менялись голоса?",
+          "kind": "context",
+          "segment_sha256": "522c7a95fbfafcab7904250753db149642ca18012f7aaf5f61fc141f19757855"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-094490e01e30509603209dc6",
+      "concept": "panic_attacks",
+      "domain": "panic",
+      "subject": "patient",
+      "qualifier": null,
+      "state": "NEGATED",
+      "corrected_state": null,
+      "text": "Сейчас панических атак нет.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "Сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf06",
+        "revision": 1,
+        "sha256": "0ec3ea8f72f5e69b542a24823207aa81623549f816b33e8861da6b050c052374"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "a2",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 27,
+          "quote": "Сейчас панических атак нет.",
+          "kind": "support",
+          "segment_sha256": "098eab7c3f83d92bd6c4ae06a5bd6997051d4d6e374889f0dce22ca333e030d1"
+        },
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "q2",
+          "segment_revision": 1,
+          "speaker_id": "doctor1",
+          "speaker_role": "doctor",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 32,
+          "quote": "Есть ли сейчас панические атаки?",
+          "kind": "context",
+          "segment_sha256": "3e2827e38db08963fdcb0ecbb3bfa9218e09c5f4f15a2bc6e05d1331c5ba6451"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    },
+    {
+      "id": "fact-6b81228433935b0c0e3e6166",
+      "concept": "low_mood",
+      "domain": "affective",
+      "subject": "relative:brother",
+      "qualifier": null,
+      "state": "PRESENT",
+      "corrected_state": null,
+      "text": "У брата сейчас сниженное настроение.",
+      "temporal": {
+        "scope": "CURRENT",
+        "text": "сейчас"
+      },
+      "attributes": {},
+      "speaker": {
+        "id": "patient1",
+        "role": "patient"
+      },
+      "source": {
+        "id": "fresh-draft-nf06",
+        "revision": 1,
+        "sha256": "0ec3ea8f72f5e69b542a24823207aa81623549f816b33e8861da6b050c052374"
+      },
+      "evidence": [
+        {
+          "source_id": "fresh-draft-nf06",
+          "source_revision": 1,
+          "segment_id": "a4",
+          "segment_revision": 1,
+          "speaker_id": "patient1",
+          "speaker_role": "patient",
+          "role_confirmed": true,
+          "start_char": 0,
+          "end_char": 36,
+          "quote": "У брата сейчас сниженное настроение.",
+          "kind": "support",
+          "segment_sha256": "e202f1f2612c0ffe8dc1c2e1df730b2ead464c491db53f61b42f732de12c6bd6"
+        }
+      ],
+      "reliability": "REPORTED",
+      "review_status": "PROPOSED",
+      "supersedes_fact_id": null,
+      "assessment_reason": null
+    }
+  ],
+  "requires_clinician_review": true,
+  "export_ready": false
+}
