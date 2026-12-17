@@ -78,7 +78,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     def unknown_statement(quote):return bool(re.search(r"\b(?:не знаю|не помню|неизвестно|неизвестен|неизвестна)\b",quote,re.I))
     def unknown_destination(evidence):
         text=" ".join(e["quote"] for e in contextual_evidence(evidence))
-        return "life_history" if re.search(r"аллерги|мам|матер|\bотец\b|отца|брат|сестр|возраст|сколько вам лет|образован|семейн",text,re.I) else "illness_history"
+        family=re.search(r"\b(?:мать|матери|матерью|мама|мамы|маме|маму|мамой|отец|отца|отцу|отцом|отце|брат|брата|брату|братом|брате|сестра|сестры|сестре|сестру|сестрой|сестёр)\b",text,re.I)
+        return "life_history" if family or re.search(r"аллерги|возраст|сколько вам лет|образован|семейн",text,re.I) else "illness_history"
     def canonical(f):
         evidence=evidence_for(f);text=contextual_text(f["text"],evidence)
         if f["state"]=="CORRECTED" and f.get("supersedes_fact_id") in by_id:
