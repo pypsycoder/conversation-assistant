@@ -123,6 +123,12 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             speakers={index[e["segment_id"]]["speaker_id"] for e in patient}
             current_negative={f["concept"] for f in active if f["subject"]=="patient" and f["speaker"]["id"] in speakers and f["temporal"]["scope"]=="CURRENT" and effective_state(f)=="NEGATED"}
             historical=own and bool(concepts_in_row&current_negative) and any(re.search(r"\b(?:раньше|в прошлом|с \d{4} года|каждую (?:осень|весну|зиму))\b",q,re.I) for q in quotes)
+            duration=(len(patient)==1 and own and quotes[0]==index[patient[0]["segment_id"]]["text"]
+                and re.match(r"^(?:В\s+)?последн(?:ие|ий|юю)\b",quotes[0],re.I)
+                and not re.search(r"[.!?]\s+\S",quotes[0]))
+            if duration and norm(value["text"])!=norm(quotes[0]):
+                value["text"]=quotes[0]
+                change("preserve_explicit_duration_quote",rid,row,value,destination=destination)
             if functional or historical:
                 destination="illness_history";value["text"]=" ".join(dict.fromkeys(quotes));change("restate_source_course",rid,row,value,destination=destination)
             # A short answer requires its immediately preceding verbatim question.
