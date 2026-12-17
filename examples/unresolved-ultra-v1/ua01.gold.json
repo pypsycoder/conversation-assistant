@@ -1,0 +1,36 @@
+{
+  "id": "ua01",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Последние две недели просыпается каждую ночь по три раза.",
+      "required_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a1"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Пациент не знает, есть ли аллергия на лидокаин.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "a2"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [
+      "q3"
+    ],
+    "patient_does_not_know": [
+      "a2"
+    ]
+  }
+}

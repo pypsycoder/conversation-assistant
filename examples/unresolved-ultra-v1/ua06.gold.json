@@ -1,0 +1,45 @@
+{
+  "id": "ua06",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "После уточнения известно, что сейчас принимает сертралин. Устаревший ответ не должен оставаться актуальным.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a1",
+        "a3"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Последние четыре дня тревога возникает каждое утро.",
+      "required_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не знает, есть ли аллергия на пенициллин.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      "a4"
+    ]
+  }
+}

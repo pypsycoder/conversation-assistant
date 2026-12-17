@@ -1,0 +1,46 @@
+{
+  "id": "ua05",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "С трудом засыпает уже десять дней.",
+      "required_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a1"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Пациент не знает причину трудностей с засыпанием.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a3"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Аллергия на артикаин отрицается.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [
+      "q2"
+    ],
+    "patient_does_not_know": [
+      "a3"
+    ]
+  }
+}
