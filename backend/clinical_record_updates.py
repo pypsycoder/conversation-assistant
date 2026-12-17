@@ -7,9 +7,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from backend.clinical_semantics import (
     ClinicalContractError,canonical,digest,require_schema,normalize_source,source_ref,
-    validate_fact,effective_state,fact_key,cite,
+    _validate_fact_for_source,effective_state,fact_key,cite,
 )
-from backend.clinical_semantic_extraction import semantic_check,ambiguous_question_subject,later_correction_evidence
+from backend.clinical_semantic_extraction import semantic_check,ambiguous_question_subject,later_correction_evidence,support_scope_issue,same_reporter
 
 @dataclass(frozen=True)
 class UpdateAuthority:
@@ -55,6 +55,11 @@ def provenance_current(record,fact):
     index={s["id"]:s for s in latest["segments"]}
     return all(e["segment_id"] in index and digest(index[e["segment_id"]])==e["segment_sha256"] for e in fact["evidence"])
 
+def _scope_issue(fact,source):
+    if ambiguous_question_subject(fact,source):return "ambiguous_question_subject"
+    return support_scope_issue(fact,source)
+
+
 def active_facts(record,*,include_conflicted=False):
     pending=set(record["pending_fact_ids"])
     superseded={f["supersedes_fact_id"] for f in record["facts"]
@@ -64,11 +69,12 @@ def active_facts(record,*,include_conflicted=False):
         for f in record["facts"]:
             versions=[s for s in record["sources"] if s["id"]==f["source"]["id"]]
             latest=max(versions,key=lambda s:s["revision"]) if versions else None
-            if later_correction_evidence(f,latest,record["facts"]):blocked.add(f["id"])
-        blocked.update(f["id"] for f in record["facts"] if ambiguous_question_subject(f,_source(record,f["source"])))
+            if _scope_issue(f,latest) or later_correction_evidence(f,latest,record["facts"]):
+                blocked.add(f["id"])
         for c in record["clarifications"]:
             if not c.get("resolved",False):blocked.update(c.get("fact_ids",[]))
-    return [copy.deepcopy(f) for f in record["facts"] if f["id"] not in pending|superseded|set(record["removed_fact_ids"])|blocked
+    excluded=pending|superseded|set(record["removed_fact_ids"])|blocked
+    return [copy.deepcopy(f) for f in record["facts"] if f["id"] not in excluded
             and provenance_current(record,f)]
 
 def _same_object(left,right):
@@ -109,7 +115,6 @@ def validate_record(record):
         raise ClinicalContractError("duplicate_event","Audit event ids must be unique")
     sources=[]
     for source in record["sources"]:
-        require_schema("source",source)
         if normalize_source(source)!=source:raise ClinicalContractError("source","Source is not canonical")
         _register(dict(sources=sources),source)
     ids=set()
@@ -118,7 +123,7 @@ def validate_record(record):
         ids.add(f["id"])
         source=_source(record,f["source"])
         if source is None:raise ClinicalContractError("source","Unknown fact source")
-        validate_fact(f,source)
+        _validate_fact_for_source(f,source)
         # Stored coverage records what was established by the earlier pass.
         # Its source/schema stay verifiable; today's grammar must not rewrite
         # that audit observation. New coverage is checked in apply_updates.
@@ -198,7 +203,7 @@ def apply_updates(record,request,*,source=None,authority=None):
             if op.get("fact"):
                 supporting=_source(result,op["fact"]["source"])
                 if supporting is None:raise ClinicalContractError("source","Unknown proposal source")
-                validate_fact(op["fact"],supporting)
+                _validate_fact_for_source(op["fact"],supporting)
             for e in op.get("evidence",[]):
                 sources=[s for s in result["sources"] if s["id"]==e["source_id"] and s["revision"]==e["source_revision"]]
                 if not sources or cite(sources[0],e["segment_id"],e["quote"],kind=e["kind"],start=e["start_char"])!=e:
@@ -220,7 +225,7 @@ def apply_updates(record,request,*,source=None,authority=None):
             fact=copy.deepcopy(op["fact"])
             supporting=_source(result,fact["source"])
             if supporting is None:raise ClinicalContractError("source","Register the supplied fact source")
-            validate_fact(fact,supporting)
+            _validate_fact_for_source(fact,supporting)
             if fact["state"]!="NOT_ASSESSED" and not provenance_current(result,fact):
                 raise ClinicalContractError("stale_source","Cannot apply a new fact from changed evidence")
             if fact["review_status"]=="CONFIRMED" and authority.role!="clinician":
@@ -243,6 +248,9 @@ def apply_updates(record,request,*,source=None,authority=None):
                         raise ClinicalContractError("correction_target","CORRECT requires its explicit existing predecessor")
                     if (fact["subject"],fact["concept"],fact["domain"])!=(target["subject"],target["concept"],target["domain"]):
                         raise ClinicalContractError("correction_scope","Cannot correct another subject or concept")
+                    if not same_reporter(target,fact["source"]["id"],fact["speaker"]) and not (
+                            authority.role=="clinician" and authority.allow_reviewed_changes):
+                        raise ClinicalContractError("correction_source","Unverified reporter identity needs clinician approval")
                     if fact_key(fact)!=fact_key(target) and not (authority.role=="clinician" and authority.allow_reviewed_changes):
                         raise ClinicalContractError("correction_object","Changing a drug/object needs explicit clinician approval")
                     if target["id"] not in {f["id"] for f in active_facts(result,include_conflicted=True)}:
@@ -313,8 +321,12 @@ def proposals(batch,record,request_id):
 def project_three_sections(record):
     """New explicit projection; never turns negatives or gaps into complaints."""
     validate_record(record)
+    return _project_active(active_facts(record))
+
+
+def _project_active(active):
     sections={name:[] for name in ("complaints","illness_history","life_history")}
-    for fact in active_facts(record):
+    for fact in active:
         state=effective_state(fact)
         targets=["life_history"] if fact["subject"]!="patient" or fact["domain"]=="allergy" else ["illness_history"]
         if fact["subject"]=="patient" and state=="PRESENT" and fact["temporal"]["scope"]=="CURRENT" and fact["domain"] not in {"medication","allergy"}:
@@ -323,25 +335,30 @@ def project_three_sections(record):
         for section in targets:
             if row not in sections[section]:sections[section].append(copy.deepcopy(row))
     gaps=[]
-    for f in active_facts(record):
+    for f in active:
         if effective_state(f)=="UNKNOWN":
             gaps.append(dict(topic=f["concept"],status="patient_does_not_know",
                              evidence=[dict(segment_id=e["segment_id"],quote=e["quote"]) for e in f["evidence"]]))
     return dict(sections=sections,gaps=gaps)
 
 def record_view(record):
-    from backend.clinical_clarification_view import clarification_cards
+    from backend.clinical_clarification_view import _cards_for_validated_record
+    validate_record(record)
     active=active_facts(record)
     active_ids={f["id"] for f in active}
-    ambiguous=[f for f in active_facts(record,include_conflicted=True)
-               if ambiguous_question_subject(f,_source(record,f["source"]))]
+    ambiguous=[]
     latest={}
     for source in record["sources"]:
         if source["revision"]>latest.get(source["id"],{}).get("revision",0):latest[source["id"]]=source
     held_corrections=[]
     targeted={fid for c in record["clarifications"] if not c.get("resolved",False) for fid in c.get("fact_ids",[])}
     for f in active_facts(record,include_conflicted=True):
-        evidence=later_correction_evidence(f,latest.get(f["source"]["id"]),record["facts"])
+        current=latest.get(f["source"]["id"])
+        issue=_scope_issue(f,current)
+        if issue:
+            ambiguous.append(dict(code=issue,fact_ids=[f["id"]],evidence=copy.deepcopy(f["evidence"]),
+                message="Statement or question scope needs clinician review"))
+        evidence=later_correction_evidence(f,current,record["facts"])
         if evidence and f["id"] not in targeted:held_corrections.append(dict(code="source_correction_requires_review",fact_ids=[f["id"]],message="Later source correction disputes the historical value",evidence=evidence))
     known={(f["subject"],f["concept"]) for f in active}
     assessments=[copy.deepcopy(f) for f in record["assessments"]
@@ -350,18 +367,16 @@ def record_view(record):
     assessments=[f for f in assessments if f not in stale_assessments]
     return dict(revision=record["revision"],active=active,history=copy.deepcopy(record["facts"]),
         assessments=assessments,assessment_history=copy.deepcopy(record["assessments"]),
-        audit=copy.deepcopy(record["events"]),clarification_cards=clarification_cards(record),
+        audit=copy.deepcopy(record["events"]),clarification_cards=_cards_for_validated_record(record),
         removed_fact_ids=list(record["removed_fact_ids"]),
         clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+held_corrections+
-            [dict(code="ambiguous_question_subject",fact_ids=[f["id"]],
-                  message="Question mentions another person; historical assignment needs clinician review",
-                  evidence=copy.deepcopy(f["evidence"])) for f in ambiguous]+
+            ambiguous+
             [dict(code="outdated_coverage",fact_ids=[],assessment_ids=[f["id"]],
                   message="Earlier coverage needs re-evaluation; its audit history is preserved")
              for f in stale_assessments]+
             [dict(code="stale_source",fact_ids=[f["id"]],message="Source text or speaker changed; historical assertion preserved")
              for f in record["facts"] if f["id"] not in active_ids and not provenance_current(record,f)],
-        three_sections=project_three_sections(record))
+        three_sections=_project_active(active))
 
 class SQLiteClinicalRecord:
     """Durable local transaction boundary. Authority comes from the authenticated caller."""

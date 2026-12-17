@@ -62,6 +62,8 @@ def score(gold, result, review):
     Unsupported atomic assertions must be counted even inside otherwise valid rows.
     """
     expected = {f["id"]: f for f in gold["facts"]}
+    if len(expected) != len(gold["facts"]):
+        raise ValueError("Duplicate gold fact id")
     rows = {f"{section}:{i}": (section, row)
             for section in SECTIONS for i, row in enumerate(result["sections"][section])}
     judgments = review["rows"]
@@ -123,21 +125,19 @@ def section_result(answer):
 
 def run(args):
     from backend.gigachat import GigaChatClient
-    from backend.three_sections import SCHEMA, SYSTEM_V2, provenance_errors, link_sources, validate_link_source
+    from backend.three_sections import SCHEMA, SYSTEM_V2, provenance_errors, link_sources
+    from backend.research_preflight import (
+        MODEL, REVISION, prepare_cases, reject_pending, token_reserve, verified_usage,
+    )
     if not 1 <= args.iterations <= 10:
         raise ValueError("iterations must be 1..10")
     if getattr(args, "api_proxy", None) and not args.direct:
         raise ValueError("--api-proxy requires --direct for OAuth")
     corpus = args.corpus.resolve()
-    manifest = read(corpus / "manifest.json")
-    if manifest.get("synthetic") is not True:
-        raise ValueError("Only explicitly synthetic corpora are permitted")
-    cases = [c for c in manifest["cases"] if c["split"] == args.split]
-    if not cases or args.split == "final":
-        raise ValueError("Final set is reserved for a separate frozen evaluation")
+    cases, hashes = prepare_cases(corpus, args.split)
     prompt = args.prompt.read_text(encoding="utf-8") if args.prompt else SYSTEM_V2
     tracked = [Path(__file__), ROOT / "backend/gigachat.py", ROOT / "backend/three_sections.py",
-               corpus / "manifest.json"]
+               ROOT / "backend/research_preflight.py"]
     source_first = getattr(args, "source_first", False)
     schema = SCHEMA
     if source_first:
@@ -148,23 +148,18 @@ def run(args):
         tracked.append(ROOT / "backend/source_first_routing.py")
     if args.prompt:
         tracked.append(args.prompt)
-    for case in cases:
-        source = read(corpus / case["source"])
-        if source.get("synthetic") is not True:
-            raise ValueError("Every source must explicitly be synthetic before dispatch")
-        validate_link_source(source)
-        tracked += [corpus / case["source"], corpus / case["gold"]]
-    hashes = {str(p.resolve()): digest(p) for p in tracked}
-    expected_revision = getattr(args, "expected_model_revision", None)
+    hashes.update({str(p.resolve()): digest(p) for p in tracked})
+    expected_model = getattr(args, "expected_model", None) or MODEL
+    expected_revision = getattr(args, "expected_model_revision", None) or REVISION
     with exclusive_lock(ROOT / "data/nightly/research.lock"):
         args.output.mkdir(parents=True, exist_ok=False)
         save(args.output / "freeze.json", {"files": hashes, "system_prompt": prompt,
-             "split": args.split, "case_ids": [c["id"] for c in cases],
+             "split": args.split, "case_ids": [c["id"] for c, _ in cases],
              "iterations": args.iterations, "max_calls": args.max_calls,
              "max_tokens": args.max_tokens, "max_seconds": args.max_seconds,
              "expected_model_revision": expected_revision, "source_first": source_first,
              "api_proxy": getattr(args, "api_proxy", None), "oauth_direct": args.direct,
-             "expected_model": getattr(args, "expected_model", None),
+             "expected_model": expected_model,
              "created_at": datetime.now(timezone.utc).isoformat()})
         began = time.monotonic()
         calls = tokens = 0
@@ -178,28 +173,28 @@ def run(args):
         try:
             client = None
             if args.live:
+                reject_pending(ROOT / "data/nightly", corpus, cases, hashes)
                 transport={"api_proxy":args.api_proxy} if getattr(args,"api_proxy",None) else {}
                 if getattr(args,"api_interface_index",None) is not None or getattr(args,"api_source_address",None) is not None:
                     transport.update(api_interface_index=getattr(args,"api_interface_index",None),api_source_address=getattr(args,"api_source_address",None))
                 client = GigaChatClient(use_system_proxy=not args.direct, **transport)
                 summary["provider"] = client.models()
-                if getattr(args, "expected_model", None) and summary["provider"]["selected_model"] != args.expected_model:
+                if summary["provider"]["selected_model"] != expected_model:
                     raise RuntimeError("Selected model differs from expected model; no generation started")
             for iteration in range(1, args.iterations + 1):
-                for case in cases:
+                for case, source in cases:
                     verify()
                     if (calls >= args.max_calls or tokens >= args.max_tokens
-                            or time.monotonic() - began >= args.max_seconds):
+                            or time.monotonic() - began + (120 if args.live else 0) >= args.max_seconds):
                         raise RuntimeError("Session budget reached")
                     # Reserve conservative token ceiling before dispatch. Timeout remains 120s.
-                    source = read(corpus / case["source"])
                     data = {"segments": source["segments"]}
-                    reserve = len(json.dumps(data, ensure_ascii=False).encode("utf-8")) + len(prompt.encode("utf-8")) + 3000
+                    reserve = token_reserve(data, prompt, schema)
                     if tokens + reserve > args.max_tokens:
                         raise RuntimeError("Insufficient token reserve")
                     folder = args.output / f"iteration-{iteration:02}" / case["id"]
                     save(folder / "attempt.json", {"receipt": "pending" if args.live else "offline",
-                         "source_sha256": digest(corpus / case["source"])})
+                         "source_sha256": hashes[str((corpus / case["source"]).resolve())]})
                     if not args.live:
                         summary["cases"].append({"id": case["id"], "offline": True})
                         continue
@@ -209,9 +204,9 @@ def run(args):
                         answer["source_first"] = True
                     save(folder / "response.json", answer)
                     usage = answer["response"].get("usage", {})
-                    if type(usage.get("total_tokens")) is not int:
-                        raise RuntimeError("Missing usage; stop before further spending")
-                    tokens += usage["total_tokens"]
+                    tokens += verified_usage(usage)
+                    if tokens > args.max_tokens:
+                        raise RuntimeError("Reported usage exceeds budget")
                     revision = answer["response"].get("model")
                     if not revision or (model_revision and revision != model_revision):
                         raise RuntimeError("Missing or changed model revision")

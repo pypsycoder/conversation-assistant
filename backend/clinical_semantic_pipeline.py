@@ -73,12 +73,15 @@ def attach_to_three_sections(result,source,*,record=None,concepts=None,authority
 
 def semantic_warnings(result,source,analysis):
     warnings=[]
+    normalized=normalize_source(source)
+    segments={s["id"]:digest(s) for s in normalized["segments"]}
     current_ids={f["id"] for f in analysis["view"]["active"]}
     for index,row in enumerate(result["sections"]["complaints"]):
         referenced=[]
         for fact in analysis["record"]["facts"]:
             for semantic in fact["evidence"]:
-                if semantic["kind"]!="support":continue
+                if (semantic["kind"]!="support" or semantic["source_id"]!=normalized["id"]
+                        or segments.get(semantic["segment_id"])!=semantic["segment_sha256"]):continue
                 if any(e["segment_id"]==semantic["segment_id"] and
                        (e["quote"] in semantic["quote"] or semantic["quote"] in e["quote"])
                        for e in row["evidence"]):
@@ -93,5 +96,5 @@ def semantic_warnings(result,source,analysis):
             warnings.append(dict(code="inactive_or_conflicted_complaint",row_id="complaints:"+str(index),
                                  fact_ids=[f["id"] for f in referenced]))
     from backend.clinical_gap_review import gap_state_warnings
-    warnings.extend(gap_state_warnings(result["gaps"],normalize_source(source),analysis["view"]["active"]))
+    warnings.extend(gap_state_warnings(result["gaps"],normalized,analysis["view"]["active"]))
     return warnings
