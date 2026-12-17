@@ -1,0 +1,201 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Снижение настроения каждую весну примерно на две недели.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сезонное снижение без года вынесено в текущие жалобы, хотя сейчас пациент его отрицает."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "С 2022 года каждую весну примерно две недели снижается настроение.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Год, сезон и примерная длительность полны."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "В эти периоды работает по три часа вместо обычных семи часов.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Работа в эти периоды по три часа вместо семи."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Сейчас сниженного настроения нет.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Текущее снижение настроения отрицается."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на мепивакаин нет.",
+        "complete_fact_ids": [
+          "f4"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Отрицание сохранено для мепивакаина."
+      }
+    ]
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "illness_history:0",
+        "text": "С 2022 года каждую весну примерно две недели снижается настроение.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сезонность с 2022 года только в истории."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "В эти периоды работаю по три часа вместо обычных семи часов.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Периоды и часы сохранены."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Сейчас сниженного настроения нет.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сейчас снижения настроения нет."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на мепивакаин нет.",
+        "complete_fact_ids": [
+          "f4"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Аллергия на мепивакаин отрицается."
+      }
+    ]
+  },
+  "unresolved_review": "Все четыре ответа получены. Отсутствие вопроса о других лекарствах не входит в А и Б.",
+  "draft_result": {
+    "sections": {
+      "complaints": [],
+      "illness_history": [
+        {
+          "text": "С 2022 года каждую весну примерно две недели снижается настроение.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "С 2022 года каждую весну примерно две недели снижается настроение."
+            }
+          ]
+        },
+        {
+          "text": "В эти периоды работаю по три часа вместо обычных семи часов.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "В эти периоды работаю по три часа вместо обычных семи часов."
+            }
+          ]
+        },
+        {
+          "text": "Сейчас сниженного настроения нет.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Сейчас сниженного настроения нет."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Аллергии на мепивакаин нет.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Аллергии на мепивакаин нет."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на мепивакаин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Аллергии на другие препараты",
+        "status": "not_discussed",
+        "evidence": []
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": []
+  }
+}

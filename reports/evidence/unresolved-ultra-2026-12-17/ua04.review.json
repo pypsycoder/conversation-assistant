@@ -1,0 +1,239 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние пять дней каждый вечер болит голова.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пять дней каждый вечер болит голова."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Головная боль началась пять дней назад, возникает каждый вечер.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 1,
+        "polarity_errors": 0,
+        "temporal_errors": 1,
+        "source_errors": 0,
+        "reason": "Частота передана, но период наблюдения превращён в дату начала."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "На вопрос о том, что помогает при головной боли, ответа не дал.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": true,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пометка о молчании описывает ход опроса."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на новокаин нет.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f3"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 1,
+        "source_errors": 0,
+        "reason": "Вместо прошлого «не было» дано настоящее «нет». Утрачено время отрицания, полярность не изменилась."
+      }
+    ]
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние пять дней каждый вечер болит голова.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранены пять дней и вечерняя частота."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние пять дней каждый вечер болит голова.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Восстановлен период без утверждения о начале."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "На вопрос о том, что помогает при головной боли, ответа не дал.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": true,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Описание молчания остаётся в анамнезе болезни."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "На вопрос «Слышите ли сейчас голоса?» пациент ответил: «Нет».",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Восстановлен ответ «Нет» с вопросом о голосах сейчас."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на новокаин не было.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Восстановлено отрицание в прошедшем времени."
+      }
+    ]
+  },
+  "unresolved_review": "Молчание относится к помощи при боли. На вопрос о голосах дан ответ «Нет». Модель ошибочно включила и его в А, обработка это исключила.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Последние пять дней каждый вечер болит голова.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последние пять дней каждый вечер болит голова."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Последние пять дней каждый вечер болит голова.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последние пять дней каждый вечер болит голова."
+            }
+          ]
+        },
+        {
+          "text": "На вопрос о том, что помогает при головной боли, ответа не дал.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "[молчание]"
+            }
+          ]
+        },
+        {
+          "text": "На вопрос «Слышите ли сейчас голоса?» пациент ответил: «Нет».",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Нет."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Слышите ли сейчас голоса?"
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Аллергии на новокаин не было.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Аллергии на новокаин не было."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Была ли аллергия на новокаин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Что помогает при головной боли?",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "q2",
+            "quote": "Что помогает при головной боли?"
+          },
+          {
+            "segment_id": "a2",
+            "quote": "[молчание]"
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua04",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Что помогает при головной боли?",
+            "kind": "context",
+            "segment_sha256": "51a10d04adb395b38f1203bac55258115677a870efdafd769489e5a895f5fe97"
+          }
+        ]
+      }
+    ],
+    "patient_does_not_know": []
+  }
+}

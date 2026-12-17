@@ -1,0 +1,241 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "С трудом засыпаю уже десять дней.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Трудности с засыпанием в течение десяти дней."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Трудности с засыпанием начались около десяти дней назад и сохраняются.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 1,
+        "polarity_errors": 0,
+        "temporal_errors": 1,
+        "source_errors": 0,
+        "reason": "Десять дней заменены на «около десяти» с выводом о начале. По строгой оценке дата начала не задана."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Причину трудностей с засыпанием не знает.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Причина трудностей с засыпанием неизвестна."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на артикаин нет.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Отрицание аллергии на артикаин."
+      }
+    ]
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "С трудом засыпаю уже десять дней.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "В жалобах десять дней сохранены."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Трудности с засыпанием начались около десяти дней назад и сохраняются.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 1,
+        "polarity_errors": 0,
+        "temporal_errors": 1,
+        "source_errors": 0,
+        "reason": "В анамнезе осталось приблизительное начало вместо указанной длительности."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Причину трудностей с засыпанием не знаю.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пациент не знает причину трудностей с засыпанием."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на артикаин нет.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Аллергия на артикаин отрицается."
+      }
+    ]
+  },
+  "unresolved_review": "На вопрос о часах сна пациент просит открыть окно. Модель правильно отметила пропуск, но включила в А и вопрос пациента, пропустив неизвестную причину в Б. Код вернул Б, убрал вопрос пациента и потерял вопрос врача.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "С трудом засыпаю уже десять дней.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Уже десять дней с трудом засыпаю."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Трудности с засыпанием начались около десяти дней назад и сохраняются.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Уже десять дней с трудом засыпаю."
+            }
+          ]
+        },
+        {
+          "text": "Причину трудностей с засыпанием не знаю.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Причину трудностей с засыпанием не знаю."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Аллергии на артикаин нет.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Аллергии на артикаин нет."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на артикаин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Продолжительность сна за ночь",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "q2",
+            "quote": "Сколько часов вы спите за ночь?"
+          }
+        ]
+      },
+      {
+        "topic": "Текущее измерение часов сна",
+        "status": "not_discussed",
+        "evidence": []
+      },
+      {
+        "topic": "Запрос пациента об окне",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Можно открыть окно?"
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua05",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 51,
+            "quote": "Что вам известно о причине трудностей с засыпанием?",
+            "kind": "context",
+            "segment_sha256": "b45dbec5ba826bc367896f546a5dd3ec021f8a3b55e7b14bae942f5fdc933923"
+          },
+          {
+            "source_id": "unresolved-ua05",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Причину трудностей с засыпанием не знаю.",
+            "kind": "support",
+            "segment_sha256": "65fd2156303bee494e0afe7b38084f3224e57c505a9bdcbcb96928427da802b8"
+          }
+        ]
+      }
+    ]
+  }
+}

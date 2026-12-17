@@ -1,0 +1,57 @@
+{
+  "id": "ua03",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Сейчас беспокоит тревога по утрам.",
+      "required_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a1"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Принимает лекарство, названия не помнит.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не помнит дозу принимаемого лекарства.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q3",
+        "a3"
+      ]
+    },
+    {
+      "id": "f4",
+      "meaning": "Пациент не знает, лечилась ли мать.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      "a2",
+      "a3",
+      "a4"
+    ]
+  }
+}

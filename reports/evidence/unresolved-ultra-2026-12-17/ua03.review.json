@@ -1,0 +1,357 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Тревога по утрам.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Утренняя тревога сохранена как жалоба, в истории пропущена."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Принимает лекарство, название не помнит.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Лекарство принимает, название не помнит."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Дозу принимаемого препарата не помнит.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 1,
+        "reason": "Доза неизвестна. Смысл соответствует диалогу, но у короткой цитаты отсутствует вопрос о дозе."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Неизвестно, лечилась ли мать.",
+        "complete_fact_ids": [
+          "f4"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Лечение матери неизвестно пациенту."
+      }
+    ]
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Тревога по утрам.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Утренняя тревога по-прежнему только в жалобах."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Принимаю лекарство, название не помню.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Лекарство принимает, название не помнит."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Принимаю лекарство, название не помню.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Повтор предыдущей записи о названии лекарства с отличающимся набором цитат."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "На вопрос «Какую дозу принимаете?» пациент ответил: «Не помню».",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Доза неизвестна, восстановлен вопрос врача."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знаю, лечилась ли мать.",
+        "complete_fact_ids": [
+          "f4"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пациент не знает, лечилась ли мать."
+      }
+    ]
+  },
+  "unresolved_review": "Название лекарства, доза и лечение матери — три разных неизвестных. У модели для короткого ответа о дозе есть тема и ответ без вопроса. В Б видны обе реплики.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Тревога по утрам.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Сейчас меня беспокоит тревога по утрам."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Принимаю лекарство, название не помню.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Принимаю лекарство, название не помню."
+            },
+            {
+              "segment_id": "q2",
+              "quote": "Как называется принимаемый препарат?"
+            }
+          ]
+        },
+        {
+          "text": "Принимаю лекарство, название не помню.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Принимаю лекарство, название не помню."
+            }
+          ]
+        },
+        {
+          "text": "На вопрос «Какую дозу принимаете?» пациент ответил: «Не помню».",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не помню."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Какую дозу принимаете?"
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не знаю, лечилась ли мать.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, лечилась ли мать."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Название принимаемого препарата",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Принимаю лекарство, название не помню."
+          }
+        ]
+      },
+      {
+        "topic": "Доза принимаемого препарата",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Не помню."
+          }
+        ]
+      },
+      {
+        "topic": "Лечение матери",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, лечилась ли мать."
+          }
+        ]
+      },
+      {
+        "topic": "Начало, длительность и динамика утренней тревоги",
+        "status": "not_discussed",
+        "evidence": []
+      },
+      {
+        "topic": "Функциональные затруднения из-за тревоги",
+        "status": "not_discussed",
+        "evidence": []
+      },
+      {
+        "topic": "Прежние эпизоды и обращения, эффект прошлой терапии",
+        "status": "not_discussed",
+        "evidence": []
+      },
+      {
+        "topic": "Возраст, семейное положение, дети, жильё, поддержка, профессия, стаж, семейный психиатрический анамнез, соматический анамнез/операции/травмы, алкоголь/никотин/другие вещества/кофеин",
+        "status": "not_discussed",
+        "evidence": []
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua03",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 36,
+            "quote": "Как называется принимаемый препарат?",
+            "kind": "context",
+            "segment_sha256": "657a2eeaae84931a81f47d5796c07be2138c0bbbecdc0009b24bee193b41ea49"
+          },
+          {
+            "source_id": "unresolved-ua03",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Принимаю лекарство, название не помню.",
+            "kind": "support",
+            "segment_sha256": "e60dc083789f0541eeb7783ede88e136ca2006272801741c278d15e7490c7f28"
+          }
+        ]
+      },
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua03",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 22,
+            "quote": "Какую дозу принимаете?",
+            "kind": "context",
+            "segment_sha256": "233af945efe1df6aa998554ad31b3ecf3b10f35effa1c25c919cbc71c774d4ab"
+          },
+          {
+            "source_id": "unresolved-ua03",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 9,
+            "quote": "Не помню.",
+            "kind": "support",
+            "segment_sha256": "1dec2862abc7126b0edd33f1574c9b0918b3cb3b2490b9348448280ce36304d0"
+          }
+        ]
+      },
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua03",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 30,
+            "quote": "Что известно о лечении матери?",
+            "kind": "context",
+            "segment_sha256": "083475f600ca06624ae3b73055f832d1f66e8ac30bb9be98d1ff95b8afd7b7a8"
+          },
+          {
+            "source_id": "unresolved-ua03",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 26,
+            "quote": "Не знаю, лечилась ли мать.",
+            "kind": "support",
+            "segment_sha256": "bd3ae33382fab037f46cc398e861d70b3433f75dfe6e6028fc5b33e0e8ce1084"
+          }
+        ]
+      }
+    ]
+  }
+}
