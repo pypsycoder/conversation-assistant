@@ -61,6 +61,10 @@ def clarification_cards(record):
     """Preserve every raw request; no record mutation, resolution or new operation."""
     from backend.clinical_record_updates import validate_record
     validate_record(record)
+    return _cards_for_validated_record(record)
+
+
+def _cards_for_validated_record(record):
     cards=[];index={};active=[c for c in record["clarifications"]if not c.get("resolved",False)]
     for request in active:
         evidence=_untyped_evidence(record,request)

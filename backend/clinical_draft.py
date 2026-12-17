@@ -4,7 +4,10 @@ import re
 from jsonschema import Draft202012Validator
 from backend.three_sections import SCHEMA,provenance_errors
 from backend.clinical_semantic_pipeline import process_dialogue,semantic_warnings
-from backend.clinical_semantic_extraction import mentions,semantic_check,_subject,ambiguous_family_question,reported_frame,CATALOG
+from backend.clinical_semantic_extraction import (
+    CATALOG, UNPARSED_CORRECTION, _sentences, _subject, ambiguous_family_question,
+    mentions, reported_frame, semantic_check, uncertain_allergy_clause,
+)
 from backend.clinical_semantics import normalize_source,effective_state,digest
 from backend.gap_answer_scope import answered_scope_review
 
@@ -57,7 +60,44 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                 if (include_context or support["kind"]=="support") and available(support) and support["segment_id"]==e["segment_id"] and (e["quote"] in support["quote"] or support["quote"] in e["quote"]):
                     result.append(replacement.get(f["id"],f));break
         return list({f["id"]:f for f in result}.values())
-    changes=[];gap_reviews=[];draft=dict(sections={s:[] for s in SECTIONS},gaps=[]);covered=set()
+    # The model's original row is never a fallback for an assertion that
+    # the record has explicitly held, removed or superseded without a successor.
+    held={}
+    for f in facts:
+        if f["id"] in active_ids or f["id"] in replacement:continue
+        for e in f["evidence"]:
+            if e["kind"]=="support" and available(e):
+                held.setdefault(e["segment_id"],[]).append((e["quote"],f["id"]))
+    for c in analysis["view"]["clarifications"]:
+        if c.get("message")==UNPARSED_CORRECTION or c["code"]=="source_correction_requires_review":
+            for e in c.get("evidence",[]):
+                if available(e):
+                    held.setdefault(e["segment_id"],[]).extend((e["quote"],fid) for fid in c["fact_ids"])
+        proposal=c.get("proposal",{})
+        for e in proposal.get("evidence",[]):
+            if e["kind"]=="support" and available(e):
+                held.setdefault(e["segment_id"],[]).append((e["quote"],proposal["id"]))
+
+    def held_ids(evidence):
+        return sorted({fid for e in evidence for quote,fid in held.get(e["segment_id"],[])
+                       if e["quote"] in quote or quote in e["quote"]})
+
+    def unsupported(e,section,row):
+        pos=order[e["segment_id"]]
+        segment=src["segments"][pos]
+        if not segment["role_confirmed"]:return True
+        if reported_frame(segment["text"]):
+            return not (section!="complaints" and e["quote"]==segment["text"]
+                        and re.match(r"^(?:в выписке|в записи|согласно выписке)\b",row["text"],re.I))
+        if uncertain_allergy_clause(segment["text"]):return True
+        if norm(e["quote"]) not in {"да","нет"} or references(e):return False
+        previous=src["segments"][pos-1] if pos else None
+        if not previous or previous["role"]!="doctor" or not previous["role_confirmed"]:return True
+        # Preserve explicitly attributed family histories for manual review.
+        return not (section=="life_history" and ambiguous_family_question(previous["text"])
+                    and previous["text"].count("?")==1)
+
+    changes=[];gap_reviews=[];row_reviews=[];draft=dict(sections={s:[] for s in SECTIONS},gaps=[]);covered=set()
     def change(code,row_id,before,after=None,**extra):changes.append(dict(code=code,row_id=row_id,before=copy.deepcopy(before),after=copy.deepcopy(after),**extra))
     def evidence_for(f):
         return [dict(segment_id=e["segment_id"],quote=e["quote"]) for e in f["evidence"] if available(e)]
@@ -100,7 +140,16 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         for i,row in enumerate(original["sections"][section]):
             rid=section+":"+str(i)
             if metadata(row,src):change("omit_interview_metadata",rid,row);continue
-            patient=[e for e in row["evidence"] if e["segment_id"] in index and index[e["segment_id"]]["role"]=="patient"]
+            if any(e["segment_id"] not in index or not e["quote"].strip()
+                   or e["quote"] not in index[e["segment_id"]]["text"] for e in row["evidence"]):
+                raise ValueError("Invalid clinical citation")
+            patient=[e for e in row["evidence"] if index[e["segment_id"]]["role"]=="patient"]
+            blocked=held_ids(patient)
+            if blocked or any(unsupported(e,section,row) for e in patient):
+                row_reviews.append(dict(code="hold_unsupported_row",row_id=rid,
+                    evidence=copy.deepcopy(row["evidence"]),fact_ids=blocked))
+                change("hold_unsupported_row",rid,row,fact_ids=blocked)
+                continue
             matched=[references(e) for e in patient];refs=list({f["id"]:f for fs in matched for f in fs}.values())
             covered.update(f["id"] for f in refs)
             if patient and all(matched):
@@ -108,7 +157,25 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                 for f in refs:
                     value=canonical(f)
                     for target in targets(f):emit(target,value,rid);rendered.append(dict(section=target,row=value))
-                change("render_verified_source_facts",rid,row,rendered,fact_ids=[f["id"] for f in refs]);continue
+                change("render_verified_source_facts",rid,row,rendered,fact_ids=[f["id"] for f in refs])
+                # A single broad citation can cover both a known assertion
+                # and a second sentence outside the concept dictionary.
+                for e in patient:
+                    segment=index[e["segment_id"]]
+                    if e["quote"]!=segment["text"]:continue
+                    for sentence,_ in _sentences(e["quote"]):
+                        part=dict(segment_id=segment["id"],quote=sentence)
+                        if references(part):continue
+                        if (section=="illness_history" and sentence in row["text"]
+                                and _subject(segment,sentence)[0]=="patient"
+                                and not mentions(sentence) and not reported_frame(sentence)
+                                and not sentence.endswith("?") and not unknown_statement(sentence)):
+                            extra=dict(text=sentence,evidence=[part])
+                            emit(section,extra,rid)
+                            change("preserve_unparsed_sentence",rid,row,extra,destination=section)
+                        else:
+                            row_reviews.append(dict(code="unparsed_sentence",row_id=rid,evidence=[part]))
+                continue
             value=copy.deepcopy(row);destination=section
             if patient and all(unknown_statement(e["quote"]) and index[e["segment_id"]]["role_confirmed"] and not reported_frame(index[e["segment_id"]]["text"]) for e in patient):
                 value=dict(text=" ".join(contextual_text(e["quote"],contextual_evidence([e])) for e in patient),evidence=contextual_evidence(patient))
@@ -136,7 +203,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             for e in patient:
                 if norm(e["quote"]) in {"да","нет","не знаю","не помню"}:
                     pos=order[e["segment_id"]]
-                    if pos and src["segments"][pos-1]["role"]=="doctor" and src["segments"][pos-1]["text"].count("?")==1:
+                    if pos and src["segments"][pos-1]["role"]=="doctor" and src["segments"][pos-1]["role_confirmed"] and src["segments"][pos-1]["text"].count("?")==1:
                         q=src["segments"][pos-1];context=dict(segment_id=q["id"],quote=q["text"])
                         if context not in value["evidence"]:value["evidence"].append(context);change("add_short_answer_context",rid,row,value)
             if destination!=section:change("route_supported_row",rid,row,value,destination=destination)
@@ -151,6 +218,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     for segment in src["segments"]:
         if segment["role"]!="patient" or not segment["role_confirmed"] or reported_frame(segment["text"]) or not unknown_statement(segment["text"]):continue
         quote=segment["text"]
+        if held_ids([dict(segment_id=segment["id"],quote=quote)]):continue
         represented=any(any(e["segment_id"]==segment["id"] and (e["quote"] in quote or quote in e["quote"]) for e in row["evidence"]) and re.search(r"не (?:зна|помн)|неизвест",row["text"],re.I) for rows in draft["sections"].values() for row in rows)
         if not represented:
             evidence=contextual_evidence([dict(segment_id=segment["id"],quote=quote)])
@@ -210,6 +278,6 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     if errors:raise ValueError("Prepared medical draft still has invalid provenance")
     return dict(extraction_result=original,draft_result=draft,clinical_record=analysis["record"],clinical_view=analysis["view"],
         semantic_extraction=analysis["extraction"],semantic_warnings=semantic_warnings(original,source,analysis),
-        draft_semantic_warnings=semantic_warnings(draft,source,analysis),draft_gap_reviews=gap_reviews,normalization_actions=changes,
+        draft_semantic_warnings=semantic_warnings(draft,source,analysis),draft_gap_reviews=gap_reviews,draft_row_reviews=row_reviews,normalization_actions=changes,
         original_provenance_errors=provenance_errors(original,source),draft_provenance_errors=errors,
         requires_clinician_review=True,export_ready=False,replayed=analysis["replayed"])

@@ -1,7 +1,7 @@
 """Conservative offline extraction from supplied, role-labelled Russian text."""
 import re
 from backend.clinical_semantics import (
-    ClinicalContractError,normalize_source,cite,make_fact,fact_key,effective_state,
+    ClinicalContractError,normalize_source,cite,_make_fact_for_source,fact_key,effective_state,
 )
 
 CATALOG={
@@ -136,12 +136,29 @@ def match_assertion(text,concept,hint=None):
         if m:return _state("UNKNOWN",scope,time_text,m[1])
         m=re.fullmatch(rf"(?:у меня )?(?:нет|не было|никогда не было) аллергии на ({OBJECT})|аллергии на ({OBJECT}) (?:нет|не было)",t,re.I)
         if m:return _state("NEGATED","LIFETIME" if "никогда" in t.casefold() else scope if scope!="UNSPECIFIED" else "CURRENT" if "нет" in t.casefold() else "PAST",time_text,m[1] or m[2])
+        m=re.fullmatch(rf"(?:у меня )?аллергия на ({OBJECT}) (была|отрицается)",t,re.I)
+        if m:
+            if m[2].casefold()=="была":
+                if scope=="CURRENT":return None
+                return _state("PRESENT","PAST",time_text,m[1])
+            return _state("NEGATED",scope if scope!="UNSPECIFIED" else "CURRENT",time_text,m[1])
         m=re.fullmatch(rf"(?:у меня )?(?:есть )?аллергия на ({OBJECT})",t,re.I)
-        if m:return _state("PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT",time_text,m[1])
+        if m and not ambiguous_allergy_name(m[1]):
+            return _state("PRESENT",scope if scope!="UNSPECIFIED" else "CURRENT",time_text,m[1])
     if concept=="drug_reaction":
         m=re.fullmatch(r"после ([а-яёa-z][а-яёa-z0-9-]*) (?:была|появилась) сыпь(?: ((?:\d+|два|три|четыре|пять) (?:года|лет|месяца|месяцев|недели|недель) назад))?",t,re.I)
         if m:return _state("PRESENT","PAST",m[2] or time_text,m[1])
     return None
+
+def ambiguous_allergy_name(name):
+    # A bare second word could be a predicate. Only accept the supported
+    # adjective + noun form here. Explicit terminal copulas are parsed above.
+    return " " in name and not re.fullmatch(r"[а-яё-]+ую кислоту",name,re.I)
+
+
+def uncertain_allergy_clause(text):
+    return bool(re.search(r"\bаллергия на [\w-]+ (?:не )?(?:исключена|сомнительна|возможна|маловероятна|предполагается)[.!]?$",text,re.I))
+
 
 def object_supported(match):
     if not match["qualifier"]:return True
@@ -174,10 +191,26 @@ def ambiguous_question_subject(fact,source):
     return ai==qi+1 and q["quote"]==segments[qi]["text"] and ambiguous_family_question(q["quote"])
 
 def short_answer_allowed(question,concept):
-    if concept in {"medication_use","medication_name","drug_allergy","drug_reaction"}:
+    if concept not in CATALOG or concept in {"medication_use","medication_name","drug_allergy","drug_reaction"}:
         return False
-    return (question.count("?")==1 and mentions(question)=={concept} and not ambiguous_family_question(question) and
-            not re.search(r"\bне\b|никогда|нет|мам|матер|отц|брат|сестр|родствен|пациент",question,re.I))
+    # A topic mention in a question about memory, knowledge, etc. is not
+    # a yes/no question about the state itself. Only accept direct frames.
+    if mentions(question)!={concept} or ambiguous_family_question(question):
+        return False
+    if re.search(r"\bу вас\b",question,re.I):
+        question=re.sub(r", когда ваш(?:а)? (?:отец|мать|брат|сестра) болел(?:а)?\?$","?",question,flags=re.I)
+    rule=CATALOG[concept]
+    if "nom" not in rule:return False
+    time=r"(?:раньше|в прошлом|сейчас|сегодня|в \d{4} году)"
+    topic=rule["nom"]
+    predicate=r"(?:есть|бывают|были|было|был|возникали|возникал)"
+    if concept=="voices":predicate=r"(?:есть|были|бывают|слышите|слышали|слышал|слышала)"
+    if concept=="suicide_attempts":predicate=r"(?:были|совершали|совершал|совершала)"
+    person=r"(?:у вас|у тебя|вы|ты)"
+    before=rf"(?:(?:{person}|{time}) ){{0,2}}"
+    direct=rf"{before}(?:{predicate} (?:ли )?{before}{topic}|{topic} {predicate})"
+    return bool(re.fullmatch(rf"{direct}(?: {time})?\?",question.strip(),re.I)
+                and len(re.findall(rf"\b{time}\b",question,re.I))<=1)
 
 def contextual_time(assertion,concept,match,question):
     if not question or question.count("?")!=1:
@@ -190,7 +223,10 @@ def contextual_time(assertion,concept,match,question):
     if marker:
         result=dict(match);result["scope"]="CURRENT" if marker[0].casefold() in {"сейчас","сегодня"} else "PAST"
         result["time_text"]=marker[0];return result
-    if re.search(r"были ли|было ли",question,re.I):
+    # Preserve the established scope for an unspecified report of not
+    # remembering. Explicit yes/no replies can also use masculine past tense.
+    if re.search(r"были ли|было ли",question,re.I) or (
+            short in {"да","нет"} and re.search(r"\b(?:был[ои]?|слышали|совершали|возникали?)\b",question,re.I)):
         result=dict(match);result["scope"]="PAST";result["time_text"]=None;return result
     return match
 
@@ -221,7 +257,7 @@ def later_correction_evidence(fact,source,known_facts=()):
     This is a review hold, never deletion or an invented replacement. A named
     existing drug isolates its target; an unidentified target requires review.
     """
-    if not source or not fact.get("speaker") or fact["speaker"]["role"]!="patient":return []
+    if not source or fact["source"]["id"]!=source["id"] or not fact.get("speaker") or fact["speaker"]["role"]!="patient":return []
     supports=[e for e in fact["evidence"] if e["kind"]=="support"]
     if len(supports)!=1:return []
     index={s["id"]:i for i,s in enumerate(source["segments"])}
@@ -246,6 +282,54 @@ def later_correction_evidence(fact,source,known_facts=()):
             result.append(cite(source,segment["id"],quote,kind="context",start=offset))
     return result
 
+def same_reporter(fact,source_id,speaker):
+    """Within a single record, only explicit speaker ids can span dialogues."""
+    return fact["speaker"]==speaker and (
+        fact["source"]["id"]==source_id or speaker["id"]!=speaker["role"])
+
+
+def same_assertion(left,right):
+    if left["source"]["id"]!=right["source"]["id"]:return False
+    if fact_key(left)!=fact_key(right) or left["state"]!=right["state"]:return False
+    def signature(f):
+        return [(e["kind"],e["segment_id"],e["segment_sha256"],e["start_char"],e["quote"])
+                for e in f["evidence"]]
+    return signature(left)==signature(right)
+
+
+def support_scope_issue(fact,source):
+    """Require the whole sentence and a trustworthy frame for contextual answers."""
+    support=[e for e in fact["evidence"] if e["kind"]=="support"]
+    if len(support)!=1 or not source:return None
+    e=support[0]
+    segments=source["segments"]
+    pos=next((i for i,s in enumerate(segments) if s["id"]==e["segment_id"]),None)
+    if pos is None:return "unverified_statement_scope"
+    text=segments[pos]["text"]
+    if (e["quote"],e["start_char"]) not in _sentences(text):
+        return "unverified_statement_scope"
+    name=fact.get("qualifier")
+    if (fact["concept"]=="drug_allergy" and name and ambiguous_allergy_name(name)
+            and object_supported(fact) and e["quote"].rstrip(".!").casefold().endswith(name.casefold())):
+        return "unverified_allergy_object"
+    if not contextual_answer(e["quote"]):return None
+    short=e["quote"].rstrip(".!").casefold() in {"да","нет","не знаю","не помню"}
+    questions=[q for q in fact["evidence"] if q["kind"]=="context" and q["speaker_role"]=="doctor"]
+    if not questions and not short:return None
+    if pos==0 or len(questions)!=1 or text[:e["start_char"]].strip():
+        return "unverified_answer_context"
+    previous=segments[pos-1]
+    if (not previous["role_confirmed"] or previous["role"]!="doctor" or
+            previous["kind"]=="observation" or previous["id"]!=questions[0]["segment_id"] or
+            previous["text"]!=questions[0]["quote"] or
+            (short and not short_answer_allowed(previous["text"],fact["concept"]))):
+        return "unverified_answer_context"
+    if (short and fact["temporal"]["scope"]=="UNSPECIFIED" and
+            contextual_time(e["quote"],fact["concept"],_state("UNKNOWN"),previous["text"])["scope"]=="PAST"):
+        return "unverified_answer_time"
+    return None
+
+
 def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_history=()):
     source=normalize_source(raw_source)
     selected=tuple(DEFAULT_CONCEPTS if concepts is None else concepts)
@@ -257,13 +341,15 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
     for segment in source["segments"]:
         text=segment["text"]
         touched=mentions(text)
-        if segment["role"]=="doctor" and segment["kind"]!="observation":
+        if segment["role"]=="doctor" and segment["kind"]!="observation" and segment["role_confirmed"]:
+            question=None;hint=None
             if "?" in text:
                 question=segment
                 hint=next(iter(touched)) if len(touched)==1 and text.count("?")==1 else None
                 for c in touched:contexts[c]=cite(source,segment["id"],text,kind="context",start=0)
             continue
         if not segment["role_confirmed"] or segment["role"]=="unknown":
+            question=None;hint=None
             if touched:
                 context=cite(source,segment["id"],text,kind="context",start=0)
                 clarifications.append(dict(code="unconfirmed_speaker",concepts=sorted(touched),evidence=[context]))
@@ -278,7 +364,9 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                 for concept in relevant:contexts[concept]=context
             question=None;hint=None
             continue
-        for quote,offset in _sentences(text):
+        for sentence_no,(quote,offset) in enumerate(_sentences(text)):
+            if sentence_no:
+                question=None;hint=None
             subject,assertion=_subject(segment,quote)
             correction=CORRECTION.fullmatch(assertion.rstrip(".!"))
             if correction:
@@ -335,21 +423,19 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     superseded={f["supersedes_fact_id"] for f in working if f.get("supersedes_fact_id")}
                     candidates=[f for f in working if f["id"] not in superseded and
                         fact_key(f)==(subject,concept,(match["qualifier"] or "").casefold()) and f["state"]!="NOT_ASSESSED" and
-                        f["speaker"]==dict(id=segment["speaker_id"],role=segment["role"])]
+                        same_reporter(f,source["id"],dict(id=segment["speaker_id"],role=segment["role"]))]
                     if match["scope"]=="CURRENT":candidates=[f for f in candidates if f["temporal"]["scope"] in {"CURRENT","UNSPECIFIED","PAST_TO_CURRENT"}]
                     if match["scope"]=="PAST" and match["time_text"]:candidates=[f for f in candidates if f["temporal"]["scope"]=="PAST" and (f["temporal"]["text"] or "").casefold()==match["time_text"].casefold()]
                     if len(candidates)==1:target=candidates[0]["id"]
                     else:clarifications.append(dict(code="ambiguous_correction_target",concepts=[concept],evidence=evidence))
-                fact=make_fact(source,concept=concept,domain=CATALOG[concept]["domain"],text=quote,
+                fact=_make_fact_for_source(source,concept=concept,domain=CATALOG[concept]["domain"],text=quote,
                     state=state,evidence=evidence,subject=subject,qualifier=match["qualifier"],
                     temporal_scope=match["scope"],temporal_text=match["time_text"],
                     attributes=match["attributes"],corrected_state=match["state"] if correction else None,
                     supersedes_fact_id=target)
-                duplicate=any(f["concept"]==fact["concept"] and f["subject"]==fact["subject"] and
-                    f["qualifier"]==fact["qualifier"] and f["state"]==fact["state"] and
-                    any(e["kind"]=="support" and e["segment_id"]==segment["id"] and
-                        e["segment_sha256"]==evidence[0]["segment_sha256"] and e["quote"]==quote
-                        for e in f["evidence"]) for f in prior_facts)
+                # Segment ids are local to one dialogue. Revisions may reuse
+                # an unchanged answer while changing its qualifying question.
+                duplicate=any(same_assertion(f,fact) for f in prior_facts)
                 if not duplicate:
                     facts.append(fact);working.append(fact)
                 seen.add(concept)
@@ -362,7 +448,7 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
         if concept in seen:continue
         context=contexts.get(concept)
         reason="UNRESOLVED_MENTION" if context and context["speaker_role"]!="doctor" else "QUESTION_UNANSWERED" if context else "NO_MENTION"
-        assessments.append(make_fact(source,concept=concept,domain=CATALOG[concept]["domain"],
+        assessments.append(_make_fact_for_source(source,concept=concept,domain=CATALOG[concept]["domain"],
             text="Достоверные сведения по теме не установлены.",state="NOT_ASSESSED",
             evidence=[context] if context else [],assessment_reason=reason))
         if reason=="QUESTION_UNANSWERED":
@@ -403,6 +489,8 @@ def semantic_check(fact,source=None):
             frame_question=question["quote"]
             if mentions(question["quote"])=={fact["concept"]}:hint=fact["concept"]
     if ambiguous_question_subject(fact,source):return "ambiguous_question_subject"
+    issue=support_scope_issue(fact,source)
+    if issue:return issue
     if fact["concept"] not in CATALOG:return "unrecognized"
     if fact["domain"]!=CATALOG[fact["concept"]]["domain"]:return "domain_mismatch"
     if not object_supported(dict(qualifier=fact["qualifier"])):return "object_mismatch"

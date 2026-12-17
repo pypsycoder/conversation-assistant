@@ -7,8 +7,7 @@ from backend.three_sections import provenance_errors
 from scripts.evaluate_draft_safety import text_digest,KEYS
 ROOT=Path(__file__).resolve().parents[1]
 
-def evaluate(evidence,output):
- if output.exists():raise FileExistsError("Output must be new")
+def compare_outputs(evidence):
  manifest=read(evidence/"manifest.json");rows=[];fresh_usage={k:0 for k in ("prompt_tokens","completion_tokens","total_tokens","precached_prompt_tokens")};fresh_calls=0
  for item in manifest["cases"]:
   source_path=ROOT/item["source"];gold_path=ROOT/item["gold"];folder=evidence/item["folder"];response_path=folder/"response.json"
@@ -42,9 +41,14 @@ def evaluate(evidence,output):
   groups[group]=dict(cases=len(chosen),**{stage:{k:sum(r["metrics"][stage][k]for r in chosen)for k in KEYS}for stage in ("raw","prepared")})
  result=dict(groups=groups,cases=rows,fresh_calls=fresh_calls,fresh_usage=fresh_usage,new_api_calls=0)
  if result!=read(evidence/"expected.json"):raise ValueError("Summary/ledger mismatch")
+ return result
+
+def evaluate(evidence,output):
+ if output.exists():raise FileExistsError("Output must be new")
+ result=compare_outputs(evidence)
  for name,h in read(evidence/"candidate-final.json")["files"].items():
   if text_digest(ROOT/name)!=h["canonical_sha256"]:raise ValueError("Frozen candidate/source changed")
- output.mkdir(parents=True,exist_ok=False);save(output/"summary.json",result);print(groups)
+ output.mkdir(parents=True,exist_ok=False);save(output/"summary.json",result);print(result["groups"])
  return result
 if __name__=="__main__":
  p=argparse.ArgumentParser();p.add_argument("--evidence",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args();evaluate(a.evidence,a.output)

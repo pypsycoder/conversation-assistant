@@ -31,11 +31,13 @@ def canonical(value):
     return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
 def digest(value):
     return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
+_VALIDATORS={name:Draft202012Validator({"$schema":CONTRACT["$schema"],
+    "$ref":"#/$defs/"+name,"$defs":CONTRACT["$defs"]}) for name in CONTRACT["$defs"]}
+
 def require_schema(name,value):
-    schema={"$schema":CONTRACT["$schema"],"$ref":"#/$defs/"+name,"$defs":CONTRACT["$defs"]}
-    errors=list(Draft202012Validator(schema).iter_errors(value))
-    if errors:
-        raise ClinicalContractError("schema",str(list(errors[0].absolute_path))+": "+errors[0].message)
+    error=next(_VALIDATORS[name].iter_errors(value),None)
+    if error is not None:
+        raise ClinicalContractError("schema",str(list(error.absolute_path))+": "+error.message)
 
 def normalize_source(raw):
     if not isinstance(raw,dict) or not isinstance(raw.get("id"),str):
@@ -46,13 +48,20 @@ def normalize_source(raw):
         raise ClinicalContractError("source","Source segments/speakers must be arrays")
     if any(not isinstance(s,dict) for s in raw["segments"]):
         raise ClinicalContractError("source","Every segment must be an object")
+    if any(not isinstance(s,dict) or not isinstance(s.get("id"),str) or not s["id"].strip()
+           or type(s.get("role_confirmed",True)) is not bool for s in raw.get("speakers",[])):
+        raise ClinicalContractError("source","Invalid speaker registry")
     speaker_map={s["id"]:s for s in raw.get("speakers",[])}
     if len(speaker_map)!=len(raw.get("speakers",[])):
         raise ClinicalContractError("duplicate_speaker","Speaker ids must be unique")
     segments=[]
     for s in raw.get("segments",[]):
         sid=s.get("speaker_id",s.get("role","unknown"))
+        if not isinstance(sid,str) or not sid.strip():
+            raise ClinicalContractError("source","Invalid speaker id")
         declared=speaker_map.get(sid,{})
+        if declared.get("role_confirmed") is False and s.get("role_confirmed") is True:
+            raise ClinicalContractError("speaker_mismatch","Unconfirmed registry role cannot be promoted in a segment")
         role=s.get("role",declared.get("role","unknown"))
         if declared and s.get("role",role)!=declared.get("role"):
             raise ClinicalContractError("speaker_mismatch","Segment role differs from speaker registry")
@@ -92,7 +101,12 @@ def cite(source,segment_id,quote,*,kind="support",start=None):
 def effective_state(fact):
     return fact["corrected_state"] if fact["state"]=="CORRECTED" else fact["state"]
 
-def make_fact(source,*,concept,domain,text,state,evidence=(),subject="patient",qualifier=None,
+def make_fact(source,**fields):
+    require_schema("source",source)
+    return _make_fact_for_source(source,**fields)
+
+
+def _make_fact_for_source(source,*,concept,domain,text,state,evidence=(),subject="patient",qualifier=None,
               temporal_scope="UNSPECIFIED",temporal_text=None,attributes=None,
               corrected_state=None,supersedes_fact_id=None,assessment_reason=None,reliability=None,
               review_status="PROPOSED",fact_id=None):
@@ -107,11 +121,16 @@ def make_fact(source,*,concept,domain,text,state,evidence=(),subject="patient",q
         attributes=attributes or {},speaker=speaker,source=source_ref(source),evidence=copy.deepcopy(list(evidence)),
         reliability=reliability,review_status=review_status,supersedes_fact_id=supersedes_fact_id,
         assessment_reason=assessment_reason)
-    validate_fact(fact,source)
-    return fact
+    return _validate_fact_for_source(fact,source)
 
 def validate_fact(fact,source):
-    require_schema("fact",fact);require_schema("source",source)
+    require_schema("source",source)
+    return _validate_fact_for_source(fact,source)
+
+
+def _validate_fact_for_source(fact,source):
+    """Internal use after validating this source in the same operation."""
+    require_schema("fact",fact)
     if fact["source"]!=source_ref(source):
         raise ClinicalContractError("source_mismatch","Fact must reference this exact source revision")
     support=[]

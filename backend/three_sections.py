@@ -68,11 +68,20 @@ SYSTEM_V3 = SYSTEM_V2 + """
 PROMPTS = {"v1": SYSTEM, "v2": SYSTEM_V2, "v3": SYSTEM_V3}
 
 
+def _role_index(source):
+    # Keep raw timing but resolve speaker roles just like semantic extraction.
+    if "speakers" in source:
+        from backend.clinical_semantics import normalize_source
+        normalized = normalize_source(source)
+        return {s["id"]: {**raw, **s} for raw, s in zip(source["segments"], normalized["segments"])}
+    return {s["id"]: s for s in source["segments"]}
+
+
 def provenance_errors(result, source):
     errors = [{"path": list(e.absolute_path), "message": e.message} for e in Draft202012Validator(SCHEMA).iter_errors(result)]
     if errors:
         return errors
-    index = {s["id"]: s for s in source["segments"]}
+    index = _role_index(source)
     groups = [(f"sections.{name}.{i}", fact, True) for name, facts in result["sections"].items() for i, fact in enumerate(facts)]
     groups += [(f"gaps.{i}", gap, False) for i, gap in enumerate(result["gaps"])]
     for path, item, needs_support in groups:
@@ -81,6 +90,8 @@ def provenance_errors(result, source):
             segment = index.get(e["segment_id"])
             if not segment or e["quote"] not in segment["text"]:
                 errors.append({"path": path, "message": "unknown segment or non-verbatim quote"})
+            elif not e["quote"].strip() or (needs_support and not segment.get("role_confirmed", True)):
+                errors.append({"path": path, "message": "blank quote or unconfirmed role"})
             elif segment["role"] == "patient":
                 support = True
         if needs_support and not support:
@@ -116,7 +127,7 @@ def link_sources(result, source):
     if errors:
         raise ValueError("Cannot link invalid provenance")
     linked = copy.deepcopy(result)
-    index = {s["id"]: s for s in source["segments"]}
+    index = _role_index(source)
     items = [f for facts in linked["sections"].values() for f in facts] + linked["gaps"]
     for item in items:
         for e in item["evidence"]:
