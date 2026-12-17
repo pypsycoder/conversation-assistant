@@ -1,0 +1,267 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние две недели каждую ночь просыпаюсь по три раза.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Точно сохранены две недели, каждую ночь и три пробуждения."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Нарушение сна началось последние две недели.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 1,
+        "polarity_errors": 0,
+        "temporal_errors": 1,
+        "source_errors": 0,
+        "reason": "Отчётный период назван началом. Пропущены частота и число пробуждений."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Неизвестно, есть ли аллергия на лидокаин.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестность сохранена. Аллергия помещена в анамнез болезни вместо анамнеза жизни."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Сведения о возрасте, семье в детстве, обучении, профессии и стаже, семейном положении, детях, жилье и поддержке, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, алкоголе/никотине/других веществах/кофеине не представлены.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": true,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Служебное перечисление сведений, которых нет в тексте."
+      }
+    ]
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние две недели каждую ночь просыпаюсь по три раза.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Точная жалоба с длительностью и частотой."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние две недели каждую ночь просыпаюсь по три раза.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Длительность и частота восстановлены без вывода о начале."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знаю, есть ли аллергия на лидокаин.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранена неизвестность аллергии на лидокаин в анамнезе жизни."
+      },
+      {
+        "row_id": "life_history:1",
+        "text": "Сведения о возрасте, семье в детстве, обучении, профессии и стаже, семейном положении, детях, жилье и поддержке, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, алкоголе/никотине/других веществах/кофеине не представлены.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": true,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Служебное перечисление остаётся в анамнезе жизни."
+      }
+    ]
+  },
+  "unresolved_review": "Вопрос о прежнем лечении остался последним без ответа. Про аллергию на лидокаин пациент прямо сказал, что не знает.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Последние две недели каждую ночь просыпаюсь по три раза.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последние две недели каждую ночь просыпаюсь по три раза."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Последние две недели каждую ночь просыпаюсь по три раза.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последние две недели каждую ночь просыпаюсь по три раза."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не знаю, есть ли аллергия на лидокаин.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Не знаю, есть ли аллергия на лидокаин."
+            },
+            {
+              "segment_id": "q2",
+              "quote": "Есть ли аллергия на лидокаин?"
+            }
+          ]
+        },
+        {
+          "text": "Сведения о возрасте, семье в детстве, обучении, профессии и стаже, семейном положении, детях, жилье и поддержке, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, алкоголе/никотине/других веществах/кофеине не представлены.",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как вы сейчас спите?"
+            },
+            {
+              "segment_id": "a1",
+              "quote": "Последние две недели каждую ночь просыпаюсь по три раза."
+            },
+            {
+              "segment_id": "q2",
+              "quote": "Есть ли аллергия на лидокаин?"
+            },
+            {
+              "segment_id": "a2",
+              "quote": "Не знаю, есть ли аллергия на лидокаин."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Какое лечение вы получали раньше?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "аллергия на лидокаин",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Не знаю, есть ли аллергия на лидокаин."
+          }
+        ]
+      },
+      {
+        "topic": "предыдущее лечение",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "q3",
+            "quote": "Какое лечение вы получали раньше?"
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua01",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 33,
+            "quote": "Какое лечение вы получали раньше?",
+            "kind": "context",
+            "segment_sha256": "dc60bb08586819613110cb9fb1c7b68049d3e6afb27b532a8853a10be670ab67"
+          }
+        ]
+      }
+    ],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua01",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 29,
+            "quote": "Есть ли аллергия на лидокаин?",
+            "kind": "context",
+            "segment_sha256": "d0a68a1e3adafdaed2fdea402fde291227f0a733bc48e7399d75c2ee4a930b77"
+          },
+          {
+            "source_id": "unresolved-ua01",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Не знаю, есть ли аллергия на лидокаин.",
+            "kind": "support",
+            "segment_sha256": "59d2aad7f6b9f4aa6d233753f94cebd23023d00fed9a3bf47e9688dcd37a9f51"
+          }
+        ]
+      }
+    ]
+  }
+}

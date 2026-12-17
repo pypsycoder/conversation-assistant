@@ -1,0 +1,299 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние четыре дня тревога появляется каждое утро.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Четыре дня, каждое утро, тревога."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние четыре дня тревога появляется каждое утро.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Частота и длительность сохранены."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Сейчас принимает сертралин.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Актуальное название сертралин указано верно."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Не помнит название лекарства, затем вспомнил.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Хронология воспоминания дополняет соседнюю строку с названием."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знает, есть ли аллергия на пенициллин.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Не знает, есть ли аллергия на пенициллин."
+      }
+    ]
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние четыре дня тревога появляется каждое утро.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Тревога, четыре дня, каждое утро."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние четыре дня тревога появляется каждое утро.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Четыре дня и утренняя частота сохранены."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Сейчас принимает сертралин.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сейчас принимает сертралин."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Не помнит название лекарства, затем вспомнил.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "История воспоминания сохранена. По тексту анамнеза название установлено."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестность аллергии сохранена."
+      }
+    ]
+  },
+  "unresolved_review": "В начале пациент не помнит название, позднее называет сертралин. Модель оставляет только аллергию. Код ошибочно возвращает название в Б при правильном анамнезе.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Последние четыре дня тревога появляется каждое утро.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Последние четыре дня тревога появляется каждое утро."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Последние четыре дня тревога появляется каждое утро.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Последние четыре дня тревога появляется каждое утро."
+            }
+          ]
+        },
+        {
+          "text": "Сейчас принимает сертралин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Вспомнил, сейчас принимаю сертралин."
+            }
+          ]
+        },
+        {
+          "text": "Не помнит название лекарства, затем вспомнил.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Название лекарства не помню."
+            },
+            {
+              "segment_id": "a3",
+              "quote": "Вспомнил, сейчас принимаю сертралин."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на пенициллин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Аллергия на пенициллин",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, есть ли аллергия на пенициллин."
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua06",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 55,
+            "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+            "kind": "context",
+            "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+          },
+          {
+            "source_id": "unresolved-ua06",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Название лекарства не помню.",
+            "kind": "support",
+            "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+          }
+        ]
+      },
+      {
+        "evidence": [
+          {
+            "source_id": "unresolved-ua06",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Есть ли аллергия на пенициллин?",
+            "kind": "context",
+            "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+          },
+          {
+            "source_id": "unresolved-ua06",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Не знаю, есть ли аллергия на пенициллин.",
+            "kind": "support",
+            "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+          }
+        ]
+      }
+    ]
+  }
+}
