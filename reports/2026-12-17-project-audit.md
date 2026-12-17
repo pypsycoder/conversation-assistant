@@ -7,7 +7,11 @@
 
 Проверены [исходная ветка PR #51](https://github.com/pypsycoder/conversation-assistant/pull/51)
 и [исправления 177698a](https://github.com/pypsycoder/conversation-assistant/commit/177698a49aeef8400f1c211337bf59dfe765fb98).
-Работа велась в отдельной ветке `fix/project-audit-2026-12-17`, без слияния.
+[Черновик PR #52](https://github.com/pypsycoder/conversation-assistant/pull/52)
+открыт в отдельной ветке `fix/project-audit-2026-12-17`, без слияния.
+[Численные результаты и замеры](evidence/project-audit-2026-12-17/summary.json)
+включают хеши полных результатов. Различие хешей девяти черновиков связано
+с добавлением поля draft_row_reviews. На всех 31 сохранённых ответах оно пусто.
 
 ## Что проверено
 
