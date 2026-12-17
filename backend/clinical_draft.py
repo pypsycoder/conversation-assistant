@@ -6,6 +6,7 @@ from backend.three_sections import SCHEMA,provenance_errors
 from backend.clinical_semantic_pipeline import process_dialogue,semantic_warnings
 from backend.clinical_semantic_extraction import mentions,semantic_check,_subject,ambiguous_family_question,reported_frame,CATALOG
 from backend.clinical_semantics import normalize_source,effective_state,digest
+from backend.gap_answer_scope import answered_scope_review
 
 SECTIONS=("complaints","illness_history","life_history")
 
@@ -197,6 +198,10 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         states={effective_state(f) for f in relevant}
         contradict=exact_state_topic and ((gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states))
         if contradict:change("remove_gap_contradicted_by_source","gaps:"+str(i),gap,fact_ids=[f["id"] for f in relevant]);continue
+        scope_review=answered_scope_review(gap,src,active,draft)
+        if scope_review:
+            scope_review["row_id"]="gaps:"+str(i);gap_reviews.append(scope_review)
+            change("quarantine_answered_opaque_gap","gaps:"+str(i),gap,fact_ids=scope_review["fact_ids"]);continue
         if not exact_state_topic and (any(f["concept"] in mentions(gap["topic"]) for f in active) or gap["topic"].count(",")>=2):
             gap_reviews.append(dict(code="gap_scope_requires_review",row_id="gaps:"+str(i),topic=gap["topic"],
                 message="Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",evidence=copy.deepcopy(gap["evidence"])))

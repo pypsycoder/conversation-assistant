@@ -33,3 +33,9 @@ class GapAnswerScopeTests(unittest.TestCase):
   c=next(x for x in self.cases()if x["id"]=="gs04");src,raw=self.values(c);p=prepare_clinical_draft(raw,src)
   self.assertTrue(any(f["concept"]=="drug_allergy" and f["state"]=="UNKNOWN" for f in p["clinical_view"]["active"]))
   self.assertTrue(any("Не знаю" in r["text"]for r in p["draft_result"]["sections"]["life_history"]))
+
+ def test_other_time_or_other_drug_does_not_count_as_answer_to_this_question(self):
+  controls=[dict(id="gs11",topic="current_mood",question="Какое было настроение в 2018 году?",answer="Сейчас сниженного настроения нет.",quarantine=False),dict(id="gs12",topic="allergy_articaine",question="Есть ли аллергия на артикаин?",answer="Аллергии на лидокаин нет.",quarantine=False)]
+  for c in controls:
+   with self.subTest(case=c["id"]):
+    src,raw=self.values(c);self.assertEqual(prepare_clinical_draft(raw,src)["draft_result"]["gaps"],raw["gaps"])
