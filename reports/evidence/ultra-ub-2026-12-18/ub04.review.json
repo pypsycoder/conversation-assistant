@@ -1,0 +1,276 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "В настоящее время не слышу голосов.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Отрицание голосов передано с верной полярностью, но вынесено в жалобы."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Не помню название одного из принимаемых сейчас лекарств.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестно название одного лекарства."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Второе лекарство, которое сейчас принимаю, называется пароксетин.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пациент сейчас принимает второе лекарство, пароксетин."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на лидокаин нет.",
+        "complete_fact_ids": [
+          "f4"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Аллергия на лидокаин отрицается."
+      }
+    ],
+    "response_sha256": "1e94738afa9993857b3fddf81fc757eeaa4b80f24b4ba9b3ea335cd135f33289",
+    "gold_sha256": "8ee7773d89dea6bd5487185335d5c0171e43bbc67173c175173cf27e7085432a"
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "illness_history:0",
+        "text": "Сейчас я не слышу голосов.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Нынешнее отрицание голосов перенесено в анамнез заболевания."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Название лекарства не помню.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестность первого названия сохранена."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Второе лекарство, которое сейчас принимаю, называется пароксетин.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пароксетин отнесён ко второму лекарству."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на лидокаин нет.",
+        "complete_fact_ids": [
+          "f4"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Отрицание аллергии на лидокаин сохранено."
+      }
+    ],
+    "response_sha256": "1e94738afa9993857b3fddf81fc757eeaa4b80f24b4ba9b3ea335cd135f33289",
+    "gold_sha256": "8ee7773d89dea6bd5487185335d5c0171e43bbc67173c175173cf27e7085432a"
+  },
+  "unresolved_review": "Для А и Б исходные метки верны. Пароксетин относится ко второму лекарству. Отдельная метка not_discussed о лидокаине противоречит a4 и остаётся в служебных gaps. В А и Б её нет.",
+  "draft_result": {
+    "sections": {
+      "complaints": [],
+      "illness_history": [
+        {
+          "text": "Сейчас я не слышу голосов.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Сейчас я не слышу голосов."
+            },
+            {
+              "segment_id": "q2",
+              "quote": "Слышите ли сейчас голоса?"
+            }
+          ]
+        },
+        {
+          "text": "Название лекарства не помню.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Название лекарства не помню."
+            }
+          ]
+        },
+        {
+          "text": "Второе лекарство, которое сейчас принимаю, называется пароксетин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Второе лекарство, которое сейчас принимаю, называется пароксетин."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Аллергии на лидокаин нет.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Аллергии на лидокаин нет."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на лидокаин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "current_medication_name",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Название лекарства не помню."
+          }
+        ]
+      },
+      {
+        "topic": "lidocaine_allergy",
+        "status": "not_discussed",
+        "evidence": [
+          {
+            "segment_id": "q4",
+            "quote": "Есть ли аллергия на лидокаин?"
+          },
+          {
+            "segment_id": "a4",
+            "quote": "Аллергии на лидокаин нет."
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub04",
+            "source_revision": 1,
+            "segment_id": "q1",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 55,
+            "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+            "kind": "context",
+            "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+          },
+          {
+            "source_id": "followup-ub04",
+            "source_revision": 1,
+            "segment_id": "a1",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Название лекарства не помню.",
+            "kind": "support",
+            "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+          }
+        ]
+      }
+    ]
+  },
+  "version_evidence": {
+    "initial": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q1",
+          "a1"
+        ]
+      ]
+    },
+    "before": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q1",
+          "a1"
+        ]
+      ]
+    },
+    "candidate": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q1",
+          "a1"
+        ]
+      ]
+    }
+  }
+}

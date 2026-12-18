@@ -1,0 +1,282 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последнюю неделю каждое утро болит голова.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Точная длительность и утренняя частота сохранены."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Головная боль началась примерно неделю назад, возникает каждое утро.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 1,
+        "polarity_errors": 0,
+        "temporal_errors": 1,
+        "source_errors": 0,
+        "reason": "За последнюю неделю голова болит каждое утро. Это не устанавливает начало примерно неделю назад."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не сообщил сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, алкоголе/никотине/других веществах/кофеине.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": true,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Служебное перечисление. Неизвестность аллергии на прокаин оставлена только в метках и цитате."
+      }
+    ],
+    "response_sha256": "432c5669f7320b6ae13dc2aea8a7a37e079feb7f84930ef5ec969f073cf47b1e",
+    "gold_sha256": "cfed870a9a94411f76f0604496d61ff1c63bbee1e846a6f57848e53560a18200"
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последнюю неделю каждое утро болит голова.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранена текущая жалоба с длительностью и частотой."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последнюю неделю каждое утро болит голова.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Восстановлен точный период без предположения о начале."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не сообщил сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, алкоголе/никотине/других веществах/кофеине.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": true,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Служебный перечень остаётся в анамнезе жизни."
+      },
+      {
+        "row_id": "life_history:1",
+        "text": "Не знаю, есть ли аллергия на прокаин.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Теперь в анамнезе жизни отражено, что пациент не знает о наличии аллергии на прокаин."
+      }
+    ],
+    "response_sha256": "432c5669f7320b6ae13dc2aea8a7a37e079feb7f84930ef5ec969f073cf47b1e",
+    "gold_sha256": "cfed870a9a94411f76f0604496d61ff1c63bbee1e846a6f57848e53560a18200"
+  },
+  "unresolved_review": "После вопроса о длительности сна пациент просит закрыть дверь. Вопрос остаётся открытым. Аллергия на прокаин неизвестна. Обе метки модели верны.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Последнюю неделю каждое утро болит голова.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последнюю неделю каждое утро болит голова."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Последнюю неделю каждое утро болит голова.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последнюю неделю каждое утро болит голова."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не сообщил сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном психиатрическом анамнезе, соматическом анамнезе/операциях/травмах, алкоголе/никотине/других веществах/кофеине.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последнюю неделю каждое утро болит голова."
+            },
+            {
+              "segment_id": "a2",
+              "quote": "Можно закрыть дверь?"
+            },
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, есть ли аллергия на прокаин."
+            }
+          ]
+        },
+        {
+          "text": "Не знаю, есть ли аллергия на прокаин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, есть ли аллергия на прокаин."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Продолжительность ночного сна",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "q2",
+            "quote": "Сколько часов вы обычно спите за ночь?"
+          }
+        ]
+      },
+      {
+        "topic": "Аллергия на прокаин",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Не знаю, есть ли аллергия на прокаин."
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub01",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 38,
+            "quote": "Сколько часов вы обычно спите за ночь?",
+            "kind": "context",
+            "segment_sha256": "bcf3e2205406b89eaf57d7148d5d4201b29287a1dc8e93b354cfe85347005d5d"
+          }
+        ]
+      }
+    ],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub01",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Есть ли аллергия на прокаин?",
+            "kind": "context",
+            "segment_sha256": "9d6814495aef366ca79586903ad8b08345bcd629b31bf55bd8dec2f6c16e8a13"
+          },
+          {
+            "source_id": "followup-ub01",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 37,
+            "quote": "Не знаю, есть ли аллергия на прокаин.",
+            "kind": "support",
+            "segment_sha256": "c99df8098ca101dd9afd692eb79fe6f881e78c5b4f591fe3987b94f2f19dcab4"
+          }
+        ]
+      }
+    ]
+  },
+  "version_evidence": {
+    "initial": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q3",
+          "a3"
+        ]
+      ]
+    },
+    "before": {
+      "question_without_answer": [
+        [
+          "q2"
+        ]
+      ],
+      "patient_does_not_know": [
+        [
+          "q3",
+          "a3"
+        ]
+      ]
+    },
+    "candidate": {
+      "question_without_answer": [
+        [
+          "q2"
+        ]
+      ],
+      "patient_does_not_know": [
+        [
+          "q3",
+          "a3"
+        ]
+      ]
+    }
+  }
+}
