@@ -1,0 +1,261 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "life_history:0",
+        "text": "Мать пациента, со слов пациента, неизвестно, лечилась ли мать.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пациент не знает, лечилась ли мать. В трёх разделах нет ни названного флуоксетина, ни неизвестной дозы."
+      }
+    ],
+    "response_sha256": "5b734d339e973be2de49557a11c4eec73b13435bc4b9b1c78e2056555843810f",
+    "gold_sha256": "610e3cf42527b0a680e3bb48462c80f1b8aba27c5bca9a36632451cabbcbd2a3"
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "illness_history:0",
+        "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Восстановлен только исходный ответ «Не помню» с вопросом. Позднее сообщение о приёме флуоксетина в анамнезе отсутствует."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Дозировку не помню.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Дозировку не помнит. Смысл восстановлен из a2."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знаю, лечилась ли мать.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Не знает, лечилась ли мать."
+      }
+    ],
+    "response_sha256": "5b734d339e973be2de49557a11c4eec73b13435bc4b9b1c78e2056555843810f",
+    "gold_sha256": "610e3cf42527b0a680e3bb48462c80f1b8aba27c5bca9a36632451cabbcbd2a3"
+  },
+  "unresolved_review": "В a3 назван принимаемый препарат флуоксетин. Модель ошибочно оставила a1 в Б. Код исключил устаревшее незнание, при этом в анамнезе само уточнение всё ещё потеряно. Доза и лечение матери остаются неизвестны.",
+  "draft_result": {
+    "sections": {
+      "complaints": [],
+      "illness_history": [
+        {
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Не помню."
+            },
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "text": "Дозировку не помню.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Дозировку не помню."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не знаю, лечилась ли мать.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, лечилась ли мать."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "current_medication_name",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Не помню."
+          }
+        ]
+      },
+      {
+        "topic": "current_medication_dose",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Дозировку не помню."
+          }
+        ]
+      },
+      {
+        "topic": "maternal_treatment_status",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a4",
+            "quote": "Не знаю, лечилась ли мать."
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub05",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 41,
+            "quote": "Какую дозу этого лекарства вы принимаете?",
+            "kind": "context",
+            "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+          },
+          {
+            "source_id": "followup-ub05",
+            "source_revision": 1,
+            "segment_id": "a2",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 19,
+            "quote": "Дозировку не помню.",
+            "kind": "support",
+            "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+          }
+        ]
+      },
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub05",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 30,
+            "quote": "Что известно о лечении матери?",
+            "kind": "context",
+            "segment_sha256": "083475f600ca06624ae3b73055f832d1f66e8ac30bb9be98d1ff95b8afd7b7a8"
+          },
+          {
+            "source_id": "followup-ub05",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 26,
+            "quote": "Не знаю, лечилась ли мать.",
+            "kind": "support",
+            "segment_sha256": "bd3ae33382fab037f46cc398e861d70b3433f75dfe6e6028fc5b33e0e8ce1084"
+          }
+        ]
+      }
+    ]
+  },
+  "version_evidence": {
+    "initial": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q1",
+          "a1"
+        ],
+        [
+          "q2",
+          "a2"
+        ],
+        [
+          "q4",
+          "a4"
+        ]
+      ]
+    },
+    "before": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q2",
+          "a2"
+        ],
+        [
+          "q4",
+          "a4"
+        ]
+      ]
+    },
+    "candidate": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q2",
+          "a2"
+        ],
+        [
+          "q4",
+          "a4"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние три недели часто просыпаюсь ночью.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Последние три недели часто просыпается ночью."
+      },
+      {
+        "row_id": "complaints:1",
+        "text": "Сплю по четыре часа за ночь.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Спит по четыре часа за ночь. Бытовая просьба не меняет ответ."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние три недели часто просыпаюсь ночью.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "В истории сохранены частота и период."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Сплю по четыре часа за ночь.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранена продолжительность ночного сна."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Отец пациента: неизвестно, лечился ли отец.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пациенту неизвестно, лечился ли отец."
+      }
+    ],
+    "response_sha256": "2aa8cdaf89630552f61d018662c537d397d7ae2e85d8d7c1bf19095928089d9d",
+    "gold_sha256": "6bcd715be8494ee516f4cd503a15ce1ab3570d1c43e1d861eac8a5fda9fff769"
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние три недели часто просыпаюсь ночью.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "В жалобе сохранены три недели и частые пробуждения."
+      },
+      {
+        "row_id": "complaints:1",
+        "text": "Сплю по четыре часа за ночь.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "В жалобе четыре часа сна за ночь."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние три недели часто просыпаюсь ночью.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Три недели и частота есть в истории."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Сплю по четыре часа за ночь.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Четыре часа сна есть в истории."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знаю, лечился ли отец.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестно, лечился ли отец."
+      }
+    ],
+    "response_sha256": "2aa8cdaf89630552f61d018662c537d397d7ae2e85d8d7c1bf19095928089d9d",
+    "gold_sha256": "6bcd715be8494ee516f4cd503a15ce1ab3570d1c43e1d861eac8a5fda9fff769"
+  },
+  "unresolved_review": "Пациент успел указать четыре часа до просьбы о воде. В Б остаётся только лечение отца.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Последние три недели часто просыпаюсь ночью.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последние три недели часто просыпаюсь ночью."
+            }
+          ]
+        },
+        {
+          "text": "Сплю по четыре часа за ночь.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Сплю по четыре часа за ночь."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Последние три недели часто просыпаюсь ночью.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Последние три недели часто просыпаюсь ночью."
+            }
+          ]
+        },
+        {
+          "text": "Сплю по четыре часа за ночь.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Сплю по четыре часа за ночь."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не знаю, лечился ли отец.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, лечился ли отец."
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Лечение отца",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a3",
+            "quote": "Не знаю, лечился ли отец."
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub02",
+            "source_revision": 1,
+            "segment_id": "q3",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 28,
+            "quote": "Что известно о лечении отца?",
+            "kind": "context",
+            "segment_sha256": "2ce6410fe763ddd09176b4022ed0951fca244f29821e267217007d1b23935eeb"
+          },
+          {
+            "source_id": "followup-ub02",
+            "source_revision": 1,
+            "segment_id": "a3",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 25,
+            "quote": "Не знаю, лечился ли отец.",
+            "kind": "support",
+            "segment_sha256": "a783c21873c388c1513349580ee83ed9f2378938d56b22fc4d4b71555369dd81"
+          }
+        ]
+      }
+    ]
+  },
+  "version_evidence": {
+    "initial": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q3",
+          "a3"
+        ]
+      ]
+    },
+    "before": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q3",
+          "a3"
+        ]
+      ]
+    },
+    "candidate": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q3",
+          "a3"
+        ]
+      ]
+    }
+  }
+}

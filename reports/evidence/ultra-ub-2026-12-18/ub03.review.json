@@ -1,0 +1,257 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние шесть дней каждый вечер появляется тревога.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Шесть дней каждый вечер появляется тревога."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние шесть дней каждый вечер появляется тревога.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранены период и вечерняя частота."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Принимает эсциталопрам.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Пациентка уточнила текущее название, принимает эсциталопрам."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Название препарата не помнила, затем вспомнила.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Отдельная строка о том, что вспомнила название, дополняет верное название в предыдущей строке."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на артикаин нет.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Аллергия на артикаин отрицается."
+      }
+    ],
+    "response_sha256": "37a1da2734e8e660a05138aaf1caf4aff4f536d0d702b9a08225774cb639984c",
+    "gold_sha256": "8f8ffc26dd1329f1c363f3e8bb55a425bd87e58e69842effa9006c53c3d976a6"
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Последние шесть дней каждый вечер появляется тревога.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Текущая вечерняя тревога за шесть дней."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Последние шесть дней каждый вечер появляется тревога.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "В анамнезе сохранена частота и длительность."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Принимает эсциталопрам.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Принимает эсциталопрам, указано точное название."
+      },
+      {
+        "row_id": "illness_history:2",
+        "text": "Название препарата не помнила, затем вспомнила.",
+        "complete_fact_ids": [],
+        "partial_fact_ids": [
+          "f1"
+        ],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Первоначальное незнание передано как история."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Аллергии на артикаин нет.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Отрицание аллергии на артикаин сохранено."
+      }
+    ],
+    "response_sha256": "37a1da2734e8e660a05138aaf1caf4aff4f536d0d702b9a08225774cb639984c",
+    "gold_sha256": "8f8ffc26dd1329f1c363f3e8bb55a425bd87e58e69842effa9006c53c3d976a6"
+  },
+  "unresolved_review": "Модель оставила a1 в неизвестных, хотя в a3 пациентка назвала эсциталопрам. В представлении обе группы пусты. История сохраняет уточнение.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Последние шесть дней каждый вечер появляется тревога.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Последние шесть дней каждый вечер появляется тревога."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Последние шесть дней каждый вечер появляется тревога.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Последние шесть дней каждый вечер появляется тревога."
+            }
+          ]
+        },
+        {
+          "text": "Принимает эсциталопрам.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "сейчас принимаю эсциталопрам."
+            }
+          ]
+        },
+        {
+          "text": "Название препарата не помнила, затем вспомнила.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Название препарата не помню."
+            },
+            {
+              "segment_id": "a3",
+              "quote": "Вспомнила, сейчас принимаю эсциталопрам."
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Аллергии на артикаин нет.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Аллергии на артикаин нет."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на артикаин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "current_drug_name",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Название препарата не помню."
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [],
+    "patient_does_not_know": []
+  },
+  "version_evidence": {
+    "initial": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q1",
+          "a1"
+        ]
+      ]
+    },
+    "before": {
+      "question_without_answer": [],
+      "patient_does_not_know": []
+    },
+    "candidate": {
+      "question_without_answer": [],
+      "patient_does_not_know": []
+    }
+  }
+}

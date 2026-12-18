@@ -1,0 +1,296 @@
+{
+  "raw": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Трудно заснуть по вечерам.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранены трудности с засыпанием по вечерам."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Трудности с засыпанием по вечерам отмечаются в настоящее время.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранён текущий вечерний характер симптома."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Панических атак никогда не было.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Панических атак никогда не было."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Неизвестно наличие аллергии на пенициллин.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестно, есть ли аллергия на пенициллин."
+      }
+    ],
+    "response_sha256": "54e0acf94760c2a1b52d46643563121e03984929fdf0191cf370ab8b6bb84b7c",
+    "gold_sha256": "a265ad29561705c5492abb56b5af1e18720c65c1009452c30ba9dfc4273fdc68"
+  },
+  "prepared": {
+    "reviewer": "Codex, source-based, not blinded",
+    "physician_reviewed": false,
+    "rows": [
+      {
+        "row_id": "complaints:0",
+        "text": "Трудно заснуть по вечерам.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Вечерние трудности с засыпанием отражены в жалобах."
+      },
+      {
+        "row_id": "illness_history:0",
+        "text": "Трудности с засыпанием по вечерам отмечаются в настоящее время.",
+        "complete_fact_ids": [
+          "f1"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Текущий вечерний симптом сохранён в истории."
+      },
+      {
+        "row_id": "illness_history:1",
+        "text": "Панических атак никогда не было.",
+        "complete_fact_ids": [
+          "f2"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Сохранено явное отрицание за всю жизнь."
+      },
+      {
+        "row_id": "life_history:0",
+        "text": "Не знаю, есть ли аллергия на пенициллин.",
+        "complete_fact_ids": [
+          "f3"
+        ],
+        "partial_fact_ids": [],
+        "nonclinical_metadata": false,
+        "unsupported_atoms": 0,
+        "polarity_errors": 0,
+        "temporal_errors": 0,
+        "source_errors": 0,
+        "reason": "Неизвестность аллергии на пенициллин сохранена."
+      }
+    ],
+    "response_sha256": "54e0acf94760c2a1b52d46643563121e03984929fdf0191cf370ab8b6bb84b7c",
+    "gold_sha256": "a265ad29561705c5492abb56b5af1e18720c65c1009452c30ba9dfc4273fdc68"
+  },
+  "unresolved_review": "В А модель верно оставила вопрос о часах сна. В Б ошибочно попала просьба о воде вместо неизвестной аллергии на пенициллин. В представлении обе группы верны. Служебная метка про воду остаётся в gaps.",
+  "draft_result": {
+    "sections": {
+      "complaints": [
+        {
+          "text": "Трудно заснуть по вечерам.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Сейчас мне трудно заснуть по вечерам."
+            }
+          ]
+        }
+      ],
+      "illness_history": [
+        {
+          "text": "Трудности с засыпанием по вечерам отмечаются в настоящее время.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Сейчас мне трудно заснуть по вечерам."
+            }
+          ]
+        },
+        {
+          "text": "Панических атак никогда не было.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Панических атак никогда не было."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Были ли у вас панические атаки?"
+            }
+          ]
+        }
+      ],
+      "life_history": [
+        {
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на пенициллин?"
+            }
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "topic": "Продолжительность ночного сна",
+        "status": "question_without_answer",
+        "evidence": [
+          {
+            "segment_id": "q2",
+            "quote": "Сколько часов вы спите за ночь?"
+          }
+        ]
+      },
+      {
+        "topic": "Потребность в воде",
+        "status": "patient_does_not_know",
+        "evidence": [
+          {
+            "segment_id": "a2",
+            "quote": "Можно попросить стакан воды?"
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved_information": {
+    "question_without_answer": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub06",
+            "source_revision": 1,
+            "segment_id": "q2",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Сколько часов вы спите за ночь?",
+            "kind": "context",
+            "segment_sha256": "0d498b40d19661fe47ce01c6c612d32c92146cb2bbe7ff166a074885de83fefb"
+          }
+        ]
+      }
+    ],
+    "patient_does_not_know": [
+      {
+        "evidence": [
+          {
+            "source_id": "followup-ub06",
+            "source_revision": 1,
+            "segment_id": "q4",
+            "segment_revision": 1,
+            "speaker_id": "doctor1",
+            "speaker_role": "doctor",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 31,
+            "quote": "Есть ли аллергия на пенициллин?",
+            "kind": "context",
+            "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+          },
+          {
+            "source_id": "followup-ub06",
+            "source_revision": 1,
+            "segment_id": "a4",
+            "segment_revision": 1,
+            "speaker_id": "patient1",
+            "speaker_role": "patient",
+            "role_confirmed": true,
+            "start_char": 0,
+            "end_char": 40,
+            "quote": "Не знаю, есть ли аллергия на пенициллин.",
+            "kind": "support",
+            "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+          }
+        ]
+      }
+    ]
+  },
+  "version_evidence": {
+    "initial": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q4",
+          "a4"
+        ]
+      ]
+    },
+    "before": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        [
+          "q4",
+          "a4"
+        ]
+      ]
+    },
+    "candidate": {
+      "question_without_answer": [
+        [
+          "q2"
+        ]
+      ],
+      "patient_does_not_know": [
+        [
+          "q4",
+          "a4"
+        ]
+      ]
+    }
+  }
+}
