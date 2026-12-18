@@ -23,7 +23,22 @@ _SLEEP_LENGTH = re.compile(
     r"(?:сколько (?:часов|времени) (?:вы )?(?:обычно |сейчас )?спите"
     r"(?: за ночь| ночью| в сутки)?|как долго (?:вы )?спите)\?", re.I)
 _ROOM_REQUEST = re.compile(
-    r"можно (?:мне )?(?:(?:открыть|закрыть|прикрыть) (?:окно|дверь)|воды|попить воды)\?", re.I)
+    r"можно (?:мне )?(?:открыть|закрыть|прикрыть) (?:окно|дверь)\?", re.I)
+_WATER_REQUEST = re.compile(
+    r"(?:а )?(?:можно (?:мне )?(?:(?:попросить|попить) )?|"
+    r"(?:дайте|принесите|налейте) (?:мне )?)"
+    r"(?:(?:стакан|глоток|немного) )?воды[?!.]?", re.I)
+
+
+def _room_request(text):
+    # Normalize politeness only for matching. Preserve the untouched transcript
+    # and require the entire turn to be a request, without an embedded answer.
+    if _ROOM_REQUEST.fullmatch(text):
+        return True
+    phrase = " ".join(text.casefold().split())
+    phrase = re.sub(r"(?:^пожалуйста,? |,? пожалуйста,?(?= |[?!.]|$))", "", phrase, count=1)
+    return bool(_WATER_REQUEST.fullmatch(phrase))
+
 
 # Singular, current treatment and one bounded name-only answer. No dose,
 # family member, historical treatment or second medication can fill this slot.
@@ -114,7 +129,7 @@ def _pairs(source):
             if not text or _SILENCE.fullmatch(text):
                 continue
             if (question and _SLEEP_LENGTH.fullmatch(question["text"].strip())
-                    and _ROOM_REQUEST.fullmatch(text)):
+                    and _room_request(text)):
                 continue
             # A short negative, a number or an ambiguous reply all block A.
             yield question, turn

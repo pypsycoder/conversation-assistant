@@ -43,6 +43,41 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(groups(interview(("doctor", "Чего бы вы хотели?"),
                                           ("patient", "Можно мне воды?"))), EMPTY)
 
+    def test_ub06_keeps_the_exact_sleep_question_and_separate_unknown(self):
+        src = read("examples/unresolved-followup-v1/ub06.source.json")
+        expected = read("examples/unresolved-followup-v1/ub06.gold.json")["unresolved"]
+        actual = groups(src)
+        for key in (A, B):
+            self.assertEqual([row[-1] for row in ids(actual[key])], expected[key])
+        self.assertEqual(ids(actual[A]), [["q2"]])
+        self.assertEqual(actual[A][0]["evidence"][0]["quote"], "Сколько часов вы спите за ночь?")
+        self.assertEqual(ids(actual[B]), [["q4", "a4"]])
+
+    def test_polite_water_requests_alone_leave_sleep_duration_open(self):
+        q = ("doctor", "Сколько часов вы спите за ночь?")
+        for request in ("Можно попросить стакан воды?", "Можно мне, пожалуйста, воды?",
+                        "Можно, пожалуйста, стакан воды?", "А можно немного воды?",
+                        "Дайте, пожалуйста, стакан воды.", "Можно мне воды, пожалуйста?",
+                        "Можно  попросить  глоток воды?"):
+            with self.subTest(request=request):
+                actual = groups(interview(q, ("patient", request)))
+                self.assertEqual(ids(actual[A]), [["s0"]])
+                self.assertFalse(actual[B])
+
+    def test_water_request_does_not_hide_an_answer_or_start_a_new_topic(self):
+        q = ("doctor", "Сколько часов вы спите за ночь?")
+        request = ("patient", "Можно попросить стакан воды?")
+        for text in ("Обычно пять часов. Можно попросить стакан воды?",
+                     "Можно попросить стакан воды? Я сплю около семи часов.",
+                     "Вы имеете в виду дневной сон?", "Часов шесть?"):
+            with self.subTest(reply=text):
+                self.assertEqual(groups(interview(q, ("patient", text))), EMPTY)
+        self.assertEqual(groups(interview(q, request, ("patient", "Пять часов."))), EMPTY)
+        unknown = groups(interview(q, request, ("patient", "Не помню.")))
+        self.assertFalse(unknown[A])
+        self.assertEqual(ids(unknown[B]), [["s0", "s2"]])
+        self.assertEqual(groups(interview(("doctor", "Что вы хотите выпить?"), request)), EMPTY)
+
     def test_delayed_recall_only_removes_the_name(self):
         src = recall(middle=("Что известно о лечении отца?", "Не знаю, лечился ли отец."))
         first = process_dialogue(src)
