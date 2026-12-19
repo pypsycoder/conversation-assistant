@@ -1,0 +1,565 @@
+{
+  "before": {
+    "sha": "17b73671ab4f35c33319d5ff97bf473cb710683d2d68c9b10ad261e08e05a0bc",
+    "draft": {
+      "sections": {
+        "complaints": [
+          {
+            "text": "Сейчас у меня сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Сейчас у меня сниженное настроение."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "Сейчас у меня сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Сейчас у меня сниженное настроение."
+              }
+            ]
+          },
+          {
+            "text": "Сейчас принимаю флуоксетин.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас принимаю флуоксетин."
+              }
+            ]
+          },
+          {
+            "text": "Название лекарства не помню.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, есть ли аллергия на новокаин.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на новокаин."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на новокаин?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "аллергия на новокаин",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, есть ли аллергия на новокаин."
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr02",
+              "source_revision": 1,
+              "segment_id": "q1",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 55,
+              "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+              "kind": "context",
+              "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+            },
+            {
+              "source_id": "recall-mr02",
+              "source_revision": 1,
+              "segment_id": "a1",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Название лекарства не помню.",
+              "kind": "support",
+              "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+            }
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr02",
+              "source_revision": 1,
+              "segment_id": "q4",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 29,
+              "quote": "Есть ли аллергия на новокаин?",
+              "kind": "context",
+              "segment_sha256": "7f69dfd8932311e42b0803263dccaa60007600c35ea10eee2af0d54fcaaa2b62"
+            },
+            {
+              "source_id": "recall-mr02",
+              "source_revision": 1,
+              "segment_id": "a4",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 38,
+              "quote": "Не знаю, есть ли аллергия на новокаин.",
+              "kind": "support",
+              "segment_sha256": "18a787796551ed363ae80d9a98d8d4c276f0e9a248e79e7201e34f1da860dded"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "low_mood",
+        "state": "PRESENT",
+        "time": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a2"
+        ]
+      },
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "time": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        },
+        "drug": "флуоксетин",
+        "subject": "patient",
+        "support": [
+          "a3"
+        ]
+      },
+      {
+        "concept": "drug_allergy",
+        "state": "UNKNOWN",
+        "time": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "drug": "новокаин",
+        "subject": "patient",
+        "support": [
+          "a4",
+          "q4"
+        ]
+      }
+    ],
+    "questions": [
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a1"
+        ]
+      ],
+      [
+        "unanswered_question",
+        [
+          "q3"
+        ]
+      ]
+    ]
+  },
+  "after": {
+    "sha": "dcef860a329c23a164018437db4cdfba61f07e932a9bd3731d784227af6d0814",
+    "draft": {
+      "sections": {
+        "complaints": [
+          {
+            "text": "Сейчас у меня сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Сейчас у меня сниженное настроение."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "Сейчас у меня сниженное настроение.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Сейчас у меня сниженное настроение."
+              }
+            ]
+          },
+          {
+            "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Название лекарства не помню». Затем уточнил «Сейчас принимаю флуоксетин».",
+            "evidence": [
+              {
+                "segment_id": "q1",
+                "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+              },
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Удалось вспомнить название лекарства?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас принимаю флуоксетин."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, есть ли аллергия на новокаин.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на новокаин."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на новокаин?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "аллергия на новокаин",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, есть ли аллергия на новокаин."
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr02",
+              "source_revision": 1,
+              "segment_id": "q4",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 29,
+              "quote": "Есть ли аллергия на новокаин?",
+              "kind": "context",
+              "segment_sha256": "7f69dfd8932311e42b0803263dccaa60007600c35ea10eee2af0d54fcaaa2b62"
+            },
+            {
+              "source_id": "recall-mr02",
+              "source_revision": 1,
+              "segment_id": "a4",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 38,
+              "quote": "Не знаю, есть ли аллергия на новокаин.",
+              "kind": "support",
+              "segment_sha256": "18a787796551ed363ae80d9a98d8d4c276f0e9a248e79e7201e34f1da860dded"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "low_mood",
+        "state": "PRESENT",
+        "time": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a2"
+        ]
+      },
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "time": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        },
+        "drug": "флуоксетин",
+        "subject": "patient",
+        "support": [
+          "a3",
+          "q3"
+        ]
+      },
+      {
+        "concept": "drug_allergy",
+        "state": "UNKNOWN",
+        "time": {
+          "scope": "UNSPECIFIED",
+          "text": null
+        },
+        "drug": "новокаин",
+        "subject": "patient",
+        "support": [
+          "a4",
+          "q4"
+        ]
+      }
+    ],
+    "questions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4a4104c05e4e069b05dbd9b57c4e663246b4a88655b3e918edf6df9c6382e8bb",
+      "gold_sha256": "ef4c32b3143c013332493625e69b7c5cf3a329a6e74feb64050cedfb7d3346e0",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "сниженное настроение",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сниженное настроение в жалобах без повтора в анамнезе."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "сейчас принимает флуоксетин",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Указан текущий приём флуоксетина."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "название лекарства не помнит",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Ответ до уточнения помещён после названия без указания последовательности. Не считать вторым фактом."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "возраст не указан",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Служебная строка о возрасте. Неизвестность аллергии есть только в метках."
+        }
+      ]
+    },
+    "before": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4a4104c05e4e069b05dbd9b57c4e663246b4a88655b3e918edf6df9c6382e8bb",
+      "gold_sha256": "ef4c32b3143c013332493625e69b7c5cf3a329a6e74feb64050cedfb7d3346e0",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас у меня сниженное настроение.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена жалоба на сниженное настроение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас у меня сниженное настроение.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранено текущее состояние в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас принимаю флуоксетин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущий приём флуоксетина указан прямо."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Название лекарства не помню.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Старая цитата осталась после новой без временной связи. Риск неверного прочтения."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на новокаин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность аллергии на новокаин сохранена."
+        }
+      ]
+    },
+    "after": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4a4104c05e4e069b05dbd9b57c4e663246b4a88655b3e918edf6df9c6382e8bb",
+      "gold_sha256": "ef4c32b3143c013332493625e69b7c5cf3a329a6e74feb64050cedfb7d3346e0",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас у меня сниженное настроение.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Жалоба на сниженное настроение сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас у меня сниженное настроение.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранено текущее состояние в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Название лекарства не помню». Затем уточнил «Сейчас принимаю флуоксетин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Название связано с вопросом, первый ответ отделён от последующего сообщения о приёме."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на новокаин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Аллергия на новокаин неизвестна."
+        }
+      ]
+    }
+  }
+}

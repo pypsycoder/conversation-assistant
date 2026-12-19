@@ -1,0 +1,516 @@
+{
+  "before": {
+    "sha": "723846098c8549016ae74254205934ca89d040a5012d3e775a697b459719dea9",
+    "draft": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Раньше принимал пароксетин.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Раньше принимал пароксетин."
+              }
+            ]
+          },
+          {
+            "text": "Не помню название лекарства.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню название лекарства."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, лечился ли отец.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечился ли отец."
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "current_medication",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Не помню название лекарства."
+            }
+          ]
+        },
+        {
+          "topic": "sleep_duration",
+          "status": "question_without_answer",
+          "evidence": [
+            {
+              "segment_id": "q3",
+              "quote": "Как долго вы спите?"
+            }
+          ]
+        },
+        {
+          "topic": "water_request",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Можно мне, пожалуйста, воды?"
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "q3",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 19,
+              "quote": "Как долго вы спите?",
+              "kind": "context",
+              "segment_sha256": "d477fe4c897f0f8a3b0ded407577c5ce239138b3705696c4a83b7871c32c7689"
+            }
+          ]
+        }
+      ],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "q1",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 55,
+              "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+              "kind": "context",
+              "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+            },
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "a1",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Не помню название лекарства.",
+              "kind": "support",
+              "segment_sha256": "4709cbe8d8bbf295ce49f4726b4c56ffbec979f4ba807a08dd29343fb84b4a90"
+            }
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "q4",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Что известно о лечении отца?",
+              "kind": "context",
+              "segment_sha256": "56a03d6a34e684a423296b783622aa5df439132a9ab12f6a95f7db7470a15557"
+            },
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "a4",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 25,
+              "quote": "Не знаю, лечился ли отец.",
+              "kind": "support",
+              "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "medication_name",
+        "state": "UNKNOWN",
+        "time": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a1"
+        ]
+      },
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "time": {
+          "scope": "PAST",
+          "text": "Раньше"
+        },
+        "drug": "пароксетин",
+        "subject": "patient",
+        "support": [
+          "a2"
+        ]
+      }
+    ],
+    "questions": []
+  },
+  "after": {
+    "sha": "723846098c8549016ae74254205934ca89d040a5012d3e775a697b459719dea9",
+    "draft": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Раньше принимал пароксетин.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Раньше принимал пароксетин."
+              }
+            ]
+          },
+          {
+            "text": "Не помню название лекарства.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню название лекарства."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, лечился ли отец.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечился ли отец."
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "current_medication",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Не помню название лекарства."
+            }
+          ]
+        },
+        {
+          "topic": "sleep_duration",
+          "status": "question_without_answer",
+          "evidence": [
+            {
+              "segment_id": "q3",
+              "quote": "Как долго вы спите?"
+            }
+          ]
+        },
+        {
+          "topic": "water_request",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Можно мне, пожалуйста, воды?"
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "q3",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 19,
+              "quote": "Как долго вы спите?",
+              "kind": "context",
+              "segment_sha256": "d477fe4c897f0f8a3b0ded407577c5ce239138b3705696c4a83b7871c32c7689"
+            }
+          ]
+        }
+      ],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "q1",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 55,
+              "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+              "kind": "context",
+              "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+            },
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "a1",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Не помню название лекарства.",
+              "kind": "support",
+              "segment_sha256": "4709cbe8d8bbf295ce49f4726b4c56ffbec979f4ba807a08dd29343fb84b4a90"
+            }
+          ]
+        },
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "q4",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Что известно о лечении отца?",
+              "kind": "context",
+              "segment_sha256": "56a03d6a34e684a423296b783622aa5df439132a9ab12f6a95f7db7470a15557"
+            },
+            {
+              "source_id": "recall-mr03",
+              "source_revision": 1,
+              "segment_id": "a4",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 25,
+              "quote": "Не знаю, лечился ли отец.",
+              "kind": "support",
+              "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "medication_name",
+        "state": "UNKNOWN",
+        "time": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a1"
+        ]
+      },
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "time": {
+          "scope": "PAST",
+          "text": "Раньше"
+        },
+        "drug": "пароксетин",
+        "subject": "patient",
+        "support": [
+          "a2"
+        ]
+      }
+    ],
+    "questions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "33c448490520fcae0bbe4b241529b06b80352d749754fdd7885c176ca81fedc2",
+      "gold_sha256": "235b138d7e5826c7114600d65f965e5320c1cea7bf95de2e77bd1071a5f229ec",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Раньше принимал пароксетин.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пароксетин отнесён только к прошлому. Нынешнее название осталось только в метках."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Отец: неизвестно, лечился ли отец.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность лечения отца сохранена."
+        }
+      ]
+    },
+    "before": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "33c448490520fcae0bbe4b241529b06b80352d749754fdd7885c176ca81fedc2",
+      "gold_sha256": "235b138d7e5826c7114600d65f965e5320c1cea7bf95de2e77bd1071a5f229ec",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Раньше принимал пароксетин.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отдельно обозначен прежний приём пароксетина."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не помню название лекарства.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена неизвестность названия лекарства. Речь о текущем лекарстве по вопросу врача."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечился ли отец.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность лечения отца сохранена."
+        }
+      ]
+    },
+    "after": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "33c448490520fcae0bbe4b241529b06b80352d749754fdd7885c176ca81fedc2",
+      "gold_sha256": "235b138d7e5826c7114600d65f965e5320c1cea7bf95de2e77bd1071a5f229ec",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Раньше принимал пароксетин.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отдельно обозначен прежний приём пароксетина."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не помню название лекарства.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена неизвестность названия лекарства. Речь о текущем лекарстве по вопросу врача."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечился ли отец.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность лечения отца сохранена."
+        }
+      ]
+    }
+  }
+}

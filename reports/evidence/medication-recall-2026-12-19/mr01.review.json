@@ -1,0 +1,630 @@
+{
+  "before": {
+    "sha": "9d6c91b29f99b23f78ba7202597740881c0a82a443d7ed3b9998f6a8f02743ce",
+    "draft": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню». Дозировку не помню.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              }
+            ]
+          },
+          {
+            "text": "Пациент вспомнил название препарата: агомелатин.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Вспомнил, принимаю агомелатин."
+              }
+            ]
+          },
+          {
+            "text": "Панических атак никогда не было.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Панических атак никогда не было."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Бывали ли панические атаки?"
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном и соматическом анамнезе, употреблении алкоголя/никотина/веществ/кофеина не сообщены.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Вспомнил, принимаю агомелатин."
+              },
+              {
+                "segment_id": "a4",
+                "quote": "Панических атак никогда не было."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "current_complaints",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "topic": "current_dose",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Дозировку не помню."
+            }
+          ]
+        },
+        {
+          "topic": "previous_treatments",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "topic": "hospitalizations",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "topic": "life_history_details",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr01",
+              "source_revision": 1,
+              "segment_id": "q2",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 41,
+              "quote": "Какую дозу этого препарата вы принимаете?",
+              "kind": "context",
+              "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+            },
+            {
+              "source_id": "recall-mr01",
+              "source_revision": 1,
+              "segment_id": "a2",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 19,
+              "quote": "Дозировку не помню.",
+              "kind": "support",
+              "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "panic_attacks",
+        "state": "NEGATED",
+        "time": {
+          "scope": "LIFETIME",
+          "text": "никогда"
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a4",
+          "q4"
+        ]
+      }
+    ],
+    "questions": [
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a1"
+        ]
+      ],
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a2"
+        ]
+      ],
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a3"
+        ]
+      ],
+      [
+        "unanswered_question",
+        [
+          "q3"
+        ]
+      ]
+    ]
+  },
+  "after": {
+    "sha": "6f06ab1a632a988ae1e5cc5a9f85585fffc277f5c37cf188bef7b7f23007b04b",
+    "draft": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню». Дозировку не помню.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              }
+            ]
+          },
+          {
+            "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнил, принимаю агомелатин».",
+            "evidence": [
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              },
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Вспомнили название препарата?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Вспомнил, принимаю агомелатин."
+              }
+            ]
+          },
+          {
+            "text": "Панических атак никогда не было.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Панических атак никогда не было."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Бывали ли панические атаки?"
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном и соматическом анамнезе, употреблении алкоголя/никотина/веществ/кофеина не сообщены.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Вспомнил, принимаю агомелатин."
+              },
+              {
+                "segment_id": "a4",
+                "quote": "Панических атак никогда не было."
+              },
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "current_complaints",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "topic": "current_dose",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Дозировку не помню."
+            }
+          ]
+        },
+        {
+          "topic": "previous_treatments",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "topic": "hospitalizations",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        },
+        {
+          "topic": "life_history_details",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q1",
+              "quote": "Как называется препарат, который вы сейчас принимаете?"
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr01",
+              "source_revision": 1,
+              "segment_id": "q2",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 41,
+              "quote": "Какую дозу этого препарата вы принимаете?",
+              "kind": "context",
+              "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+            },
+            {
+              "source_id": "recall-mr01",
+              "source_revision": 1,
+              "segment_id": "a2",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 19,
+              "quote": "Дозировку не помню.",
+              "kind": "support",
+              "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "time": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "drug": "агомелатин",
+        "subject": "patient",
+        "support": [
+          "a3",
+          "q3"
+        ]
+      },
+      {
+        "concept": "panic_attacks",
+        "state": "NEGATED",
+        "time": {
+          "scope": "LIFETIME",
+          "text": "никогда"
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a4",
+          "q4"
+        ]
+      }
+    ],
+    "questions": [
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a2"
+        ]
+      ]
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "bf21db11ff74ec6237de40ec46d296e09b1a3409057a4a83f2e22c1380b23ccc",
+      "gold_sha256": "d17ed9ee1b57c9ce1beb89cfa4ef762827094ddf4b086452d80fb07bf7759b9a",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Текущие жалобы не сообщены.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Служебное сообщение о жалобах."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Пациент не помнит название и дозировку текущего препарата в начале разговора.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "В начале неизвестны доза и название текущего препарата. Короткий ответ приведён без вопроса о названии."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Пациент вспомнил название препарата: агомелатин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В контексте предыдущей строки назван именно текущий препарат. Прямое подтверждение приёма есть в цитате."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Панических атак никогда не было.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранено отрицание за всю жизнь."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном и соматическом анамнезе, употреблении алкоголя/никотина/веществ/кофеина не сообщены.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Список невыясненных тем в анамнезе жизни."
+        }
+      ]
+    },
+    "before": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "bf21db11ff74ec6237de40ec46d296e09b1a3409057a4a83f2e22c1380b23ccc",
+      "gold_sha256": "d17ed9ee1b57c9ce1beb89cfa4ef762827094ddf4b086452d80fb07bf7759b9a",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню». Дозировку не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена неизвестность дозы и первый ответ с вопросом о текущем препарате."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Пациент вспомнил название препарата: агомелатин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Вместе с предшествующим вопросом и цитатой однозначно восстанавливается название текущего препарата."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Панических атак никогда не было.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Панические атаки отрицаются за всю жизнь."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном и соматическом анамнезе, употреблении алкоголя/никотина/веществ/кофеина не сообщены.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Остаётся перечень тем без сведений."
+        }
+      ]
+    },
+    "after": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "bf21db11ff74ec6237de40ec46d296e09b1a3409057a4a83f2e22c1380b23ccc",
+      "gold_sha256": "d17ed9ee1b57c9ce1beb89cfa4ef762827094ddf4b086452d80fb07bf7759b9a",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню». Дозировку не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестная доза сохранена. Начальное незнание названия повторено в следующей строке."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнил, принимаю агомелатин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Есть прямое подтверждение текущего приёма агомелатина. Первое «Не помню» показано второй раз."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Панических атак никогда не было.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пожизненное отрицание без подмены."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Сведения о возрасте, семье, обучении, профессии, семейном положении, детях, жилье, семейном и соматическом анамнезе, употреблении алкоголя/никотина/веществ/кофеина не сообщены.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранился служебный список."
+        }
+      ]
+    }
+  }
+}

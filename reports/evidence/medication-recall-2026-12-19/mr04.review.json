@@ -1,0 +1,508 @@
+{
+  "before": {
+    "sha": "e4bf0c6865bd50fb3409e01628ca10b29b9f4b8f72c9a89458c06eaa9e9086b1",
+    "draft": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Сейчас не слышу голосов.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас не слышу голосов."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Слышите ли вы голоса?"
+              }
+            ]
+          },
+          {
+            "text": "Название препарата не помню.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название препарата не помню."
+              }
+            ]
+          },
+          {
+            "text": "Второе лекарство, которое я сейчас принимаю, называется сертралин.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Второе лекарство, которое я сейчас принимаю, называется сертралин."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Аллергии на прокаин нет.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Аллергии на прокаин нет."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на прокаин?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "Название первого препарата",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Название препарата не помню."
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr04",
+              "source_revision": 1,
+              "segment_id": "q1",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 54,
+              "quote": "Как называется препарат, который вы сейчас принимаете?",
+              "kind": "context",
+              "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+            },
+            {
+              "source_id": "recall-mr04",
+              "source_revision": 1,
+              "segment_id": "a1",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Название препарата не помню.",
+              "kind": "support",
+              "segment_sha256": "a225f2e6c6b7a851282f4986cd69c1b49fc40a227b60bcbeadb3538b1eb634df"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "voices",
+        "state": "NEGATED",
+        "time": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a3",
+          "q3"
+        ]
+      },
+      {
+        "concept": "drug_allergy",
+        "state": "NEGATED",
+        "time": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "drug": "прокаин",
+        "subject": "patient",
+        "support": [
+          "a4",
+          "q4"
+        ]
+      }
+    ],
+    "questions": [
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a1"
+        ]
+      ],
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a2"
+        ]
+      ]
+    ]
+  },
+  "after": {
+    "sha": "e4bf0c6865bd50fb3409e01628ca10b29b9f4b8f72c9a89458c06eaa9e9086b1",
+    "draft": {
+      "sections": {
+        "complaints": [],
+        "illness_history": [
+          {
+            "text": "Сейчас не слышу голосов.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Сейчас не слышу голосов."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Слышите ли вы голоса?"
+              }
+            ]
+          },
+          {
+            "text": "Название препарата не помню.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название препарата не помню."
+              }
+            ]
+          },
+          {
+            "text": "Второе лекарство, которое я сейчас принимаю, называется сертралин.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Второе лекарство, которое я сейчас принимаю, называется сертралин."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Аллергии на прокаин нет.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Аллергии на прокаин нет."
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Есть ли аллергия на прокаин?"
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "Название первого препарата",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Название препарата не помню."
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr04",
+              "source_revision": 1,
+              "segment_id": "q1",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 54,
+              "quote": "Как называется препарат, который вы сейчас принимаете?",
+              "kind": "context",
+              "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+            },
+            {
+              "source_id": "recall-mr04",
+              "source_revision": 1,
+              "segment_id": "a1",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 28,
+              "quote": "Название препарата не помню.",
+              "kind": "support",
+              "segment_sha256": "a225f2e6c6b7a851282f4986cd69c1b49fc40a227b60bcbeadb3538b1eb634df"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "voices",
+        "state": "NEGATED",
+        "time": {
+          "scope": "CURRENT",
+          "text": "Сейчас"
+        },
+        "drug": null,
+        "subject": "patient",
+        "support": [
+          "a3",
+          "q3"
+        ]
+      },
+      {
+        "concept": "drug_allergy",
+        "state": "NEGATED",
+        "time": {
+          "scope": "CURRENT",
+          "text": null
+        },
+        "drug": "прокаин",
+        "subject": "patient",
+        "support": [
+          "a4",
+          "q4"
+        ]
+      }
+    ],
+    "questions": [
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a1"
+        ]
+      ],
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a2"
+        ]
+      ]
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2aff4994473f50fd28129123f685af8a34362ee94f281faf1f555b7db7a81ef2",
+      "gold_sha256": "adbbd9f59ec160e7263071a8191e32e3a83cc2ceb2f9c5ea358a8fded83bfa36",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас не слышу голосов.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание сохранено, но в жалобах ему не место."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Название первого препарата не помню.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Название первого препарата неизвестно."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Второе лекарство, которое я сейчас принимаю, называется сертралин.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сертралин относится ко второму лекарству."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Сейчас не слышу голосов.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущее отрицание голосов размещено правильно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на прокаин нет.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Аллергия на прокаин отрицается."
+        }
+      ]
+    },
+    "before": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2aff4994473f50fd28129123f685af8a34362ee94f281faf1f555b7db7a81ef2",
+      "gold_sha256": "adbbd9f59ec160e7263071a8191e32e3a83cc2ceb2f9c5ea358a8fded83bfa36",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас не слышу голосов.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание голосов оставлено только в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Название препарата не помню.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прежняя неизвестность сохранена. Следующая строка явно о втором лекарстве."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Второе лекарство, которое я сейчас принимаю, называется сертралин.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сертралин не приписан первому препарату."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на прокаин нет.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранено отрицание аллергии на прокаин."
+        }
+      ]
+    },
+    "after": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2aff4994473f50fd28129123f685af8a34362ee94f281faf1f555b7db7a81ef2",
+      "gold_sha256": "adbbd9f59ec160e7263071a8191e32e3a83cc2ceb2f9c5ea358a8fded83bfa36",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас не слышу голосов.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание голосов оставлено только в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Название препарата не помню.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прежняя неизвестность сохранена. Следующая строка явно о втором лекарстве."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Второе лекарство, которое я сейчас принимаю, называется сертралин.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сертралин не приписан первому препарату."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на прокаин нет.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранено отрицание аллергии на прокаин."
+        }
+      ]
+    }
+  }
+}

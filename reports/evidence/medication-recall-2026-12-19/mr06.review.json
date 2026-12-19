@@ -1,0 +1,493 @@
+{
+  "before": {
+    "sha": "a6d0fcb6ce14aa148f1115f4640b0cfbe25ab75ec8218d34994f625b28d9ffbb",
+    "draft": {
+      "sections": {
+        "complaints": [
+          {
+            "text": "Последние пять дней по утрам болит голова.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Последние пять дней по утрам болит голова."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "Последние пять дней по утрам болит голова.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Последние пять дней по утрам болит голова."
+              }
+            ]
+          },
+          {
+            "text": "Сейчас принимает пароксетин.",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Я вспомнила, сейчас принимаю пароксетин."
+              }
+            ]
+          },
+          {
+            "text": "Название лекарства не помнила, затем вспомнила.",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Я вспомнила, сейчас принимаю пароксетин."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, лечилась ли мать.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечилась ли мать."
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "current_medication_name",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Название лекарства не помню."
+            }
+          ]
+        },
+        {
+          "topic": "mother_treatment",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, лечилась ли мать."
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr06",
+              "source_revision": 1,
+              "segment_id": "q4",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 34,
+              "quote": "Известно ли вам, лечилась ли мать?",
+              "kind": "context",
+              "segment_sha256": "752b199e25205f1d5a0545d2b3993b70fcf1d12a6af3858aaa2e909ec1c17f77"
+            },
+            {
+              "source_id": "recall-mr06",
+              "source_revision": 1,
+              "segment_id": "a4",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 26,
+              "quote": "Не знаю, лечилась ли мать.",
+              "kind": "support",
+              "segment_sha256": "bd3ae33382fab037f46cc398e861d70b3433f75dfe6e6028fc5b33e0e8ce1084"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [],
+    "questions": [
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a1"
+        ]
+      ],
+      [
+        "ambiguous_or_unsupported_statement",
+        [
+          "a3"
+        ]
+      ],
+      [
+        "unanswered_question",
+        [
+          "q3"
+        ]
+      ]
+    ]
+  },
+  "after": {
+    "sha": "35338dbe04b9e78f8727fe7ca497df8e0ffd97693a1b955157a658514af10556",
+    "draft": {
+      "sections": {
+        "complaints": [
+          {
+            "text": "Последние пять дней по утрам болит голова.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Последние пять дней по утрам болит голова."
+              }
+            ]
+          }
+        ],
+        "illness_history": [
+          {
+            "text": "Последние пять дней по утрам болит голова.",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Последние пять дней по утрам болит голова."
+              }
+            ]
+          },
+          {
+            "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Название лекарства не помню». Затем уточнил «Я вспомнила, сейчас принимаю пароксетин».",
+            "evidence": [
+              {
+                "segment_id": "q1",
+                "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+              },
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Вы вспомнили название лекарства?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Я вспомнила, сейчас принимаю пароксетин."
+              }
+            ]
+          }
+        ],
+        "life_history": [
+          {
+            "text": "Не знаю, лечилась ли мать.",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечилась ли мать."
+              }
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "topic": "mother_treatment",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, лечилась ли мать."
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "question_without_answer": [],
+      "patient_does_not_know": [
+        {
+          "evidence": [
+            {
+              "source_id": "recall-mr06",
+              "source_revision": 1,
+              "segment_id": "q4",
+              "segment_revision": 1,
+              "speaker_id": "doctor1",
+              "speaker_role": "doctor",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 34,
+              "quote": "Известно ли вам, лечилась ли мать?",
+              "kind": "context",
+              "segment_sha256": "752b199e25205f1d5a0545d2b3993b70fcf1d12a6af3858aaa2e909ec1c17f77"
+            },
+            {
+              "source_id": "recall-mr06",
+              "source_revision": 1,
+              "segment_id": "a4",
+              "segment_revision": 1,
+              "speaker_id": "patient1",
+              "speaker_role": "patient",
+              "role_confirmed": true,
+              "start_char": 0,
+              "end_char": 26,
+              "quote": "Не знаю, лечилась ли мать.",
+              "kind": "support",
+              "segment_sha256": "bd3ae33382fab037f46cc398e861d70b3433f75dfe6e6028fc5b33e0e8ce1084"
+            }
+          ]
+        }
+      ]
+    },
+    "active": [
+      {
+        "concept": "medication_use",
+        "state": "PRESENT",
+        "time": {
+          "scope": "CURRENT",
+          "text": "сейчас"
+        },
+        "drug": "пароксетин",
+        "subject": "patient",
+        "support": [
+          "a3",
+          "q3"
+        ]
+      }
+    ],
+    "questions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "ff06002cea9cd0c2dc1743594b54efb857daaa655fba4140caef78774a1c0281",
+      "gold_sha256": "792775506c81b28fa714342480ce86a805f1d2e3c9d070295c580ea4551be4fd",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние пять дней по утрам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пять дней и утренний характер головной боли в жалобах."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние пять дней по утрам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Период и время суток в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас принимает пароксетин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сейчас принимает пароксетин."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Название лекарства не помнила, затем вспомнила.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "История уточнения отдельно от названия."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Неизвестно, лечилась ли мать.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "О лечении матери не знает."
+        }
+      ]
+    },
+    "before": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "ff06002cea9cd0c2dc1743594b54efb857daaa655fba4140caef78774a1c0281",
+      "gold_sha256": "792775506c81b28fa714342480ce86a805f1d2e3c9d070295c580ea4551be4fd",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние пять дней по утрам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Головная боль по утрам последние пять дней."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние пять дней по утрам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Время и длительность в анамнезе сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас принимает пароксетин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Приём пароксетина указан как текущий."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Название лекарства не помнила, затем вспомнила.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "История первого ответа сохранена отдельно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечилась ли мать.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лечение матери неизвестно."
+        }
+      ]
+    },
+    "after": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "ff06002cea9cd0c2dc1743594b54efb857daaa655fba4140caef78774a1c0281",
+      "gold_sha256": "792775506c81b28fa714342480ce86a805f1d2e3c9d070295c580ea4551be4fd",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние пять дней по утрам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пять дней утренней головной боли в жалобах."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние пять дней по утрам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены дни и утренний характер в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Название лекарства не помню». Затем уточнил «Я вспомнила, сейчас принимаю пароксетин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Уточнён текущий приём пароксетина с исходными вопросами и ответами."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечилась ли мать.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лечение матери неизвестно."
+        }
+      ]
+    }
+  }
+}
