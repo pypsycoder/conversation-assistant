@@ -3,6 +3,7 @@ import re
 
 from backend.clinical_semantic_extraction import reported_frame
 from backend.clinical_semantics import cite, digest
+from backend.medication_recall import active_recall
 
 
 UNANSWERED = "question_without_answer"
@@ -38,64 +39,6 @@ def _room_request(text):
     phrase = " ".join(text.casefold().split())
     phrase = re.sub(r"(?:^пожалуйста,? |,? пожалуйста,?(?= |[?!.]|$))", "", phrase, count=1)
     return bool(_WATER_REQUEST.fullmatch(phrase))
-
-
-# Singular, current treatment and one bounded name-only answer. No dose,
-# family member, historical treatment or second medication can fill this slot.
-_NAME_QUESTION = re.compile(
-    r"как называется (?:лекарство, которое|препарат, который) вы сейчас принимаете\?", re.I)
-_NAME_UNKNOWN = re.compile(
-    r"(?:название (?:лекарства|препарата) не помню|не помню(?: название (?:лекарства|препарата))?)"
-    r"[.!]?", re.I)
-_NAME_FOLLOWUP = re.compile(
-    r"(?:удалось вспомнить|(?:вы )?вспомнили) название (?:лекарства|препарата)\?", re.I)
-_DRUG_NAMES = r"сертралин|флуоксетин|эсциталопрам|пароксетин|агомелатин"
-_NAME_REPLY = re.compile(
-    rf"(?:я )?вспомнил(?:а)?, (?:сейчас )?принимаю (?:{_DRUG_NAMES})[.!]?", re.I)
-_SAME_DOSE = re.compile(
-    r"какую дозу этого (?:лекарства|препарата) вы принимаете\?", re.I)
-_DOSE_UNKNOWN = re.compile(r"(?:дозу |дозировку )?не помню[.!]?", re.I)
-_MEDICATION_TOPIC = re.compile(
-    rf"\b(?:лекарств\w*|препарат\w*|названи\w*|принима\w*|таблет\w*|доз\w*|мг|{_DRUG_NAMES})\b", re.I)
-
-
-def _recalled_name(source, held):
-    """Return one obsolete answer ID for the preview only. Never change facts."""
-    turns = [s for s in source["segments"] if s["kind"] == "utterance"]
-    matches = [i for i, t in enumerate(turns) if t["role"] == "doctor"
-               and _NAME_QUESTION.fullmatch(t["text"].strip())]
-    if len(matches) != 1:
-        return None
-    start = matches[0]
-    if start + 3 >= len(turns):
-        return None
-    doctor, patient = turns[start:start + 2]
-    if patient["role"] != "patient" or not _NAME_UNKNOWN.fullmatch(patient["text"].strip()):
-        return None
-    # Decline ambiguous references, even if a different speaker has the same role.
-    speakers = {"doctor": doctor["speaker_id"], "patient": patient["speaker_id"]}
-    if any(not t["role_confirmed"] or speakers.get(t["role"]) != t["speaker_id"] for t in turns):
-        return None
-    later = [i for i in range(start + 2, len(turns)) if turns[i]["role"] == "doctor"
-             and _NAME_FOLLOWUP.fullmatch(turns[i]["text"].strip())]
-    if len(later) != 1 or later[0] + 1 >= len(turns):
-        return None
-    end = later[0] + 1
-    reply = turns[end]
-    if reply["role"] != "patient" or not _NAME_REPLY.fullmatch(reply["text"].strip()):
-        return None
-    if (source["id"], reply["id"], digest(reply)) in held:
-        return None
-    middle = turns[start + 2:end - 1]
-    # A separately asked, still unknown dose is not a second drug.
-    if (len(middle) == 2 and middle[0]["role"] == "doctor" and middle[1]["role"] == "patient"
-            and _SAME_DOSE.fullmatch(middle[0]["text"].strip())
-            and _DOSE_UNKNOWN.fullmatch(middle[1]["text"].strip())):
-        middle = []
-    other = turns[:start] + middle + turns[end + 1:]
-    if any(_MEDICATION_TOPIC.search(t["text"]) for t in other):
-        return None
-    return patient["id"]
 
 
 def _question(segment):
@@ -155,7 +98,9 @@ def unresolved_information(sources, record, active_ids):
                  for fact in record["facts"] if fact["review_status"] != "PROPOSED"
                  for e in fact["evidence"] if e["kind"] == "support"}
     for source in sources:
-        recalled = _recalled_name(source, held)
+        recall = active_recall(source, (f for f in record["facts"] if f["id"] in active_ids))
+        recalled = recall.initial["id"] if recall and (
+            source["id"], recall.reply["id"], digest(recall.reply)) not in held else None
         previous_unknown = None
         for question, reply in _pairs(source):
             previous, previous_unknown = previous_unknown, None

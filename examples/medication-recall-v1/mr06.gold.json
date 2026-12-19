@@ -1,0 +1,49 @@
+{
+  "id": "mr06",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Позднее уточнила, что сейчас принимает пароксетин.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q1",
+        "a1",
+        "q3",
+        "a3"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Головная боль по утрам последние пять дней.",
+      "required_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q2",
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не знает, лечилась ли мать.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "q4",
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      "a4"
+    ]
+  }
+}

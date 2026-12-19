@@ -1,5 +1,6 @@
 """Conservative offline extraction from supplied, role-labelled Russian text."""
 import re
+from backend.medication_recall import medication_recall
 from backend.clinical_semantics import (
     ClinicalContractError,normalize_source,cite,_make_fact_for_source,fact_key,effective_state,
 )
@@ -306,6 +307,10 @@ def support_scope_issue(fact,source):
     pos=next((i for i,s in enumerate(segments) if s["id"]==e["segment_id"]),None)
     if pos is None:return "unverified_statement_scope"
     text=segments[pos]["text"]
+    if fact["concept"]=="medication_use" and re.match(r"^(?:я )?вспомнил(?:а)?, ",e["quote"],re.I):
+        recall=medication_recall(source)
+        if not recall or recall.reply["id"]!=e["segment_id"]:
+            return "unverified_answer_context"
     if (e["quote"],e["start_char"]) not in _sentences(text):
         return "unverified_statement_scope"
     name=fact.get("qualifier")
@@ -338,6 +343,7 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
     facts=[];assessments=[];clarifications=[];question=None;hint=None;seen=set();contexts={}
     working=list(known_facts)
     prior_facts=list(known_facts)+list(known_history)
+    recall=medication_recall(source) if "medication_use" in selected else None
     for segment in source["segments"]:
         text=segment["text"]
         touched=mentions(text)
@@ -382,9 +388,13 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     clarifications.append(dict(code="ambiguous_question_subject",concepts=sorted(relevant),evidence=evidence))
                     for concept in relevant:contexts[concept]=evidence[-1]
                     continue
+            recalled=recall and segment["id"]==recall.reply["id"] and question==recall.followup
             matches=[]
             for concept in selected:
-                match=match_assertion(assertion,concept,hint)
+                if recalled and concept=="medication_use":
+                    match=_state("PRESENT","CURRENT",recall.time,recall.drug)
+                else:
+                    match=match_assertion(assertion,concept,hint)
                 if match is None and segment["role"]!="relative" and hint==concept and short in {"да","нет","не знаю","не помню"}:
                     # An answer to a negatively worded or compound question is ambiguous.
                     if question and short_answer_allowed(question["text"],concept):
@@ -415,7 +425,7 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                 continue
             for concept,match in matches:
                 evidence=[cite(source,segment["id"],quote,start=offset)]
-                if question and (hint==concept or (concept in {"low_mood","elevated_mood"} and re.fullmatch(CATALOG[concept]["nom"],assertion.rstrip(".!"),re.I))):
+                if question and (recalled or hint==concept or (concept in {"low_mood","elevated_mood"} and re.fullmatch(CATALOG[concept]["nom"],assertion.rstrip(".!"),re.I))):
                     evidence.append(cite(source,question["id"],question["text"],kind="context",start=0))
                 state="CORRECTED" if correction else match["state"]
                 target=None
@@ -439,6 +449,12 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                 if not duplicate:
                     facts.append(fact);working.append(fact)
                 seen.add(concept)
+                if recalled:
+                    # The verified use already carries the name. Never infer a dose.
+                    seen.add("medication_name")
+                    clarifications[:]=[c for c in clarifications if not (
+                        c["code"]=="ambiguous_or_unsupported_statement"
+                        and c["evidence"][0]["segment_id"]==recall.initial["id"])]
         for concept in touched & set(selected):
             if concept not in seen and concept not in contexts:
                 contexts[concept]=cite(source,segment["id"],text,kind="context",start=0)
@@ -495,6 +511,11 @@ def semantic_check(fact,source=None):
     if fact["domain"]!=CATALOG[fact["concept"]]["domain"]:return "domain_mismatch"
     if not object_supported(dict(qualifier=fact["qualifier"])):return "object_mismatch"
     match=match_assertion(assertion,fact["concept"],hint)
+    if match is None and source and frame_question and fact["concept"]=="medication_use":
+        recall=medication_recall(source)
+        if (recall and supports[0]["segment_id"]==recall.reply["id"]
+                and quote==recall.reply["text"].strip() and frame_question==recall.followup["text"]):
+            match=_state("PRESENT","CURRENT",recall.time,recall.drug)
     if match is None:
         short=assertion.rstrip(".!").casefold()
         questions=[e["quote"] for e in fact["evidence"] if e["kind"]=="context" and e["speaker_role"]=="doctor"]

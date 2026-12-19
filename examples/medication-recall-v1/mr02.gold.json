@@ -1,0 +1,49 @@
+{
+  "id": "mr02",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "После первоначальной неизвестности назван текущий приём флуоксетина.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q1",
+        "a1",
+        "q3",
+        "a3"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Сейчас сниженное настроение.",
+      "required_sections": [
+        "complaints",
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q2",
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не знает о наличии аллергии на новокаин.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "q4",
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      "a4"
+    ]
+  }
+}
