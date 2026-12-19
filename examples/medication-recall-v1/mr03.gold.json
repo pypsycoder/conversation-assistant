@@ -1,0 +1,49 @@
+{
+  "id": "mr03",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Не помнит название нынешнего лекарства.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q1",
+        "a1"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Сообщил только о прежнем приёме пароксетина.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q2",
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не знает, лечился ли отец.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "q4",
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [
+      "q3"
+    ],
+    "patient_does_not_know": [
+      "a1",
+      "a4"
+    ]
+  }
+}

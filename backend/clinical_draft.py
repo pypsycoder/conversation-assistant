@@ -10,6 +10,7 @@ from backend.clinical_semantic_extraction import (
 )
 from backend.clinical_semantics import normalize_source,effective_state,digest
 from backend.gap_answer_scope import answered_scope_review
+from backend.medication_recall import active_recall
 
 SECTIONS=("complaints","illness_history","life_history")
 
@@ -224,10 +225,41 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             evidence=contextual_evidence([dict(segment_id=segment["id"],quote=quote)])
             row=dict(text=contextual_text(quote,evidence),evidence=evidence);target=unknown_destination(evidence)
             emit(target,row,"source:"+segment["id"]);change("recover_literal_uncertainty","source:"+segment["id"],None,row,destination=target)
+    # Preserve the sequence, including the first answer. A mixed citation
+    # (dose, symptom, family or another topic) must never be replaced wholesale.
+    recall=active_recall(src,active)
+    if recall and (recall.initial["id"] in held or any(
+            e["segment_id"]==recall.initial["id"] and e["kind"]=="support" and available(e)
+            for f in facts if f["review_status"]!="PROPOSED" for e in f["evidence"])):
+        recall=None
+    if recall:
+        turns=(recall.question,recall.initial,recall.followup,recall.reply)
+        name_ids={s["id"] for s in turns}
+        answer_ids={recall.initial["id"],recall.reply["id"]}
+        rows=draft["sections"]["illness_history"]
+        positions=[i for i,row in enumerate(rows)
+                   if {e["segment_id"] for e in row["evidence"]} <= name_ids
+                   and any(e["segment_id"] in answer_ids for e in row["evidence"])]
+        if any(e["segment_id"]==recall.reply["id"] for i in positions for e in rows[i]["evidence"]):
+            combined=dict(text="Сначала на вопрос «"+recall.question["text"]+"» пациент ответил «"+
+                          recall.initial["text"].rstrip(".!")+"». Затем уточнил «"+
+                          recall.reply["text"].rstrip(".!")+"».",
+                          evidence=[dict(segment_id=t["id"],quote=t["text"]) for t in turns])
+            change("link_recalled_medication","source:"+recall.reply["id"],
+                   [rows[i] for i in positions],combined,destination="illness_history")
+            rows[positions[0]]=combined
+            for i in reversed(positions[1:]):
+                rows.pop(i)
     # Gaps are not clinical states. Correct only an exact named concept and a
     # matching literal citation/context, or a wholly explicit unqualified topic.
     aliases={"голоса":"voices","панические атаки":"panic_attacks","приступы паники":"panic_attacks","мысли о самоубийстве":"suicidal_thoughts","суицидальные мысли":"suicidal_thoughts","план самоубийства":"suicidal_plan","plan_suicide":"suicidal_plan","попытки самоубийства":"suicide_attempts"}
     for i,gap in enumerate(original["gaps"]):
+        if (recall and gap["status"]=="patient_does_not_know"
+                and norm(gap["topic"]) in {"current_medication_name","current_drug_name",
+                                           "название препарата","название лекарства"}
+                and {e["segment_id"] for e in gap["evidence"]}=={recall.initial["id"]}):
+            change("quarantine_recalled_name","gaps:"+str(i),gap)
+            continue
         broad=next((section for section in ("illness_history","life_history") if norm(gap["topic"]).startswith({"illness_history":"анамнез болезни","life_history":"анамнез жизни"}[section]) or norm(gap["topic"])==section),None)
         if gap["status"]=="not_discussed" and broad and draft["sections"][broad]:
             change("quarantine_overbroad_missing_topic","gaps:"+str(i),gap);continue
