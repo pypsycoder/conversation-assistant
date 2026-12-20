@@ -1,0 +1,787 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "158c25e1407512d65bca5a1dbb6e2fc0417ae3946cebe7793791184d77b0ba60",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Каждую ночь трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "На вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+                }
+              ]
+            },
+            {
+              "text": "Дозу не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозу не помню."
+                }
+              ]
+            },
+            {
+              "text": "Вспомнил название препарата: сейчас принимает сертралин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Я вспомнил, сейчас принимаю сертралин."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "Название лекарства",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "Доза лекарства",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозу не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+              },
+              {
+                "source_id": "reconcile-mdr01",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 14,
+                "quote": "Дозу не помню.",
+                "kind": "support",
+                "segment_sha256": "4a5fefad677a777286b645148574c94d08383185b7d23afe7e75f39e639d2182"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "record_sha": "069e0830b5184e1f45926fd656891be2ac2af444ad7ed8bfbe37a9e315dbbb4f"
+    },
+    "previous_code": {
+      "sha": "dd40c16e30be97d4908255107768a7f066a58b281601266d8ebfe166cef26aa6",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Каждую ночь трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Я вспомнил, сейчас принимаю сертралин».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Удалось вспомнить название лекарства?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Я вспомнил, сейчас принимаю сертралин."
+                }
+              ]
+            },
+            {
+              "text": "Дозу не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозу не помню."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "Доза лекарства",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозу не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+              },
+              {
+                "source_id": "reconcile-mdr01",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 14,
+                "quote": "Дозу не помню.",
+                "kind": "support",
+                "segment_sha256": "4a5fefad677a777286b645148574c94d08383185b7d23afe7e75f39e639d2182"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "сейчас"
+          },
+          "drug": "сертралин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "eacddba16fc87a8a1f0471663fe7c5e4c280edc1d67e72db27e765f9c0e4ccd9",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a3"
+            ]
+          ],
+          [
+            "unanswered_question",
+            [
+              "q3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": "сейчас"
+            },
+            "drug": "сертралин",
+            "subject": "patient",
+            "support": [
+              "a3",
+              "q3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr01",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Какую дозу этого лекарства вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+                },
+                {
+                  "source_id": "reconcile-mdr01",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 14,
+                  "quote": "Дозу не помню.",
+                  "kind": "support",
+                  "segment_sha256": "4a5fefad677a777286b645148574c94d08383185b7d23afe7e75f39e639d2182"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    },
+    "candidate": {
+      "sha": "fab0c644d381d8d655fe1167ac0c60e6146b831863f1b905463e0c15e23400ec",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Каждую ночь трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Я вспомнил, сейчас принимаю сертралин».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Удалось вспомнить название лекарства?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Я вспомнил, сейчас принимаю сертралин."
+                }
+              ]
+            },
+            {
+              "text": "Дозу не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозу не помню."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "Доза лекарства",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозу не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+              },
+              {
+                "source_id": "reconcile-mdr01",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 14,
+                "quote": "Дозу не помню.",
+                "kind": "support",
+                "segment_sha256": "4a5fefad677a777286b645148574c94d08383185b7d23afe7e75f39e639d2182"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "сейчас"
+          },
+          "drug": "сертралин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "0c3449909848d56b78ad205d5bb13c0ba2c09d3d3688fa3affb04175fa72ab06",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": "сейчас"
+            },
+            "drug": "сертралин",
+            "subject": "patient",
+            "support": [
+              "a3",
+              "q3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr01",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Какую дозу этого лекарства вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+                },
+                {
+                  "source_id": "reconcile-mdr01",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 14,
+                  "quote": "Дозу не помню.",
+                  "kind": "support",
+                  "segment_sha256": "4a5fefad677a777286b645148574c94d08383185b7d23afe7e75f39e639d2182"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 3,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "ae78c2e47b0aaee78cdfe42d6be9ec9bd3f72900aa4bae0bf4689b6f6ae173df",
+      "gold_sha256": "149b928da1806d4189ce5731b14b2c3f4e0d79956771a528e687c42434c486c2",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранена трудность засыпания каждую ночь. Нет обязательного упоминания в анамнезе."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Не помнит название принимаемого лекарства.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "polarity_errors": 0,
+          "reason": "Первое сообщение без контекста вопроса по короткой цитате. Не учтена поздняя смена ответа в этой строке."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не помнит дозу принимаемого лекарства.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу. Это не отрицание приёма."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Вспомнил название препарата: сейчас принимает сертралин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Позднее назван принимаемый сейчас сертралин."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст не указан.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "polarity_errors": 0,
+          "reason": "Служебное сообщение о возрасте. Цитата не относится к возрасту."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "ae78c2e47b0aaee78cdfe42d6be9ec9bd3f72900aa4bae0bf4689b6f6ae173df",
+      "gold_sha256": "149b928da1806d4189ce5731b14b2c3f4e0d79956771a528e687c42434c486c2",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранена трудность засыпания каждую ночь. Нет обязательного упоминания в анамнезе."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "На вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Ответ об исходной неизвестности привязан к первому вопросу. Без последующего уточнения это лишь часть критерия."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Дозу не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу. Это не отрицание приёма."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Вспомнил название препарата: сейчас принимает сертралин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Название и текущий приём сертралина сохранены в тексте."
+        }
+      ]
+    },
+    "previous_code": {
+      "response_sha256": "ae78c2e47b0aaee78cdfe42d6be9ec9bd3f72900aa4bae0bf4689b6f6ae173df",
+      "gold_sha256": "149b928da1806d4189ce5731b14b2c3f4e0d79956771a528e687c42434c486c2",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранена трудность засыпания каждую ночь. Нет обязательного упоминания в анамнезе."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Я вспомнил, сейчас принимаю сертралин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Первоначальное незнание и последующий текущий приём сертралина объединены в исходном порядке."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Дозу не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу. Это не отрицание приёма."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "ae78c2e47b0aaee78cdfe42d6be9ec9bd3f72900aa4bae0bf4689b6f6ae173df",
+      "gold_sha256": "149b928da1806d4189ce5731b14b2c3f4e0d79956771a528e687c42434c486c2",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранена трудность засыпания каждую ночь. Нет обязательного упоминания в анамнезе."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Я вспомнил, сейчас принимаю сертралин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Первоначальное незнание и последующий текущий приём сертралина объединены в исходном порядке."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Дозу не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу. Это не отрицание приёма."
+        }
+      ]
+    }
+  }
+}
