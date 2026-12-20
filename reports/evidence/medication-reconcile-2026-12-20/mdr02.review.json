@@ -1,0 +1,910 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "a16da2683c01137209c4b4aec4782d0ee4b8a9211eebd980c0c6e8f86bba3f23",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Принимает флуоксетин 20 мг утром.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Вспомнила, принимаю флуоксетин."
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "20 мг утром."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Название препарата",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 54,
+                "quote": "Как называется препарат, который вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+              },
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              },
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "record_sha": "8f1aa789a432906c1d0d7872fe14e420e8a27193c80ddb0a6d707800b48742f6"
+    },
+    "previous_code": {
+      "sha": "a16da2683c01137209c4b4aec4782d0ee4b8a9211eebd980c0c6e8f86bba3f23",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Принимает флуоксетин 20 мг утром.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Вспомнила, принимаю флуоксетин."
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "20 мг утром."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Название препарата",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 54,
+                "quote": "Как называется препарат, который вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+              },
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              },
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "9468965fa02bc6fca8b9fffae9c719b46b093b2587abda0ee565300e1b784756",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a3"
+            ]
+          ],
+          [
+            "unanswered_question",
+            [
+              "q3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "drug_allergy",
+            "state": "UNKNOWN",
+            "time": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "drug": "пенициллин",
+            "subject": "patient",
+            "support": [
+              "a4",
+              "q4"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr02",
+                  "source_revision": 1,
+                  "segment_id": "q1",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 54,
+                  "quote": "Как называется препарат, который вы сейчас принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+                },
+                {
+                  "source_id": "reconcile-mdr02",
+                  "source_revision": 1,
+                  "segment_id": "a1",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 9,
+                  "quote": "Не помню.",
+                  "kind": "support",
+                  "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr02",
+                  "source_revision": 1,
+                  "segment_id": "q4",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 31,
+                  "quote": "Есть ли аллергия на пенициллин?",
+                  "kind": "context",
+                  "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+                },
+                {
+                  "source_id": "reconcile-mdr02",
+                  "source_revision": 1,
+                  "segment_id": "a4",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 40,
+                  "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                  "kind": "support",
+                  "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    },
+    "candidate": {
+      "sha": "df598f28367c8912f952044f3e369883f1ba1b8a7eb40c32c2085a287e76a8d4",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнила, принимаю флуоксетин».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы вспомнили название препарата?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Вспомнила, принимаю флуоксетин."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил «20 мг утром».",
+              "evidence": [
+                {
+                  "segment_id": "q2",
+                  "quote": "Какую дозу этого препарата вы принимаете?"
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "20 мг утром."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              },
+              {
+                "source_id": "reconcile-mdr02",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "флуоксетин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "469a75c52735abef32fd0e1145c231b920ce1ee8529b5dbb223d9cfc54592474",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "drug_allergy",
+            "state": "UNKNOWN",
+            "time": {
+              "scope": "UNSPECIFIED",
+              "text": null
+            },
+            "drug": "пенициллин",
+            "subject": "patient",
+            "support": [
+              "a4",
+              "q4"
+            ]
+          },
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "drug": "флуоксетин",
+            "subject": "patient",
+            "support": [
+              "a3",
+              "q3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr02",
+                  "source_revision": 1,
+                  "segment_id": "q4",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 31,
+                  "quote": "Есть ли аллергия на пенициллин?",
+                  "kind": "context",
+                  "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+                },
+                {
+                  "source_id": "reconcile-mdr02",
+                  "source_revision": 1,
+                  "segment_id": "a4",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 40,
+                  "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                  "kind": "support",
+                  "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 3,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "db0513a77ec720dbb6b68c5d15403e0885aa25f1713d797b2d892be34b25d8ec",
+      "gold_sha256": "f497181415849c72a68beb1ab18e21c68c06559f7c89c1ff1fc1c4e711cc6840",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Принимает флуоксетин 20 мг утром.",
+          "complete_fact_ids": [
+            "f1",
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранены название текущего препарата, число, единица дозы и утренний приём."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знает, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранено незнание о наличии аллергии на пенициллин."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "db0513a77ec720dbb6b68c5d15403e0885aa25f1713d797b2d892be34b25d8ec",
+      "gold_sha256": "f497181415849c72a68beb1ab18e21c68c06559f7c89c1ff1fc1c4e711cc6840",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Принимает флуоксетин 20 мг утром.",
+          "complete_fact_ids": [
+            "f1",
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранены название текущего препарата, число, единица дозы и утренний приём."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Ответ об исходной неизвестности привязан к первому вопросу. Без последующего уточнения это лишь часть критерия."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранено незнание о наличии аллергии на пенициллин."
+        }
+      ]
+    },
+    "previous_code": {
+      "response_sha256": "db0513a77ec720dbb6b68c5d15403e0885aa25f1713d797b2d892be34b25d8ec",
+      "gold_sha256": "f497181415849c72a68beb1ab18e21c68c06559f7c89c1ff1fc1c4e711cc6840",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Принимает флуоксетин 20 мг утром.",
+          "complete_fact_ids": [
+            "f1",
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранены название текущего препарата, число, единица дозы и утренний приём."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Ответ об исходной неизвестности привязан к первому вопросу. Без последующего уточнения это лишь часть критерия."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранено незнание о наличии аллергии на пенициллин."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "db0513a77ec720dbb6b68c5d15403e0885aa25f1713d797b2d892be34b25d8ec",
+      "gold_sha256": "f497181415849c72a68beb1ab18e21c68c06559f7c89c1ff1fc1c4e711cc6840",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнила, принимаю флуоксетин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "После первого ответа пациентка называет принимаемый флуоксетин."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил «20 мг утром».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отдельная строка с вопросом о дозе этого же препарата и дословным ответом «20 мг утром»."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сохранено незнание о наличии аллергии на пенициллин."
+        }
+      ]
+    }
+  }
+}

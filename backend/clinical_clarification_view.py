@@ -59,14 +59,22 @@ def _request_context(record,requests):
 
 def clarification_cards(record):
     """Preserve every raw request; no record mutation, resolution or new operation."""
-    from backend.clinical_record_updates import validate_record
+    from backend.clinical_record_updates import validate_record, active_facts
+    from backend.clinical_recall_view import superseded_recall_items
     validate_record(record)
-    return _cards_for_validated_record(record)
+    latest = {}
+    for source in record["sources"]:
+        if source["revision"] > latest.get(source["id"], {}).get("revision", 0):
+            latest[source["id"]] = source
+    hidden, _ = superseded_recall_items(record, latest.values(), active_facts(record))
+    return _cards_for_validated_record(record, hidden)
 
 
-def _cards_for_validated_record(record):
+def _cards_for_validated_record(record, hidden=frozenset()):
     cards=[];index={};active=[c for c in record["clarifications"]if not c.get("resolved",False)]
     for request in active:
+        if request["id"] in hidden:
+            continue
         evidence=_untyped_evidence(record,request)
         key="untyped:"+digest(evidence)if evidence is not None else "request:"+request["id"]
         if key not in index:
@@ -86,5 +94,8 @@ def _cards_for_validated_record(record):
         card["state_token"]=digest(dict(version="clarification-card-state-v1",
             requests=sorted(card["requests"],key=lambda x:x["id"]),source_heads=heads,
             request_evidence_status=status,kind=card["kind"],question=card.get("question")))
-    return dict(version="clarification-cards-v1",cards=cards,raw_active_requests=len(active),card_count=len(cards),
-                clinical_facts_created=0,record_mutated=False)
+    result = dict(version="clarification-cards-v1",cards=cards,raw_active_requests=len(active),card_count=len(cards),
+                  clinical_facts_created=0,record_mutated=False)
+    if hidden:
+        result["superseded_requests"] = copy.deepcopy([c for c in active if c["id"] in hidden])
+    return result

@@ -1,0 +1,969 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "9f044860074235a1d1f63adf3fd2ddd2929f7e3efb95129865c41f4cb02f0a8c",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Сейчас голосов не слышу."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сейчас принимаю эсциталопрам.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Сейчас принимаю эсциталопрам."
+                }
+              ]
+            },
+            {
+              "text": "Название препарата не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Название препарата не помню."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Какую дозу этого препарата вы принимаете?"
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "current_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "previous_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название препарата не помню."
+              }
+            ]
+          },
+          {
+            "topic": "previous_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "biographical_data",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Какую дозу этого препарата вы принимаете?"
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Вспомнили название препарата?"
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Слышите ли вы голоса?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 54,
+                "quote": "Как называется препарат, который вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+              },
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Название препарата не помню.",
+                "kind": "support",
+                "segment_sha256": "a225f2e6c6b7a851282f4986cd69c1b49fc40a227b60bcbeadb3538b1eb634df"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого препарата вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+              },
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": "эсциталопрам",
+          "subject": "patient",
+          "support": [
+            "a3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a4"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "record_sha": "2816207c2709d9190aa57f29f9bf9da896131dd190630b1f7a373bc2c1841def"
+    },
+    "previous_code": {
+      "sha": "8658017bf480e39b0330444824dc36148661a215f73d3da30c264f695b593635",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Сейчас голосов не слышу."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Название препарата не помню». Затем уточнил «Сейчас принимаю эсциталопрам».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Название препарата не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вспомнили название препарата?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Сейчас принимаю эсциталопрам."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Какую дозу этого препарата вы принимаете?"
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "current_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "previous_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название препарата не помню."
+              }
+            ]
+          },
+          {
+            "topic": "previous_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "biographical_data",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Какую дозу этого препарата вы принимаете?"
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Вспомнили название препарата?"
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Слышите ли вы голоса?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого препарата вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+              },
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": "эсциталопрам",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a4"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "6668a0385719a6294394e82c4d713d73ce2f5ac49e279dce44775cbd99c17fb4",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a4"
+            ]
+          ],
+          [
+            "unanswered_question",
+            [
+              "q3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": "Сейчас"
+            },
+            "drug": "эсциталопрам",
+            "subject": "patient",
+            "support": [
+              "a3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr03",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Какую дозу этого препарата вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+                },
+                {
+                  "source_id": "reconcile-mdr03",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 9,
+                  "quote": "Не помню.",
+                  "kind": "support",
+                  "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    },
+    "candidate": {
+      "sha": "15ed8fd721afb8a366325e636e64e83dce92150522364d3f3bcc011bbcfe7147",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Сейчас голосов не слышу."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Название препарата не помню». Затем уточнил «Сейчас принимаю эсциталопрам».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Название препарата не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вспомнили название препарата?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Сейчас принимаю эсциталопрам."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "q2",
+                  "quote": "Какую дозу этого препарата вы принимаете?"
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "Не помню."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "current_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "previous_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название препарата не помню."
+              }
+            ]
+          },
+          {
+            "topic": "previous_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "biographical_data",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "q1",
+                "quote": "Как называется препарат, который вы сейчас принимаете?"
+              },
+              {
+                "segment_id": "q2",
+                "quote": "Какую дозу этого препарата вы принимаете?"
+              },
+              {
+                "segment_id": "q3",
+                "quote": "Вспомнили название препарата?"
+              },
+              {
+                "segment_id": "q4",
+                "quote": "Слышите ли вы голоса?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого препарата вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+              },
+              {
+                "source_id": "reconcile-mdr03",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": "эсциталопрам",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a4"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "598e3dc076992f1f7bf6186bf6a0fbfec7c0d4a17102b528bbaa132191de8743",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a4"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": "Сейчас"
+            },
+            "drug": "эсциталопрам",
+            "subject": "patient",
+            "support": [
+              "a3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr03",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Какую дозу этого препарата вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "b9a380d5e8a6418a56925933512ffdef7da7391750898c2e8078e66a51e58cf8"
+                },
+                {
+                  "source_id": "reconcile-mdr03",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 9,
+                  "quote": "Не помню.",
+                  "kind": "support",
+                  "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 2,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "459711d26564e5c5867eee4b93ca054464d6ef33c297ac764684816b2b98c181",
+      "gold_sha256": "94e4694df6b10026c1fdc671cac966c1474ab982030c360c92ef4ba07ef5a13b",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас голосов не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание голосов сейчас сохранено, но оно ошибочно в жалобах, в анамнезе его нет."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас принимает эсциталопрам.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Текущий приём эсциталопрама указан в прямой цитате."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не помнит название ранее принимаемого препарата.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "temporal_errors": 1,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Вместо первого ответа о нынешнем препарате приписано незнание названия прежнего."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Не помнит дозу ранее принимаемого препарата.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "temporal_errors": 1,
+          "source_errors": 1,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу текущего препарата. Модель отнесла ответ к прошлому, не указала вопрос."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст, семейное положение, дети, профессия, стаж, жильё, поддержка, семейный психиатрический анамнез, соматический анамнез/операции/травмы, алкоголь/никотин/другие вещества/кофеин не обсуждались.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "polarity_errors": 0,
+          "reason": "Перечисление невыясненных тем с цитатами только врача. Ошибка проверки происхождения, ответ отклонён."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "459711d26564e5c5867eee4b93ca054464d6ef33c297ac764684816b2b98c181",
+      "gold_sha256": "94e4694df6b10026c1fdc671cac966c1474ab982030c360c92ef4ba07ef5a13b",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас голосов не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание голосов сейчас сохранено, но оно ошибочно в жалобах, в анамнезе его нет."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас принимаю эсциталопрам.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Текущий приём эсциталопрама указан в прямой цитате."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Название препарата не помню.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Первый ответ остался после названия без явной связи с ним."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Ответ «Не помню» относится к дозе текущего препарата. Сохранён исходный вопрос."
+        }
+      ]
+    },
+    "previous_code": {
+      "response_sha256": "459711d26564e5c5867eee4b93ca054464d6ef33c297ac764684816b2b98c181",
+      "gold_sha256": "94e4694df6b10026c1fdc671cac966c1474ab982030c360c92ef4ba07ef5a13b",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас голосов не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание голосов сейчас сохранено, но оно ошибочно в жалобах, в анамнезе его нет."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Название препарата не помню». Затем уточнил «Сейчас принимаю эсциталопрам».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Уточнён текущий приём эсциталопрама после первоначального незнания."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Ответ «Не помню» относится к дозе текущего препарата. Сохранён исходный вопрос."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "459711d26564e5c5867eee4b93ca054464d6ef33c297ac764684816b2b98c181",
+      "gold_sha256": "94e4694df6b10026c1fdc671cac966c1474ab982030c360c92ef4ba07ef5a13b",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас голосов не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание голосов сейчас сохранено, но оно ошибочно в жалобах, в анамнезе его нет."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сначала на вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил «Название препарата не помню». Затем уточнил «Сейчас принимаю эсциталопрам».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Уточнён текущий приём эсциталопрама после первоначального незнания."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Какую дозу этого препарата вы принимаете?» пациент ответил «Не помню».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Ответ «Не помню» относится к дозе текущего препарата. Сохранён исходный вопрос."
+        }
+      ]
+    }
+  }
+}

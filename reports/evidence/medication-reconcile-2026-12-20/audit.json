@@ -1,0 +1,89 @@
+{
+  "versions": {
+    "baseline": "9fc0e253d540f104016effec1da758ae9d977bab",
+    "previous_code": "7d14b99a8a882f7a5ce8e48f8ecafae80631ed4a",
+    "candidate": "e169dee8adafba353ede642172a0e7811ae9d0a0"
+  },
+  "model": "GigaChat-3-Ultra:32.9.16.9",
+  "physician_reviewed": false,
+  "series_seconds": 21.047,
+  "calls": 3,
+  "tokens": 6940,
+  "tls": true,
+  "cost_rub": null,
+  "status": "stopped",
+  "unsent": [
+    "mdr04",
+    "mdr05",
+    "mdr06"
+  ],
+  "offline_controls": {
+    "baseline": {
+      "cases": 16,
+      "dose_once": 14,
+      "drug_once": 12,
+      "name_still_unknown": 8,
+      "with_symptom": 3,
+      "symptom_time_once": 3,
+      "first_repeated": 0,
+      "first_missing": 0
+    },
+    "previous_code": {
+      "cases": 16,
+      "dose_once": 14,
+      "drug_once": 14,
+      "name_still_unknown": 8,
+      "with_symptom": 3,
+      "symptom_time_once": 3,
+      "first_repeated": 2,
+      "first_missing": 0
+    },
+    "candidate": {
+      "cases": 16,
+      "dose_once": 16,
+      "drug_once": 16,
+      "name_still_unknown": 0,
+      "with_symptom": 3,
+      "symptom_time_once": 3,
+      "first_repeated": 0,
+      "first_missing": 0
+    }
+  },
+  "cases": {
+    "mdr01": {
+      "eligible": true,
+      "provenance_errors": [],
+      "source_sha256": "23c68f2f32c623d4b09c4e76e0018666cee0254e4f80307c69ea410dd7cc7228",
+      "gold_sha256": "149b928da1806d4189ce5731b14b2c3f4e0d79956771a528e687c42434c486c2",
+      "review_sha256": "b8da4a370dfd1faa4a7ddb7952ffe327e073daee21ad4124ba12671ed7452eba",
+      "receipt_lf_sha256": "aa0544a4366a300b5237c47a199a84ba9d135f27d5118930d5e85e0260c9bdcc",
+      "receipt_original_sha256": "ae78c2e47b0aaee78cdfe42d6be9ec9bd3f72900aa4bae0bf4689b6f6ae173df",
+      "gold_original_sha256": "149b928da1806d4189ce5731b14b2c3f4e0d79956771a528e687c42434c486c2"
+    },
+    "mdr02": {
+      "eligible": true,
+      "provenance_errors": [],
+      "source_sha256": "15ad8f34bb76f3ab611a6e15bd6e224cd91dc455a5732156e4ae041171c72880",
+      "gold_sha256": "f497181415849c72a68beb1ab18e21c68c06559f7c89c1ff1fc1c4e711cc6840",
+      "review_sha256": "24c10a1add51026a539eb5c9d643678f88d9df9bd26d854637e54671f766495c",
+      "receipt_lf_sha256": "9f2c938710c66aaf57a171b41907e142d53648d67bcbd0d29088ddaa40418c5b",
+      "receipt_original_sha256": "db0513a77ec720dbb6b68c5d15403e0885aa25f1713d797b2d892be34b25d8ec",
+      "gold_original_sha256": "f497181415849c72a68beb1ab18e21c68c06559f7c89c1ff1fc1c4e711cc6840"
+    },
+    "mdr03": {
+      "eligible": false,
+      "provenance_errors": [
+        {
+          "path": "sections.life_history.0",
+          "message": "no patient support"
+        }
+      ],
+      "source_sha256": "2b79656261542246abb5b6bba6b7ac745751211213a37414f734b8b92309892b",
+      "gold_sha256": "94e4694df6b10026c1fdc671cac966c1474ab982030c360c92ef4ba07ef5a13b",
+      "review_sha256": "f8151eb5e610a23703578967c70b52641f7f84bd9a75f6dde2d26911d90fd5e5",
+      "receipt_lf_sha256": "21a60aeae588ad9700b5ce2eed24f8190879f619428bc91bc9b75404018b8619",
+      "receipt_original_sha256": "459711d26564e5c5867eee4b93ca054464d6ef33c297ac764684816b2b98c181",
+      "gold_original_sha256": "94e4694df6b10026c1fdc671cac966c1474ab982030c360c92ef4ba07ef5a13b"
+    }
+  }
+}

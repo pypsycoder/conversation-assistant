@@ -1,0 +1,58 @@
+{
+  "id": "mdr05",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Название первого препарата не помнит.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q1",
+        "a1"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Не помнит дозу второго лекарства.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q2",
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Пароксетин назван только вторым текущим лекарством.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q3",
+        "a3"
+      ]
+    },
+    {
+      "id": "f4",
+      "meaning": "Отрицает приступы паники за всю жизнь.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q4",
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      "a1",
+      "a2"
+    ]
+  }
+}
