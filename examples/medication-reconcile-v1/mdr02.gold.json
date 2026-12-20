@@ -1,0 +1,48 @@
+{
+  "id": "mdr02",
+  "synthetic": true,
+  "physician_approved": false,
+  "facts": [
+    {
+      "id": "f1",
+      "meaning": "Позже указала, что принимает флуоксетин сейчас.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q1",
+        "a1",
+        "q3",
+        "a3"
+      ]
+    },
+    {
+      "id": "f2",
+      "meaning": "Принимает текущий препарат по 20 мг утром.",
+      "required_sections": [
+        "illness_history"
+      ],
+      "source_segment_ids": [
+        "q2",
+        "a2"
+      ]
+    },
+    {
+      "id": "f3",
+      "meaning": "Не знает о наличии аллергии на пенициллин.",
+      "required_sections": [
+        "life_history"
+      ],
+      "source_segment_ids": [
+        "q4",
+        "a4"
+      ]
+    }
+  ],
+  "unresolved": {
+    "question_without_answer": [],
+    "patient_does_not_know": [
+      "a4"
+    ]
+  }
+}

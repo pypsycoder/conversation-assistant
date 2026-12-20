@@ -19,6 +19,8 @@ _NAME_REPLY = re.compile(
 _SAME_DOSE = re.compile(
     r"какую дозу этого (?:лекарства|препарата) вы принимаете\?", re.I)
 _DOSE_UNKNOWN = re.compile(r"(?:дозу |дозировку )?не помню[.!]?", re.I)
+_LITERAL_DOSE = re.compile(
+    r"\d+(?:[.,]\d+)?\s*(?:мг|мкг)(?: (?:утром|вечером|один раз в день|дважды в день))?[.!]?", re.I)
 _MEDICATION_TOPIC = re.compile(
     rf"\b(?:лекарств\w*|препарат\w*|названи\w*|принима\w*|таблет\w*|доз\w*|мг|{_DRUG_NAMES})\b", re.I)
 
@@ -30,6 +32,7 @@ class Recall(NamedTuple):
     reply: dict
     drug: str
     time: str | None
+    dose: tuple[dict, dict] | None
 
 
 def medication_recall(source):
@@ -61,16 +64,19 @@ def medication_recall(source):
     if reply["role"] != "patient" or not match:
         return None
     middle = turns[start + 2:end - 1]
-    # A separately asked, still unknown dose is not a second drug.
+    # Only an unambiguous answer to a separate question about THIS medicine.
+    dose = None
     if (len(middle) == 2 and middle[0]["role"] == "doctor" and middle[1]["role"] == "patient"
             and _SAME_DOSE.fullmatch(middle[0]["text"].strip())
-            and _DOSE_UNKNOWN.fullmatch(middle[1]["text"].strip())):
+            and (_DOSE_UNKNOWN.fullmatch(middle[1]["text"].strip())
+                 or _LITERAL_DOSE.fullmatch(middle[1]["text"].strip()))):
+        dose = (middle[0], middle[1])
         middle = []
     other = turns[:start] + middle + turns[end + 1:]
     if any(_MEDICATION_TOPIC.search(t["text"]) for t in other):
         return None
     return Recall(doctor, patient, turns[end - 1], reply, match["drug"],
-                  match["time"].strip() if match["time"] else None)
+                  match["time"].strip() if match["time"] else None, dose)
 
 
 def active_recall(source, active):
@@ -86,3 +92,45 @@ def active_recall(source, active):
                         and e["quote"] == match.reply["text"].strip() for e in fact["evidence"])):
             return match
     return None
+
+
+def linked_rows(recall, rows):
+    """Split only rows completely covered by the verified name and dose turns."""
+    names = (recall.question, recall.initial, recall.followup, recall.reply)
+    turns = names + (recall.dose or ())
+    allowed = {t["id"] for t in turns}
+    answers = {t["id"] for t in turns if t["role"] == "patient"}
+    positions = []
+    cited = set()
+    for i, row in enumerate(rows):
+        ids = {e["segment_id"] for e in row["evidence"]}
+        if not ids & answers:
+            continue
+        if not ids <= allowed:
+            # E.g. a symptom in the same model row. Do not copy the initial
+            # unknown again or overwrite any part of an unrelated assertion.
+            return [], []
+        positions.append(i)
+        cited.update(ids)
+    if recall.reply["id"] not in cited:
+        return [], []
+
+    def render(text, evidence):
+        return dict(text=text, evidence=[dict(segment_id=t["id"], quote=t["text"]) for t in evidence])
+
+    combined = render(
+        "Сначала на вопрос «" + recall.question["text"] + "» пациент ответил «"
+        + recall.initial["text"].rstrip(".!") + "». Затем уточнил «"
+        + recall.reply["text"].rstrip(".!") + "».", names)
+    rendered = [combined]
+    if recall.dose:
+        question, answer = recall.dose
+        # The dose is separately evidenced, never a new attribute inferred
+        # from a drug name. Short replies retain the exact question.
+        if re.fullmatch(r"доз(?:у|ировку) не помню[.!]?", answer["text"].strip(), re.I):
+            rendered.append(render(answer["text"], [answer]))
+        else:
+            rendered.append(render(
+                "На вопрос «" + question["text"] + "» пациент ответил «"
+                + answer["text"].rstrip(".!") + "».", recall.dose))
+    return positions, rendered

@@ -344,6 +344,7 @@ def _project_active(active):
 def record_view(record):
     from backend.clinical_clarification_view import _cards_for_validated_record
     from backend.clinical_unresolved import unresolved_information
+    from backend.clinical_recall_view import superseded_recall_items
     validate_record(record)
     active=active_facts(record)
     active_ids={f["id"] for f in active}
@@ -361,16 +362,17 @@ def record_view(record):
                 message="Statement or question scope needs clinician review"))
         evidence=later_correction_evidence(f,current,record["facts"])
         if evidence and f["id"] not in targeted:held_corrections.append(dict(code="source_correction_requires_review",fact_ids=[f["id"]],message="Later source correction disputes the historical value",evidence=evidence))
+    hidden, covered = superseded_recall_items(record, latest.values(), active)
     known={(f["subject"],f["concept"]) for f in active}
     assessments=[copy.deepcopy(f) for f in record["assessments"]
-        if f["source"]==source_ref(latest[f["source"]["id"]]) and (f["subject"],f["concept"]) not in known]
+        if f["id"] not in covered and f["source"]==source_ref(latest[f["source"]["id"]]) and (f["subject"],f["concept"]) not in known]
     stale_assessments=[f for f in assessments if semantic_check(f,_source(record,f["source"]))=="assessment_mismatch"]
     assessments=[f for f in assessments if f not in stale_assessments]
     return dict(revision=record["revision"],active=active,history=copy.deepcopy(record["facts"]),
         assessments=assessments,assessment_history=copy.deepcopy(record["assessments"]),
-        audit=copy.deepcopy(record["events"]),clarification_cards=_cards_for_validated_record(record),
+        audit=copy.deepcopy(record["events"]),clarification_cards=_cards_for_validated_record(record, hidden),
         removed_fact_ids=list(record["removed_fact_ids"]),
-        clarifications=copy.deepcopy([c for c in record["clarifications"] if not c.get("resolved",False)])+held_corrections+
+        clarifications=copy.deepcopy([c for c in record["clarifications"] if c["id"] not in hidden and not c.get("resolved",False)])+held_corrections+
             ambiguous+
             [dict(code="outdated_coverage",fact_ids=[],assessment_ids=[f["id"]],
                   message="Earlier coverage needs re-evaluation; its audit history is preserved")
