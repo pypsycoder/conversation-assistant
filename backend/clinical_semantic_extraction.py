@@ -213,6 +213,26 @@ def short_answer_allowed(question,concept):
     return bool(re.fullmatch(rf"{direct}(?: {time})?\?",question.strip(),re.I)
                 and len(re.findall(rf"\b{time}\b",question,re.I))<=1)
 
+def inverted_voice_denial(source, segment_id, quote, question):
+    """Only a whole, current self-report following a direct question about voices."""
+    if not source or not question or not re.fullmatch(
+            r"(?:вы (?:сейчас )?слышите|слышите (?:ли )?вы(?: сейчас)?|сейчас вы слышите) голоса\?",
+            question.strip(), re.I):
+        return None
+    match = re.fullmatch(r"(?:(сейчас) )?голосов (?:я )?не слышу[.!]?", quote, re.I)
+    if not match:
+        return None
+    for before, reply in zip(source["segments"], source["segments"][1:]):
+        if reply["id"] != segment_id:
+            continue
+        if (before["role"] == "doctor" and before["role_confirmed"]
+                and before["kind"] != "observation" and before["text"] == question
+                and reply["role"] == "patient" and reply["role_confirmed"]
+                and reply["text"].strip() == quote):
+            return _state("NEGATED", "CURRENT", match[1])
+    return None
+
+
 def contextual_time(assertion,concept,match,question):
     if not question or question.count("?")!=1:
         return match
@@ -395,6 +415,8 @@ def extract_clinical_facts(raw_source,*,concepts=None,known_facts=(),known_histo
                     match=_state("PRESENT","CURRENT",recall.time,recall.drug)
                 else:
                     match=match_assertion(assertion,concept,hint)
+                    if match is None and concept=="voices" and hint==concept and question:
+                        match=inverted_voice_denial(source,segment["id"],quote,question["text"])
                 if match is None and segment["role"]!="relative" and hint==concept and short in {"да","нет","не знаю","не помню"}:
                     # An answer to a negatively worded or compound question is ambiguous.
                     if question and short_answer_allowed(question["text"],concept):
@@ -511,6 +533,8 @@ def semantic_check(fact,source=None):
     if fact["domain"]!=CATALOG[fact["concept"]]["domain"]:return "domain_mismatch"
     if not object_supported(dict(qualifier=fact["qualifier"])):return "object_mismatch"
     match=match_assertion(assertion,fact["concept"],hint)
+    if match is None and fact["concept"]=="voices" and hint=="voices":
+        match=inverted_voice_denial(source,supports[0]["segment_id"],quote,frame_question)
     if match is None and source and frame_question and fact["concept"]=="medication_use":
         recall=medication_recall(source)
         if (recall and supports[0]["segment_id"]==recall.reply["id"]
