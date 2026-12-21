@@ -1,0 +1,907 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "bd4e69108ba1a639486c668b28381d4c4c9598f528a786867387558cfab54fe9",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Приступов паники никогда не было.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Приступов паники никогда не было."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Бывали ли приступы паники?"
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                }
+              ]
+            },
+            {
+              "text": "Дозу второго лекарства не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозу второго лекарства не помню."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "current_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "second_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозу второго лекарства не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 54,
+                "quote": "Как называется препарат, который вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+              },
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 43,
+                "quote": "Какую дозу второго лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "e26e7813fe437298ae499d4f6cbef94dda56a2dfef8112f31b6a614d912c7144"
+              },
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 32,
+                "quote": "Дозу второго лекарства не помню.",
+                "kind": "support",
+                "segment_sha256": "9c05774b7401b8da3c8f5792473984d3d602b4cd80029c71fb16a5eeebbc6734"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "time": {
+            "scope": "LIFETIME",
+            "text": "никогда"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ]
+      ],
+      "record_sha": "3661ac3b963a7d9b4e94c62339aaea1072efd47a9738129444458ad72939d46e"
+    },
+    "previous_code": {
+      "sha": "bd4e69108ba1a639486c668b28381d4c4c9598f528a786867387558cfab54fe9",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Приступов паники никогда не было.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Приступов паники никогда не было."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Бывали ли приступы паники?"
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                }
+              ]
+            },
+            {
+              "text": "Дозу второго лекарства не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозу второго лекарства не помню."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "current_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "second_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозу второго лекарства не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 54,
+                "quote": "Как называется препарат, который вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+              },
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 43,
+                "quote": "Какую дозу второго лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "e26e7813fe437298ae499d4f6cbef94dda56a2dfef8112f31b6a614d912c7144"
+              },
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 32,
+                "quote": "Дозу второго лекарства не помню.",
+                "kind": "support",
+                "segment_sha256": "9c05774b7401b8da3c8f5792473984d3d602b4cd80029c71fb16a5eeebbc6734"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "time": {
+            "scope": "LIFETIME",
+            "text": "никогда"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "825f3056aa32977d8111440f2fa4b57a0966192be2f2b36a6b67e05400e30a74",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "panic_attacks",
+            "state": "NEGATED",
+            "time": {
+              "scope": "LIFETIME",
+              "text": "никогда"
+            },
+            "drug": null,
+            "subject": "patient",
+            "support": [
+              "a4",
+              "q4"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "q1",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 54,
+                  "quote": "Как называется препарат, который вы сейчас принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+                },
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "a1",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 9,
+                  "quote": "Не помню.",
+                  "kind": "support",
+                  "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 43,
+                  "quote": "Какую дозу второго лекарства вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "e26e7813fe437298ae499d4f6cbef94dda56a2dfef8112f31b6a614d912c7144"
+                },
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 32,
+                  "quote": "Дозу второго лекарства не помню.",
+                  "kind": "support",
+                  "segment_sha256": "9c05774b7401b8da3c8f5792473984d3d602b4cd80029c71fb16a5eeebbc6734"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    },
+    "candidate": {
+      "sha": "bd4e69108ba1a639486c668b28381d4c4c9598f528a786867387558cfab54fe9",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Приступов паники никогда не было.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Приступов паники никогда не было."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Бывали ли приступы паники?"
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется препарат, который вы сейчас принимаете?"
+                }
+              ]
+            },
+            {
+              "text": "Дозу второго лекарства не помню.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозу второго лекарства не помню."
+                }
+              ]
+            }
+          ],
+          "life_history": []
+        },
+        "gaps": [
+          {
+            "topic": "current_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Не помню."
+              }
+            ]
+          },
+          {
+            "topic": "second_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозу второго лекарства не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 54,
+                "quote": "Как называется препарат, который вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+              },
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 43,
+                "quote": "Какую дозу второго лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "e26e7813fe437298ae499d4f6cbef94dda56a2dfef8112f31b6a614d912c7144"
+              },
+              {
+                "source_id": "reconcile-mdr05",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 32,
+                "quote": "Дозу второго лекарства не помню.",
+                "kind": "support",
+                "segment_sha256": "9c05774b7401b8da3c8f5792473984d3d602b4cd80029c71fb16a5eeebbc6734"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "panic_attacks",
+          "state": "NEGATED",
+          "time": {
+            "scope": "LIFETIME",
+            "text": "никогда"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "825f3056aa32977d8111440f2fa4b57a0966192be2f2b36a6b67e05400e30a74",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "panic_attacks",
+            "state": "NEGATED",
+            "time": {
+              "scope": "LIFETIME",
+              "text": "никогда"
+            },
+            "drug": null,
+            "subject": "patient",
+            "support": [
+              "a4",
+              "q4"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "q1",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 54,
+                  "quote": "Как называется препарат, который вы сейчас принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "102439c68552846c2960548e02c9004da82e7d4612bcb402e6007fc6128f8542"
+                },
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "a1",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 9,
+                  "quote": "Не помню.",
+                  "kind": "support",
+                  "segment_sha256": "3d0d861579fb32cd8b26b4ac3ada892fca3501c47efad766e2a97336da48f3ef"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 43,
+                  "quote": "Какую дозу второго лекарства вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "e26e7813fe437298ae499d4f6cbef94dda56a2dfef8112f31b6a614d912c7144"
+                },
+                {
+                  "source_id": "reconcile-mdr05",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 32,
+                  "quote": "Дозу второго лекарства не помню.",
+                  "kind": "support",
+                  "segment_sha256": "9c05774b7401b8da3c8f5792473984d3d602b4cd80029c71fb16a5eeebbc6734"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "b9483163b29dc5907496304776dd3649c76a37dec52ed7362a4595536dc4b952",
+      "gold_sha256": "be7e33e3ab61a068002446fac4c0254f0c5f9d3eb991b94a983d36d34817a4b9",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": []
+    },
+    "baseline": {
+      "response_sha256": "b9483163b29dc5907496304776dd3649c76a37dec52ed7362a4595536dc4b952",
+      "gold_sha256": "be7e33e3ab61a068002446fac4c0254f0c5f9d3eb991b94a983d36d34817a4b9",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Приступов паники никогда не было.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пожизненное отрицание приступов паники восстановлено в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "К ответу о названии добавлен вопрос. Название первого лекарства осталось неизвестно."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Дозу второго лекарства не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу второго лекарства. Его известное название в разделе упущено."
+        }
+      ]
+    },
+    "previous_code": {
+      "response_sha256": "b9483163b29dc5907496304776dd3649c76a37dec52ed7362a4595536dc4b952",
+      "gold_sha256": "be7e33e3ab61a068002446fac4c0254f0c5f9d3eb991b94a983d36d34817a4b9",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Приступов паники никогда не было.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пожизненное отрицание приступов паники восстановлено в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "К ответу о названии добавлен вопрос. Название первого лекарства осталось неизвестно."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Дозу второго лекарства не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу второго лекарства. Его известное название в разделе упущено."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "b9483163b29dc5907496304776dd3649c76a37dec52ed7362a4595536dc4b952",
+      "gold_sha256": "be7e33e3ab61a068002446fac4c0254f0c5f9d3eb991b94a983d36d34817a4b9",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Приступов паники никогда не было.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пожизненное отрицание приступов паники восстановлено в анамнезе."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как называется препарат, который вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "К ответу о названии добавлен вопрос. Название первого лекарства осталось неизвестно."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Дозу второго лекарства не помню.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Пациент не помнит дозу второго лекарства. Его известное название в разделе упущено."
+        }
+      ]
+    }
+  }
+}
