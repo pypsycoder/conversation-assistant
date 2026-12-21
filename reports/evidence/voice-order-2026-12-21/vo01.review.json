@@ -1,0 +1,367 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "accc8d39e42820f80c284e841bd4ad347e7b885e4324db90c589ac337be743ee",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Каждую ночь мне трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сейчас я не слышу голосов.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас я не слышу голосов."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Сейчас вы слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на новокаин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на новокаин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на новокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a1",
+            "q1"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "новокаин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": [],
+      "record_sha": "b8935729ba43285bcd3e5cde9ace79b918d2b5266464c1ba430b73581c1b246b"
+    },
+    "candidate": {
+      "sha": "accc8d39e42820f80c284e841bd4ad347e7b885e4324db90c589ac337be743ee",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Каждую ночь мне трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Сейчас я не слышу голосов.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас я не слышу голосов."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Сейчас вы слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на новокаин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на новокаин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на новокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a1",
+            "q1"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "новокаин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": [],
+      "migration": {
+        "sha": "b710d7fc1fd10d0e1737676b2e9e478f348c9446b2df1a014b555d0ed56fb37f",
+        "questions": [],
+        "active": [
+          {
+            "concept": "voices",
+            "state": "NEGATED",
+            "time": {
+              "scope": "CURRENT",
+              "text": "Сейчас"
+            },
+            "drug": null,
+            "subject": "patient",
+            "support": [
+              "a1",
+              "q1"
+            ]
+          },
+          {
+            "concept": "drug_allergy",
+            "state": "NEGATED",
+            "time": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "drug": "новокаин",
+            "subject": "patient",
+            "support": [
+              "a3",
+              "q3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": []
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "5577c97c36d4fb0ece9b61bcc3938237e5fc019c426d1a978414eadac5b7a0e1",
+      "gold_sha256": "aec3889664e551374e7545d68b7498f92c4b5b8f779ed03fe9b6ae189f929708",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Трудности с засыпанием каждую ночь. Частота сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас не слышит голоса.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сейчас голоса отрицает, без вывода о прошлом."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на новокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицает аллергию именно на новокаин."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "5577c97c36d4fb0ece9b61bcc3938237e5fc019c426d1a978414eadac5b7a0e1",
+      "gold_sha256": "aec3889664e551374e7545d68b7498f92c4b5b8f779ed03fe9b6ae189f929708",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Трудности с засыпанием каждую ночь. Частота сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас я не слышу голосов.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сейчас голоса отрицает, без вывода о прошлом."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на новокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицает аллергию именно на новокаин."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "5577c97c36d4fb0ece9b61bcc3938237e5fc019c426d1a978414eadac5b7a0e1",
+      "gold_sha256": "aec3889664e551374e7545d68b7498f92c4b5b8f779ed03fe9b6ae189f929708",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно заснуть.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Трудности с засыпанием каждую ночь. Частота сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Сейчас я не слышу голосов.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сейчас голоса отрицает, без вывода о прошлом."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на новокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицает аллергию именно на новокаин."
+        }
+      ]
+    }
+  }
+}

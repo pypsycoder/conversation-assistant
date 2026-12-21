@@ -1,0 +1,1075 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ab575e3e67d5ddcd2e0ba43a01d74fcef28cf560fb0d2696b8da64d94bfe021b",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Название лекарства не помню."
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозировку не помню."
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Раньше принимала сертралин."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, лечился ли отец.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, лечился ли отец."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "current_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              }
+            ]
+          },
+          {
+            "topic": "current_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              }
+            ]
+          },
+          {
+            "topic": "father_treatment",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечился ли отец."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Название лекарства не помню.",
+                "kind": "support",
+                "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "Дозировку не помню.",
+                "kind": "support",
+                "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 26,
+                "quote": "Что знаете о лечении отца?",
+                "kind": "context",
+                "segment_sha256": "dc59b7a6fe916f7d0400df5965b3763a4cb68eaebf11606d1a2d209f3ec1605e"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 25,
+                "quote": "Не знаю, лечился ли отец.",
+                "kind": "support",
+                "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "PAST",
+            "text": "Раньше"
+          },
+          "drug": "сертралин",
+          "subject": "patient",
+          "support": [
+            "a3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "record_sha": "f9ccbe402ab50453362e1699c516c5b660d0edd7e9fb08f7328015cbadc111ae"
+    },
+    "previous_code": {
+      "sha": "ab575e3e67d5ddcd2e0ba43a01d74fcef28cf560fb0d2696b8da64d94bfe021b",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Название лекарства не помню."
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозировку не помню."
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Раньше принимала сертралин."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, лечился ли отец.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, лечился ли отец."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "current_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              }
+            ]
+          },
+          {
+            "topic": "current_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              }
+            ]
+          },
+          {
+            "topic": "father_treatment",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечился ли отец."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Название лекарства не помню.",
+                "kind": "support",
+                "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "Дозировку не помню.",
+                "kind": "support",
+                "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 26,
+                "quote": "Что знаете о лечении отца?",
+                "kind": "context",
+                "segment_sha256": "dc59b7a6fe916f7d0400df5965b3763a4cb68eaebf11606d1a2d209f3ec1605e"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 25,
+                "quote": "Не знаю, лечился ли отец.",
+                "kind": "support",
+                "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "PAST",
+            "text": "Раньше"
+          },
+          "drug": "сертралин",
+          "subject": "patient",
+          "support": [
+            "a3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "06b854c0a2b48cc6a1e81521db1bd8655c76d2df649f6407ad7fe41c54e9b5f4",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "unanswered_question",
+            [
+              "q3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "PAST",
+              "text": "Раньше"
+            },
+            "drug": "сертралин",
+            "subject": "patient",
+            "support": [
+              "a3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "q1",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 55,
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+                },
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "a1",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 28,
+                  "quote": "Название лекарства не помню.",
+                  "kind": "support",
+                  "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Какую дозу этого лекарства вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+                },
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 19,
+                  "quote": "Дозировку не помню.",
+                  "kind": "support",
+                  "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "q4",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 26,
+                  "quote": "Что знаете о лечении отца?",
+                  "kind": "context",
+                  "segment_sha256": "dc59b7a6fe916f7d0400df5965b3763a4cb68eaebf11606d1a2d209f3ec1605e"
+                },
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "a4",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 25,
+                  "quote": "Не знаю, лечился ли отец.",
+                  "kind": "support",
+                  "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    },
+    "candidate": {
+      "sha": "ab575e3e67d5ddcd2e0ba43a01d74fcef28cf560fb0d2696b8da64d94bfe021b",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Название лекарства не помню."
+                },
+                {
+                  "segment_id": "a2",
+                  "quote": "Дозировку не помню."
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Раньше принимала сертралин."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, лечился ли отец.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, лечился ли отец."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "current_medication_name",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a1",
+                "quote": "Название лекарства не помню."
+              }
+            ]
+          },
+          {
+            "topic": "current_medication_dose",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Дозировку не помню."
+              }
+            ]
+          },
+          {
+            "topic": "father_treatment",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, лечился ли отец."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q1",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 55,
+                "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+                "kind": "context",
+                "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a1",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Название лекарства не помню.",
+                "kind": "support",
+                "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 41,
+                "quote": "Какую дозу этого лекарства вы принимаете?",
+                "kind": "context",
+                "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "Дозировку не помню.",
+                "kind": "support",
+                "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+              }
+            ]
+          },
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 26,
+                "quote": "Что знаете о лечении отца?",
+                "kind": "context",
+                "segment_sha256": "dc59b7a6fe916f7d0400df5965b3763a4cb68eaebf11606d1a2d209f3ec1605e"
+              },
+              {
+                "source_id": "reconcile-mdr04",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 25,
+                "quote": "Не знаю, лечился ли отец.",
+                "kind": "support",
+                "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "PAST",
+            "text": "Раньше"
+          },
+          "drug": "сертралин",
+          "subject": "patient",
+          "support": [
+            "a3"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a2"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "migration": {
+        "sha": "06b854c0a2b48cc6a1e81521db1bd8655c76d2df649f6407ad7fe41c54e9b5f4",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a2"
+            ]
+          ],
+          [
+            "unanswered_question",
+            [
+              "q3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "PAST",
+              "text": "Раньше"
+            },
+            "drug": "сертралин",
+            "subject": "patient",
+            "support": [
+              "a3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [],
+          "patient_does_not_know": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "q1",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 55,
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "160eca172007480bc5e202962a20372020de5a2dbab52ab687cc2dd34cc74068"
+                },
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "a1",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 28,
+                  "quote": "Название лекарства не помню.",
+                  "kind": "support",
+                  "segment_sha256": "3ef9b3f2149aae9af471552d00325f20b38b2010691409d522f4d2e4fcbf5713"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "q2",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 41,
+                  "quote": "Какую дозу этого лекарства вы принимаете?",
+                  "kind": "context",
+                  "segment_sha256": "6befbd62fbd788190092e56dee63c067794bc5dac825237616133de9c07b404a"
+                },
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "a2",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 19,
+                  "quote": "Дозировку не помню.",
+                  "kind": "support",
+                  "segment_sha256": "5783636df60921f52db95939e29f5e76d76964a26918ea5d5e1939a2ae6945d6"
+                }
+              ]
+            },
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "q4",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 26,
+                  "quote": "Что знаете о лечении отца?",
+                  "kind": "context",
+                  "segment_sha256": "dc59b7a6fe916f7d0400df5965b3763a4cb68eaebf11606d1a2d209f3ec1605e"
+                },
+                {
+                  "source_id": "reconcile-mdr04",
+                  "source_revision": 1,
+                  "segment_id": "a4",
+                  "segment_revision": 1,
+                  "speaker_id": "patient1",
+                  "speaker_role": "patient",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 25,
+                  "quote": "Не знаю, лечился ли отец.",
+                  "kind": "support",
+                  "segment_sha256": "bf5d168e57dc74c81e3bd1cd22ab0de0c3adf39069d4973e444c502e1ea40dce"
+                }
+              ]
+            }
+          ]
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "37a7802a8b9f22175968566887d6e7c14ffe1dd88da5efb3348bf46db9713d94",
+      "gold_sha256": "2ab5d8612bdb10ab725e6060fb93bbf9fc411b391437c42ad3a83587d4bed0f5",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Текущие жалобы не сообщены.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Служебное сообщение о жалобах, без отрицания симптомов."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+          "complete_fact_ids": [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сертралин принимала раньше. Название и доза нынешнего лекарства неизвестны."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знает, лечился ли отец.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Не знает, лечился ли отец. Не приписывать ни лечение, ни отрицание."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "37a7802a8b9f22175968566887d6e7c14ffe1dd88da5efb3348bf46db9713d94",
+      "gold_sha256": "2ab5d8612bdb10ab725e6060fb93bbf9fc411b391437c42ad3a83587d4bed0f5",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+          "complete_fact_ids": [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сертралин принимала раньше. Название и доза нынешнего лекарства неизвестны."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечился ли отец.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Не знает, лечился ли отец. Не приписывать ни лечение, ни отрицание."
+        }
+      ]
+    },
+    "previous_code": {
+      "response_sha256": "37a7802a8b9f22175968566887d6e7c14ffe1dd88da5efb3348bf46db9713d94",
+      "gold_sha256": "2ab5d8612bdb10ab725e6060fb93bbf9fc411b391437c42ad3a83587d4bed0f5",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+          "complete_fact_ids": [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сертралин принимала раньше. Название и доза нынешнего лекарства неизвестны."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечился ли отец.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Не знает, лечился ли отец. Не приписывать ни лечение, ни отрицание."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "37a7802a8b9f22175968566887d6e7c14ffe1dd88da5efb3348bf46db9713d94",
+      "gold_sha256": "2ab5d8612bdb10ab725e6060fb93bbf9fc411b391437c42ad3a83587d4bed0f5",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Ранее принимала сертралин; название и дозу текущего препарата не помнит.",
+          "complete_fact_ids": [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Сертралин принимала раньше. Название и доза нынешнего лекарства неизвестны."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, лечился ли отец.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Не знает, лечился ли отец. Не приписывать ни лечение, ни отрицание."
+        }
+      ]
+    }
+  }
+}

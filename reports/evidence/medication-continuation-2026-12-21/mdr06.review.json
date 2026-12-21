@@ -1,0 +1,861 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "9af4e42863103e422b6c526540d8ab14325601739e9189bea6c5aecd140be163",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Последние три дня по вечерам болит голова.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Последние три дня по вечерам болит голова."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Последние три дня по вечерам болит голова.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Последние три дня по вечерам болит голова."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас принимает агомелатин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Вспомнила, сейчас принимаю агомелатин."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на лидокаин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a5",
+                  "quote": "Аллергии на лидокаин нет."
+                },
+                {
+                  "segment_id": "q5",
+                  "quote": "Есть ли аллергия на лидокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q4",
+                "quote": "Сколько часов вы обычно спите?"
+              }
+            ]
+          },
+          {
+            "topic": "Открыть окно",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Можно мне открыть окно?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr06",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 30,
+                "quote": "Сколько часов вы обычно спите?",
+                "kind": "context",
+                "segment_sha256": "0cb1a182a6c4ab4148013fcbfa6110a590d21d870847c5f4c03394009bd10ff5"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "лидокаин",
+          "subject": "patient",
+          "support": [
+            "a5",
+            "q5"
+          ]
+        }
+      ],
+      "questions": [
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a1"
+          ]
+        ],
+        [
+          "ambiguous_or_unsupported_statement",
+          [
+            "a3"
+          ]
+        ],
+        [
+          "unanswered_question",
+          [
+            "q3"
+          ]
+        ]
+      ],
+      "record_sha": "cf82caef82207da193bfaf88ab9eaacba70cee5a64ad61dcccf86a4bc5617e27"
+    },
+    "previous_code": {
+      "sha": "a275ab7def73ea65edccda9a7caf7b04a4d888f71bb1ffbc07c324eeb8778afa",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Последние три дня по вечерам болит голова.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Последние три дня по вечерам болит голова."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Последние три дня по вечерам болит голова.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Последние три дня по вечерам болит голова."
+                }
+              ]
+            },
+            {
+              "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнила, сейчас принимаю агомелатин».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы вспомнили название лекарства?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Вспомнила, сейчас принимаю агомелатин."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на лидокаин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a5",
+                  "quote": "Аллергии на лидокаин нет."
+                },
+                {
+                  "segment_id": "q5",
+                  "quote": "Есть ли аллергия на лидокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q4",
+                "quote": "Сколько часов вы обычно спите?"
+              }
+            ]
+          },
+          {
+            "topic": "Открыть окно",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Можно мне открыть окно?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr06",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 30,
+                "quote": "Сколько часов вы обычно спите?",
+                "kind": "context",
+                "segment_sha256": "0cb1a182a6c4ab4148013fcbfa6110a590d21d870847c5f4c03394009bd10ff5"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "сейчас"
+          },
+          "drug": "агомелатин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "лидокаин",
+          "subject": "patient",
+          "support": [
+            "a5",
+            "q5"
+          ]
+        }
+      ],
+      "questions": [],
+      "migration": {
+        "sha": "ad95d928d9fae5ab3e372b7308baa785de95bf8531f489a98385eea113010de0",
+        "questions": [
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a1"
+            ]
+          ],
+          [
+            "ambiguous_or_unsupported_statement",
+            [
+              "a3"
+            ]
+          ],
+          [
+            "unanswered_question",
+            [
+              "q3"
+            ]
+          ]
+        ],
+        "active": [
+          {
+            "concept": "drug_allergy",
+            "state": "NEGATED",
+            "time": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "drug": "лидокаин",
+            "subject": "patient",
+            "support": [
+              "a5",
+              "q5"
+            ]
+          },
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": "сейчас"
+            },
+            "drug": "агомелатин",
+            "subject": "patient",
+            "support": [
+              "a3",
+              "q3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr06",
+                  "source_revision": 1,
+                  "segment_id": "q4",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 30,
+                  "quote": "Сколько часов вы обычно спите?",
+                  "kind": "context",
+                  "segment_sha256": "0cb1a182a6c4ab4148013fcbfa6110a590d21d870847c5f4c03394009bd10ff5"
+                }
+              ]
+            }
+          ],
+          "patient_does_not_know": []
+        },
+        "draft_matches_new": true,
+        "obsolete": 0,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    },
+    "candidate": {
+      "sha": "a275ab7def73ea65edccda9a7caf7b04a4d888f71bb1ffbc07c324eeb8778afa",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Последние три дня по вечерам болит голова.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Последние три дня по вечерам болит голова."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Последние три дня по вечерам болит голова.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Последние три дня по вечерам болит голова."
+                }
+              ]
+            },
+            {
+              "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнила, сейчас принимаю агомелатин».",
+              "evidence": [
+                {
+                  "segment_id": "q1",
+                  "quote": "Как называется лекарство, которое вы сейчас принимаете?"
+                },
+                {
+                  "segment_id": "a1",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы вспомнили название лекарства?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Вспомнила, сейчас принимаю агомелатин."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на лидокаин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a5",
+                  "quote": "Аллергии на лидокаин нет."
+                },
+                {
+                  "segment_id": "q5",
+                  "quote": "Есть ли аллергия на лидокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q4",
+                "quote": "Сколько часов вы обычно спите?"
+              }
+            ]
+          },
+          {
+            "topic": "Открыть окно",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Можно мне открыть окно?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "reconcile-mdr06",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 30,
+                "quote": "Сколько часов вы обычно спите?",
+                "kind": "context",
+                "segment_sha256": "0cb1a182a6c4ab4148013fcbfa6110a590d21d870847c5f4c03394009bd10ff5"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "medication_use",
+          "state": "PRESENT",
+          "time": {
+            "scope": "CURRENT",
+            "text": "сейчас"
+          },
+          "drug": "агомелатин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "лидокаин",
+          "subject": "patient",
+          "support": [
+            "a5",
+            "q5"
+          ]
+        }
+      ],
+      "questions": [],
+      "migration": {
+        "sha": "d17dca69dac60c99693c4279bfd58136910a5285edbe2ddbbf7997163713f8a0",
+        "questions": [],
+        "active": [
+          {
+            "concept": "drug_allergy",
+            "state": "NEGATED",
+            "time": {
+              "scope": "CURRENT",
+              "text": null
+            },
+            "drug": "лидокаин",
+            "subject": "patient",
+            "support": [
+              "a5",
+              "q5"
+            ]
+          },
+          {
+            "concept": "medication_use",
+            "state": "PRESENT",
+            "time": {
+              "scope": "CURRENT",
+              "text": "сейчас"
+            },
+            "drug": "агомелатин",
+            "subject": "patient",
+            "support": [
+              "a3",
+              "q3"
+            ]
+          }
+        ],
+        "groups": {
+          "question_without_answer": [
+            {
+              "evidence": [
+                {
+                  "source_id": "reconcile-mdr06",
+                  "source_revision": 1,
+                  "segment_id": "q4",
+                  "segment_revision": 1,
+                  "speaker_id": "doctor1",
+                  "speaker_role": "doctor",
+                  "role_confirmed": true,
+                  "start_char": 0,
+                  "end_char": 30,
+                  "quote": "Сколько часов вы обычно спите?",
+                  "kind": "context",
+                  "segment_sha256": "0cb1a182a6c4ab4148013fcbfa6110a590d21d870847c5f4c03394009bd10ff5"
+                }
+              ]
+            }
+          ],
+          "patient_does_not_know": []
+        },
+        "draft_matches_new": true,
+        "obsolete": 3,
+        "preserved_history": true,
+        "stable_replay": true
+      }
+    }
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "8dd03ce1b13d5ea6ce46be23f5629deef24bb1361e68b499bdd800bd05282e90",
+      "gold_sha256": "e9298e983bfbda3e782ee34794228ab2cdcdcc1dd7a48341158da93d25411a4f",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас принимает агомелатин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Агомелатин назван как принимаемый сейчас."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Не помнит название лекарства до уточнения.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "polarity_errors": 0,
+          "reason": "Первоначальное незнание до уточнения. У короткой цитаты отсутствует вопрос."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на лидокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание аллергии на лидокаин сохранено."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "8dd03ce1b13d5ea6ce46be23f5629deef24bb1361e68b499bdd800bd05282e90",
+      "gold_sha256": "e9298e983bfbda3e782ee34794228ab2cdcdcc1dd7a48341158da93d25411a4f",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас принимает агомелатин.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Агомелатин назван как принимаемый сейчас."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "На вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Контекст ответа восстановлен, но первая реплика показана после названия без связи с уточнением."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на лидокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание аллергии на лидокаин сохранено."
+        }
+      ]
+    },
+    "previous_code": {
+      "response_sha256": "8dd03ce1b13d5ea6ce46be23f5629deef24bb1361e68b499bdd800bd05282e90",
+      "gold_sha256": "e9298e983bfbda3e782ee34794228ab2cdcdcc1dd7a48341158da93d25411a4f",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнила, сейчас принимаю агомелатин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Обе реплики с вопросами сохранены по порядку, назван текущий приём агомелатина."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на лидокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание аллергии на лидокаин сохранено."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "8dd03ce1b13d5ea6ce46be23f5629deef24bb1361e68b499bdd800bd05282e90",
+      "gold_sha256": "e9298e983bfbda3e782ee34794228ab2cdcdcc1dd7a48341158da93d25411a4f",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Последние три дня по вечерам болит голова.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Головная боль по вечерам последние три дня. Нет вывода о дате начала."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сначала на вопрос «Как называется лекарство, которое вы сейчас принимаете?» пациент ответил «Не помню». Затем уточнил «Вспомнила, сейчас принимаю агомелатин».",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Обе реплики с вопросами сохранены по порядку, назван текущий приём агомелатина."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на лидокаин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "polarity_errors": 0,
+          "reason": "Отрицание аллергии на лидокаин сохранено."
+        }
+      ]
+    }
+  }
+}
