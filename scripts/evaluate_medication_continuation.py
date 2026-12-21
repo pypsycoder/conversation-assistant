@@ -19,26 +19,26 @@ EVIDENCE = shared["ROOT"] / "reports/evidence/medication-continuation-2026-12-21
 IDS = ["mdr04", "mdr05", "mdr06"]
 
 
-def replay(variant="candidate", records=None):
-    audit = read(EVIDENCE / "audit.json")
-    cases = read(INPUT / "manifest.json")["cases"][3:]
-    if (variant not in VARIANTS or list(audit["versions"]) != list(VARIANTS)
-            or [c["id"] for c in cases] != IDS or list(audit["cases"]) != IDS
+def replay_series(variant, records, *, corpus, evidence, views, ids, cases, measure):
+    """Check receipt, active facts and history against the selected backend."""
+    audit = read(evidence / "audit.json")
+    if (variant not in views or list(audit["versions"]) != list(views)
+            or [c["id"] for c in cases] != ids or list(audit["cases"]) != ids
             or audit["model"] != REVISION or not audit["tls"] or audit["calls"] != len(cases)
             or audit["status"] != "awaiting_independent_review"):
         raise ValueError("Unexpected continuation")
     if records and variant == "baseline":
         records.mkdir(exist_ok=False)
-    totals = {k: Counter() for k in ("raw", *VARIANTS)}
+    totals = {k: Counter() for k in ("raw", *views)}
     usage = Counter()
     seconds = 0
     for case in cases:
         cid = case["id"]
         hashes = audit["cases"][cid]
-        source = checked(INPUT / case["source"], hashes["source_sha256"])
-        gold = checked(INPUT / case["gold"], hashes["gold_sha256"])
-        review = checked(EVIDENCE / f"{cid}.review.json", hashes["review_sha256"])
-        receipt = checked(EVIDENCE / f"{cid}.response.json", hashes["receipt_lf_sha256"])
+        source = checked(corpus / case["source"], hashes["source_sha256"])
+        gold = checked(corpus / case["gold"], hashes["gold_sha256"])
+        review = checked(evidence / f"{cid}.review.json", hashes["review_sha256"])
+        receipt = checked(evidence / f"{cid}.response.json", hashes["receipt_lf_sha256"])
         response, raw = receipt["response"], receipt["parsed"]
         choice, = response["choices"]
         system, user = receipt["request"]["messages"]
@@ -68,12 +68,18 @@ def replay(variant="candidate", records=None):
             if (not updated["draft_matches_new"] or updated["groups"] != actual["groups"]
                     or sorted(updated["active"], key=digest) != sorted(actual["active"], key=digest)):
                 raise ValueError(f"Upgrade changed content for {cid}")
-        shared["measure"](totals, review, raw, source, gold, hashes)
+        measure(totals, review, raw, source, gold, hashes)
     if usage["total_tokens"] != audit["tokens"]:
         raise ValueError("Inconsistent original usage")
     return dict(checked_version=variant, checked_migration=bool(records and variant != "baseline"),
                 totals=totals, original_usage=usage, original_generation_seconds=round(seconds, 3),
                 replay_calls=0)
+
+
+def replay(variant="candidate", records=None):
+    cases = read(INPUT / "manifest.json")["cases"][3:]
+    return replay_series(variant, records, corpus=INPUT, evidence=EVIDENCE,
+                         views=VARIANTS, ids=IDS, cases=cases, measure=shared["measure"])
 
 
 if __name__ == "__main__":

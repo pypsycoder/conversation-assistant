@@ -3,7 +3,9 @@ from copy import deepcopy
 from unittest import TestCase
 
 from backend.clinical_draft import prepare_clinical_draft
+from backend.clinical_record_updates import apply_updates
 from backend.clinical_semantic_extraction import extract_clinical_facts, semantic_check
+from tests.test_clinical_record_updates import CLINICIAN, request
 
 
 def dialogue(reply, question="Вы сейчас слышите голоса?"):
@@ -62,6 +64,7 @@ class VoiceDenialOrderTests(TestCase):
             with self.subTest(text=text):
                 self.assertFalse(extract_clinical_facts(dialogue(text))["facts"])
         for pos, change in ((0, {"role_confirmed": False}), (1, {"role_confirmed": False}),
+                            (0, {"kind": "observation"}), (1, {"kind": "observation"}),
                             (1, {"role": "relative"}), (1, {"role": "doctor", "kind": "observation"})):
             with self.subTest(change=change):
                 src = dialogue(default)
@@ -78,6 +81,19 @@ class VoiceDenialOrderTests(TestCase):
         changed = deepcopy(fact)
         changed["state"] = "PRESENT"
         self.assertEqual(semantic_check(changed, batch["source"]), "polarity_mismatch")
+
+    def test_removed_denial_stays_out_on_replay(self):
+        src = dialogue("Голосов не слышу.")
+        raw = model(src, "complaints")
+        first = prepare_clinical_draft(raw, src)
+        fact, = first["clinical_view"]["active"]
+        old = first["clinical_record"]
+        removal = request(old, "REMOVE", target_id=fact["id"], reason="Synthetic decision")
+        record = apply_updates(old, removal, authority=CLINICIAN)
+        replay = prepare_clinical_draft(raw, src, record=record)
+        self.assertEqual(replay["clinical_record"], record)
+        self.assertFalse(replay["clinical_view"]["active"])
+        self.assertEqual(replay["draft_result"], model(src, None))
 
     def test_current_positive_stays_in_both_sections(self):
         src = dialogue("Сейчас слышу голоса.")

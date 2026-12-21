@@ -226,7 +226,7 @@ def inverted_voice_denial(source, segment_id, quote, question):
         if reply["id"] != segment_id:
             continue
         if (before["role"] == "doctor" and before["role_confirmed"]
-                and before["kind"] != "observation" and before["text"] == question
+                and before["kind"] == reply["kind"] == "utterance" and before["text"] == question
                 and reply["role"] == "patient" and reply["role_confirmed"]
                 and reply["text"].strip() == quote):
             return _state("NEGATED", "CURRENT", match[1])
