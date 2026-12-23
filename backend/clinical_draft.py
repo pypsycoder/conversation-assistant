@@ -31,12 +31,13 @@ def targets(f):
     if effective_state(f)=="PRESENT" and f["temporal"]["scope"]=="CURRENT" and f["domain"] not in {"medication","allergy"}:result.insert(0,"complaints")
     return result
 
-def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None):
+def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
     facts replace model paraphrases. Unrecognized medical rows keep provenance
     requirements; unknown facts are never manufactured from missing fields.
+    sleep_course enables only the synthetic nightly-frequency experiment.
     """
     if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
     original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
@@ -137,6 +138,11 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         if any((norm(old["text"]),tuple(sorted((e["segment_id"],e["quote"]) for e in old["evidence"])))==signature for old in draft["sections"][section]):
             change("deduplicate",row_id,row,destination=section);return
         draft["sections"][section].append(copy.deepcopy(row))
+    plan=None
+    if sleep_course and not provenance_errors(original,source):
+        from backend.sleep_course import mentions_sleep, plan_sleep_course
+        plan,reviews=plan_sleep_course(original,src,active,analysis["record"],held)
+        row_reviews.extend(copy.deepcopy(reviews))
     for section in SECTIONS:
         for i,row in enumerate(original["sections"][section]):
             rid=section+":"+str(i)
@@ -145,6 +151,13 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                    or e["quote"] not in index[e["segment_id"]]["text"] for e in row["evidence"]):
                 raise ValueError("Invalid clinical citation")
             patient=[e for e in row["evidence"] if index[e["segment_id"]]["role"]=="patient"]
+            if plan and rid==plan.row_id and plan.denial_id:
+                # The normal uncovered-fact pass below renders an active denial
+                # in history exactly once. Removed facts are never reintroduced.
+                emit("complaints",plan.sleep,rid)
+                change("split_sleep_complaint",rid,row,plan.sleep,
+                       destination="complaints",fact_ids=[plan.denial_id])
+                continue
             blocked=held_ids(patient)
             if blocked or any(unsupported(e,section,row) for e in patient):
                 row_reviews.append(dict(code="hold_unsupported_row",row_id=rid,
@@ -214,6 +227,10 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             row=canonical(f)
             for target in targets(f):emit(target,row,"source:"+f["id"])
             change("recover_explicit_source_fact","source:"+f["id"],None,row,fact_ids=[f["id"]])
+    if plan and not any(mentions_sleep(r,plan.sleep["evidence"][0]["segment_id"])
+                        for r in draft["sections"]["illness_history"]):
+        emit("illness_history",plan.sleep,plan.row_id)
+        change("preserve_nightly_course",plan.row_id,None,plan.sleep,destination="illness_history")
     # Recover only a literal, actually uttered uncertainty; never infer UNKNOWN
     # or a clinical negative from an absent topic. Unrecognized grammar stays text.
     for segment in src["segments"]:
