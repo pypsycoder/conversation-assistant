@@ -31,13 +31,15 @@ def targets(f):
     if effective_state(f)=="PRESENT" and f["temporal"]["scope"]=="CURRENT" and f["domain"] not in {"medication","allergy"}:result.insert(0,"complaints")
     return result
 
-def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False):
+def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False,
+                           skip_covered_sleep=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
     facts replace model paraphrases. Unrecognized medical rows keep provenance
     requirements; unknown facts are never manufactured from missing fields.
     sleep_course enables only the synthetic nightly-frequency experiment.
+    skip_covered_sleep opts into the nested complete-history check.
     """
     if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
     original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
@@ -141,7 +143,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     plan=None
     if sleep_course and not provenance_errors(original,source):
         from backend.sleep_course import mentions_sleep, plan_sleep_course
-        plan,reviews=plan_sleep_course(original,src,active,analysis["record"],held)
+        plan,reviews=plan_sleep_course(original,src,active,analysis["record"],held,
+                                       skip_covered=skip_covered_sleep)
         row_reviews.extend(copy.deepcopy(reviews))
     for section in SECTIONS:
         for i,row in enumerate(original["sections"][section]):

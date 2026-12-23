@@ -59,7 +59,53 @@ def _pair(row, turns, answer, active, record, source, held):
     return fid if fid in valid and other["id"] not in held else None
 
 
-def plan_sleep_course(raw, source, active, record, held):
+_COMPLETE = re.compile(
+    r"(?:в настоящее время )?(?:(?:каждую ночь )?(?:мне )?трудно (?:за|у)снуть"
+    r"|трудности (?:с засыпанием|засыпания)(?: отмечаются)?)(?: каждую ночь)?[.!]?", re.I)
+_DURATION = re.compile(r"как давно (?:вам )?трудно (?:за|у)снуть\?", re.I)
+_UNKNOWN = re.compile(r"(?:не помню|не знаю)[.!]?", re.I)
+
+
+def _complete_statement(text):
+    return text.casefold().count("каждую ночь") == 1 and _COMPLETE.fullmatch(text) is not None
+
+
+def _already_covered(raw, turns, pos, row, held):
+    """Do not add an experimental review for two complete, separately cited rows."""
+    answer = turns[pos]
+    sid = answer["id"]
+    if (len(row["evidence"]) != 1 or not _complete_statement(answer["text"])
+            or not _complete_statement(row["text"])):
+        return False
+    history = [r for r in raw["sections"]["illness_history"] if mentions_sleep(r, sid)]
+    same = [r for r in history if r["evidence"] == row["evidence"] and _complete_statement(r["text"])]
+    if len(same) != 1:
+        return False
+    # Only the simple, adjacent duration question may introduce another sleep
+    # reference. Never suppress the review for corrections, ambiguous speakers,
+    # other periods, conflicting statements or partial citations.
+    allowed = {pos - 1, pos}
+    if pos + 2 < len(turns):
+        follow, reply = turns[pos + 1:pos + 3]
+        if (_DURATION.fullmatch(follow["text"]) and follow["role"] == "doctor"
+                and follow["speaker_id"] == turns[pos - 1]["speaker_id"]
+                and reply["role"] == "patient" and _UNKNOWN.fullmatch(reply["text"])
+                and follow["id"] not in held and reply["id"] not in held):
+            allowed.update((pos + 1, pos + 2))
+    if any(not t["role_confirmed"] or t["kind"] != "utterance"
+           or (i not in allowed and _TOPIC.search(t["text"])) for i, t in enumerate(turns)):
+        return False
+    return all(r is same[0] or (
+        pos + 2 in allowed and r["evidence"] == [
+            dict(segment_id=turns[pos + 2]["id"], quote=turns[pos + 2]["text"])]
+        and r["text"].casefold().startswith("не помнит" if "помню" in turns[pos + 2]["text"].casefold()
+                                             else "не знает")
+        and re.fullmatch(r"не (?:помнит|знает), как давно трудно (?:за|у)снуть[.!]?",
+                         r["text"], re.I)
+    ) for r in history)
+
+
+def plan_sleep_course(raw, source, active, record, held, *, skip_covered=False):
     """Return a literal sleep row or a review request. Do not edit stored facts."""
     if not source["synthetic"]:
         return None, []
@@ -89,10 +135,15 @@ def plan_sleep_course(raw, source, active, record, held):
             or question["kind"] != "utterance" or not _QUESTION.fullmatch(question["text"])):
         return None, reviews
     if (any(t["role"] != "doctor" and t["speaker_id"] != answer["speaker_id"] for t in turns)
-            or any(t not in (question, answer) and _TOPIC.search(t["text"]) for t in turns)
             or any(_REVISION.search(t["text"]) for t in turns[pos + 1:])
             or any(j != i and mentions_sleep(r, sid) for j, r in enumerate(rows))
             or any(mentions_sleep(r, sid) for r in raw["sections"]["life_history"])):
+        return None, reviews
+    if skip_covered and any(re.search(r"\bспал(?:и|а)?\b", t["text"], re.I) for t in turns):
+        return None, reviews
+    if skip_covered and _already_covered(raw, turns, pos, row, held):
+        return None, []
+    if any(t not in (question, answer) and _TOPIC.search(t["text"]) for t in turns):
         return None, reviews
     denial = None
     if len(parts) == 1:
