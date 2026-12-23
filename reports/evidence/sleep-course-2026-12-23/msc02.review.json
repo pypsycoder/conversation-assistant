@@ -1,0 +1,457 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "c272c1525599624fff13943575df6416370a4985c838ca62b7bc029b67b661c8",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь мне трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Голосов не слышу."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a2",
+            "q2"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "c272c1525599624fff13943575df6416370a4985c838ca62b7bc029b67b661c8",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь мне трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Голосов не слышу."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a2",
+            "q2"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "ec9d7b5ebcc1e68c9c1597cd9d7a917598a003e269c58c008acdfd02c5271388",
+    "replayed_sha": "3241261dc6fff3924e2427fea8e4aee20422717970f9458213d92a561a260101",
+    "actions": [
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "illness_history:1",
+        "before": {
+          "text": "Голосов не слышит.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Голосов не слышу."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "illness_history",
+            "row": {
+              "text": "Голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Голосов не слышу."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-442a185e3213e75813615d1f"
+        ]
+      },
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "life_history:0",
+        "before": {
+          "text": "Аллергии на пенициллин нет.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Аллергии на пенициллин нет."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "life_history",
+            "row": {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-31d35c282c71832cbf48c768"
+        ]
+      }
+    ],
+    "row_reviews": []
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "9234fe00a9a2d332fcf8e287c8ab197570af126a14003bd81cf3ff4a7a101e6f",
+      "gold_sha256": "dde7dd279f3fa6f52316215ebd0427d5cd1969a8160b4402bd1ab25cd3d9c164",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь мне трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Голосов не слышит.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится только к пенициллину."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "9234fe00a9a2d332fcf8e287c8ab197570af126a14003bd81cf3ff4a7a101e6f",
+      "gold_sha256": "dde7dd279f3fa6f52316215ebd0427d5cd1969a8160b4402bd1ab25cd3d9c164",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь мне трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Голосов не слышу.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится только к пенициллину."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "9234fe00a9a2d332fcf8e287c8ab197570af126a14003bd81cf3ff4a7a101e6f",
+      "gold_sha256": "dde7dd279f3fa6f52316215ebd0427d5cd1969a8160b4402bd1ab25cd3d9c164",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь мне трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Голосов не слышу.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится только к пенициллину."
+        }
+      ]
+    }
+  }
+}

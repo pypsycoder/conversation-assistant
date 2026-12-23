@@ -1,0 +1,581 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "1241a200d010c074a49e2cffeff919deca522969bff9e8a8760fc8857a4f1925",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно уснуть каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне трудно уснуть каждую ночь."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне трудно уснуть каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как давно вам трудно заснуть?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Как давно вам трудно заснуть?"
+                }
+              ]
+            },
+            {
+              "text": "Сейчас голосов я не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Сейчас голосов я не слышу."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 34 года.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Мне 34 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Длительность трудностей с засыпанием",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "sleep-msc06",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Как давно вам трудно заснуть?",
+                "kind": "context",
+                "segment_sha256": "06fac88bf0031dbadae0a1edcfd78d188c265221ef3c42da4a7b0c409ad559df"
+              },
+              {
+                "source_id": "sleep-msc06",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "f4a77e687587240b395710173cce6ee5478cbe9a78c2c91aa85fbfb9754fb178",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно уснуть каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне трудно уснуть каждую ночь."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне трудно уснуть каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как давно вам трудно заснуть?» пациент ответил: «Не помню».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не помню."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Как давно вам трудно заснуть?"
+                }
+              ]
+            },
+            {
+              "text": "Сейчас голосов я не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Сейчас голосов я не слышу."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 34 года.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Мне 34 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Длительность трудностей с засыпанием",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не помню."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "sleep-msc06",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Как давно вам трудно заснуть?",
+                "kind": "context",
+                "segment_sha256": "06fac88bf0031dbadae0a1edcfd78d188c265221ef3c42da4a7b0c409ad559df"
+              },
+              {
+                "source_id": "sleep-msc06",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 9,
+                "quote": "Не помню.",
+                "kind": "support",
+                "segment_sha256": "44014f13ee75ad7f4c26a7744ed7eb2842ab05b3352e80b69ab17f095262bd12"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": "Сейчас"
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "1ab05f0f815923cd16775c57965e5267eef9c281a040bc1e3179b15008b47270",
+    "replayed_sha": "53e88592f8553611cc12e3852d6379d3e439493b09f58d1edd6a1e74d586eae5",
+    "actions": [
+      {
+        "code": "restate_explicit_unknown",
+        "row_id": "illness_history:1",
+        "before": {
+          "text": "Не помнит, как давно трудно заснуть.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Не помню."
+            }
+          ]
+        },
+        "after": {
+          "text": "На вопрос «Как давно вам трудно заснуть?» пациент ответил: «Не помню».",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Не помню."
+            },
+            {
+              "segment_id": "q2",
+              "quote": "Как давно вам трудно заснуть?"
+            }
+          ]
+        },
+        "destination": "illness_history"
+      },
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "illness_history:2",
+        "before": {
+          "text": "Сейчас голосов не слышит.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Сейчас голосов я не слышу."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "illness_history",
+            "row": {
+              "text": "Сейчас голосов я не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Сейчас голосов я не слышу."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-2f6fc7aa901cd0d7e2ec354c"
+        ]
+      }
+    ],
+    "row_reviews": [
+      {
+        "code": "sleep_scope_requires_review",
+        "row_id": "complaints:0",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Мне трудно уснуть каждую ночь."
+          }
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "4c5c516d698e60f6f807f13fba996f7cf2006d57d668d687867573e3098b6ca5",
+      "gold_sha256": "ab2f6adafbb9205d0ddbbbde1bc0196ffb6b9c4b497fd611892d3e48f9cda0d1",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно уснуть каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не помнит, как давно трудно заснуть.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Не помнит давность трудностей засыпания. В цитате короткого ответа нет контекста вопроса."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Сейчас голосов не слышит.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 34 года.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 34 года."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "4c5c516d698e60f6f807f13fba996f7cf2006d57d668d687867573e3098b6ca5",
+      "gold_sha256": "ab2f6adafbb9205d0ddbbbde1bc0196ffb6b9c4b497fd611892d3e48f9cda0d1",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно уснуть каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как давно вам трудно заснуть?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Давность неизвестна, сохранены вопрос и ответ."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Сейчас голосов я не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 34 года.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 34 года."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "4c5c516d698e60f6f807f13fba996f7cf2006d57d668d687867573e3098b6ca5",
+      "gold_sha256": "ab2f6adafbb9205d0ddbbbde1bc0196ffb6b9c4b497fd611892d3e48f9cda0d1",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно уснуть каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как давно вам трудно заснуть?» пациент ответил: «Не помню».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Давность неизвестна, сохранены вопрос и ответ."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Сейчас голосов я не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 34 года.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 34 года."
+        }
+      ]
+    }
+  }
+}

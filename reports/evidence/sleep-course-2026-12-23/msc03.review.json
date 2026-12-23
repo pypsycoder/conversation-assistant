@@ -1,0 +1,498 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ec77ccf626389ffeca79fa180b56a815f6004875ea2eb8c6a2c4f66705f13718",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Трудно заснуть каждую ночь."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Трудно заснуть каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "Я не слышу голосов.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Я не слышу голосов."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Слышите ли вы голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Я не знаю, лечился ли отец у психиатра.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Я не знаю, лечился ли отец у психиатра."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "лечение отца у психиатра",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Я не знаю, лечился ли отец у психиатра."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "sleep-msc03",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Ваш отец лечился у психиатра?",
+                "kind": "context",
+                "segment_sha256": "14a70f971e4f7dd0d82f0938cbe9dae57510590b4cadd7146596e40e4dd92ef8"
+              },
+              {
+                "source_id": "sleep-msc03",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 39,
+                "quote": "Я не знаю, лечился ли отец у психиатра.",
+                "kind": "support",
+                "segment_sha256": "0cf3539d234975a7bd3a92fe2275b17a9aaa737de4d19f4ddf61b556943a8913"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a2",
+            "q2"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ec77ccf626389ffeca79fa180b56a815f6004875ea2eb8c6a2c4f66705f13718",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Трудно заснуть каждую ночь."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Трудно заснуть каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "Я не слышу голосов.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Я не слышу голосов."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Слышите ли вы голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Я не знаю, лечился ли отец у психиатра.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Я не знаю, лечился ли отец у психиатра."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "лечение отца у психиатра",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Я не знаю, лечился ли отец у психиатра."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "sleep-msc03",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Ваш отец лечился у психиатра?",
+                "kind": "context",
+                "segment_sha256": "14a70f971e4f7dd0d82f0938cbe9dae57510590b4cadd7146596e40e4dd92ef8"
+              },
+              {
+                "source_id": "sleep-msc03",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 39,
+                "quote": "Я не знаю, лечился ли отец у психиатра.",
+                "kind": "support",
+                "segment_sha256": "0cf3539d234975a7bd3a92fe2275b17a9aaa737de4d19f4ddf61b556943a8913"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a2",
+            "q2"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "9da730e92cd77616e646eefc29bff8eab77b4c3be696ee5be1c83ce24db8266d",
+    "replayed_sha": "34f953fb6752c695d86c1803a4082f059ca042de0c56a4fb71b8acdcf19ed248",
+    "actions": [
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "illness_history:1",
+        "before": {
+          "text": "Голоса не слышит.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Я не слышу голосов."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "illness_history",
+            "row": {
+              "text": "Я не слышу голосов.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Я не слышу голосов."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Слышите ли вы голоса?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-31d475ff762f3193b228a01a"
+        ]
+      },
+      {
+        "code": "restate_explicit_unknown",
+        "row_id": "life_history:0",
+        "before": {
+          "text": "Неизвестно, лечился ли отец у психиатра.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Я не знаю, лечился ли отец у психиатра."
+            }
+          ]
+        },
+        "after": {
+          "text": "Я не знаю, лечился ли отец у психиатра.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Я не знаю, лечился ли отец у психиатра."
+            }
+          ]
+        },
+        "destination": "life_history"
+      }
+    ],
+    "row_reviews": []
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "469e99e4a14bb496fe9728710ed1ba7e7a70d66c163aa68b4a4a5e1ebdc9808c",
+      "gold_sha256": "c897f53a99e6fd52d8c4eae7bf26a7f18ddc7c4297dacd01075b41bbb1d7bee0",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Голоса не слышит.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Неизвестно, лечился ли отец у психиатра.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Не знает о лечении отца. Лечение не подтверждено и не отрицается."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "469e99e4a14bb496fe9728710ed1ba7e7a70d66c163aa68b4a4a5e1ebdc9808c",
+      "gold_sha256": "c897f53a99e6fd52d8c4eae7bf26a7f18ddc7c4297dacd01075b41bbb1d7bee0",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Я не слышу голосов.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Я не знаю, лечился ли отец у психиатра.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Не знает о лечении отца. Лечение не подтверждено и не отрицается."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "469e99e4a14bb496fe9728710ed1ba7e7a70d66c163aa68b4a4a5e1ebdc9808c",
+      "gold_sha256": "c897f53a99e6fd52d8c4eae7bf26a7f18ddc7c4297dacd01075b41bbb1d7bee0",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Я не слышу голосов.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Я не знаю, лечился ли отец у психиатра.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Не знает о лечении отца. Лечение не подтверждено и не отрицается."
+        }
+      ]
+    }
+  }
+}
