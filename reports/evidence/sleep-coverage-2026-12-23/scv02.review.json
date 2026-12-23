@@ -1,0 +1,470 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ee2743cecf29c9ac3a04588f0b37d4112168ffd1fe7e9269dfe85ce6afc1e1af",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как давно вам трудно уснуть?» пациент ответил: «Не знаю».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не знаю."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Как давно вам трудно уснуть?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Длительность трудностей с засыпанием",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не знаю."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "coverage-scv02",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Как давно вам трудно уснуть?",
+                "kind": "context",
+                "segment_sha256": "ac1f78161e5ddcade9c674e8eaee27fe7ba04e1369dbdbda7046d22f1118b26c"
+              },
+              {
+                "source_id": "coverage-scv02",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 8,
+                "quote": "Не знаю.",
+                "kind": "support",
+                "segment_sha256": "730b4cb78fec367b29f6cbbdbf9351995dc0a1188d7d735ceeede46349420499"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ee2743cecf29c9ac3a04588f0b37d4112168ffd1fe7e9269dfe85ce6afc1e1af",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Каждую ночь трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь мне трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "На вопрос «Как давно вам трудно уснуть?» пациент ответил: «Не знаю».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не знаю."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Как давно вам трудно уснуть?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Длительность трудностей с засыпанием",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Не знаю."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "coverage-scv02",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Как давно вам трудно уснуть?",
+                "kind": "context",
+                "segment_sha256": "ac1f78161e5ddcade9c674e8eaee27fe7ba04e1369dbdbda7046d22f1118b26c"
+              },
+              {
+                "source_id": "coverage-scv02",
+                "source_revision": 1,
+                "segment_id": "a2",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 8,
+                "quote": "Не знаю.",
+                "kind": "support",
+                "segment_sha256": "730b4cb78fec367b29f6cbbdbf9351995dc0a1188d7d735ceeede46349420499"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "8053ff2d5844de7358a77b48ef186121c3e2597f32851aa490191abf32cf249a",
+    "replayed_sha": "fcf41173fa550758a501d854105d613588bc35e9b1e0da1428b7e925ae1e8079",
+    "baseline_reviews": [
+      {
+        "code": "sleep_scope_requires_review",
+        "row_id": "complaints:0",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Каждую ночь мне трудно уснуть."
+          }
+        ]
+      }
+    ],
+    "candidate_reviews": [
+      {
+        "code": "sleep_scope_requires_review",
+        "row_id": "complaints:0",
+        "evidence": [
+          {
+            "segment_id": "a1",
+            "quote": "Каждую ночь мне трудно уснуть."
+          }
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "696a83d2facf1187516756c085b6960261d49cbec442f7c1fe31d5080a1e7997",
+      "gold_sha256": "3e91d32c55f87df4c5a624268d2e60ee18ad80452bb7e9ba71994d23941dfaa6",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не знает, как давно трудности с засыпанием.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Не знает давность трудности засыпания. Нет вопроса в подтверждении короткого ответа."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится к пенициллину."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "696a83d2facf1187516756c085b6960261d49cbec442f7c1fe31d5080a1e7997",
+      "gold_sha256": "3e91d32c55f87df4c5a624268d2e60ee18ad80452bb7e9ba71994d23941dfaa6",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как давно вам трудно уснуть?» пациент ответил: «Не знаю».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Давность не знает. Вопрос и ответ приведены."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится к пенициллину."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "696a83d2facf1187516756c085b6960261d49cbec442f7c1fe31d5080a1e7997",
+      "gold_sha256": "3e91d32c55f87df4c5a624268d2e60ee18ad80452bb7e9ba71994d23941dfaa6",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Каждую ночь трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания и повторяемость каждую ночь сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "На вопрос «Как давно вам трудно уснуть?» пациент ответил: «Не знаю».",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Давность не знает. Вопрос и ответ приведены."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится к пенициллину."
+        }
+      ]
+    }
+  }
+}

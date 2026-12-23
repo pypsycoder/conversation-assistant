@@ -105,9 +105,10 @@ def archived_controls():
     return dict(counts=counts, changes=changes)
 
 
-def replay():
-    audit = read(EVIDENCE / "audit.json")
-    cases = read(INPUT / "manifest.json")["cases"]
+def replay_series(corpus, evidence, project):
+    """Check frozen receipts and judgments before measuring a pair of projections."""
+    audit = read(evidence / "audit.json")
+    cases = read(corpus / "manifest.json")["cases"]
     if ([c["id"] for c in cases] != list(audit["cases"]) or len(cases) != 6
             or audit["model"] != REVISION or not audit["tls"] or audit["calls"] != len(cases)
             or audit["status"] != "awaiting_independent_review"):
@@ -118,10 +119,10 @@ def replay():
     for case in cases:
         cid = case["id"]
         hashes = audit["cases"][cid]
-        source = checked(INPUT / case["source"], hashes["source_sha256"])
-        gold = checked(INPUT / case["gold"], hashes["gold_sha256"])
-        review = checked(EVIDENCE / f"{cid}.review.json", hashes["review_sha256"])
-        receipt = checked(EVIDENCE / f"{cid}.response.json", hashes["receipt_lf_sha256"])
+        source = checked(corpus / case["source"], hashes["source_sha256"])
+        gold = checked(corpus / case["gold"], hashes["gold_sha256"])
+        review = checked(evidence / f"{cid}.review.json", hashes["review_sha256"])
+        receipt = checked(evidence / f"{cid}.response.json", hashes["receipt_lf_sha256"])
         response, raw = receipt["response"], receipt["parsed"]
         choice, = response["choices"]
         system, user = receipt["request"]["messages"]
@@ -136,7 +137,7 @@ def replay():
         verified_usage(response["usage"])
         usage.update(response["usage"])
         seconds += receipt["seconds"]
-        outputs = pair(raw, source)
+        outputs = project(raw, source)
         if outputs != review["outputs"]:
             raise ValueError(f"Changed projection for {cid}")
         for key, counts in totals.items():
@@ -150,11 +151,17 @@ def replay():
             add_groups(counts, groups, gold)
     if usage["total_tokens"] != audit["tokens"]:
         raise ValueError("Inconsistent original usage")
+    return dict(totals=totals, original_usage=usage,
+                original_generation_seconds=round(seconds, 3), replay_calls=0)
+
+
+def replay():
+    audit = read(EVIDENCE / "audit.json")
+    metrics = replay_series(INPUT, EVIDENCE, pair)
     probes = offline_controls()
     if probes != audit["offline"]:
         raise ValueError("Changed mixed-row experiment")
-    return dict(totals=totals, offline=probes, archives=archived_controls(), original_usage=usage,
-                original_generation_seconds=round(seconds, 3), replay_calls=0)
+    return dict(metrics, offline=probes, archives=archived_controls())
 
 
 if __name__ == "__main__":
