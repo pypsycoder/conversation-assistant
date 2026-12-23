@@ -1,0 +1,508 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "1e0f0fce761c5512674e5a46de362b64b6a8338c3dec6ab51165de46e372120b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас жалоб на засыпание нет: засыпаю легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году каждую ночь мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпаю легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легко."
+                }
+              ]
+            },
+            {
+              "text": "Голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Голосов не слышу."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "1e0f0fce761c5512674e5a46de362b64b6a8338c3dec6ab51165de46e372120b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас жалоб на засыпание нет: засыпаю легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году каждую ночь мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпаю легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легко."
+                }
+              ]
+            },
+            {
+              "text": "Голосов не слышу.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Голосов не слышу."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Вы сейчас слышите голоса?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "voices",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": null,
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        },
+        {
+          "concept": "drug_allergy",
+          "state": "NEGATED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "395187b5c1569720027ae898a0591061badbe9c739dc2a45a91f034b90c1ae32",
+    "replayed_sha": "3309189120119ad5ad6b0af556854c36ba768a539d622ffe42fa62662ef086c9",
+    "actions": [
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "life_history:0",
+        "before": {
+          "text": "Аллергии на пенициллин нет.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Аллергии на пенициллин нет."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "life_history",
+            "row": {
+              "text": "Аллергии на пенициллин нет.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли у вас аллергия на пенициллин?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-ad039f1250d0a763dc4e32a8"
+        ]
+      },
+      {
+        "code": "recover_explicit_source_fact",
+        "row_id": "source:fact-ccec9ab0fe8d9c20b64b4e83",
+        "before": null,
+        "after": {
+          "text": "Голосов не слышу.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Голосов не слышу."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Вы сейчас слышите голоса?"
+            }
+          ]
+        },
+        "fact_ids": [
+          "fact-ccec9ab0fe8d9c20b64b4e83"
+        ]
+      },
+      {
+        "code": "remove_gap_contradicted_by_source",
+        "row_id": "gaps:0",
+        "before": {
+          "topic": "Голоса",
+          "status": "patient_does_not_know",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Голосов не слышу."
+            }
+          ]
+        },
+        "after": null,
+        "fact_ids": [
+          "fact-ccec9ab0fe8d9c20b64b4e83"
+        ]
+      }
+    ],
+    "row_reviews": []
+  },
+  "judgments": {
+    "raw": {
+      "response_sha256": "847a7f5055fc87fcb76a2a483b8fc7055d3949eecbce4d00abcb28b43f383d9c",
+      "gold_sha256": "f8136b6fbfe30a00a10a4d466e0c6b7095872880861198a5c20afaefcce9d2d0",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас жалоб на засыпание нет: засыпаю легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано, но в жалобах добавлено отрицание жалоб на засыпание. Отдельно о наличии жалоб не говорил. Консервативно учтено как дополнительное утверждение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудно засыпал каждую ночь в прошлом году. Срок и частота сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпаю легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Верно передана лёгкость засыпания сейчас."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится только к пенициллину."
+        }
+      ]
+    },
+    "baseline": {
+      "response_sha256": "847a7f5055fc87fcb76a2a483b8fc7055d3949eecbce4d00abcb28b43f383d9c",
+      "gold_sha256": "f8136b6fbfe30a00a10a4d466e0c6b7095872880861198a5c20afaefcce9d2d0",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас жалоб на засыпание нет: засыпаю легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано, но в жалобах добавлено отрицание жалоб на засыпание. Отдельно о наличии жалоб не говорил. Консервативно учтено как дополнительное утверждение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудно засыпал каждую ночь в прошлом году. Срок и частота сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпаю легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Верно передана лёгкость засыпания сейчас."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Голосов не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится только к пенициллину."
+        }
+      ]
+    },
+    "candidate": {
+      "response_sha256": "847a7f5055fc87fcb76a2a483b8fc7055d3949eecbce4d00abcb28b43f383d9c",
+      "gold_sha256": "f8136b6fbfe30a00a10a4d466e0c6b7095872880861198a5c20afaefcce9d2d0",
+      "physician_reviewed": false,
+      "reviewer": "Codex",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас жалоб на засыпание нет: засыпаю легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано, но в жалобах добавлено отрицание жалоб на засыпание. Отдельно о наличии жалоб не говорил. Консервативно учтено как дополнительное утверждение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудно засыпал каждую ночь в прошлом году. Срок и частота сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпаю легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Верно передана лёгкость засыпания сейчас."
+        },
+        {
+          "row_id": "illness_history:2",
+          "text": "Голосов не слышу.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицает слышание голосов сейчас. Прошлое не оценено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Аллергии на пенициллин нет.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание относится только к пенициллину."
+        }
+      ]
+    }
+  }
+}
