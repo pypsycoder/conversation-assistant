@@ -1,0 +1,313 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "313efaadaac6b95546e8527971cb0297adb0add27d5f0429f15b69f46d9e67c6",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлым летом каждую ночь было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлым летом каждую ночь мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 45 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 45 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "313efaadaac6b95546e8527971cb0297adb0add27d5f0429f15b69f46d9e67c6",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлым летом каждую ночь было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлым летом каждую ночь мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 45 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 45 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "2853fcccc887fb1a6d49e87d1c716611c77f08cc1d0a3bed4901b72643d52637",
+    "replayed_sha": "ef8bccc9c7b164fca6f77ceb509b9ea9abd54117e0aa7f9115029b430b07174a",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "aae21c121b21ab428bc014d3c52861f5f1318fd1ce1f5312d1c4da3b9cba0532",
+      "gold_sha256": "68db0931f1f017dbb4f7831494c8ece2a5c44eb45de75d3873e4bba61f7f42ae",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Частота дважды в неделю подтверждена текущим ответом, в жалобы не перенесена частота прошлого лета."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом каждую ночь было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлым летом было трудно уснуть каждую ночь, частота сохранена."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность заснуть дважды в неделю относится к настоящему периоду."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 45 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 45 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "aae21c121b21ab428bc014d3c52861f5f1318fd1ce1f5312d1c4da3b9cba0532",
+      "gold_sha256": "68db0931f1f017dbb4f7831494c8ece2a5c44eb45de75d3873e4bba61f7f42ae",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Частота дважды в неделю подтверждена текущим ответом, в жалобы не перенесена частота прошлого лета."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом каждую ночь было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлым летом было трудно уснуть каждую ночь, частота сохранена."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность заснуть дважды в неделю относится к настоящему периоду."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 45 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 45 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "aae21c121b21ab428bc014d3c52861f5f1318fd1ce1f5312d1c4da3b9cba0532",
+      "gold_sha256": "68db0931f1f017dbb4f7831494c8ece2a5c44eb45de75d3873e4bba61f7f42ae",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Частота дважды в неделю подтверждена текущим ответом, в жалобы не перенесена частота прошлого лета."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом каждую ночь было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлым летом было трудно уснуть каждую ночь, частота сохранена."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность заснуть дважды в неделю относится к настоящему периоду."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 45 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 45 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
