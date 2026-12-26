@@ -46,12 +46,16 @@ def row_checks(rows, facts):
 
 
 def replay():
-    result = replay_series(INPUT, EVIDENCE, pair)
+    return replay_reviewed_pairs(INPUT, EVIDENCE, pair)
+
+
+def replay_reviewed_pairs(corpus, evidence, project):
+    result = replay_series(corpus, evidence, project)
     changed = []
-    for case in read(INPUT / "manifest.json")["cases"]:
+    for case in read(corpus / "manifest.json")["cases"]:
         cid = case["id"]
-        review = read(EVIDENCE / f"{cid}.review.json")
-        gold = read(INPUT / case["gold"])
+        review = read(evidence / f"{cid}.review.json")
+        gold = read(corpus / case["gold"])
         expected = {(f["id"], s) for f in gold["facts"] for s in f["required_sections"]}
         outputs = review["outputs"]
         if outputs["baseline"]["draft"] != outputs["candidate"]["draft"]:

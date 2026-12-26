@@ -33,7 +33,7 @@ def targets(f):
 
 def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False,
                            skip_covered_sleep=False, route_sleep_duplicates=False,
-                           match_sleep_paraphrases=False):
+                           match_sleep_paraphrases=False, allow_partial_sleep_complaint=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -43,6 +43,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     skip_covered_sleep opts into the nested complete-history check.
     route_sleep_duplicates tests redundant historical or denied sleep rows on synthetic text.
     match_sleep_paraphrases additionally compares period, symptom and frequency in that experiment.
+    allow_partial_sleep_complaint permits only the complaint to omit the frequency.
     """
     if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
     original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
@@ -325,7 +326,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             and not held and not analysis["view"]["clarifications"] and not row_reviews
             and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)):
         from backend.sleep_routing import duplicate_positions
-        for position,rid in duplicate_positions(original,draft,src,paraphrases=match_sleep_paraphrases):
+        for position,rid in duplicate_positions(original,draft,src,paraphrases=match_sleep_paraphrases,
+                                                partial_complaint=allow_partial_sleep_complaint):
             removed=draft["sections"]["complaints"].pop(position)
             change("retain_sleep_in_history_only",rid,removed,destination="illness_history")
     errors=provenance_errors(draft,source)
