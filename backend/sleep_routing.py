@@ -33,7 +33,24 @@ _CLAUSES = (
     r"(?:я )?с трудом засыпал[а]?|засыпание было затруднено|"
     r"(?:(?:были|возникали|отмечались) )?трудности (?:с засыпанием|засыпания))",
 )
-_PAST_ORDERS = tuple(re.compile(r"(?: |: |, | [—–-] )".join(order)) for order in permutations(_CLAUSES))
+
+
+def _orders(*clauses):
+    return tuple(re.compile(r"(?: |: |, | [—–-] )".join(order)) for order in permutations(clauses))
+
+
+_PAST_ORDERS = _orders(*_CLAUSES)
+# A separate grammar is intentional. A missing frequency can never stand
+# for a wildcard in the source, the history, or a conflicting complaint.
+_SHORT_ORDERS = _orders(_CLAUSES[0], _CLAUSES[2])
+
+
+def _past_without_frequency(text, key):
+    if key[0] != "past_sleep_onset":
+        return False
+    phrase = _phrase(text)
+    return any(m["period"] == key[1] for pattern in _SHORT_ORDERS
+               if (m := pattern.fullmatch(phrase)))
 
 
 def _historical_onset(text):
@@ -90,7 +107,7 @@ def _targets(turns, *, paraphrases=False):
     return targets if "now" in seen else {}
 
 
-def duplicate_positions(original, draft, source, *, paraphrases=False):
+def duplicate_positions(original, draft, source, *, paraphrases=False, partial_complaint=False):
     """Return original row ids and draft positions, last first. Do not edit either input."""
     if not source["synthetic"]:
         return []
@@ -105,7 +122,7 @@ def duplicate_positions(original, draft, source, *, paraphrases=False):
     for sid, (quote, key) in targets.items():
         meaning = _historical_onset if key[0] == "past_sleep_onset" else _meaning
 
-        def unique(rows):
+        def unique(rows, *, complaint=False):
             matches = [(i, row) for i, row in enumerate(rows)
                        if any(e["segment_id"] == sid for e in row["evidence"])]
             if len(matches) == 1:
@@ -113,15 +130,19 @@ def duplicate_positions(original, draft, source, *, paraphrases=False):
                 gendered = re.search(r"\bзасыпала?\b", _phrase(row["text"]))
                 if gendered and gendered.group() not in _phrase(quote).split():
                     return None
-                if (row["evidence"] == [dict(segment_id=sid, quote=quote)]
-                        and meaning(row["text"]) == key):
+                if row["evidence"] != [dict(segment_id=sid, quote=quote)]:
+                    return None
+                if meaning(row["text"]) == key:
+                    return i
+                if complaint and partial_complaint and _past_without_frequency(row["text"], key):
                     return i
             return None
 
         # An independently present history row is required both before and
         # after preparation. Never use a copy recovered from complaints.
         raw, ready = original["sections"], draft["sections"]
-        i, j = unique(raw["complaints"]), unique(ready["complaints"])
+        i = unique(raw["complaints"], complaint=True)
+        j = unique(ready["complaints"], complaint=True)
         if (i is not None and j is not None and raw["complaints"][i] == ready["complaints"][j]
                 and unique(raw["illness_history"]) is not None
                 and unique(ready["illness_history"]) is not None):

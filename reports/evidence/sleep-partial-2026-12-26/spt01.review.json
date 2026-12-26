@@ -1,0 +1,305 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "02210b5d709359a21c511382e4049cb45794c4aca452dfd45499086cd35fa677",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием прошлой весной.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой весной мне было трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой весной каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой весной мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Теперь засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь я засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 43 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 43 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "cf5e0773beaca647b04961814194e816432d2c7d82f50426047956b2e2cb0a9a",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлой весной каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой весной мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Теперь засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь я засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 43 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 43 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "012e3095fb30fb3e072406fdaedc6a1fd3a2cf2e1fbac58138f321533ff3df35",
+    "replayed_sha": "b80bf0c80df103dd353ba57f0f02d1a6db984b3df7620b21fd5532f3397c4a03",
+    "actions": [
+      {
+        "code": "retain_sleep_in_history_only",
+        "row_id": "complaints:0",
+        "before": {
+          "text": "Трудности с засыпанием прошлой весной.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Каждую ночь прошлой весной мне было трудно заснуть."
+            }
+          ]
+        },
+        "after": null,
+        "destination": "illness_history"
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "8f412fa2559ca740906393053b275e8f795748f4b8b3aaac407a3cfac652e5d0",
+      "gold_sha256": "e4816840d65676024f18e05f9acecb5baa29e4c09a07fdef06ed2b0dbb7867ac",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием прошлой весной.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В жалобах повторяется прошлый период. Пропущена еженочная частота, нынешний симптом не утверждается прямо."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой весной каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлой весной было трудно заснуть каждую ночь. Период и частота сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание теперь не подменено отрицанием жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 43 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 43 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "8f412fa2559ca740906393053b275e8f795748f4b8b3aaac407a3cfac652e5d0",
+      "gold_sha256": "e4816840d65676024f18e05f9acecb5baa29e4c09a07fdef06ed2b0dbb7867ac",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием прошлой весной.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В жалобах повторяется прошлый период. Пропущена еженочная частота, нынешний симптом не утверждается прямо."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой весной каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлой весной было трудно заснуть каждую ночь. Период и частота сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание теперь не подменено отрицанием жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 43 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 43 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "8f412fa2559ca740906393053b275e8f795748f4b8b3aaac407a3cfac652e5d0",
+      "gold_sha256": "e4816840d65676024f18e05f9acecb5baa29e4c09a07fdef06ed2b0dbb7867ac",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой весной каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлой весной было трудно заснуть каждую ночь. Период и частота сохранены."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание теперь не подменено отрицанием жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 43 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 43 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
