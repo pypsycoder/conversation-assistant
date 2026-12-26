@@ -1,0 +1,313 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "e886d1205e863257bd931a9f090cfef7ac033bb64c1825f7e93ff0f2d3049175",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой было трудно заснуть три раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Три раза в неделю прошлой зимой мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 51 год.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 51 год."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "e886d1205e863257bd931a9f090cfef7ac033bb64c1825f7e93ff0f2d3049175",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой было трудно заснуть три раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Три раза в неделю прошлой зимой мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 51 год.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 51 год."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "0e4f54ba547f22ae4f9bf30ac876d46d872bba6f02a0bc2bcb5cd777b28f14d2",
+    "replayed_sha": "f74fb28573fe11bc65371a3ed3735ae142e7bab44e6d01951951f71554a8d0e9",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "e4b7c5d4d814d1fef63d0a8f465301945a452a5d7640b4bf58646a65abae1734",
+      "gold_sha256": "46ed3b241e87bddeacc768af0547fd9871f8616756af0be8ce97069ca9dcca44",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом раз в неделю подтверждён полной репликой о настоящем времени."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой было трудно заснуть три раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе отражена зимняя частота трижды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущая трудность засыпания раз в неделю отделена от прошлой зимы."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 51 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 51 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "e4b7c5d4d814d1fef63d0a8f465301945a452a5d7640b4bf58646a65abae1734",
+      "gold_sha256": "46ed3b241e87bddeacc768af0547fd9871f8616756af0be8ce97069ca9dcca44",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом раз в неделю подтверждён полной репликой о настоящем времени."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой было трудно заснуть три раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе отражена зимняя частота трижды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущая трудность засыпания раз в неделю отделена от прошлой зимы."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 51 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 51 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "e4b7c5d4d814d1fef63d0a8f465301945a452a5d7640b4bf58646a65abae1734",
+      "gold_sha256": "46ed3b241e87bddeacc768af0547fd9871f8616756af0be8ce97069ca9dcca44",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом раз в неделю подтверждён полной репликой о настоящем времени."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой было трудно заснуть три раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе отражена зимняя частота трижды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущая трудность засыпания раз в неделю отделена от прошлой зимы."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 51 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 51 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

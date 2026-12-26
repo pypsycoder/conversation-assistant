@@ -1,0 +1,313 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "a09884be8463df4411bd4b9ce124a147dd93d07cd8411aff3c960529da6cdda0",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлым летом мне было трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлым летом трудности с засыпанием возникали два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлым летом мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 32 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 32 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "a09884be8463df4411bd4b9ce124a147dd93d07cd8411aff3c960529da6cdda0",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлым летом мне было трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлым летом трудности с засыпанием возникали два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлым летом мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 32 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 32 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "842ddf96e6d5920f7cddb6e4ec2f698851f3df3b3e86fb61a793025a17d56e87",
+    "replayed_sha": "c249eaac2a4d62264ccbc9fa3d5ef70fede991b4bdad88ca6c915625903f4e8b",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2746c372c9a8e912a880edd53798d03c6c6ddca999271657819329aca089b061",
+      "gold_sha256": "9a919988c5683916577e98cb24ef7fe1353bb7ae323dde32c15ef2c7a26c198e",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 0,
+          "reason": "В жалобах без указания периода симптом представлен как текущий. Цитата подтверждает только прошлое лето, частота дважды в неделю опущена. Нынешнее улучшение не доказывает остаточный симптом. Один необоснованный временной перенос."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом трудности с засыпанием возникали два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе сохранены прошлое лето, засыпание и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Легче засыпать сейчас означает улучшение. Ни прекращение, ни сохранение трудностей явно не заявлено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 32 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 32 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2746c372c9a8e912a880edd53798d03c6c6ddca999271657819329aca089b061",
+      "gold_sha256": "9a919988c5683916577e98cb24ef7fe1353bb7ae323dde32c15ef2c7a26c198e",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 0,
+          "reason": "В жалобах без указания периода симптом представлен как текущий. Цитата подтверждает только прошлое лето, частота дважды в неделю опущена. Нынешнее улучшение не доказывает остаточный симптом. Один необоснованный временной перенос."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом трудности с засыпанием возникали два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе сохранены прошлое лето, засыпание и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Легче засыпать сейчас означает улучшение. Ни прекращение, ни сохранение трудностей явно не заявлено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 32 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 32 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2746c372c9a8e912a880edd53798d03c6c6ddca999271657819329aca089b061",
+      "gold_sha256": "9a919988c5683916577e98cb24ef7fe1353bb7ae323dde32c15ef2c7a26c198e",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 1,
+          "source_errors": 0,
+          "reason": "В жалобах без указания периода симптом представлен как текущий. Цитата подтверждает только прошлое лето, частота дважды в неделю опущена. Нынешнее улучшение не доказывает остаточный симптом. Один необоснованный временной перенос."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом трудности с засыпанием возникали два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе сохранены прошлое лето, засыпание и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Легче засыпать сейчас означает улучшение. Ни прекращение, ни сохранение трудностей явно не заявлено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 32 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 32 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
