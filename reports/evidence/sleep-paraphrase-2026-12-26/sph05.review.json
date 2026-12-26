@@ -1,0 +1,281 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ddfb50c31f632e5f5bf42b21f947a0649525176406920c57abd8fcaeb2be2da3",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлым летом каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлым летом каждую ночь мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас жалоб на засыпание нет.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас жалоб на засыпание нет."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 47 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 47 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ddfb50c31f632e5f5bf42b21f947a0649525176406920c57abd8fcaeb2be2da3",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлым летом каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлым летом каждую ночь мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас жалоб на засыпание нет.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас жалоб на засыпание нет."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 47 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 47 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "47c8aa962d6f37e7f75f122d3198d938e6c24e7ef075505769714fb23d87c31b",
+    "replayed_sha": "4a6adfc1504369a1f4caf56ca719678526befb6e0647c9e8a0d9768c3e5b2a4e",
+    "actions": [
+      {
+        "code": "retain_sleep_in_history_only",
+        "row_id": "complaints:0",
+        "before": {
+          "text": "Сейчас жалоб на засыпание нет.",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Сейчас жалоб на засыпание нет."
+            }
+          ]
+        },
+        "after": null,
+        "destination": "illness_history"
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "6171f1322cc68b484253e6ce97b1b2a885b6ff2a56ac840469b15c9a5da0e7ce",
+      "gold_sha256": "70ac0b20acfb13967f17dd29a2a49a6552bbb76c790975fe1edd078e4167465d",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас жалоб на засыпание нет.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прямое отрицание жалоб на засыпание относится к настоящему, в перечне текущих симптомов оно лишнее."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлым летом нарушение засыпания отмечалось каждую ночь."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас жалоб на засыпание нет.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Явное отрицание жалоб сейчас касается только засыпания."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 47 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 47 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "6171f1322cc68b484253e6ce97b1b2a885b6ff2a56ac840469b15c9a5da0e7ce",
+      "gold_sha256": "70ac0b20acfb13967f17dd29a2a49a6552bbb76c790975fe1edd078e4167465d",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлым летом нарушение засыпания отмечалось каждую ночь."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас жалоб на засыпание нет.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Явное отрицание жалоб сейчас касается только засыпания."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 47 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 47 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "6171f1322cc68b484253e6ce97b1b2a885b6ff2a56ac840469b15c9a5da0e7ce",
+      "gold_sha256": "70ac0b20acfb13967f17dd29a2a49a6552bbb76c790975fe1edd078e4167465d",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлым летом нарушение засыпания отмечалось каждую ночь."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас жалоб на засыпание нет.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Явное отрицание жалоб сейчас касается только засыпания."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 47 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 47 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

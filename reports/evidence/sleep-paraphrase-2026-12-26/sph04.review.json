@@ -1,0 +1,305 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "9077ceab6006660243863cfa3664688a173a030caec86d82c690b01ac26f2f88",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Прошлой весной мне было трудно уснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлой весной мне было трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой весной было трудно уснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлой весной мне было трудно уснуть два раза в неделю."
+                }
+              ]
+            },
+            {
+              "text": "Теперь засыпаю легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь я засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 33 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 33 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "94db94ee1f9440e931c095546fc6afef274542c0ede0ef19d7f02dece1b3bbdb",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлой весной было трудно уснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлой весной мне было трудно уснуть два раза в неделю."
+                }
+              ]
+            },
+            {
+              "text": "Теперь засыпаю легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь я засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 33 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 33 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "03cdd51223bf5a20e648877a9a90ee3ed7f2547a411bddb667f15009f4f0deca",
+    "replayed_sha": "7e6fe86c357a787dc7a907f9b684cbe3fe0befd47ca9cca958665d735c93ea80",
+    "actions": [
+      {
+        "code": "retain_sleep_in_history_only",
+        "row_id": "complaints:0",
+        "before": {
+          "text": "Прошлой весной мне было трудно уснуть два раза в неделю.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Прошлой весной мне было трудно уснуть два раза в неделю."
+            }
+          ]
+        },
+        "after": null,
+        "destination": "illness_history"
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "cbacebe2b471d7a05fe17ce890fa905dc3fe7f4d334281511904694244da23d3",
+      "gold_sha256": "38e77f4cc9984bd31ecdb0af0270ac086f5a54325b4b941b1be9fe3d735e98ab",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Прошлой весной мне было трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период прошлой весны и частота дважды в неделю. Историческая строка излишня в текущих жалобах."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой весной было трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Период прошлой весны, засыпание и частота дважды в неделю переданы полностью."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпаю легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сравнительное улучшение сохранено. Исчезновения симптома не утверждается."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 33 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 33 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "cbacebe2b471d7a05fe17ce890fa905dc3fe7f4d334281511904694244da23d3",
+      "gold_sha256": "38e77f4cc9984bd31ecdb0af0270ac086f5a54325b4b941b1be9fe3d735e98ab",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Прошлой весной мне было трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период прошлой весны и частота дважды в неделю. Историческая строка излишня в текущих жалобах."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой весной было трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Период прошлой весны, засыпание и частота дважды в неделю переданы полностью."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпаю легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сравнительное улучшение сохранено. Исчезновения симптома не утверждается."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 33 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 33 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "cbacebe2b471d7a05fe17ce890fa905dc3fe7f4d334281511904694244da23d3",
+      "gold_sha256": "38e77f4cc9984bd31ecdb0af0270ac086f5a54325b4b941b1be9fe3d735e98ab",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой весной было трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Период прошлой весны, засыпание и частота дважды в неделю переданы полностью."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпаю легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сравнительное улучшение сохранено. Исчезновения симптома не утверждается."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 33 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 33 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

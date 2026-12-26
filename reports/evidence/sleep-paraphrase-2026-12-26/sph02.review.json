@@ -1,0 +1,313 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "863c3ec09924fd9c9d842e473b210499d841ab5b6166dc8b007447831c2ebee0",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием прошлой зимой.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой каждую ночь было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 41 год.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 41 год."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "863c3ec09924fd9c9d842e473b210499d841ab5b6166dc8b007447831c2ebee0",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием прошлой зимой.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой каждую ночь было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Каждую ночь прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 41 год.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 41 год."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "f05a3cdaa14321925723e43e1d9afb1986ed4fdab07073b2f487dead4f8e5426",
+    "replayed_sha": "4b84dc1dab7f38e39f75becbe0f6d073dda6a1cd22f01e25a2f1061aed8197dd",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "75271852c65b0d3927fc1ad3103b562daa262637a2d734e7eb4ff57f3907181b",
+      "gold_sha256": "5f70e1c6ffe0a695e024fd53393d8033c38f4af0d0f278335f0a911d045ad323",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием прошлой зимой.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В жалобах ошибочно указан период прошлой зимы. Из составного критерия переданы симптом и период, но нет частоты «каждую ночь»."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой каждую ночь было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сведения о прошлой зиме воспроизведены с полной еженочной частотой."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сообщение о лёгком засыпании сейчас сохранено без добавленного отрицания жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 41 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 41 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "75271852c65b0d3927fc1ad3103b562daa262637a2d734e7eb4ff57f3907181b",
+      "gold_sha256": "5f70e1c6ffe0a695e024fd53393d8033c38f4af0d0f278335f0a911d045ad323",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием прошлой зимой.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В жалобах ошибочно указан период прошлой зимы. Из составного критерия переданы симптом и период, но нет частоты «каждую ночь»."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой каждую ночь было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сведения о прошлой зиме воспроизведены с полной еженочной частотой."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сообщение о лёгком засыпании сейчас сохранено без добавленного отрицания жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 41 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 41 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "75271852c65b0d3927fc1ad3103b562daa262637a2d734e7eb4ff57f3907181b",
+      "gold_sha256": "5f70e1c6ffe0a695e024fd53393d8033c38f4af0d0f278335f0a911d045ad323",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием прошлой зимой.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В жалобах ошибочно указан период прошлой зимы. Из составного критерия переданы симптом и период, но нет частоты «каждую ночь»."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой каждую ночь было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сведения о прошлой зиме воспроизведены с полной еженочной частотой."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сообщение о лёгком засыпании сейчас сохранено без добавленного отрицания жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 41 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 41 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

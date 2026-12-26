@@ -1,5 +1,6 @@
 """Opt-in routing of redundant sleep rows in synthetic interviews only."""
 import re
+from itertools import permutations
 
 _PERIOD = r"(?:прошлой (?:весной|зимой|осенью)|прошлым летом|в прошлом году)"
 _THEN = re.compile(rf"({_PERIOD}) каждую ночь (?:мне )?было трудно (?:у|за)снуть")
@@ -17,6 +18,33 @@ def _phrase(text):
     return " ".join(text.casefold().split()).removesuffix(".")
 
 
+# Closed clauses only. The period, symptom and recurrence may trade places,
+# but each must occur once, and no modifiers or other claims can remain.
+_FREQUENCIES = {
+    "каждую ночь": "nightly", "еженощно": "nightly",
+    "раз в неделю": "weekly_1", "один раз в неделю": "weekly_1", "1 раз в неделю": "weekly_1",
+    "два раза в неделю": "weekly_2", "дважды в неделю": "weekly_2", "2 раза в неделю": "weekly_2",
+    "три раза в неделю": "weekly_3", "трижды в неделю": "weekly_3", "3 раза в неделю": "weekly_3",
+}
+_CLAUSES = (
+    rf"(?P<period>{_PERIOD})",
+    r"(?P<frequency>" + "|".join(map(re.escape, _FREQUENCIES)) + ")",
+    r"(?:(?:мне )?было трудно (?:уснуть|заснуть|засыпать)|"
+    r"(?:я )?с трудом засыпал[а]?|засыпание было затруднено|"
+    r"(?:(?:были|возникали|отмечались) )?трудности (?:с засыпанием|засыпания))",
+)
+_PAST_ORDERS = tuple(re.compile(r"(?: |: |, | [—–-] )".join(order)) for order in permutations(_CLAUSES))
+
+
+def _historical_onset(text):
+    phrase = _phrase(text)
+    for pattern in _PAST_ORDERS:
+        match = pattern.fullmatch(phrase)
+        if match:
+            return ("past_sleep_onset", match["period"], _FREQUENCIES[match["frequency"]])
+    return None
+
+
 def _meaning(text):
     """No polarity inference from improvement. Keep the specific historical period."""
     phrase = _phrase(text)
@@ -28,7 +56,7 @@ def _meaning(text):
     return None
 
 
-def _targets(turns):
+def _targets(turns, *, paraphrases=False):
     # A closed grammar allows us to abstain on a correction, another person's
     # story, mixed time frames or a second answer about the same period.
     if len(turns) % 2 or any(t["kind"] != "utterance" or not t["role_confirmed"] for t in turns):
@@ -44,7 +72,9 @@ def _targets(turns):
         if question == "сколько вам лет?" and re.fullmatch(r"мне \d{1,3} (?:год|года|лет)", answer):
             continue
         key = _meaning(a["text"])
-        if key and key[0] == "past_nightly":
+        if paraphrases:
+            key = _historical_onset(a["text"]) or key
+        if key and key[0] in ("past_nightly", "past_sleep_onset"):
             if question != f"как вы засыпали {key[1]}?":
                 return {}
             scope = "past"
@@ -60,20 +90,31 @@ def _targets(turns):
     return targets if "now" in seen else {}
 
 
-def duplicate_positions(original, draft, source):
+def duplicate_positions(original, draft, source, *, paraphrases=False):
     """Return original row ids and draft positions, last first. Do not edit either input."""
     if not source["synthetic"]:
         return []
     targets = _targets(source["segments"])
+    if paraphrases:
+        # Keep denial handling identical to the earlier experiment. A new
+        # past formulation cannot authorize removal of a different answer.
+        for sid, target in _targets(source["segments"], paraphrases=True).items():
+            if target[1][0] == "past_sleep_onset":
+                targets[sid] = target
     result = []
     for sid, (quote, key) in targets.items():
+        meaning = _historical_onset if key[0] == "past_sleep_onset" else _meaning
+
         def unique(rows):
             matches = [(i, row) for i, row in enumerate(rows)
                        if any(e["segment_id"] == sid for e in row["evidence"])]
             if len(matches) == 1:
                 i, row = matches[0]
+                gendered = re.search(r"\bзасыпала?\b", _phrase(row["text"]))
+                if gendered and gendered.group() not in _phrase(quote).split():
+                    return None
                 if (row["evidence"] == [dict(segment_id=sid, quote=quote)]
-                        and _meaning(row["text"]) == key):
+                        and meaning(row["text"]) == key):
                     return i
             return None
 
