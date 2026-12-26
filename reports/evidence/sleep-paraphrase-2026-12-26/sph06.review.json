@@ -1,0 +1,313 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ebf5076c45271069773f69e61477157b81d24dd3452b032e0a96c338919964e9",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году с трудом засыпал каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году я с трудом засыпал каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 39 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 39 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ebf5076c45271069773f69e61477157b81d24dd3452b032e0a96c338919964e9",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году с трудом засыпал каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году я с трудом засыпал каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 39 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 39 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "9913bfe16acf96e834860d8ff649f9b9f43e7b4a720c120f80a3dd8ba97af770",
+    "replayed_sha": "a06227b3cc9ec5fbaf7c52b044ec1244bf67a5dfe8160c6f5be91e2c1263d49f",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "90507079278201937f9dfdcec4c7c623c9722a971d4be8bfe46bbc46703c3fac",
+      "gold_sha256": "c78fc8625d8af44a3b1a84bd7fd5f5e53023291e000b7becdf18b6f84c4947cb",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Цитата о нынешнем засыпании подтверждает трудности дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году с трудом засыпал каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году каждая ночь сопровождалась трудностью засыпания."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Два раза в неделю относится к настоящему времени. Частота прошлого периода не перенесена."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 39 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 39 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "90507079278201937f9dfdcec4c7c623c9722a971d4be8bfe46bbc46703c3fac",
+      "gold_sha256": "c78fc8625d8af44a3b1a84bd7fd5f5e53023291e000b7becdf18b6f84c4947cb",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Цитата о нынешнем засыпании подтверждает трудности дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году с трудом засыпал каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году каждая ночь сопровождалась трудностью засыпания."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Два раза в неделю относится к настоящему времени. Частота прошлого периода не перенесена."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 39 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 39 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "90507079278201937f9dfdcec4c7c623c9722a971d4be8bfe46bbc46703c3fac",
+      "gold_sha256": "c78fc8625d8af44a3b1a84bd7fd5f5e53023291e000b7becdf18b6f84c4947cb",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Цитата о нынешнем засыпании подтверждает трудности дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году с трудом засыпал каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году каждая ночь сопровождалась трудностью засыпания."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Два раза в неделю относится к настоящему времени. Частота прошлого периода не перенесена."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 39 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 39 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

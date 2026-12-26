@@ -1,0 +1,305 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "f6fae72bd7f51a9ba8b43e403789c0bbb85f2edfeae5271d406f4e879f5172bb",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием в прошлом году каждую ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году мне было трудно заснуть каждую ночь."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году мне было трудно заснуть каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 36 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 36 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "42e83e7cb41b85ca25077eae77bd739059341f1c07784f8f1a14a56bcdb55eb0",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "В прошлом году каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году мне было трудно заснуть каждую ночь."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 36 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 36 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "5007369c2c5b0decc5abfa5647bc5220c73386951661777abd2342b1a475df6e",
+    "replayed_sha": "9221ef2b43cefc67b6f94db3b53cdc92dff4443d29e7ee0cff063bc5714563e5",
+    "actions": [
+      {
+        "code": "retain_sleep_in_history_only",
+        "row_id": "complaints:0",
+        "before": {
+          "text": "Трудности с засыпанием в прошлом году каждую ночь.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "В прошлом году мне было трудно заснуть каждую ночь."
+            }
+          ]
+        },
+        "after": null,
+        "destination": "illness_history"
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "07a93bd55a1d31dfacbfd296e6aac6a2e85322f1264279b442a8dbdb620ef013",
+      "gold_sha256": "75ccdd41250d26a121be9f8a742ff59498af6f8cbf638ec530f470d968d0d0a6",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием в прошлом году каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Время, симптом и частота переданы полностью. Прошлогоднее нарушение не относится к нынешним жалобам."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году трудно было заснуть каждую ночь, включая указанную частоту."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Легче засыпать теперь означает улучшение. Полного прекращения нарушений не заявлено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 36 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 36 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "07a93bd55a1d31dfacbfd296e6aac6a2e85322f1264279b442a8dbdb620ef013",
+      "gold_sha256": "75ccdd41250d26a121be9f8a742ff59498af6f8cbf638ec530f470d968d0d0a6",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием в прошлом году каждую ночь.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Время, симптом и частота переданы полностью. Прошлогоднее нарушение не относится к нынешним жалобам."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году трудно было заснуть каждую ночь, включая указанную частоту."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Легче засыпать теперь означает улучшение. Полного прекращения нарушений не заявлено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 36 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 36 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "07a93bd55a1d31dfacbfd296e6aac6a2e85322f1264279b442a8dbdb620ef013",
+      "gold_sha256": "75ccdd41250d26a121be9f8a742ff59498af6f8cbf638ec530f470d968d0d0a6",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году трудно было заснуть каждую ночь, включая указанную частоту."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Легче засыпать теперь означает улучшение. Полного прекращения нарушений не заявлено."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 36 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 36 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
