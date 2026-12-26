@@ -16,15 +16,19 @@ EVIDENCE = ROOT / "reports/evidence/sleep-routing-2026-12-24"
 
 
 def pair(raw, source):
+    return compare_drafts(raw, source, {}, dict(route_sleep_duplicates=True))
+
+
+def compare_drafts(raw, source, control, candidate):
     if source.get("synthetic") is not True or provenance_errors(raw, source):
         raise ValueError("Invalid source or citations")
     frozen = deepcopy(raw)
-    before = prepare_clinical_draft(raw, source)
+    before = prepare_clinical_draft(raw, source, **control)
     record = deepcopy(before["clinical_record"])
-    after = prepare_clinical_draft(raw, source, route_sleep_duplicates=True)
-    again = prepare_clinical_draft(raw, source, record=record, route_sleep_duplicates=True)
+    after = prepare_clinical_draft(raw, source, **candidate)
+    again = prepare_clinical_draft(raw, source, record=record, **candidate)
     draft = after["draft_result"]
-    twice = prepare_clinical_draft(draft, source, record=record, route_sleep_duplicates=True)
+    twice = prepare_clinical_draft(draft, source, record=record, **candidate)
     if (frozen != raw or record != before["clinical_record"] or twice["draft_result"] != draft
             or again["normalization_actions"] != after["normalization_actions"]
             or before["draft_result"]["gaps"] != draft["gaps"]):
