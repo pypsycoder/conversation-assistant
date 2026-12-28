@@ -33,7 +33,8 @@ def targets(f):
 
 def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False,
                            skip_covered_sleep=False, route_sleep_duplicates=False,
-                           match_sleep_paraphrases=False, allow_partial_sleep_complaint=False):
+                           match_sleep_paraphrases=False, allow_partial_sleep_complaint=False,
+                           review_sleep_time=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -44,6 +45,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     route_sleep_duplicates tests redundant historical or denied sleep rows on synthetic text.
     match_sleep_paraphrases additionally compares period, symptom and frequency in that experiment.
     allow_partial_sleep_complaint permits only the complaint to omit the frequency.
+    review_sleep_time explains past-only support in existing synthetic draft warnings.
     """
     if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
     original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
@@ -332,8 +334,14 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             change("retain_sleep_in_history_only",rid,removed,destination="illness_history")
     errors=provenance_errors(draft,source)
     if errors:raise ValueError("Prepared medical draft still has invalid provenance")
+    draft_warnings=semantic_warnings(draft,source,analysis)
+    if (review_sleep_time and source.get("synthetic") is True and not held
+            and not analysis["view"]["clarifications"] and not row_reviews
+            and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)):
+        from backend.sleep_routing import annotate_sleep_time
+        annotate_sleep_time(draft_warnings,draft,src)
     return dict(extraction_result=original,draft_result=draft,clinical_record=analysis["record"],clinical_view=analysis["view"],
         semantic_extraction=analysis["extraction"],semantic_warnings=semantic_warnings(original,source,analysis),
-        draft_semantic_warnings=semantic_warnings(draft,source,analysis),draft_gap_reviews=gap_reviews,draft_row_reviews=row_reviews,normalization_actions=changes,
+        draft_semantic_warnings=draft_warnings,draft_gap_reviews=gap_reviews,draft_row_reviews=row_reviews,normalization_actions=changes,
         original_provenance_errors=provenance_errors(original,source),draft_provenance_errors=errors,
         requires_clinician_review=True,export_ready=False,replayed=analysis["replayed"])

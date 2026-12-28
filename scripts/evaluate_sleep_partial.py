@@ -18,10 +18,8 @@ def pair(raw, source):
     return compare_drafts(raw, source, control, dict(control, allow_partial_sleep_complaint=True))
 
 
-def archived_changes():
+def archive_inputs(extra=()):
     """Secondary checks only. Exclude the previously quarantined mdr03 and all final cases."""
-    changes = []
-    count = 0
     for group, archive in (("unresolved-ultra-v1", "unresolved-ultra-2026-12-17"),
                            ("unresolved-followup-v1", "ultra-ub-2026-12-18"),
                            ("medication-recall-v1", "medication-recall-2026-12-19"),
@@ -30,7 +28,7 @@ def archived_changes():
                            ("sleep-course-v1", "sleep-course-2026-12-23"),
                            ("sleep-coverage-v1", "sleep-coverage-2026-12-23"),
                            ("sleep-routing-v1", "sleep-routing-2026-12-24"),
-                           ("sleep-paraphrase-v1", "sleep-paraphrase-2026-12-26")):
+                           ("sleep-paraphrase-v1", "sleep-paraphrase-2026-12-26"), *extra):
         folder = ROOT / "examples" / group
         for case in read(folder / "manifest.json")["cases"]:
             cid = case["id"]
@@ -42,14 +40,21 @@ def archived_changes():
             raw = read(ROOT / "reports/evidence" / selected / (cid + ".response.json"))["parsed"]
             if src.get("synthetic") is not True or provenance_errors(raw, src):
                 raise ValueError(f"Unverified control {cid}")
-            before, after = [prepare_clinical_draft(raw, src, route_sleep_duplicates=True,
-                             match_sleep_paraphrases=True, allow_partial_sleep_complaint=enabled)
-                             for enabled in (False, True)]
-            count += 1
-            if before != after:
-                # Changed cases must also pass the full replay and history checks.
-                pair(raw, src)
-                changes.append(cid)
+            yield cid, raw, src
+
+
+def archived_changes():
+    changes = []
+    count = 0
+    for cid, raw, src in archive_inputs():
+        before, after = [prepare_clinical_draft(raw, src, route_sleep_duplicates=True,
+                         match_sleep_paraphrases=True, allow_partial_sleep_complaint=enabled)
+                         for enabled in (False, True)]
+        count += 1
+        if before != after:
+            # Changed cases must also pass the full replay and history checks.
+            pair(raw, src)
+            changes.append(cid)
     return dict(cases=count, changed=changes)
 
 
