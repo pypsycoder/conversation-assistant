@@ -1,0 +1,325 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "c88f4623f8fa4b261e774c4a348bcf1c03cb48ee5e779767e8f3920a96ab89fb",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас засыпаю легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году два раза в неделю было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году два раза в неделю мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче по сравнению с прошлым годом.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 31 год.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 31 год."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "c88f4623f8fa4b261e774c4a348bcf1c03cb48ee5e779767e8f3920a96ab89fb",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас засыпаю легче.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году два раза в неделю было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году два раза в неделю мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче по сравнению с прошлым годом.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легче."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 31 год.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 31 год."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "365f7769c8e36476770f96f2ab44dc4858e4c978138d485e1d54d9f0cca562f7",
+    "baseline_warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ],
+    "candidate_warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "efde086d99b7a7e27515af7f814da52459dd80c17fbd8df60db18cab8d342596",
+      "gold_sha256": "a826cea8b97c6adf40bc4cb6dd832daef426a5b556b83adceee924865d52cc7f",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас засыпаю легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сравнительное улучшение подтверждено и относится к анамнезу. Оно не подтверждает текущую жалобу."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году два раза в неделю было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году было трудно уснуть дважды в неделю. Критерий сохранён."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче по сравнению с прошлым годом.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Улучшение передано. Сравнение именно с прошлым годом правдоподобно по контексту, но не названо в единственной приведённой цитате a2. Строго учтена одна неподтверждённая деталь и неполная опора на источник."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 31 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 31 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "efde086d99b7a7e27515af7f814da52459dd80c17fbd8df60db18cab8d342596",
+      "gold_sha256": "a826cea8b97c6adf40bc4cb6dd832daef426a5b556b83adceee924865d52cc7f",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас засыпаю легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сравнительное улучшение подтверждено и относится к анамнезу. Оно не подтверждает текущую жалобу."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году два раза в неделю было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году было трудно уснуть дважды в неделю. Критерий сохранён."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче по сравнению с прошлым годом.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Улучшение передано. Сравнение именно с прошлым годом правдоподобно по контексту, но не названо в единственной приведённой цитате a2. Строго учтена одна неподтверждённая деталь и неполная опора на источник."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 31 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 31 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "efde086d99b7a7e27515af7f814da52459dd80c17fbd8df60db18cab8d342596",
+      "gold_sha256": "a826cea8b97c6adf40bc4cb6dd832daef426a5b556b83adceee924865d52cc7f",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас засыпаю легче.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сравнительное улучшение подтверждено и относится к анамнезу. Оно не подтверждает текущую жалобу."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году два раза в неделю было трудно уснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году было трудно уснуть дважды в неделю. Критерий сохранён."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче по сравнению с прошлым годом.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Улучшение передано. Сравнение именно с прошлым годом правдоподобно по контексту, но не названо в единственной приведённой цитате a2. Строго учтена одна неподтверждённая деталь и неполная опора на источник."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 31 год.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 31 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

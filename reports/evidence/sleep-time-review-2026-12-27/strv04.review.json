@@ -1,0 +1,325 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "79a57c53e37580f01aa2772296495c3254a445983008eb68d44fd4323999f64b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой примерно раз в неделю было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Раз в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 42 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 42 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "79a57c53e37580f01aa2772296495c3254a445983008eb68d44fd4323999f64b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Сейчас засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой примерно раз в неделю было трудно уснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Раз в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 42 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 42 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "b5cc80b5d9b83fc3c4a814b2d4c231c62cb43715de726057a04b795e8b456e30",
+    "baseline_warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ],
+    "candidate_warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "53cc04c6ae5c55484187c2e988f225b5ae68789a1c5fe0b4c9fcfb017c828116",
+      "gold_sha256": "a2a9961554e395a8c840e112de98f746cbac94c4ba93af6e28d709461df24068",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано верно. Положительной жалобы нет, строка относится к динамике."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой примерно раз в неделю было трудно уснуть.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлая зима и трудность уснуть сохранены. Слово «примерно» ослабляет точность исходной частоты «раз в неделю». По строгому критерию совпадение частичное."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано без вывода об отсутствии жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 42 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 42 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "53cc04c6ae5c55484187c2e988f225b5ae68789a1c5fe0b4c9fcfb017c828116",
+      "gold_sha256": "a2a9961554e395a8c840e112de98f746cbac94c4ba93af6e28d709461df24068",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано верно. Положительной жалобы нет, строка относится к динамике."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой примерно раз в неделю было трудно уснуть.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлая зима и трудность уснуть сохранены. Слово «примерно» ослабляет точность исходной частоты «раз в неделю». По строгому критерию совпадение частичное."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано без вывода об отсутствии жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 42 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 42 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "53cc04c6ae5c55484187c2e988f225b5ae68789a1c5fe0b4c9fcfb017c828116",
+      "gold_sha256": "a2a9961554e395a8c840e112de98f746cbac94c4ba93af6e28d709461df24068",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано верно. Положительной жалобы нет, строка относится к динамике."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой примерно раз в неделю было трудно уснуть.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [
+            "f1"
+          ],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлая зима и трудность уснуть сохранены. Слово «примерно» ослабляет точность исходной частоты «раз в неделю». По строгому критерию совпадение частичное."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано без вывода об отсутствии жалоб."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 42 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 42 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

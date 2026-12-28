@@ -1,0 +1,337 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ad8625a3f69e6af9794fb7e56e2d39b4730f082052028c546756bc77c21f291b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлым летом два раза в неделю было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлым летом мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудно заснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 35 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 35 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Семейное положение, дети, профессия, образование, жильё, семейный психиатрический анамнез, соматический анамнез/операции/травмы, алкоголь/никотин/другие вещества/кофеин",
+            "status": "not_discussed",
+            "evidence": []
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ad8625a3f69e6af9794fb7e56e2d39b4730f082052028c546756bc77c21f291b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлым летом два раза в неделю было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлым летом мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудно заснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно заснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 35 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 35 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Семейное положение, дети, профессия, образование, жильё, семейный психиатрический анамнез, соматический анамнез/операции/травмы, алкоголь/никотин/другие вещества/кофеин",
+            "status": "not_discussed",
+            "evidence": []
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "e229957b5974e05a711c27a10f0cc467e89c6fbd58acd1c1b4d27ce81570f302",
+    "baseline_warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ],
+    "candidate_warnings": [
+      {
+        "code": "unverified_complaint_semantics",
+        "row_id": "complaints:0",
+        "fact_ids": []
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "bf3138891b197c0e10c1a17b3b2bfc4e9374b5ae9c5cb249366d323693c6946b",
+      "gold_sha256": "bdd2c44fecfc25f6677245b6efab469790725151226b9c6d1a60c6e4156b3d1c",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом дважды в неделю подтверждён именно текущей репликой a2, хотя прошлым летом частота совпадала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом два раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе сохранены прошлое лето и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудно заснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность засыпания дважды в неделю подтверждена отдельно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 35 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 35 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "bf3138891b197c0e10c1a17b3b2bfc4e9374b5ae9c5cb249366d323693c6946b",
+      "gold_sha256": "bdd2c44fecfc25f6677245b6efab469790725151226b9c6d1a60c6e4156b3d1c",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом дважды в неделю подтверждён именно текущей репликой a2, хотя прошлым летом частота совпадала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом два раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе сохранены прошлое лето и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудно заснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность засыпания дважды в неделю подтверждена отдельно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 35 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 35 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "bf3138891b197c0e10c1a17b3b2bfc4e9374b5ae9c5cb249366d323693c6946b",
+      "gold_sha256": "bdd2c44fecfc25f6677245b6efab469790725151226b9c6d1a60c6e4156b3d1c",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом дважды в неделю подтверждён именно текущей репликой a2, хотя прошлым летом частота совпадала."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлым летом два раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В анамнезе сохранены прошлое лето и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудно заснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность засыпания дважды в неделю подтверждена отдельно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 35 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 35 подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
