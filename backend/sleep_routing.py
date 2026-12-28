@@ -73,7 +73,16 @@ def _meaning(text):
     return None
 
 
-def _targets(turns, *, paraphrases=False):
+_EASE = re.compile(r"(?:сейчас|теперь) (?:(?:я )?засыпаю|засыпает) (легко|легче)")
+
+
+def _ease(text):
+    """Distinguish ease from relative improvement. Neither implies a denial."""
+    match = _EASE.fullmatch(_phrase(text))
+    return ("current_ease", match[1]) if match else None
+
+
+def _targets(turns, *, paraphrases=False, improvement=False):
     # A closed grammar allows us to abstain on a correction, another person's
     # story, mixed time frames or a second answer about the same period.
     if len(turns) % 2 or any(t["kind"] != "utterance" or not t["role_confirmed"] for t in turns):
@@ -97,6 +106,11 @@ def _targets(turns, *, paraphrases=False):
             scope = "past"
         elif _QUESTION.fullmatch(question) and (key or _CURRENT.fullmatch(answer)):
             scope = "now"
+            # _CURRENT admits only first-person answers about the patient.
+            # Do not infer ease from a frequency question or a denial.
+            if (improvement and _CURRENT.fullmatch(answer)
+                    and re.fullmatch(r"как (?:вы )?засыпаете(?: сейчас| теперь)?\?", question)):
+                key = _ease(a["text"])
         else:
             return {}
         if scope in seen:
@@ -149,7 +163,8 @@ def annotate_sleep_time(warnings, draft, source):
             message="Цитата относится к прошлому. Проверьте, есть ли эта жалоба сейчас.")
 
 
-def duplicate_positions(original, draft, source, *, paraphrases=False, partial_complaint=False):
+def duplicate_positions(original, draft, source, *, paraphrases=False, partial_complaint=False,
+                        improvement=False):
     """Return original row ids and draft positions, last first. Do not edit either input."""
     if not source["synthetic"]:
         return []
@@ -160,9 +175,13 @@ def duplicate_positions(original, draft, source, *, paraphrases=False, partial_c
         for sid, target in _targets(source["segments"], paraphrases=True).items():
             if target[1][0] == "past_sleep_onset":
                 targets[sid] = target
+    if improvement:
+        for sid, target in _targets(source["segments"], paraphrases=True, improvement=True).items():
+            if target[1][0] == "current_ease":
+                targets[sid] = target
     result = []
     for sid, (quote, key) in targets.items():
-        meaning = _historical_onset if key[0] == "past_sleep_onset" else _meaning
+        meaning = {"past_sleep_onset": _historical_onset, "current_ease": _ease}.get(key[0], _meaning)
 
         def unique(rows, *, complaint=False):
             matches = [(i, row) for i, row in enumerate(rows)

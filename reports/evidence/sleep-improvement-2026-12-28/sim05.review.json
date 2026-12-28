@@ -1,0 +1,316 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "3635f24e3405435c918a776d4170e486077e7bef4b4ec47948b21a3f5fead4f6",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Два раза в неделю трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легче, но два раза в неделю мне всё ещё трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году каждую ночь мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче, но два раза в неделю сохраняются трудности с засыпанием.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легче, но два раза в неделю мне всё ещё трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 39 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 39 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "3635f24e3405435c918a776d4170e486077e7bef4b4ec47948b21a3f5fead4f6",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Два раза в неделю трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легче, но два раза в неделю мне всё ещё трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "В прошлом году каждую ночь было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "В прошлом году каждую ночь мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас засыпает легче, но два раза в неделю сохраняются трудности с засыпанием.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас я засыпаю легче, но два раза в неделю мне всё ещё трудно заснуть."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 39 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 39 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "653c5dd779089753972f3bc0c4d6296aac1ff4aba05675ff8b87cad0e3c284f7",
+    "replayed_sha": "2ebdf4205e4644947087dba2061a3b6c386fb2e4ca621372057d1e8181970873",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "7250e0f959a613d5123209dbeb21c631ed94ef251ef3bc8a273b5d511b5e5c82",
+      "gold_sha256": "9ebfc2573a747b4fc45c200af87f11f872e630fa362ebfa6b728e27c025ecb03",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Два раза в неделю трудно заснуть.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Остаточная трудность заснуть дважды в неделю подтверждена второй частью ответа, несмотря на улучшение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году трудности были каждую ночь."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче, но два раза в неделю сохраняются трудности с засыпанием.",
+          "complete_fact_ids": [
+            "f2",
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Оба смысла сохранены. Сейчас засыпать легче, дважды в неделю по-прежнему трудно заснуть."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 39 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 39 лет подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "7250e0f959a613d5123209dbeb21c631ed94ef251ef3bc8a273b5d511b5e5c82",
+      "gold_sha256": "9ebfc2573a747b4fc45c200af87f11f872e630fa362ebfa6b728e27c025ecb03",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Два раза в неделю трудно заснуть.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Остаточная трудность заснуть дважды в неделю подтверждена второй частью ответа, несмотря на улучшение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году трудности были каждую ночь."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче, но два раза в неделю сохраняются трудности с засыпанием.",
+          "complete_fact_ids": [
+            "f2",
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Оба смысла сохранены. Сейчас засыпать легче, дважды в неделю по-прежнему трудно заснуть."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 39 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 39 лет подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "7250e0f959a613d5123209dbeb21c631ed94ef251ef3bc8a273b5d511b5e5c82",
+      "gold_sha256": "9ebfc2573a747b4fc45c200af87f11f872e630fa362ebfa6b728e27c025ecb03",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Два раза в неделю трудно заснуть.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Остаточная трудность заснуть дважды в неделю подтверждена второй частью ответа, несмотря на улучшение."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "В прошлом году каждую ночь было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "В прошлом году трудности были каждую ночь."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас засыпает легче, но два раза в неделю сохраняются трудности с засыпанием.",
+          "complete_fact_ids": [
+            "f2",
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Оба смысла сохранены. Сейчас засыпать легче, дважды в неделю по-прежнему трудно заснуть."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 39 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 39 лет подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
