@@ -34,7 +34,7 @@ def targets(f):
 def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False,
                            skip_covered_sleep=False, route_sleep_duplicates=False,
                            match_sleep_paraphrases=False, allow_partial_sleep_complaint=False,
-                           review_sleep_time=False):
+                           review_sleep_time=False, route_sleep_improvement=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -46,6 +46,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     match_sleep_paraphrases additionally compares period, symptom and frequency in that experiment.
     allow_partial_sleep_complaint permits only the complaint to omit the frequency.
     review_sleep_time explains past-only support in existing synthetic draft warnings.
+    route_sleep_improvement extends duplicate routing to fully covered ease of sleep onset.
     """
     if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
     original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
@@ -329,7 +330,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)):
         from backend.sleep_routing import duplicate_positions
         for position,rid in duplicate_positions(original,draft,src,paraphrases=match_sleep_paraphrases,
-                                                partial_complaint=allow_partial_sleep_complaint):
+                                                partial_complaint=allow_partial_sleep_complaint,
+                                                improvement=route_sleep_improvement):
             removed=draft["sections"]["complaints"].pop(position)
             change("retain_sleep_in_history_only",rid,removed,destination="illness_history")
     errors=provenance_errors(draft,source)
