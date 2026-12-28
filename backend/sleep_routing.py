@@ -107,6 +107,48 @@ def _targets(turns, *, paraphrases=False):
     return targets if "now" in seen else {}
 
 
+_PRESENT_ONSET = re.compile(
+    r"(?:(?:сейчас|теперь|в настоящее время) )?"
+    r"(?:трудности (?:с засыпанием|засыпания)|(?:мне )?трудно (?:уснуть|заснуть|засыпать))"
+    r"(?: " + _CLAUSES[1] + r")?")
+
+
+def annotate_sleep_time(warnings, draft, source):
+    """Refine a draft warning in place. Do not alter the complaint or its review status."""
+    if source.get("synthetic") is not True:
+        return
+    turns = source["segments"]
+    # Reuse the closed interview grammar. It rules out extra sleep answers,
+    # mixed periods, correction turns, family questions and uncertain speakers.
+    targets = _targets(turns, paraphrases=True)
+    if not targets:
+        return
+    for turn in turns:
+        answer = _phrase(turn["text"])
+        if turn["role"] == "patient" and _CURRENT.fullmatch(answer) and "трудно" in answer:
+            return
+
+    by_row = {w["row_id"]: w for w in warnings if w["code"] == "unverified_complaint_semantics"}
+    for index, row in enumerate(draft["sections"]["complaints"]):
+        warning = by_row.get(f"complaints:{index}")
+        if warning is None or len(row["evidence"]) != 1:
+            continue
+        evidence, = row["evidence"]
+        target = targets.get(evidence["segment_id"])
+        if not target:
+            continue
+        quote, key = target
+        if key[0] != "past_sleep_onset" or evidence["quote"] != quote:
+            continue
+        match = _PRESENT_ONSET.fullmatch(_phrase(row["text"]))
+        if not match or (match["frequency"] and _FREQUENCIES[match["frequency"]] != key[2]):
+            continue
+        warning["time_review"] = dict(
+            code="past_only_sleep_evidence", segment_id=evidence["segment_id"],
+            period=key[1], quote=quote,
+            message="Цитата относится к прошлому. Проверьте, есть ли эта жалоба сейчас.")
+
+
 def duplicate_positions(original, draft, source, *, paraphrases=False, partial_complaint=False):
     """Return original row ids and draft positions, last first. Do not edit either input."""
     if not source["synthetic"]:
