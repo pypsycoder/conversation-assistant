@@ -1,0 +1,313 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "cba3ebecd62cf0ddadb93827ac5f1fc3da43a24d01eee4c36e23702aaaf6a060",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой трудности с засыпанием возникали три раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Три раза в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием возникают раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 54 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 54 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "cba3ebecd62cf0ddadb93827ac5f1fc3da43a24d01eee4c36e23702aaaf6a060",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой трудности с засыпанием возникали три раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Три раза в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием возникают раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 54 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 54 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "2a8b2fac6cbaecfd3392c64c7aeaa02b1c84f245deba3de0a0f1745e1c2ec013",
+    "replayed_sha": "bddbef25ef33c37144f86cd2112a5e295d492cddf0fa5721665ee5e899f7b9d3",
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "88f860b1320d06c1730177066677971d014d0784773eeb4e3365f828e7204d59",
+      "gold_sha256": "f39b5764fd300f3392bab68dd8537843d4b4847cd261eee8cb8ffdbce1c1bb4a",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность уснуть раз в неделю подтверждена отдельно от прошлой зимы."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой трудности с засыпанием возникали три раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлой зимой трудности возникали три раза в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием возникают раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность уснуть раз в неделю передана без переноса прошлой частоты."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 54 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 54 года подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "88f860b1320d06c1730177066677971d014d0784773eeb4e3365f828e7204d59",
+      "gold_sha256": "f39b5764fd300f3392bab68dd8537843d4b4847cd261eee8cb8ffdbce1c1bb4a",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность уснуть раз в неделю подтверждена отдельно от прошлой зимы."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой трудности с засыпанием возникали три раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлой зимой трудности возникали три раза в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием возникают раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность уснуть раз в неделю передана без переноса прошлой частоты."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 54 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 54 года подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "88f860b1320d06c1730177066677971d014d0784773eeb4e3365f828e7204d59",
+      "gold_sha256": "f39b5764fd300f3392bab68dd8537843d4b4847cd261eee8cb8ffdbce1c1bb4a",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность уснуть раз в неделю подтверждена отдельно от прошлой зимы."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой трудности с засыпанием возникали три раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлой зимой трудности возникали три раза в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием возникают раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешняя трудность уснуть раз в неделю передана без переноса прошлой частоты."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 54 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 54 года подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}

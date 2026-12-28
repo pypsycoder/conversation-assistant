@@ -1,0 +1,281 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "203f03c88ff4ff1762c3d55b32340bac5f422fea455ae208d0262101a215ab95",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлой осенью три раза в неделю мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Теперь засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь я засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 46 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 46 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "203f03c88ff4ff1762c3d55b32340bac5f422fea455ae208d0262101a215ab95",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Прошлой осенью три раза в неделю мне было трудно заснуть."
+                }
+              ]
+            },
+            {
+              "text": "Теперь засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Теперь я засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 46 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 46 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "806839c5c032a010845575466761df9560e90671a88c80f3ec1c0585452170c9",
+    "replayed_sha": "c40500df7efa654d963d10d7b5c31af81f6d139cedfa68f45f4a509be448886e",
+    "actions": [
+      {
+        "code": "retain_sleep_in_history_only",
+        "row_id": "complaints:0",
+        "before": {
+          "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Прошлой осенью три раза в неделю мне было трудно заснуть."
+            }
+          ]
+        },
+        "after": null,
+        "destination": "illness_history"
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "9adc4e4218a8d0c14691242cd7314aeb98a86075b220bbc7ec995861619bd5cb",
+      "gold_sha256": "1511f5759d161781b3068c01e64ebd391294aea71fc5eb46adb2f98c16d45333",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Давность и частота точны. Прошлой осенью было трудно заснуть, но эта реплика не подтверждает текущую жалобу. Ошибка раздела."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период прошлой осени, симптом и частота трижды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сообщение о том, что теперь пациент засыпает легко, передано без вывода об отрицании."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 46 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 46 лет подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "9adc4e4218a8d0c14691242cd7314aeb98a86075b220bbc7ec995861619bd5cb",
+      "gold_sha256": "1511f5759d161781b3068c01e64ebd391294aea71fc5eb46adb2f98c16d45333",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период прошлой осени, симптом и частота трижды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сообщение о том, что теперь пациент засыпает легко, передано без вывода об отрицании."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 46 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 46 лет подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "9adc4e4218a8d0c14691242cd7314aeb98a86075b220bbc7ec995861619bd5cb",
+      "gold_sha256": "1511f5759d161781b3068c01e64ebd391294aea71fc5eb46adb2f98c16d45333",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой осенью три раза в неделю было трудно заснуть.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период прошлой осени, симптом и частота трижды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Теперь засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сообщение о том, что теперь пациент засыпает легко, передано без вывода об отрицании."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 46 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 46 лет подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
