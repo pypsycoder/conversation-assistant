@@ -62,6 +62,18 @@ def _historical_onset(text):
     return None
 
 
+def _labelled_past_duplicate(text, key):
+    """Only the complaint may carry an extra label. Keep the exact period mandatory."""
+    if key[0] != "past_sleep_onset":
+        return False
+    phrase = _phrase(text)
+    match = re.fullmatch(r"(трудности (?:с засыпанием|засыпания)) в прошлом: (.+)", phrase)
+    if not match:
+        return False
+    # Parse the full claim, never the shorter form without a frequency.
+    return _historical_onset(f"{match[1]} {match[2]}") == key
+
+
 def _meaning(text):
     """No polarity inference from improvement. Keep the specific historical period."""
     phrase = _phrase(text)
@@ -164,7 +176,7 @@ def annotate_sleep_time(warnings, draft, source):
 
 
 def duplicate_positions(original, draft, source, *, paraphrases=False, partial_complaint=False,
-                        improvement=False):
+                        improvement=False, past_label=False):
     """Return original row ids and draft positions, last first. Do not edit either input."""
     if not source["synthetic"]:
         return []
@@ -194,6 +206,8 @@ def duplicate_positions(original, draft, source, *, paraphrases=False, partial_c
                 if row["evidence"] != [dict(segment_id=sid, quote=quote)]:
                     return None
                 if meaning(row["text"]) == key:
+                    return i
+                if complaint and past_label and _labelled_past_duplicate(row["text"], key):
                     return i
                 if complaint and partial_complaint and _past_without_frequency(row["text"], key):
                     return i

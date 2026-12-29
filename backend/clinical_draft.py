@@ -34,7 +34,8 @@ def targets(f):
 def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=None,sleep_course=False,
                            skip_covered_sleep=False, route_sleep_duplicates=False,
                            match_sleep_paraphrases=False, allow_partial_sleep_complaint=False,
-                           review_sleep_time=False, route_sleep_improvement=False):
+                           review_sleep_time=False, route_sleep_improvement=False,
+                           match_sleep_past_label=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -45,6 +46,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     route_sleep_duplicates tests redundant historical or denied sleep rows on synthetic text.
     match_sleep_paraphrases additionally compares period, symptom and frequency in that experiment.
     allow_partial_sleep_complaint permits only the complaint to omit the frequency.
+    match_sleep_past_label permits a redundant past label only on a complete complaint.
     review_sleep_time explains past-only support in existing synthetic draft warnings.
     route_sleep_improvement extends duplicate routing to fully covered ease of sleep onset.
     """
@@ -331,7 +333,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         from backend.sleep_routing import duplicate_positions
         for position,rid in duplicate_positions(original,draft,src,paraphrases=match_sleep_paraphrases,
                                                 partial_complaint=allow_partial_sleep_complaint,
-                                                improvement=route_sleep_improvement):
+                                                improvement=route_sleep_improvement,
+                                                past_label=match_sleep_past_label):
             removed=draft["sections"]["complaints"].pop(position)
             change("retain_sleep_in_history_only",rid,removed,destination="illness_history")
     errors=provenance_errors(draft,source)
