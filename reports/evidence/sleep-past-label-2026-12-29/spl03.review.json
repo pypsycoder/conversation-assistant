@@ -1,0 +1,281 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "07d92a09a7183985725767c6db7f756c25919640837b3b3e635e486ceae0fa05",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой: трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас: засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 57 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 57 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "07d92a09a7183985725767c6db7f756c25919640837b3b3e635e486ceae0fa05",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой: трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Два раза в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас: засыпает легко.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас засыпаю легко."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 57 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 57 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "139b88f9740b2f225b2ad0448e643ea3300286d339d9aa0d063b74fe10ea4237",
+    "replayed_sha": "6c3c9555a21429efd96d758f64e6a906b0d8c49481f1865ef8377bb4e24a6da1",
+    "actions": [
+      {
+        "code": "retain_sleep_in_history_only",
+        "row_id": "complaints:0",
+        "before": {
+          "text": "Трудности с засыпанием два раза в неделю прошлой зимой.",
+          "evidence": [
+            {
+              "segment_id": "a1",
+              "quote": "Два раза в неделю прошлой зимой мне было трудно уснуть."
+            }
+          ]
+        },
+        "after": null,
+        "destination": "illness_history"
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "f4825ac696fc6d14d35c01da9939064229894cfbb354ad8d1ed92f669b575d2b",
+      "gold_sha256": "b08481945ed3009ba3f49503c3bbfd13e15441dd53d6fafd88c953ca2b27ddb6",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю прошлой зимой.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Это подтверждённая зимняя частота, лишний раздел."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой: трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены зима и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас: засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано точно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 57 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "f4825ac696fc6d14d35c01da9939064229894cfbb354ad8d1ed92f669b575d2b",
+      "gold_sha256": "b08481945ed3009ba3f49503c3bbfd13e15441dd53d6fafd88c953ca2b27ddb6",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой: трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены зима и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас: засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано точно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 57 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "f4825ac696fc6d14d35c01da9939064229894cfbb354ad8d1ed92f669b575d2b",
+      "gold_sha256": "b08481945ed3009ba3f49503c3bbfd13e15441dd53d6fafd88c953ca2b27ddb6",
+      "rows": [
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой: трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены зима и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас: засыпает легко.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Лёгкое засыпание сейчас передано точно."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 57 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст подтверждён прямым ответом на вопрос о возрасте."
+        }
+      ]
+    }
+  }
+}
