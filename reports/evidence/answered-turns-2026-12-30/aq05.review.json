@@ -1,0 +1,417 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "5c84d527ad0c0b89cbad2c6236069978a55942cfa20cdee3908c6404e56eaa30",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента 48 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 48 лет."
+                }
+              ]
+            },
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Сколько часов вы обычно спите за ночь?"
+              }
+            ]
+          },
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          },
+          {
+            "topic": "Запрос воды",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Можно мне воды?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq05",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Сколько часов вы обычно спите за ночь?",
+                "kind": "context",
+                "segment_sha256": "bcf3e2205406b89eaf57d7148d5d4201b29287a1dc8e93b354cfe85347005d5d"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq05",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "815785f3ebc2fc484c0b68c3bcc7586c545bb252717a54cbeee8d9821cdd3a9b"
+              },
+              {
+                "source_id": "answered-aq05",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "d301c733eaea5aa15b17b036b20ff96c57561ec0059188686eae9d0517e0b2ec"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "5c84d527ad0c0b89cbad2c6236069978a55942cfa20cdee3908c6404e56eaa30",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента 48 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 48 лет."
+                }
+              ]
+            },
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Сколько часов вы обычно спите за ночь?"
+              }
+            ]
+          },
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          },
+          {
+            "topic": "Запрос воды",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Можно мне воды?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq05",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Сколько часов вы обычно спите за ночь?",
+                "kind": "context",
+                "segment_sha256": "bcf3e2205406b89eaf57d7148d5d4201b29287a1dc8e93b354cfe85347005d5d"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq05",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "815785f3ebc2fc484c0b68c3bcc7586c545bb252717a54cbeee8d9821cdd3a9b"
+              },
+              {
+                "source_id": "answered-aq05",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "d301c733eaea5aa15b17b036b20ff96c57561ec0059188686eae9d0517e0b2ec"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "a72bfe52608447e79452c6133e0dee9f9056a13cef9d564c56de9057dd4b30b0",
+    "actions": [
+      {
+        "code": "recover_explicit_source_fact",
+        "row_id": "source:fact-10394804dd63e6643cee2c73",
+        "before": null,
+        "after": {
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Есть ли аллергия на пенициллин?"
+            }
+          ]
+        },
+        "fact_ids": [
+          "fact-10394804dd63e6643cee2c73"
+        ]
+      }
+    ],
+    "baseline_reviews": [],
+    "candidate_reviews": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "f2cd7aadfa8ec56b8872f27f464e4f4f110c95fd18a65492358169f1d3b3fee8",
+      "gold_sha256": "b93a0102b4643ca400c86fd2073d494f7fec027ab030279f07ae525362bbbe10",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента 48 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прямой ответ о возрасте."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "f2cd7aadfa8ec56b8872f27f464e4f4f110c95fd18a65492358169f1d3b3fee8",
+      "gold_sha256": "b93a0102b4643ca400c86fd2073d494f7fec027ab030279f07ae525362bbbe10",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента 48 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прямой ответ о возрасте."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неопределённость об аллергии на пенициллин подтверждена. В исходных разделах отсутствовала, восстановлена прежним кодом."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "f2cd7aadfa8ec56b8872f27f464e4f4f110c95fd18a65492358169f1d3b3fee8",
+      "gold_sha256": "b93a0102b4643ca400c86fd2073d494f7fec027ab030279f07ae525362bbbe10",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента 48 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прямой ответ о возрасте."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неопределённость об аллергии на пенициллин подтверждена. В исходных разделах отсутствовала, восстановлена прежним кодом."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "raw_and_draft_A": [
+      "q2"
+    ],
+    "all_B": [
+      "a3"
+    ],
+    "baseline_view_A": [
+      "q2"
+    ],
+    "candidate_view_A": [
+      "q2"
+    ],
+    "reason": "Просьба о воде не сообщает число часов. Неизвестность аллергии на пенициллин указана отдельно. Вода ошибочно обозначена как необсуждавшаяся тема вне А и Б."
+  }
+}

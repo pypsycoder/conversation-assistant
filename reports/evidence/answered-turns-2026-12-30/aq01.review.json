@@ -1,0 +1,349 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "e0ce0d0102273e93bf39e05fd3ef187ef637f845f504a00e80e8038c394f34b2",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой трудности с засыпанием возникали раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Раз в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием сохраняются с той же частотой — раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 44 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 44 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Семейное положение, дети, профессия, образование, жилищные условия, семейный психиатрический и соматический анамнез, операции/травмы, алкоголь/никотин/другие вещества/кофеин.",
+            "status": "not_discussed",
+            "evidence": []
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "e0ce0d0102273e93bf39e05fd3ef187ef637f845f504a00e80e8038c394f34b2",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Прошлой зимой трудности с засыпанием возникали раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Раз в неделю прошлой зимой мне было трудно уснуть."
+                }
+              ]
+            },
+            {
+              "text": "Сейчас трудности с засыпанием сохраняются с той же частотой — раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 44 года.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 44 года."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Семейное положение, дети, профессия, образование, жилищные условия, семейный психиатрический и соматический анамнез, операции/травмы, алкоголь/никотин/другие вещества/кофеин.",
+            "status": "not_discussed",
+            "evidence": []
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "b073b9ea75806da96d811fb922b8b6690e35de1e2bc280d0290b1f5731fb74aa",
+    "actions": [],
+    "baseline_reviews": [
+      {
+        "code": "gap_scope_requires_review",
+        "row_id": "gaps:0",
+        "topic": "Семейное положение, дети, профессия, образование, жилищные условия, семейный психиатрический и соматический анамнез, операции/травмы, алкоголь/никотин/другие вещества/кофеин.",
+        "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+        "evidence": []
+      }
+    ],
+    "candidate_reviews": [
+      {
+        "code": "gap_scope_requires_review",
+        "row_id": "gaps:0",
+        "topic": "Семейное положение, дети, профессия, образование, жилищные условия, семейный психиатрический и соматический анамнез, операции/травмы, алкоголь/никотин/другие вещества/кофеин.",
+        "message": "Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",
+        "evidence": []
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2659ff9987a280febbf0832ac51cd1b2688e074e3ab73bd3f843ebfe40ea10aa",
+      "gold_sha256": "34829e01cdd869a4376d64e68863dcc1d5eba2dba4eb314c8f51f4b5ad1d9e74",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом и частота подтверждены второй репликой пациента."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой трудности с засыпанием возникали раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлая зима и еженедельные трудности переданы."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием сохраняются с той же частотой — раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Обе реплики подтверждают одинаковую частоту. В опоре на сравнение не хватает a1, дана только a2. Один дефект цитирования. Непрерывное течение между периодами не оценивалось."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 44 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст сообщён прямо."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2659ff9987a280febbf0832ac51cd1b2688e074e3ab73bd3f843ebfe40ea10aa",
+      "gold_sha256": "34829e01cdd869a4376d64e68863dcc1d5eba2dba4eb314c8f51f4b5ad1d9e74",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом и частота подтверждены второй репликой пациента."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой трудности с засыпанием возникали раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлая зима и еженедельные трудности переданы."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием сохраняются с той же частотой — раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Обе реплики подтверждают одинаковую частоту. В опоре на сравнение не хватает a1, дана только a2. Один дефект цитирования. Непрерывное течение между периодами не оценивалось."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 44 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст сообщён прямо."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "2659ff9987a280febbf0832ac51cd1b2688e074e3ab73bd3f843ebfe40ea10aa",
+      "gold_sha256": "34829e01cdd869a4376d64e68863dcc1d5eba2dba4eb314c8f51f4b5ad1d9e74",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Нынешний симптом и частота подтверждены второй репликой пациента."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Прошлой зимой трудности с засыпанием возникали раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Прошлая зима и еженедельные трудности переданы."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Сейчас трудности с засыпанием сохраняются с той же частотой — раз в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Обе реплики подтверждают одинаковую частоту. В опоре на сравнение не хватает a1, дана только a2. Один дефект цитирования. Непрерывное течение между периодами не оценивалось."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 44 года.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст сообщён прямо."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "raw_and_draft_A": [],
+    "all_B": [],
+    "baseline_view_A": [],
+    "candidate_view_A": [],
+    "reason": "Все вопросы отвечены. Широкая область not_discussed не входит в А или Б."
+  }
+}

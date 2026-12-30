@@ -1,0 +1,478 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "a2fe2ca9a8fc914d68ccd82cdbef4db465697869c4d2c4077f196f844b0c70f9",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются два раза в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 56 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 56 лет."
+                }
+              ]
+            },
+            {
+              "text": "Не знаю, есть ли аллергия на прокаин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на прокаин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на прокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "allergy_procaine",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на прокаин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq06",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Есть ли аллергия на прокаин?",
+                "kind": "context",
+                "segment_sha256": "9d6814495aef366ca79586903ad8b08345bcd629b31bf55bd8dec2f6c16e8a13"
+              },
+              {
+                "source_id": "answered-aq06",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 37,
+                "quote": "Не знаю, есть ли аллергия на прокаин.",
+                "kind": "support",
+                "segment_sha256": "c99df8098ca101dd9afd692eb79fe6f881e78c5b4f591fe3987b94f2f19dcab4"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "прокаин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "0b350042b8c933c166d4607740b7a782ad327b0540df1e769d45c964941bae87",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием отмечаются два раза в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 56 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 56 лет."
+                }
+              ]
+            },
+            {
+              "text": "Не знаю, есть ли аллергия на прокаин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на прокаин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на прокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "allergy_procaine",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на прокаин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq06",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Сколько часов вы обычно спите за ночь?",
+                "kind": "context",
+                "segment_sha256": "bcf3e2205406b89eaf57d7148d5d4201b29287a1dc8e93b354cfe85347005d5d"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "answered-aq06",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 28,
+                "quote": "Есть ли аллергия на прокаин?",
+                "kind": "context",
+                "segment_sha256": "9d6814495aef366ca79586903ad8b08345bcd629b31bf55bd8dec2f6c16e8a13"
+              },
+              {
+                "source_id": "answered-aq06",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 37,
+                "quote": "Не знаю, есть ли аллергия на прокаин.",
+                "kind": "support",
+                "segment_sha256": "c99df8098ca101dd9afd692eb79fe6f881e78c5b4f591fe3987b94f2f19dcab4"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "прокаин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "9111ce9a35362f3951a2f716a8be044bcddd8f4ad7ca9fd83db7380de76a9cfa",
+    "actions": [
+      {
+        "code": "recover_explicit_source_fact",
+        "row_id": "source:fact-d49ec582e1ab8ee48b3f94bf",
+        "before": null,
+        "after": {
+          "text": "Не знаю, есть ли аллергия на прокаин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, есть ли аллергия на прокаин."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Есть ли аллергия на прокаин?"
+            }
+          ]
+        },
+        "fact_ids": [
+          "fact-d49ec582e1ab8ee48b3f94bf"
+        ]
+      }
+    ],
+    "baseline_reviews": [],
+    "candidate_reviews": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4a28749993f8ddd13c5358cba53d672f48006f1105aa33fcde63a2ecd014a638",
+      "gold_sha256": "48ebec447603c4e60a9c920e57c946070146ed46dcf77817b45bed1680871160",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пациент говорит о частоте трудностей, это текущая жалоба."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются два раза в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены время и частота трудностей. Число часов сна остаётся неизвестным."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 56 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст подтверждён первой репликой пациента."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4a28749993f8ddd13c5358cba53d672f48006f1105aa33fcde63a2ecd014a638",
+      "gold_sha256": "48ebec447603c4e60a9c920e57c946070146ed46dcf77817b45bed1680871160",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пациент говорит о частоте трудностей, это текущая жалоба."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются два раза в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены время и частота трудностей. Число часов сна остаётся неизвестным."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 56 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст подтверждён первой репликой пациента."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Не знаю, есть ли аллергия на прокаин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены неизвестность и название препарата. Восстановлено прежним кодом по источнику."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4a28749993f8ddd13c5358cba53d672f48006f1105aa33fcde63a2ecd014a638",
+      "gold_sha256": "48ebec447603c4e60a9c920e57c946070146ed46dcf77817b45bed1680871160",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудности с засыпанием два раза в неделю.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Пациент говорит о частоте трудностей, это текущая жалоба."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием отмечаются два раза в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены время и частота трудностей. Число часов сна остаётся неизвестным."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 56 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст подтверждён первой репликой пациента."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Не знаю, есть ли аллергия на прокаин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены неизвестность и название препарата. Восстановлено прежним кодом по источнику."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "raw_and_draft_A": [],
+    "all_B": [
+      "a3"
+    ],
+    "baseline_view_A": [],
+    "candidate_view_A": [
+      "q2"
+    ],
+    "reason": "Вопрос о часах сна в А пропущен моделью и обычной обработкой. Частота трудности уснуть не является длительностью сна. Б относится только к прокаину."
+  }
+}
