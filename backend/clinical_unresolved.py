@@ -85,7 +85,7 @@ def _pairs(source):
         yield question, None
 
 
-def unresolved_information(sources, record, active_ids):
+def unresolved_information(sources, record, active_ids, *, distinguish_sleep_duration=False):
     """Project the latest validated source revisions, without mutating the record."""
     groups = {UNANSWERED: [], UNKNOWN: []}
     # A literal match must not bring a removed, superseded or held statement back.
@@ -101,10 +101,15 @@ def unresolved_information(sources, record, active_ids):
         recall = active_recall(source, (f for f in record["facts"] if f["id"] in active_ids))
         recalled = recall.initial["id"] if recall and (
             source["id"], recall.reply["id"], digest(recall.reply)) not in held else None
+        frequency_only = set()
+        if distinguish_sleep_duration and source.get("synthetic") is True:
+            from backend.answered_turns import classify_turns
+            frequency_only = {(q["id"], a["id"]) for q, a, scope in classify_turns(source).values()
+                              if scope == "frequency_only"}
         previous_unknown = None
         for question, reply in _pairs(source):
             previous, previous_unknown = previous_unknown, None
-            if not reply:
+            if not reply or (question and (question["id"], reply["id"]) in frequency_only):
                 if question:
                     groups[UNANSWERED].append(dict(evidence=[_citation(source, question)]))
                 continue

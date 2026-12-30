@@ -35,7 +35,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                            skip_covered_sleep=False, route_sleep_duplicates=False,
                            match_sleep_paraphrases=False, allow_partial_sleep_complaint=False,
                            review_sleep_time=False, route_sleep_improvement=False,
-                           match_sleep_past_label=False):
+                           match_sleep_past_label=False, review_answered_turns=False,
+                           distinguish_sleep_duration=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -47,13 +48,16 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     match_sleep_paraphrases additionally compares period, symptom and frequency in that experiment.
     allow_partial_sleep_complaint permits only the complaint to omit the frequency.
     match_sleep_past_label permits a redundant past label only on a complete complaint.
+    distinguish_sleep_duration tests the separate source-only duration check.
+    review_answered_turns moves supported synthetic question/answer pairs to review.
     review_sleep_time explains past-only support in existing synthetic draft warnings.
     route_sleep_improvement extends duplicate routing to fully covered ease of sleep onset.
     """
     if list(Draft202012Validator(SCHEMA).iter_errors(result)):raise ValueError("Invalid narrative schema")
     original=copy.deepcopy(result);src=normalize_source(source);index={s["id"]:s for s in src["segments"]}
     order={s["id"]:i for i,s in enumerate(src["segments"])}
-    analysis=process_dialogue(source,record=record,concepts=concepts,authority=authority)
+    analysis=process_dialogue(source,record=record,concepts=concepts,authority=authority,
+                              distinguish_sleep_duration=distinguish_sleep_duration)
     facts=analysis["record"]["facts"];by_id={f["id"]:f for f in facts}
     def available(e):
         s=index.get(e["segment_id"])
@@ -274,6 +278,13 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     # Gaps are not clinical states. Correct only an exact named concept and a
     # matching literal citation/context, or a wholly explicit unqualified topic.
     aliases={"голоса":"voices","панические атаки":"panic_attacks","приступы паники":"panic_attacks","мысли о самоубийстве":"suicidal_thoughts","суицидальные мысли":"suicidal_thoughts","план самоубийства":"suicidal_plan","plan_suicide":"suicidal_plan","попытки самоубийства":"suicide_attempts"}
+    answers = {}
+    if (review_answered_turns and source.get("synthetic") is True and not held
+            and not analysis["view"]["clarifications"] and not row_reviews
+            and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)
+            and all(f["review_status"] == "PROPOSED" for f in facts)):
+        from backend.answered_turns import classify_turns, answer_review
+        answers = classify_turns(src)
     for i,gap in enumerate(original["gaps"]):
         if (recall and gap["status"]=="patient_does_not_know"
                 and norm(gap["topic"]) in {"current_medication_name","current_drug_name",
@@ -319,6 +330,12 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         states={effective_state(f) for f in relevant}
         contradict=exact_state_topic and ((gap["status"]=="not_discussed" and bool(relevant)) or (gap["status"]=="patient_does_not_know" and bool(states) and "UNKNOWN" not in states))
         if contradict:change("remove_gap_contradicted_by_source","gaps:"+str(i),gap,fact_ids=[f["id"] for f in relevant]);continue
+        if answers and (review := answer_review(gap, answers)):
+            review["row_id"] = f"gaps:{i}"
+            gap_reviews.append(review)
+            change("quarantine_answered_turn", review["row_id"], gap,
+                   answer_id=review["evidence"][1]["segment_id"])
+            continue
         scope_review=answered_scope_review(gap,src,active,draft)
         if scope_review:
             scope_review["row_id"]="gaps:"+str(i);gap_reviews.append(scope_review)

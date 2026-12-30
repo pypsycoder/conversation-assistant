@@ -4,7 +4,7 @@ from backend.clinical_semantics import normalize_source,source_ref,digest,effect
 from backend.clinical_semantic_extraction import extract_clinical_facts,DEFAULT_CONCEPTS,semantic_check,UNTYPED_ATTACKS_CLARIFICATION,UNPARSED_CORRECTION
 from backend.clinical_record_updates import empty_record,validate_record,active_facts,proposals,apply_updates,record_view
 
-def process_dialogue(source,*,record=None,concepts=None,authority=None):
+def process_dialogue(source,*,record=None,concepts=None,authority=None,distinguish_sleep_duration=False):
     """Analyze supplied text locally; no model, ASR or external API calls."""
     record=empty_record() if record is None else record
     validate_record(record)
@@ -45,7 +45,7 @@ def process_dialogue(source,*,record=None,concepts=None,authority=None):
             refresh=True
         if not refresh or request_id in record["requests"]:
             return dict(version="clinical-semantics-v1",record=copy.deepcopy(record),
-                        view=record_view(record),extraction=None,request=None,replayed=True)
+                        view=record_view(record, distinguish_sleep_duration=distinguish_sleep_duration),extraction=None,request=None,replayed=True)
     batch=extract_clinical_facts(source,concepts=chosen,known_facts=active_facts(record,include_conflicted=True),known_history=record["facts"])
     if refresh:
         batch["facts"]=[f for f in batch["facts"] if f["id"] in eligible]
@@ -56,7 +56,7 @@ def process_dialogue(source,*,record=None,concepts=None,authority=None):
             and old.get("evidence")==c["evidence"] for old in record["clarifications"])]
     request=proposals(batch,record,request_id)
     updated=apply_updates(record,request,source=source,authority=authority)
-    return dict(version="clinical-semantics-v1",record=updated,view=record_view(updated),
+    return dict(version="clinical-semantics-v1",record=updated,view=record_view(updated, distinguish_sleep_duration=distinguish_sleep_duration),
                 extraction=batch,request=request,replayed=False)
 
 def attach_to_three_sections(result,source,*,record=None,concepts=None,authority=None):

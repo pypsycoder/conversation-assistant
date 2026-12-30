@@ -341,7 +341,7 @@ def _project_active(active):
                              evidence=[dict(segment_id=e["segment_id"],quote=e["quote"]) for e in f["evidence"]]))
     return dict(sections=sections,gaps=gaps)
 
-def record_view(record):
+def record_view(record, *, distinguish_sleep_duration=False):
     from backend.clinical_clarification_view import _cards_for_validated_record
     from backend.clinical_unresolved import unresolved_information
     from backend.clinical_recall_view import superseded_recall_items
@@ -379,7 +379,10 @@ def record_view(record):
              for f in stale_assessments]+
             [dict(code="stale_source",fact_ids=[f["id"]],message="Source text or speaker changed; historical assertion preserved")
              for f in record["facts"] if f["id"] not in active_ids and not provenance_current(record,f)],
-        unresolved_information=unresolved_information(latest.values(),record,active_ids),
+        unresolved_information=unresolved_information(latest.values(),record,active_ids,
+            distinguish_sleep_duration=distinguish_sleep_duration and not (held_corrections or ambiguous
+                or stale_assessments or record["removed_fact_ids"] or record["clarifications"])
+                and all(f["review_status"] == "PROPOSED" and f["id"] in active_ids for f in record["facts"])),
         three_sections=_project_active(active))
 
 class SQLiteClinicalRecord:
