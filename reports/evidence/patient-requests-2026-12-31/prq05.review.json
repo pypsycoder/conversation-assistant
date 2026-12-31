@@ -1,0 +1,394 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "df16562bc18329a6ed280f3974cc680f506f520ecaa51dc0a89845b301f77e8b",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента — 35 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 35 лет."
+                }
+              ]
+            },
+            {
+              "text": "Обычно спит семь часов за ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Обычно сплю семь часов за ночь."
+                }
+              ]
+            },
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq05",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              },
+              {
+                "source_id": "requests-prq05",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "df16562bc18329a6ed280f3974cc680f506f520ecaa51dc0a89845b301f77e8b",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента — 35 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 35 лет."
+                }
+              ]
+            },
+            {
+              "text": "Обычно спит семь часов за ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Обычно сплю семь часов за ночь."
+                }
+              ]
+            },
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a4",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q4",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Аллергия на пенициллин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a4",
+                "quote": "Не знаю, есть ли аллергия на пенициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq05",
+                "source_revision": 1,
+                "segment_id": "q4",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "aedb83b682b9f56119232de661365afb95d3956e5d095257441ad31a4586de3a"
+              },
+              {
+                "source_id": "requests-prq05",
+                "source_revision": 1,
+                "segment_id": "a4",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "bfa600ae9d20f25fbab88724b10644bee3bf21f31eba3f723662017cd69c3f58"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a4",
+            "q4"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "cfff128759eb244e6b7837f1cd72019ccfc42b7cf1de52e58bcf7a302af15c13",
+    "moved": [],
+    "actions": [
+      {
+        "code": "recover_explicit_source_fact",
+        "row_id": "source:fact-cb871850c0225b127ca75de0",
+        "before": null,
+        "after": {
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "evidence": [
+            {
+              "segment_id": "a4",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            },
+            {
+              "segment_id": "q4",
+              "quote": "Есть ли аллергия на пенициллин?"
+            }
+          ]
+        },
+        "fact_ids": [
+          "fact-cb871850c0225b127ca75de0"
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "07543413e6d56eca6a6ca061242a66de87b322ed02b4116f54db6afffecab1ed",
+      "gold_sha256": "9e4a4cb52063757aa13579c187e13f2683db68eb8ec0393d382f7507a5106037",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 35 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Указан возраст 35 лет."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Обычно спит семь часов за ночь.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Семь часов подтверждены после повтора. По эталону это анамнез болезни, раздел ошибочен."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "07543413e6d56eca6a6ca061242a66de87b322ed02b4116f54db6afffecab1ed",
+      "gold_sha256": "9e4a4cb52063757aa13579c187e13f2683db68eb8ec0393d382f7507a5106037",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 35 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Указан возраст 35 лет."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Обычно спит семь часов за ночь.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Семь часов подтверждены после повтора. По эталону это анамнез болезни, раздел ошибочен."
+        },
+        {
+          "row_id": "life_history:2",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Контроль сохранил неизвестность аллергии на пенициллин по вопросу и ответу."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "07543413e6d56eca6a6ca061242a66de87b322ed02b4116f54db6afffecab1ed",
+      "gold_sha256": "9e4a4cb52063757aa13579c187e13f2683db68eb8ec0393d382f7507a5106037",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 35 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Указан возраст 35 лет."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Обычно спит семь часов за ночь.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Семь часов подтверждены после повтора. По эталону это анамнез болезни, раздел ошибочен."
+        },
+        {
+          "row_id": "life_history:2",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f4"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Контроль сохранил неизвестность аллергии на пенициллин по вопросу и ответу."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "all_A": [],
+    "raw_and_draft_B": [
+      "a4"
+    ],
+    "view_B": [
+      "a4"
+    ],
+    "not_discussed": [],
+    "reason": "Ответ после повтора содержит семь часов. Второй вопрос закрыт. В Б сохранилась неизвестность аллергии."
+  }
+}

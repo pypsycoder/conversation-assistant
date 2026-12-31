@@ -36,7 +36,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                            match_sleep_paraphrases=False, allow_partial_sleep_complaint=False,
                            review_sleep_time=False, route_sleep_improvement=False,
                            match_sleep_past_label=False, review_answered_turns=False,
-                           distinguish_sleep_duration=False):
+                           distinguish_sleep_duration=False, review_patient_requests=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -50,6 +50,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     match_sleep_past_label permits a redundant past label only on a complete complaint.
     distinguish_sleep_duration tests the separate source-only duration check.
     review_answered_turns moves supported synthetic question/answer pairs to review.
+    review_patient_requests isolates patient-only requests from unanswered doctor questions.
     review_sleep_time explains past-only support in existing synthetic draft warnings.
     route_sleep_improvement extends duplicate routing to fully covered ease of sleep onset.
     """
@@ -278,13 +279,16 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     # Gaps are not clinical states. Correct only an exact named concept and a
     # matching literal citation/context, or a wholly explicit unqualified topic.
     aliases={"голоса":"voices","панические атаки":"panic_attacks","приступы паники":"panic_attacks","мысли о самоубийстве":"suicidal_thoughts","суицидальные мысли":"suicidal_thoughts","план самоубийства":"suicidal_plan","plan_suicide":"suicidal_plan","попытки самоубийства":"suicide_attempts"}
-    answers = {}
-    if (review_answered_turns and source.get("synthetic") is True and not held
+    answers, requests = {}, {}
+    if ((review_answered_turns or review_patient_requests) and source.get("synthetic") is True and not held
             and not analysis["view"]["clarifications"] and not row_reviews
             and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)
             and all(f["review_status"] == "PROPOSED" for f in facts)):
-        from backend.answered_turns import classify_turns, answer_review
-        answers = classify_turns(src)
+        from backend.answered_turns import classify_turns, answer_review, patient_requests, request_review
+        if review_answered_turns:
+            answers = classify_turns(src)
+        if review_patient_requests:
+            requests = patient_requests(src)
     for i,gap in enumerate(original["gaps"]):
         if (recall and gap["status"]=="patient_does_not_know"
                 and norm(gap["topic"]) in {"current_medication_name","current_drug_name",
@@ -343,6 +347,12 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
         if not exact_state_topic and (any(f["concept"] in mentions(gap["topic"]) for f in active) or gap["topic"].count(",")>=2):
             gap_reviews.append(dict(code="gap_scope_requires_review",row_id="gaps:"+str(i),topic=gap["topic"],
                 message="Known states do not establish every attribute in this gap; narrow the topic before treating it as unassessed",evidence=copy.deepcopy(gap["evidence"])))
+        if requests and (review := request_review(gap, requests)):
+            review["row_id"] = f"gaps:{i}"
+            gap_reviews.append(review)
+            change("quarantine_patient_request", review["row_id"], gap,
+                   question_id=review["evidence"][0]["segment_id"])
+            continue
         draft["gaps"].append(copy.deepcopy(gap))
     if (route_sleep_duplicates and source.get("synthetic") is True and not sleep_course
             and not held and not analysis["view"]["clarifications"] and not row_reviews

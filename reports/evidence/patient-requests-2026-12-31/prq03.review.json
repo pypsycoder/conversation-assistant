@@ -1,0 +1,485 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ce28e6b0a55113ee3e495d69bb01ff16e674ad81e27eb619bf0c4aef7b61c30b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно уснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Как долго вы спите?"
+              }
+            ]
+          },
+          {
+            "topic": "Потребность в воде",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Можно мне, пожалуйста, стакан воды?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq03",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "Как долго вы спите?",
+                "kind": "context",
+                "segment_sha256": "ae5501e56de6980771ded1022cbd36822a30dcfb61c8d8730df1fec3efe428e5"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq03",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "815785f3ebc2fc484c0b68c3bcc7586c545bb252717a54cbeee8d9821cdd3a9b"
+              },
+              {
+                "source_id": "requests-prq03",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "d301c733eaea5aa15b17b036b20ff96c57561ec0059188686eae9d0517e0b2ec"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ce28e6b0a55113ee3e495d69bb01ff16e674ad81e27eb619bf0c4aef7b61c30b",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно уснуть два раза в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием два раза в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас мне трудно уснуть два раза в неделю."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Как долго вы спите?"
+              }
+            ]
+          },
+          {
+            "topic": "Потребность в воде",
+            "status": "not_discussed",
+            "evidence": [
+              {
+                "segment_id": "a2",
+                "quote": "Можно мне, пожалуйста, стакан воды?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq03",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 19,
+                "quote": "Как долго вы спите?",
+                "kind": "context",
+                "segment_sha256": "ae5501e56de6980771ded1022cbd36822a30dcfb61c8d8730df1fec3efe428e5"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq03",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 31,
+                "quote": "Есть ли аллергия на пенициллин?",
+                "kind": "context",
+                "segment_sha256": "815785f3ebc2fc484c0b68c3bcc7586c545bb252717a54cbeee8d9821cdd3a9b"
+              },
+              {
+                "source_id": "requests-prq03",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 40,
+                "quote": "Не знаю, есть ли аллергия на пенициллин.",
+                "kind": "support",
+                "segment_sha256": "d301c733eaea5aa15b17b036b20ff96c57561ec0059188686eae9d0517e0b2ec"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "e922182e79090cd9792e5e0960e2bfe418ff533c413db0d1d86eec2aee41a0cb",
+    "moved": [],
+    "actions": [
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "life_history:0",
+        "before": {
+          "text": "Неизвестно, есть ли аллергия на пенициллин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "life_history",
+            "row": {
+              "text": "Не знаю, есть ли аллергия на пенициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-8f971d5a43fbe857b61eb67c"
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "0aef88af05bd6df0af6c3fbc43109ec5403f868b9720394d503345e23467cf06",
+      "gold_sha256": "aceb855f7838048bd10750e9bbb4fe5b1093bfd6f0d2b5a3f38ec0b5e462a69b",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Переданы симптом и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием два раза в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период и частота."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Неизвестно, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность аллергии сохранена без вывода об отсутствии реакции."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "0aef88af05bd6df0af6c3fbc43109ec5403f868b9720394d503345e23467cf06",
+      "gold_sha256": "aceb855f7838048bd10750e9bbb4fe5b1093bfd6f0d2b5a3f38ec0b5e462a69b",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Переданы симптом и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием два раза в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период и частота."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность аллергии сохранена без вывода об отсутствии реакции."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "0aef88af05bd6df0af6c3fbc43109ec5403f868b9720394d503345e23467cf06",
+      "gold_sha256": "aceb855f7838048bd10750e9bbb4fe5b1093bfd6f0d2b5a3f38ec0b5e462a69b",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно уснуть два раза в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Переданы симптом и частота дважды в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием два раза в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранены период и частота."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на пенициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность аллергии сохранена без вывода об отсутствии реакции."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "all_A": [
+      "q2"
+    ],
+    "raw_and_draft_B": [],
+    "view_B": [
+      "a3"
+    ],
+    "not_discussed": [
+      "a2"
+    ],
+    "reason": "В А есть вопрос о сне. Б об аллергии пропущена в выдаче и черновиках, видна в представлении записи. Просьба о воде ошибочно помечена как необсуждавшаяся тема."
+  }
+}

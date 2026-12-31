@@ -10,21 +10,23 @@ _ONSET = re.compile(r"как (?:вы )?засыпаете (?:сейчас|теп
 _UNKNOWN = re.compile(r"не (?:помню|знаю)(?:, (?:сколько часов (?:обычно )?сплю за ночь|есть ли аллергия на [а-яё-]+))?")
 
 
+def _confirmed_pairs(source):
+    turns = source["segments"]
+    if (not source["synthetic"] or len(turns) % 2
+            or any(t["kind"] != "utterance" or not t["role_confirmed"] for t in turns)
+            or len({t["speaker_id"] for t in turns}) != 2):
+        return ()
+    for role, group in (("doctor", turns[::2]), ("patient", turns[1::2])):
+        if any(t["role"] != role for t in group) or len({t["speaker_id"] for t in group}) != 1:
+            return ()
+    return zip(turns[::2], turns[1::2])
+
+
 def classify_turns(source):
     """Fail closed on other speakers, repeated scopes, corrections or mixed replies."""
-    turns = source["segments"]
-    if not source["synthetic"] or len(turns) % 2:
-        return {}
-    if (any(t["kind"] != "utterance" or not t["role_confirmed"] for t in turns)
-            or len({t["speaker_id"] for t in turns}) != 2
-            or any(len({t["speaker_id"] for t in turns if t["role"] == role}) != 1
-                   for role in ("doctor", "patient"))):
-        return {}
     seen = set()
     answers = {}
-    for q, a in zip(turns[::2], turns[1::2]):
-        if q["role"] != "doctor" or a["role"] != "patient":
-            return {}
+    for q, a in _confirmed_pairs(source):
         question, answer = q["text"].casefold(), _phrase(a["text"])
         historical = _historical_onset(a["text"])
         if question == "сколько вам лет?" and _AGE.fullmatch(answer):
@@ -49,6 +51,42 @@ def classify_turns(source):
         elif scope == "duration" and _CURRENT.fullmatch(answer) and "трудно" in answer:
             answers[q["id"]] = (q, a, "frequency_only")
     return answers
+
+
+def patient_requests(source):
+    """Index only standalone interruptions, independent of any later sleep answer."""
+    return {a["id"]: (q, a) for q, a in _confirmed_pairs(source)
+            if _SLEEP_LENGTH.fullmatch(q["text"]) and _room_request(a["text"])}
+
+
+def request_review(gap, requests):
+    """A doctor question with a misplaced citation must not disappear."""
+    if gap["status"] != UNANSWERED or len(gap["evidence"]) != 1:
+        return None
+    ref, = gap["evidence"]
+    match = requests.get(ref["segment_id"])
+    if not match:
+        return None
+    question, reply = match
+    if reply["text"] != ref["quote"]:
+        return None
+    text = reply["text"].casefold()
+    topics = {text}
+    room = re.search(r"(открыть|закрыть|прикрыть) (окно|дверь)\?$", text)
+    if room:
+        action, item = room.groups()
+        about = "об окне" if item == "окно" else "о двери"
+        topics.update({f"{action} {item}", f"просьба {action} {item}",
+                       f"запрос пациента {about}", f"просьба пациента {action} {item}"})
+    elif "воды" in text:
+        topics.update({"запрос воды", "просьба о воде", "просьба дать воды",
+                       "запрос пациента о воде", "просьба пациента о воде"})
+    if gap["topic"].casefold() not in topics:
+        return None
+    return dict(code="patient_request_requires_review", topic=gap["topic"],
+                original_gap=deepcopy(gap), fact_ids=[],
+                evidence=[dict(segment_id=t["id"], quote=t["text"]) for t in match],
+                message="Процитирована просьба пациента. Проверьте ответ на вопрос врача отдельно.")
 
 
 def answer_review(gap, answers):
