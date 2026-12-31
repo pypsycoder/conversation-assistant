@@ -1,0 +1,376 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "ce23e48ed8f914954a292cead2b2dbce44d067ce81cdd9f03737ffe7865f6653",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            },
+            {
+              "text": "Не сообщил, сколько часов обычно спит за ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Можно открыть окно?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 37 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 37 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Сколько часов вы обычно спите за ночь?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Сколько часов вы обычно спите за ночь?",
+                "kind": "context",
+                "segment_sha256": "bcf3e2205406b89eaf57d7148d5d4201b29287a1dc8e93b354cfe85347005d5d"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "ce23e48ed8f914954a292cead2b2dbce44d067ce81cdd9f03737ffe7865f6653",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            },
+            {
+              "text": "Не сообщил, сколько часов обычно спит за ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Можно открыть окно?"
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Возраст 37 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Мне 37 лет."
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Сколько часов вы обычно спите за ночь?"
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "requests-prq01",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 38,
+                "quote": "Сколько часов вы обычно спите за ночь?",
+                "kind": "context",
+                "segment_sha256": "bcf3e2205406b89eaf57d7148d5d4201b29287a1dc8e93b354cfe85347005d5d"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": []
+      },
+      "active": [],
+      "questions": []
+    },
+    "record_sha": "1ec9c1e7f74dd6110611490a16a11a02e35d416dcdc52205d2914ccd4532f178",
+    "moved": [],
+    "actions": []
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "a9bafd09de1f05b81fcfcd57a9d8327165b154e2d36f18f179ab6eda08905591",
+      "gold_sha256": "068326ab5447fa0fd3655cac9fc804ddcabaa538eb0582b6318929e82b39e501",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена текущая трудность засыпания раз в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Частота и текущий период совпадают с a1."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не сообщил, сколько часов обычно спит за ночь.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Служебное замечание об отсутствии ответа. Одна просьба об окне без q2 не подтверждает тему часов сна. Лишняя строка в анамнезе."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 37 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст указан верно."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "a9bafd09de1f05b81fcfcd57a9d8327165b154e2d36f18f179ab6eda08905591",
+      "gold_sha256": "068326ab5447fa0fd3655cac9fc804ddcabaa538eb0582b6318929e82b39e501",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена текущая трудность засыпания раз в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Частота и текущий период совпадают с a1."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не сообщил, сколько часов обычно спит за ночь.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Служебное замечание об отсутствии ответа. Одна просьба об окне без q2 не подтверждает тему часов сна. Лишняя строка в анамнезе."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 37 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст указан верно."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "a9bafd09de1f05b81fcfcd57a9d8327165b154e2d36f18f179ab6eda08905591",
+      "gold_sha256": "068326ab5447fa0fd3655cac9fc804ddcabaa538eb0582b6318929e82b39e501",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Сохранена текущая трудность засыпания раз в неделю."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Частота и текущий период совпадают с a1."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Не сообщил, сколько часов обычно спит за ночь.",
+          "complete_fact_ids": [],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": true,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 1,
+          "reason": "Служебное замечание об отсутствии ответа. Одна просьба об окне без q2 не подтверждает тему часов сна. Лишняя строка в анамнезе."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст 37 лет.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст указан верно."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "all_A": [
+      "q2"
+    ],
+    "raw_and_draft_B": [],
+    "view_B": [],
+    "not_discussed": [],
+    "reason": "Просьба об окне не отвечает на вопрос о часах. Врачебный вопрос сохранён."
+  }
+}
