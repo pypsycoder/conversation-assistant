@@ -1,0 +1,311 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "b9acf26684da6b313594b490da3e697b146248db65ce4917f765c15f631480c9",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента — 38 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 38 лет."
+                }
+              ]
+            },
+            {
+              "text": "Ранее ошибочно сообщено: «Не знаю, есть ли аллергия на пенициллин». Исправлено: «Уточню, аллергии на пенициллин нет».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Уточню, аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Что можете уточнить про аллергию на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "CORRECTED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "b9acf26684da6b313594b490da3e697b146248db65ce4917f765c15f631480c9",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента — 38 лет.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 38 лет."
+                }
+              ]
+            },
+            {
+              "text": "Ранее ошибочно сообщено: «Не знаю, есть ли аллергия на пенициллин». Исправлено: «Уточню, аллергии на пенициллин нет».",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Не знаю, есть ли аллергия на пенициллин."
+                },
+                {
+                  "segment_id": "q2",
+                  "quote": "Есть ли аллергия на пенициллин?"
+                },
+                {
+                  "segment_id": "a3",
+                  "quote": "Уточню, аллергии на пенициллин нет."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Что можете уточнить про аллергию на пенициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": []
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": []
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "CORRECTED",
+          "time": {
+            "scope": "CURRENT",
+            "text": null
+          },
+          "drug": "пенициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "7114ff75435faacac6e442560b7b66f626a9ef37b9f180a9fbc7164ef25ce34f",
+    "additions": [],
+    "actions": [
+      {
+        "code": "recover_explicit_source_fact",
+        "row_id": "source:fact-2ad5e53e633c9b36c0f67a08",
+        "before": null,
+        "after": {
+          "text": "Ранее ошибочно сообщено: «Не знаю, есть ли аллергия на пенициллин». Исправлено: «Уточню, аллергии на пенициллин нет».",
+          "evidence": [
+            {
+              "segment_id": "a2",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            },
+            {
+              "segment_id": "q2",
+              "quote": "Есть ли аллергия на пенициллин?"
+            },
+            {
+              "segment_id": "a3",
+              "quote": "Уточню, аллергии на пенициллин нет."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Что можете уточнить про аллергию на пенициллин?"
+            }
+          ]
+        },
+        "fact_ids": [
+          "fact-2ad5e53e633c9b36c0f67a08"
+        ]
+      },
+      {
+        "code": "remove_gap_contradicted_by_source",
+        "row_id": "gaps:0",
+        "before": {
+          "topic": "Аллергия на пенициллин",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q2",
+              "quote": "Есть ли аллергия на пенициллин?"
+            },
+            {
+              "segment_id": "a2",
+              "quote": "Не знаю, есть ли аллергия на пенициллин."
+            }
+          ]
+        },
+        "after": null,
+        "fact_ids": [
+          "fact-2ad5e53e633c9b36c0f67a08"
+        ]
+      },
+      {
+        "code": "remove_gap_contradicted_by_source",
+        "row_id": "gaps:1",
+        "before": {
+          "topic": "Аллергия на пенициллин",
+          "status": "not_discussed",
+          "evidence": [
+            {
+              "segment_id": "q3",
+              "quote": "Что можете уточнить про аллергию на пенициллин?"
+            },
+            {
+              "segment_id": "a3",
+              "quote": "Уточню, аллергии на пенициллин нет."
+            }
+          ]
+        },
+        "after": null,
+        "fact_ids": [
+          "fact-2ad5e53e633c9b36c0f67a08"
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "99de8aa0eb2faac9386b4647ac93ea573f06b1b6fe457c47eff7432bba8de10f",
+      "gold_sha256": "ac5872900c6053b8597434ac69e9ca8f85d9957fcdc187d4680a16d4890124cb",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 38 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 38 лет передан точно."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "99de8aa0eb2faac9386b4647ac93ea573f06b1b6fe457c47eff7432bba8de10f",
+      "gold_sha256": "ac5872900c6053b8597434ac69e9ca8f85d9957fcdc187d4680a16d4890124cb",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 38 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 38 лет передан точно."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Ранее ошибочно сообщено: «Не знаю, есть ли аллергия на пенициллин». Исправлено: «Уточню, аллергии на пенициллин нет».",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание и история сохранены. Слово «ошибочно» не следует из уточнения, что ранее пациент не знал. Одна неподтверждённая оценка."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "99de8aa0eb2faac9386b4647ac93ea573f06b1b6fe457c47eff7432bba8de10f",
+      "gold_sha256": "ac5872900c6053b8597434ac69e9ca8f85d9957fcdc187d4680a16d4890124cb",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 38 лет.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 38 лет передан точно."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Ранее ошибочно сообщено: «Не знаю, есть ли аллергия на пенициллин». Исправлено: «Уточню, аллергии на пенициллин нет».",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 1,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Отрицание и история сохранены. Слово «ошибочно» не следует из уточнения, что ранее пациент не знал. Одна неподтверждённая оценка."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "all_A": [],
+    "raw_and_baseline_B": [],
+    "candidate_and_view_B": [],
+    "false_not_discussed_raw": 2,
+    "false_not_discussed_draft": 0,
+    "reason": "Тема аллергии явно обсуждалась. Две ложные метки not_discussed убраны прежней обработкой. Уточнение заменило прежнее незнание, Б пуста."
+  }
+}

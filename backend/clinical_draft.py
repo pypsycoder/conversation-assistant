@@ -36,7 +36,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                            match_sleep_paraphrases=False, allow_partial_sleep_complaint=False,
                            review_sleep_time=False, route_sleep_improvement=False,
                            match_sleep_past_label=False, review_answered_turns=False,
-                           distinguish_sleep_duration=False, review_patient_requests=False):
+                           distinguish_sleep_duration=False, review_patient_requests=False,
+                           restore_allergy_unknown=False, neutral_allergy_clarification=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -50,6 +51,8 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     match_sleep_past_label permits a redundant past label only on a complete complaint.
     distinguish_sleep_duration tests the separate source-only duration check.
     review_answered_turns moves supported synthetic question/answer pairs to review.
+    neutral_allergy_clarification tests neutral language after explicit synthetic uncertainty.
+    restore_allergy_unknown adds a missing synthetic B label for a verified final reply.
     review_patient_requests isolates patient-only requests from unanswered doctor questions.
     review_sleep_time explains past-only support in existing synthetic draft warnings.
     route_sleep_improvement extends duplicate routing to fully covered ease of sleep onset.
@@ -145,7 +148,18 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             previous=by_id[f["supersedes_fact_id"]]
             prior=evidence_for(previous)
             if prior:
-                text="Ранее ошибочно сообщено: «"+previous["text"].rstrip(".!")+"». Исправлено: «"+f["text"].rstrip(".!")+"»."
+                if (neutral_allergy_clarification and source.get("synthetic") is True
+                        and previous["state"] == "UNKNOWN" and f["corrected_state"] in {"PRESENT", "NEGATED"}
+                        and previous["concept"] == f["concept"] == "drug_allergy"
+                        and previous["qualifier"] == f["qualifier"] and f["qualifier"]
+                        and previous["subject"] == f["subject"] == "patient"
+                        and previous["source"] == f["source"] and previous["speaker"] == f["speaker"]
+                        and previous["review_status"] == f["review_status"] == "PROPOSED"
+                        and f["text"].casefold().startswith("уточню, ")):
+                    first, last = previous["text"].rstrip(".!"), f["text"].rstrip(".!")
+                    text = f"Первоначальный ответ «{first}». Уточнение «{last}»."
+                else:
+                    text="Ранее ошибочно сообщено: «"+previous["text"].rstrip(".!")+"». Исправлено: «"+f["text"].rstrip(".!")+"»."
                 evidence=prior+evidence
             else:text="Исправление ранее сообщённых сведений: «"+f["text"]+"»."
         return dict(text=text,evidence=[dict(x) for x in { (e["segment_id"],e["quote"]):e for e in evidence}.values()])
@@ -280,11 +294,14 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     # matching literal citation/context, or a wholly explicit unqualified topic.
     aliases={"голоса":"voices","панические атаки":"panic_attacks","приступы паники":"panic_attacks","мысли о самоубийстве":"suicidal_thoughts","суицидальные мысли":"suicidal_thoughts","план самоубийства":"suicidal_plan","plan_suicide":"suicidal_plan","попытки самоубийства":"suicide_attempts"}
     answers, requests = {}, {}
-    if ((review_answered_turns or review_patient_requests) and source.get("synthetic") is True and not held
+    restore_unknown = False
+    if ((review_answered_turns or review_patient_requests or restore_allergy_unknown)
+            and source.get("synthetic") is True and not held
             and not analysis["view"]["clarifications"] and not row_reviews
             and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)
             and all(f["review_status"] == "PROPOSED" for f in facts)):
         from backend.answered_turns import classify_turns, answer_review, patient_requests, request_review
+        restore_unknown = restore_allergy_unknown
         if review_answered_turns:
             answers = classify_turns(src)
         if review_patient_requests:
@@ -354,6 +371,14 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                    question_id=review["evidence"][0]["segment_id"])
             continue
         draft["gaps"].append(copy.deepcopy(gap))
+    if restore_unknown and not gap_reviews:
+        from backend.allergy_unknown import missing_allergy_gap
+        addition = missing_allergy_gap(src, analysis, active, original, draft)
+        if addition:
+            gap, fact_id = addition
+            draft["gaps"].append(gap)
+            change("restore_allergy_unknown", "source:" + gap["evidence"][0]["segment_id"],
+                   None, gap, fact_ids=[fact_id])
     if (route_sleep_duplicates and source.get("synthetic") is True and not sleep_course
             and not held and not analysis["view"]["clarifications"] and not row_reviews
             and not analysis["record"]["removed_fact_ids"] and not provenance_errors(original,source)):
