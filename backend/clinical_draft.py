@@ -37,7 +37,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
                            review_sleep_time=False, route_sleep_improvement=False,
                            match_sleep_past_label=False, review_answered_turns=False,
                            distinguish_sleep_duration=False, review_patient_requests=False,
-                           restore_allergy_unknown=False):
+                           restore_allergy_unknown=False, neutral_allergy_clarification=False):
     """Prepare a reviewable note, never a silently approved/exported record.
 
     Facts/state/history and narrative edits are separate. Only bounded source
@@ -51,6 +51,7 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
     match_sleep_past_label permits a redundant past label only on a complete complaint.
     distinguish_sleep_duration tests the separate source-only duration check.
     review_answered_turns moves supported synthetic question/answer pairs to review.
+    neutral_allergy_clarification tests neutral language after explicit synthetic uncertainty.
     restore_allergy_unknown adds a missing synthetic B label for a verified final reply.
     review_patient_requests isolates patient-only requests from unanswered doctor questions.
     review_sleep_time explains past-only support in existing synthetic draft warnings.
@@ -147,7 +148,18 @@ def prepare_clinical_draft(result,source,*,record=None,concepts=None,authority=N
             previous=by_id[f["supersedes_fact_id"]]
             prior=evidence_for(previous)
             if prior:
-                text="Ранее ошибочно сообщено: «"+previous["text"].rstrip(".!")+"». Исправлено: «"+f["text"].rstrip(".!")+"»."
+                if (neutral_allergy_clarification and source.get("synthetic") is True
+                        and previous["state"] == "UNKNOWN" and f["corrected_state"] in {"PRESENT", "NEGATED"}
+                        and previous["concept"] == f["concept"] == "drug_allergy"
+                        and previous["qualifier"] == f["qualifier"] and f["qualifier"]
+                        and previous["subject"] == f["subject"] == "patient"
+                        and previous["source"] == f["source"] and previous["speaker"] == f["speaker"]
+                        and previous["review_status"] == f["review_status"] == "PROPOSED"
+                        and f["text"].casefold().startswith("уточню, ")):
+                    first, last = previous["text"].rstrip(".!"), f["text"].rstrip(".!")
+                    text = f"Первоначальный ответ «{first}». Уточнение «{last}»."
+                else:
+                    text="Ранее ошибочно сообщено: «"+previous["text"].rstrip(".!")+"». Исправлено: «"+f["text"].rstrip(".!")+"»."
                 evidence=prior+evidence
             else:text="Исправление ранее сообщённых сведений: «"+f["text"]+"»."
         return dict(text=text,evidence=[dict(x) for x in { (e["segment_id"],e["quote"]):e for e in evidence}.values()])
