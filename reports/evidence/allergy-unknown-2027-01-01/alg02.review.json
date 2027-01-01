@@ -1,0 +1,411 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "bfb128d572d81174a7e86ef25264ffde0e01c423535c0e7ee0686c379b7ea90e",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента — 54 года.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 54 года."
+                }
+              ]
+            },
+            {
+              "text": "Не помню, есть ли аллергия на лидокаин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не помню, есть ли аллергия на лидокаин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на лидокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность ночного сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Сколько часов вы спите ночью?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Можно открыть окно?"
+              }
+            ]
+          },
+          {
+            "topic": "Аллергия на лидокаин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "q3",
+                "quote": "Есть ли аллергия на лидокаин?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Не помню, есть ли аллергия на лидокаин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "allergy-alg02",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Сколько часов вы спите ночью?",
+                "kind": "context",
+                "segment_sha256": "c40da58bef2e9b6bfab5811e246f0479d5f77debfbcd34f7588f9dd12de45532"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "allergy-alg02",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Есть ли аллергия на лидокаин?",
+                "kind": "context",
+                "segment_sha256": "0a1bcb4df84413b9d0d8238e6270560ae7684ef75fb39e77f71aae3b679f5997"
+              },
+              {
+                "source_id": "allergy-alg02",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 39,
+                "quote": "Не помню, есть ли аллергия на лидокаин.",
+                "kind": "support",
+                "segment_sha256": "d9b9cacb0fe429a3424e55af11abc406ac5c320fff6f71e1f293b1e2612b0ade"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "лидокаин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "bfb128d572d81174a7e86ef25264ffde0e01c423535c0e7ee0686c379b7ea90e",
+      "draft": {
+        "sections": {
+          "complaints": [],
+          "illness_history": [],
+          "life_history": [
+            {
+              "text": "Возраст пациента — 54 года.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Мне 54 года."
+                }
+              ]
+            },
+            {
+              "text": "Не помню, есть ли аллергия на лидокаин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не помню, есть ли аллергия на лидокаин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на лидокаин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "Продолжительность ночного сна",
+            "status": "question_without_answer",
+            "evidence": [
+              {
+                "segment_id": "q2",
+                "quote": "Сколько часов вы спите ночью?"
+              },
+              {
+                "segment_id": "a2",
+                "quote": "Можно открыть окно?"
+              }
+            ]
+          },
+          {
+            "topic": "Аллергия на лидокаин",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "q3",
+                "quote": "Есть ли аллергия на лидокаин?"
+              },
+              {
+                "segment_id": "a3",
+                "quote": "Не помню, есть ли аллергия на лидокаин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [
+          {
+            "evidence": [
+              {
+                "source_id": "allergy-alg02",
+                "source_revision": 1,
+                "segment_id": "q2",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Сколько часов вы спите ночью?",
+                "kind": "context",
+                "segment_sha256": "c40da58bef2e9b6bfab5811e246f0479d5f77debfbcd34f7588f9dd12de45532"
+              }
+            ]
+          }
+        ],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "allergy-alg02",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 29,
+                "quote": "Есть ли аллергия на лидокаин?",
+                "kind": "context",
+                "segment_sha256": "0a1bcb4df84413b9d0d8238e6270560ae7684ef75fb39e77f71aae3b679f5997"
+              },
+              {
+                "source_id": "allergy-alg02",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 39,
+                "quote": "Не помню, есть ли аллергия на лидокаин.",
+                "kind": "support",
+                "segment_sha256": "d9b9cacb0fe429a3424e55af11abc406ac5c320fff6f71e1f293b1e2612b0ade"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "лидокаин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "5b96291836445a83e1dec4d561141f8f8380cb46561a30f9c11b0c9457dd5177",
+    "additions": [],
+    "actions": [
+      {
+        "code": "recover_explicit_source_fact",
+        "row_id": "source:fact-5def1616ba391d93000ca155",
+        "before": null,
+        "after": {
+          "text": "Не помню, есть ли аллергия на лидокаин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не помню, есть ли аллергия на лидокаин."
+            },
+            {
+              "segment_id": "q3",
+              "quote": "Есть ли аллергия на лидокаин?"
+            }
+          ]
+        },
+        "fact_ids": [
+          "fact-5def1616ba391d93000ca155"
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4757b67ac6b10e10218d79e09e628bc63ddbf288b91655407ee49a07eb490d23",
+      "gold_sha256": "e708eef26a02b07877b17f44cb209b7225747e7e40d2261f30356446b04b5e66",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 54 года.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 54 года передан точно."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4757b67ac6b10e10218d79e09e628bc63ddbf288b91655407ee49a07eb490d23",
+      "gold_sha256": "e708eef26a02b07877b17f44cb209b7225747e7e40d2261f30356446b04b5e66",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 54 года.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 54 года передан точно."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Не помню, есть ли аллергия на лидокаин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Контроль сохранил неизвестность аллергии на лидокаин по вопросу и ответу."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "4757b67ac6b10e10218d79e09e628bc63ddbf288b91655407ee49a07eb490d23",
+      "gold_sha256": "e708eef26a02b07877b17f44cb209b7225747e7e40d2261f30356446b04b5e66",
+      "rows": [
+        {
+          "row_id": "life_history:0",
+          "text": "Возраст пациента — 54 года.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Возраст 54 года передан точно."
+        },
+        {
+          "row_id": "life_history:1",
+          "text": "Не помню, есть ли аллергия на лидокаин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Контроль сохранил неизвестность аллергии на лидокаин по вопросу и ответу."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "all_A": [
+      "q2"
+    ],
+    "raw_and_baseline_B": [
+      "a3"
+    ],
+    "candidate_and_view_B": [
+      "a3"
+    ],
+    "false_not_discussed_raw": 0,
+    "false_not_discussed_draft": 0,
+    "reason": "Вопрос врача о часах сна без содержательного ответа и забытая информация о лидокаине отражены. Дубликата нет."
+  }
+}

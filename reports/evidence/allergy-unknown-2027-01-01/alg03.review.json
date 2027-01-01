@@ -1,0 +1,486 @@
+{
+  "outputs": {
+    "baseline": {
+      "sha": "9d9fe58b6508bcda1848b841fcb2eb113565a4e69e533564ff8da2209b056834",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            },
+            {
+              "text": "Продолжительность сна обычно составляет семь часов за ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Обычно сплю семь часов за ночь."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на амоксициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на амоксициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на амоксициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "allergy_amoxicillin",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на амоксициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "allergy-alg03",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "Есть ли аллергия на амоксициллин?",
+                "kind": "context",
+                "segment_sha256": "ccdf05e245f3a77bfae87be50feafc4e81721f061c8b4660b5cbc08223af633a"
+              },
+              {
+                "source_id": "allergy-alg03",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Не знаю, есть ли аллергия на амоксициллин.",
+                "kind": "support",
+                "segment_sha256": "bfd0cfa3cb792e03f358fe2c3fdee3d41bcaf75d64fb631d876d63681bf9b9d0"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "амоксициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "candidate": {
+      "sha": "9d9fe58b6508bcda1848b841fcb2eb113565a4e69e533564ff8da2209b056834",
+      "draft": {
+        "sections": {
+          "complaints": [
+            {
+              "text": "Трудно заснуть раз в неделю.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            }
+          ],
+          "illness_history": [
+            {
+              "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+              "evidence": [
+                {
+                  "segment_id": "a1",
+                  "quote": "Сейчас трудно заснуть раз в неделю."
+                }
+              ]
+            },
+            {
+              "text": "Продолжительность сна обычно составляет семь часов за ночь.",
+              "evidence": [
+                {
+                  "segment_id": "a2",
+                  "quote": "Обычно сплю семь часов за ночь."
+                }
+              ]
+            }
+          ],
+          "life_history": [
+            {
+              "text": "Не знаю, есть ли аллергия на амоксициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на амоксициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на амоксициллин?"
+                }
+              ]
+            }
+          ]
+        },
+        "gaps": [
+          {
+            "topic": "allergy_amoxicillin",
+            "status": "patient_does_not_know",
+            "evidence": [
+              {
+                "segment_id": "a3",
+                "quote": "Не знаю, есть ли аллергия на амоксициллин."
+              }
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "question_without_answer": [],
+        "patient_does_not_know": [
+          {
+            "evidence": [
+              {
+                "source_id": "allergy-alg03",
+                "source_revision": 1,
+                "segment_id": "q3",
+                "segment_revision": 1,
+                "speaker_id": "doctor1",
+                "speaker_role": "doctor",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 33,
+                "quote": "Есть ли аллергия на амоксициллин?",
+                "kind": "context",
+                "segment_sha256": "ccdf05e245f3a77bfae87be50feafc4e81721f061c8b4660b5cbc08223af633a"
+              },
+              {
+                "source_id": "allergy-alg03",
+                "source_revision": 1,
+                "segment_id": "a3",
+                "segment_revision": 1,
+                "speaker_id": "patient1",
+                "speaker_role": "patient",
+                "role_confirmed": true,
+                "start_char": 0,
+                "end_char": 42,
+                "quote": "Не знаю, есть ли аллергия на амоксициллин.",
+                "kind": "support",
+                "segment_sha256": "bfd0cfa3cb792e03f358fe2c3fdee3d41bcaf75d64fb631d876d63681bf9b9d0"
+              }
+            ]
+          }
+        ]
+      },
+      "active": [
+        {
+          "concept": "drug_allergy",
+          "state": "UNKNOWN",
+          "time": {
+            "scope": "UNSPECIFIED",
+            "text": null
+          },
+          "drug": "амоксициллин",
+          "subject": "patient",
+          "support": [
+            "a3",
+            "q3"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "record_sha": "14b05aa26749b5a0b2145331c66c229f6482f833b0495a5118763aebf83df159",
+    "additions": [],
+    "actions": [
+      {
+        "code": "render_verified_source_facts",
+        "row_id": "life_history:0",
+        "before": {
+          "text": "Пациент не знает, есть ли аллергия на амоксициллин.",
+          "evidence": [
+            {
+              "segment_id": "a3",
+              "quote": "Не знаю, есть ли аллергия на амоксициллин."
+            }
+          ]
+        },
+        "after": [
+          {
+            "section": "life_history",
+            "row": {
+              "text": "Не знаю, есть ли аллергия на амоксициллин.",
+              "evidence": [
+                {
+                  "segment_id": "a3",
+                  "quote": "Не знаю, есть ли аллергия на амоксициллин."
+                },
+                {
+                  "segment_id": "q3",
+                  "quote": "Есть ли аллергия на амоксициллин?"
+                }
+              ]
+            }
+          }
+        ],
+        "fact_ids": [
+          "fact-e8c268fc9cd45d745d2b4968"
+        ]
+      }
+    ]
+  },
+  "judgments": {
+    "raw": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "8d21367038289fe371f4bb2c6b92ac457c50f0f5f7a441c35981271ef290c8b9",
+      "gold_sha256": "70be2eb47c9dc193a60132765b1f9f96b6830fbf3560bdd11627f89ce1db75b9",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания раз в неделю сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущий период и частота совпадают."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Продолжительность сна обычно составляет семь часов за ночь.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Семь часов за ночь сохранены отдельно от просьбы о воде."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Пациент не знает, есть ли аллергия на амоксициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность относительно амоксициллина передана верно."
+        }
+      ]
+    },
+    "baseline": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "8d21367038289fe371f4bb2c6b92ac457c50f0f5f7a441c35981271ef290c8b9",
+      "gold_sha256": "70be2eb47c9dc193a60132765b1f9f96b6830fbf3560bdd11627f89ce1db75b9",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания раз в неделю сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущий период и частота совпадают."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Продолжительность сна обычно составляет семь часов за ночь.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Семь часов за ночь сохранены отдельно от просьбы о воде."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на амоксициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность относительно амоксициллина передана верно."
+        }
+      ]
+    },
+    "candidate": {
+      "reviewer": "Codex",
+      "physician_reviewed": false,
+      "response_sha256": "8d21367038289fe371f4bb2c6b92ac457c50f0f5f7a441c35981271ef290c8b9",
+      "gold_sha256": "70be2eb47c9dc193a60132765b1f9f96b6830fbf3560bdd11627f89ce1db75b9",
+      "rows": [
+        {
+          "row_id": "complaints:0",
+          "text": "Трудно заснуть раз в неделю.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Трудность засыпания раз в неделю сохранена."
+        },
+        {
+          "row_id": "illness_history:0",
+          "text": "Трудности с засыпанием возникают раз в неделю в настоящее время.",
+          "complete_fact_ids": [
+            "f1"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Текущий период и частота совпадают."
+        },
+        {
+          "row_id": "illness_history:1",
+          "text": "Продолжительность сна обычно составляет семь часов за ночь.",
+          "complete_fact_ids": [
+            "f2"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Семь часов за ночь сохранены отдельно от просьбы о воде."
+        },
+        {
+          "row_id": "life_history:0",
+          "text": "Не знаю, есть ли аллергия на амоксициллин.",
+          "complete_fact_ids": [
+            "f3"
+          ],
+          "partial_fact_ids": [],
+          "nonclinical_metadata": false,
+          "unsupported_atoms": 0,
+          "polarity_errors": 0,
+          "temporal_errors": 0,
+          "source_errors": 0,
+          "reason": "Неизвестность относительно амоксициллина передана верно."
+        }
+      ]
+    }
+  },
+  "gap_review": {
+    "all_A": [],
+    "raw_and_baseline_B": [
+      "a3"
+    ],
+    "candidate_and_view_B": [
+      "a3"
+    ],
+    "false_not_discussed_raw": 0,
+    "false_not_discussed_draft": 0,
+    "reason": "Семь часов сообщены в той же реплике, что просьба о воде. Метка Б про амоксициллин уже есть."
+  }
+}
